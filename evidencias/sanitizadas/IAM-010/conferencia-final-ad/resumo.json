@@ -1,0 +1,12 @@
+{
+    "Escopo":  "Reprocessamento do recorte publico AD de 29/09/2026; nao e nova coleta",
+    "ContasNoCatalogo":  10,
+    "GruposObservados":  9,
+    "AssociacoesObservadas":  8,
+    "AssociacoesConformes":  8,
+    "AssociacoesAusentes":  0,
+    "AssociacoesExcedentes":  0,
+    "Verificacoes":  35,
+    "Divergencias":  0,
+    "Limite":  "Grupos e membros diretos. Nao revalida cadastro, OU, expiracao, tarefa, preservacao de GUIDs, ACLs ou sessoes."
+}

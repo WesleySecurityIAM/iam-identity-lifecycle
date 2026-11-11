@@ -13,6 +13,10 @@ evidencias/sanitizadas/fontes-rh/*.csv -text whitespace=cr-at-eol
 evidencias/sanitizadas/IAM-010/sod-demonstracao/*.json text eol=lf
 evidencias/sanitizadas/IAM-010/sod-demonstracao/*.html text eol=lf
 
+# Recorte publico: manter hashes iguais apos clonar em Windows ou Linux.
+evidencias/sanitizadas/IAM-010/conferencia-final-ad/*.csv text eol=lf
+evidencias/sanitizadas/IAM-010/conferencia-final-ad/*.json text eol=lf
+
 *.png binary
 *.jpg binary
 *.jpeg binary

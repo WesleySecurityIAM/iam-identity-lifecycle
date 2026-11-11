@@ -307,6 +307,8 @@ Wesley definiu o prazo acima para o cenário didático. A [linha de Diego na fon
 
 A configuração comprova o prazo; uma tentativa posterior e seu resultado sustentam a validação da expiração. Sessões existentes e autorizações são verificações distintas. Não interpretar acesso negado a arquivo, isoladamente, como prova de conta expirada. Configuração, efeito após vigência, bloqueio Entra, revogação e comparação cadastral estão comprovados nas provas de 29/09. Captura das 11:58 completa a verificação com contadores zero de grupos, aplicações, papéis e licenças. Não foi alegada auditoria global de acessos externos ao escopo.
 
+**Diferença de horário:** AD e Entra ainda não estavam sincronizados. A expiração configurada no AD não acionou o bloqueio da conta independente no Entra; esse tratamento foi manual, às 11:19:45, **3h19min45s após o prazo das 08:00**. O fechamento comprova o estado final, sem demonstrar encerramento simultâneo ou uso da conta nesse intervalo. Aprendizado: planejar a ação e a validação de cada sistema para o mesmo prazo; uma futura integração também precisará ter esse comportamento testado.
+
 ## Reversão e fechamento
 
 Reabertura de acesso somente mediante nova decisão simulada justificada, com prazo explícito e reteste. Não remover o prazo nem reabilitar automaticamente a conta para conseguir um resultado de teste.
@@ -742,6 +744,8 @@ As ações e suas provas seguem a mesma ordem do [índice do IAM-010](../evidenc
 ## Validação e limites
 
 A conferência final AD sustenta TI presente, vínculos do serviço retirados e oito associações conformes. A captura 18 comprova coleta às 17:24:44–17:24:48; a conformidade vem da comparação posterior dos arquivos. Não houve nova coleta Entra no fechamento.
+
+A parte de grupos pode ser conferida com [entradas sanitizadas, regra e comando públicos](../evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md). Esse recorte foi preparado em 11/11 a partir dos arquivos originais; não altera a coleta nem o fechamento de 29/09.
 
 O escopo cobre os campos e associações exportados, sem auditoria integral de ACLs, sessões, privilégios ou dependências externas. As contagens das comparações inicial e final não são somadas: representam datas e regras diferentes. SoD foi validado apenas no modelo local; as decisões de negócio são simuladas.
 

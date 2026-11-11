@@ -1,12 +1,15 @@
 [CmdletBinding()]
 param(
     [ValidateSet('Antes', 'Depois')][string]$Etapa = 'Antes',
-    [string]$PastaEntrada = $PSScriptRoot,
+    [string]$PastaEntrada,
     [Parameter(Mandatory = $true)][string]$PastaSaida,
     [string]$DataCenario = '2026-09-29'
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# Resolve the default after parameter binding, including Windows PowerShell 5.1.
+if ([string]::IsNullOrWhiteSpace($PastaEntrada)) { $PastaEntrada = $PSScriptRoot }
 
 function Read-RequiredFile([string]$Name) {
     $path = Join-Path $PastaEntrada $Name

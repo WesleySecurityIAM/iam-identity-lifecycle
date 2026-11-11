@@ -1,0 +1,54 @@
+{
+  "ColetaOriginal": {
+    "Inicio": "2026-09-29T17:24:44.8722643-03:00",
+    "Fim": "2026-09-29T17:24:48.0934514-03:00",
+    "Contas": 10,
+    "Grupos": 9,
+    "AssociacoesDiretas": 8
+  },
+  "PreparadoEm": "2026-11-11",
+  "Natureza": "Recorte sanitizado derivado dos arquivos originais; nao e nova coleta nem entrada sintetica.",
+  "Transformacao": "Resolver membros por GUID; substituir contas por matricula/alias; preservar grupos, tipos e contagens; remover GUID, login, UPN e DN. Ordenar as linhas.",
+  "ArquivosOriginaisConferidosContraManifesto": [
+    {
+      "Arquivo": "associacoes-ad.csv",
+      "Sha256": "c9f50c0920b7b8bbd68fd466b20cb3068a825f19b0c410630295a5ca7cb81f21"
+    },
+    {
+      "Arquivo": "grupos-ad.csv",
+      "Sha256": "4c7dcb5f53f4f09fb130e896534ef5c1e3dda175d28808ffc16d547c642a2417"
+    },
+    {
+      "Arquivo": "tarefa-servico.json",
+      "Sha256": "58a02359414ea6fece1a4b19326f3266c44ebc1ca2540954f3811f20e306d7e8"
+    },
+    {
+      "Arquivo": "usuarios-ad.csv",
+      "Sha256": "4ac38217744d42825d34a407cc7ac6a8488f770a1456528098a05e0694e0fcbd"
+    }
+  ],
+  "ManifestoOriginalSha256": "a9ceb33a50de72aaae13f86ecfaac7e564a0a6832f1b16dfd0953e08588f6fb5",
+  "ArquivosPublicos": [
+    {
+      "Arquivo": "usuarios-ad.csv",
+      "Sha256": "6324d9a86fdef8d1b3dd765c1fe1eddc12b11be22ecc5824049499dc129182db",
+      "Papel": "Observado: derivado da coleta original"
+    },
+    {
+      "Arquivo": "grupos-ad.csv",
+      "Sha256": "f739184e94019e58895b4796f9995255f7644dc7b86d1010488e4c03b3061821",
+      "Papel": "Observado: derivado da coleta original"
+    },
+    {
+      "Arquivo": "associacoes-ad.csv",
+      "Sha256": "45ae395ab3363a40cf120d680d325b9150f0abc889f0fa859f7ecbd73838aaf3",
+      "Papel": "Observado: derivado da coleta original"
+    },
+    {
+      "Arquivo": "grupos-esperados.csv",
+      "Sha256": "980d32e9df4c967b67fe54d3807b780c69edd7d6c6ab4b291640f81d42f76dc4",
+      "Papel": "Regra: matriz e decisoes de 29/09; nao e exportacao do AD"
+    }
+  ],
+  "Limite": "A reproducao publica verifica grupos e membros diretos. Hashes nao substituem acesso independente aos originais."
+}

@@ -12,6 +12,14 @@ A captura 18 mostra coleta, contagens e estado da tarefa. Os resultados abaixo s
 - Matrícula única relaciona pessoa e conta; GUIDs relacionam membros e grupos. Comparação bidirecional: esperado sem observado = ausente; observado sem esperado = excedente. Grupos vazios são identificados no catálogo e conferidos contra as associações.
 - Comparação de GUIDs com a coleta AD de 28/09 às 16:59: as nove contas anteriores foram preservadas; Isabela é a décima conta. Sem alteração dos CSVs de origem. Inventários integrais AD e resultado detalhado preservados em área privada; o RH fictício completo está vinculado acima.
 
+<a id="reproducao-publica"></a>
+
+## Conferir os grupos com os arquivos públicos
+
+[Entradas sanitizadas, regra e comando](conferencia-final-ad/README.md): recorte dos originais, preparado em 11/11/2026, com matrículas/aliases no lugar dos identificadores privados. O novo processamento confirma **oito associações conformes, zero ausentes e zero excedentes**, além da presença, escopo e categoria dos nove grupos. [Comparação linha a linha](conferencia-final-ad/comparacao.csv).
+
+Essa reprodução cobre os grupos e membros diretos. As demais verificações cadastrais/operacionais abaixo e a preservação histórica de GUIDs continuam documentadas a partir das fontes privadas; não são recalculadas pelo novo script. A coleta original e o fechamento permanecem em 29/09.
+
 ## População e controles
 
 | Verificação | Resultado |

@@ -19,6 +19,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\05-automacao\SoD-001\
 
 Abrir `antes.html` e `depois.html` na pasta indicada. `ExecutionPolicy Bypass` vale somente para cada processo iniciado, sem alterar a política persistente. Cada HTML tem um JSON com os mesmos resultados: conflito antes; depois, aprovação preservada e zero conflitos. A data exibida é explicitamente fictícia; as duas imagens públicas são identificadas como demonstração refeita.
 
+Comandos verificados no Windows PowerShell 5.1 e no PowerShell 7. Sem `-PastaEntrada`, o script usa a própria pasta; esse padrão é resolvido depois da leitura dos parâmetros para funcionar nas duas versões.
+
 O script exige uma única pessoa/escopo, verifica campos obrigatórios, duplicidades, direitos fora da regra e compatibilidade da decisão. Entradas inválidas interrompem a execução. A etapa Depois recria o antes a partir do CSV e aplica o filtro; não há alteração persistente de permissões, API, ERP ou transferência implementada a outra pessoa. `SEM_CONFLITO` não significa acesso necessário ou aprovado.
 
 [Caso e evidências](../../evidencias/sanitizadas/IAM-010/14-sod-resultado.md).

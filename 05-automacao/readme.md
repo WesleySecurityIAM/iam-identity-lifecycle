@@ -7,6 +7,7 @@
 | [Invoke-IamReconciliation.ps1](Invoke-IamReconciliation.ps1) | Exercício sintético com Compare-Object; detalhado abaixo. Não consulta os diretórios. |
 | [IAM-002 — comparações do Mover de 28/09](IAM-002/README.md) | PowerShell para cadastro, associações departamentais e localização de Gabriela. Recortes de consulta com fontes, regras e resultados vinculados; processamento auxiliar do relatório identificado à parte. |
 | [Compare-DepartmentMembership.ps1](Compare-DepartmentMembership.ps1) | Comparação histórica dos CSVs e matriz de 28/09, com três grupos departamentais. Não aplicar à matriz ampliada de TI sem adaptação. |
+| [Compare-FinalAdGroups.ps1](Compare-FinalAdGroups.ps1) | Reprocessa o recorte público dos grupos AD de 29/09: nove grupos e oito associações. Valida entradas e compara esperado/observado. [Arquivos e comando](../evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md). |
 | [SoD-001 — caso principal e relatórios](SoD-001/README.md) | Demonstração refeita: lê regra, direitos e decisão fictícios; gera JSON/HTML de Gabriela antes/depois. A navegação do caso usa somente as duas capturas atuais, identificadas como demonstração refeita. |
 | [Export-IamReviewSnapshot.ps1](Export-IamReviewSnapshot.ps1) | Consulta contas AD, grupos GG/DL, membros diretos e tarefa IAM-005; exporta CSVs, estado da tarefa e manifesto. Executar na VM com módulo AD. Não altera o diretório nem calcula conformidade. [Resultado comparado](../evidencias/sanitizadas/IAM-010/17-conferencia-final-ad.md). |
 
@@ -17,7 +18,7 @@ As seções seguintes descrevem somente o primeiro exercício sintético. Os inv
 - **Exemplos públicos:** a reconciliação sintética usa o CSV incluído no repositório; o SoD lê as três entradas públicas `regra.json`, `acessos.csv` e `decisao.json`, descritas no [caso SoD-001](SoD-001/README.md). Os resultados esperados estão documentados.
 - **Comparador de 28/09:** exige os arquivos históricos indicados no código. Em `associacoes-ad.csv`, espera `Grupo`, `ObjectGUID` e `ObjectClass`, sendo os dois últimos relativos ao membro.
 - **Coletor de 29/09:** exporta `Grupo`, `GrupoGUID`, `Membro`, `MembroGUID` e `TipoMembro`. Essa saída não é entrada direta do comparador histórico: mudaram o formato e a matriz, que passou a incluir TI. Apenas renomear colunas não atualiza as regras.
-- **Conferência final da v0.5:** o relatório público registra fontes, regras e resultados; as entradas integrais e a comparação detalhada permanecem privadas. Portanto, esse resultado pode ser examinado documentalmente, mas não reproduzido apenas com os arquivos públicos.
+- **Conferência final da v0.5:** a [parte de grupos e membros diretos](../evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md) pode ser reproduzida com recortes sanitizados dos originais e regra separada. As demais verificações cadastrais/operacionais continuam documentadas com fontes integrais privadas. O novo script não usa o formato do comparador histórico de 28/09.
 
 ## Objetivo
 
@@ -33,6 +34,8 @@ Todos os dados são sintéticos. O cenário representa contas e grupos de segura
 
 - `conta`: identificador fictício da conta;
 - `grupos`: grupos associados, separados por `|`.
+
+Neste exercício, cada conta ocupa uma linha e tem pelo menos um grupo. Colunas ausentes, campos vazios, contas ou associações duplicadas tornam a entrada inválida. Fonte vazia não é tratada como ausência de acessos.
 
 O estado esperado está definido no script para este cenário didático.
 
@@ -93,6 +96,8 @@ powershell.exe `
 
 O script lê `estado-final.csv` e recria `excecoes.csv`.
 
+Os parâmetros opcionais `-Entrada` e `-Saida` permitem usar outros arquivos sem sobrescrever o exemplo. Entrada e saída devem ser diferentes. Se não houver exceções, a saída mantém apenas o cabeçalho.
+
 ## Como saber que funcionou
 
 A execução correta:
@@ -110,7 +115,18 @@ Import-Csv '.\05-automacao\excecoes.csv' |
 
 O resultado esperado para este cenário é `Count: 3`.
 
-Se o arquivo de entrada estiver ausente ou ilegível, o script encerra com uma mensagem útil, apresenta o detalhe técnico e confirma que nenhum acesso foi alterado.
+Se a entrada estiver ausente, ilegível ou inválida, o script interrompe com erro e código de saída não zero. Não cria um novo relatório nem altera acessos. Um relatório de execução anterior pode continuar na pasta; não o use como resultado da execução que falhou.
+
+### Testes dos exemplos públicos
+
+Verificados em Windows PowerShell 5.1 e PowerShell 7. Os [testes de comportamento](tests/test_public_examples.py) usam Python 3, sem bibliotecas adicionais, e cópias temporárias. Cobrem resultados válidos, colunas/campos inválidos, duplicidades, arquivo ausente e associações faltantes/excedentes.
+
+```powershell
+python '.\05-automacao\tests\test_public_examples.py' --powershell powershell.exe
+python '.\05-automacao\tests\test_public_examples.py' --powershell pwsh
+```
+
+Cada comando exige a versão indicada instalada. Se a pasta temporária padrão tiver restrições, use `--temp-root` com uma pasta gravável. Os testes não consultam diretórios nem alteram as evidências.
 
 ## Por que nada é corrigido automaticamente
 

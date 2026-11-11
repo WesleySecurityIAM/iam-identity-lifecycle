@@ -72,6 +72,8 @@ Os direitos são fictícios; não representam permissões reais de Gabriela numa
 1. [18 — Resumo da coleta final AD](18-resumo-coleta-final-ad.png), 17:24:44–17:24:48: dez contas, nove grupos, oito associações e tarefa desabilitada. A captura informa que a comparação seria feita depois.
 2. [17 — Comparação dos arquivos com RH e matriz](17-conferencia-final-ad.md): oito associações conformes, zero ausentes/excedentes, TI presente e vínculos retirados do serviço ausentes.
 
+Para conferir a parte de grupos sem acessar o cofre: [recorte sanitizado, regra e comando de reprodução](conferencia-final-ad/README.md), preparados em 11/11 a partir dos originais de 29/09. O resultado público preserva oito associações conformes e zero ausentes/excedentes.
+
 A coleta vem antes da comparação, mesmo com os identificadores 18 e 17. Não houve nova coleta Entra neste fechamento. O resultado é limitado aos campos e associações exportados; não revalida todas as ACLs, sessões ou privilégios.
 
 RH fictício completo disponível nas versões de [28/09 — coleta inicial](../fontes-rh/rh-2026-09-28-mover.csv) e [29/09 — fechamento](../fontes-rh/rh-2026-09-29.csv). Inventários brutos AD/Entra e manifestos permanecem privados. Sem sincronização híbrida executada.
