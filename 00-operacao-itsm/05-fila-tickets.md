@@ -1,6 +1,6 @@
 # Fila de tickets do laboratório
 
-**Como acompanhar um caso:** leia contexto e regra, depois siga a seção **Evidências** de cima para baixo. A ordem é a mesma do índice de provas: preparação/antes → ações e testes → validação → complementos posteriores. Números de arquivo identificam provas preservadas; datas e etapas indicam quando cada fato ocorreu.
+**Como acompanhar um caso.** Comece pelo problema, estado anterior e regra. Leia as ações, abra as provas na ordem indicada e termine pela validação e pelo fechamento. As datas orientam a sequência. Complementos posteriores trazem sua própria data.
 
 [Matriz geral fictícia — departamento/cargo → recurso → grupo/permissão](MAT-2026-09-29-acessos-por-sistema.md#catalogo-acessos). A [relação com cada ticket](MAT-2026-09-29-acessos-por-sistema.md#uso-nos-tickets) distingue a regra histórica da consolidação de 29/09. A matriz define o esperado; evidências demonstram o observado.
 
@@ -23,6 +23,8 @@
 **Procedimento complementar:** [PROC-BG-001 — Acesso de emergência](PROC-BG-001-acesso-emergencia.md): teste administrativo validado em 24/09; independência da autenticação e custódia a validar. Não altera a contagem dos 11 cenários.
 
 **Solicitação complementar:** [REQ-GUEST-001 — Convidado externo B2B](REQ-GUEST-001.md): fechado em 25/09; convite, sponsor e aceite em 22/09; conta desabilitada, revogação auditada e estado final sem grupos/aplicações/papéis no resumo do portal. Registro separado dos 11 cenários IAM do plano.
+
+**Caso planejado:** [CIAM-001 — Recuperação de acesso PJ](CIAM-001-recuperacao-de-acesso-pj.md), com critérios de teste e definições de indicadores.
 
 <a id="iam-001"></a>
 
@@ -69,7 +71,7 @@ conforme o registro do atendimento.
 
 A auditoria confirmou criação, departamento Financeiro, conta habilitada e associação ao grupo. O inventário de 04/09 confirmou a identidade e a matrícula, mas não continha a coluna de cargo.
 
-Em 10/09, nova exportação confirmou EMP0006, Analista Financeiro, Financeiro e accountEnabled=True (evidência 07). A captura 06 é complementar.
+**Medidas do caso.** Uma conta criada, uma associação direta ao grupo previsto e quatro campos cadastrais iguais ao RH na exportação de 10/09 (nome, matrícula, cargo e departamento). A [trilha de provas](../evidencias/sanitizadas/IAM-001/README.md) mostra a criação, a associação e a conferência posterior.
 
 ## Teste de acesso
 
@@ -169,6 +171,8 @@ Em 23/09 às 16:57:25 UTC−03:00, a captura da reconciliação apresenta duas v
 
 Em 28/09, Suporte ausente no AD às 11:33:46 e leitura negada às 11:36:50. Cadastro e grupos finais às 11:42:55; leitura financeira permitida às 11:52:39 e criação negada às 11:54:34. Auditoria Entra confirma remoção às 11:56:12, cadastro às 11:58:04 e inclusão às 11:58:42 (UTC−03:00). Nova comparação após as mudanças: seis regras conformes e zero exceções no escopo, com fontes e limites na prova 23.
 
+**Medidas do caso.** Três testes SMB na rodada da manhã, com uma permissão e duas negativas esperadas. No Entra, [6 de 6 verificações conformes](../evidencias/sanitizadas/IAM-002/23-comparacao-final.md#resultado) para a mesma identidade. A rodada de reteste após a mudança de OU está registrada à parte.
+
 **Como foi feita a reconciliação:** as rotinas PowerShell de 28/09 importaram os CSVs e relacionaram EMP0007 às contas de cada sistema. `conferir-coleta-2809.ps1` comparou habilitação, departamento e cargo com o RH; `Compare-DepartmentMembership.ps1` comparou as associações com a matriz na rodada posterior do IAM-010. O propósito era verificar **esperado × observado**, identificando cadastro divergente ou grupo ausente/excedente. A [prova 23](../evidencias/sanitizadas/IAM-002/23-comparacao-final.md) reúne o resultado final Entra e explica separadamente a origem da tabela, os resultados PowerShell e seus limites. [Scripts e entradas](../05-automacao/IAM-002/README.md).
 
 ## Evidências
@@ -238,6 +242,8 @@ Em 23/09, UTC−03:00: bloqueio às 17:10:26; atualização StsRefreshTokensVali
 
 Após as mudanças, nova comparação confirmou Carla com habilitação False esperada / False observada: uma regra conforme e nenhuma exceção para EMP0003. A conta passou a corresponder ao RH desligado. O arquivo original contém também duas verificações de Gabriela, identificadas como contexto compartilhado na prova 08. Grupos foram validados por tela/auditoria, não por esse comparador.
 
+**Medidas do caso.** Três ações auditadas, uma nova entrada negada e uma divergência cadastral resolvida. A [trilha do Leaver](../evidencias/sanitizadas/IAM-003/README.md#execucao) registra cinco eventos de auditoria para as três ações.
+
 ## Evidências
 
 [Roteiro do IAM-003](../evidencias/sanitizadas/IAM-003/README.md): somente Carla/EMP0003, com cada ação ligada à sua validação.
@@ -258,6 +264,8 @@ Reativação indevida pode restaurar acesso por concessões mantidas. Eventual r
 ## Limitações e pendências
 
 Grupo cloud sem recurso financeiro integrado; sem teste de arquivo no Entra. Azure RBAC e permissões internas de aplicações não foram auditados. Revogação registrada não comprova fim imediato de toda sessão própria de aplicação. AD independente está fora deste caso. Sem cálculo de SLA desde o desligamento fictício. Nenhuma pendência de fechamento no escopo definido.
+
+**Aplicação integrada.** Conferir a sessão do aplicativo e as automações da pessoa após o bloqueio. O [CIAM-001](CIAM-001-recuperacao-de-acesso-pj.md#critérios-de-aceite-e-provas) prevê retestar o acesso com sessão aberta após a retirada do vínculo PJ. [Revogação de sessões](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access)
 
 ## Fechamento
 
@@ -289,8 +297,8 @@ Wesley definiu o prazo acima para o cenário didático. A [linha de Diego na fon
 1. **Concluído:** definir prazo e atualizar a data de desligamento na fonte de RH vigente.
 2. **Concluído:** [consulta AD de 28/09 às 17:11:26 UTC−03:00](../evidencias/sanitizadas/IAM-004/README.md) confirma EMP0004, Enabled=True e AccountExpirationDate=29/09/2026 08:00:00.
 3. **Concluído em 29/09:** Enabled=True com prazo vencido às 11:08; runas retorna erro 1793 (conta expirada) às 11:16:33. [Provas 02–03](../evidencias/sanitizadas/IAM-004/README.md).
-4. **Concluído e auditado em 29/09:** bloqueio Entra às 11:19:45 e revogação às 11:19:56; perfil bloqueado e eventos success. **Concluído:** [captura final às 11:58](../evidencias/sanitizadas/IAM-004/08-entra-zero-concessoes.png) apresenta zero grupos, aplicações, papéis e licenças. Ausência final não representa remoção de vínculos inexistentes.
-5. **RH atualizado em 29/09:** nova cópia vigente com EMP0004 DESLIGADO, preservando matrícula, admissão e demais campos; motivo e versão registrados na revisão do IAM-010. **Concluído:** [comparação posterior](../evidencias/sanitizadas/IAM-004/07-comparacao-final.md) confirma EMP0004 único, mesmo Object ID e accountEnabled=False.
+4. **Concluído e auditado em 29/09:** bloqueio Entra às 11:19:45 e revogação às 11:19:56, com perfil bloqueado e eventos success.
+5. **Concluído em 29/09:** atualizar o RH para DESLIGADO e [comparar com o CSV Entra recebido às 11:55](../evidencias/sanitizadas/IAM-004/07-comparacao-final.md). A comparação confirma EMP0004 único, mesmo Object ID e accountEnabled=False. A [captura das 11:58](../evidencias/sanitizadas/IAM-004/08-entra-zero-concessoes.png) registra zero concessões nos contadores consultados.
 
 ## Evidências
 
@@ -305,7 +313,7 @@ Wesley definiu o prazo acima para o cenário didático. A [linha de Diego na fon
 
 ## Validação e limites
 
-A configuração comprova o prazo; uma tentativa posterior e seu resultado sustentam a validação da expiração. Sessões existentes e autorizações são verificações distintas. Não interpretar acesso negado a arquivo, isoladamente, como prova de conta expirada. Configuração, efeito após vigência, bloqueio Entra, revogação e comparação cadastral estão comprovados nas provas de 29/09. Captura das 11:58 completa a verificação com contadores zero de grupos, aplicações, papéis e licenças. Não foi alegada auditoria global de acessos externos ao escopo.
+As provas de 28 e 29/09 encadeiam configuração do prazo, expiração observada no teste de entrada, bloqueio e revogação no Entra, comparação cadastral e contadores finais. Os zeros das 11:58 descrevem o estado consultado de grupos, aplicações, papéis e licenças. Sessões existentes e permissões efetivas têm verificações próprias.
 
 **Diferença de horário:** AD e Entra ainda não estavam sincronizados. A expiração configurada no AD não acionou o bloqueio da conta independente no Entra; esse tratamento foi manual, às 11:19:45, **3h19min45s após o prazo das 08:00**. O fechamento comprova o estado final, sem demonstrar encerramento simultâneo ou uso da conta nesse intervalo. Aprendizado: planejar a ação e a validação de cada sistema para o mesmo prazo; uma futura integração também precisará ter esse comportamento testado.
 
@@ -431,7 +439,6 @@ Os extratos não esclarecem por que foi solicitada recuperação/reset após a a
   de senha às 20:33:21Z.
 - **Concluído:** Logs foram preservados e correlacionados por identificadores
   mantidos somente no cofre privado.
-- **Concluído — 18/09, complemento operacional:** transcrever o caso no Incident INC0010001 da PDI ServiceNow, com notas e estado Resolved; sem nova intervenção no Entra (05).
 
 ## Validação
 
@@ -444,6 +451,8 @@ Foram confirmadas três entradas posteriores com status Êxito:
 
 O campo de código de erro não foi preenchido no CSV exportado.
 
+**Medida do caso.** Em 03/09, passaram **41 min 06 s** da primeira interrupção ao primeiro êxito observados para Felipe. [Linha do tempo](../evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo)
+
 ## Evidências
 
 [Roteiro do IAM-006 — linha do tempo de 03/09](../evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo): falhas e intervenções estão intercaladas por horário. A tentativa das 20:32:12Z ocorreu **depois** da redefinição administrativa.
@@ -453,7 +462,6 @@ O campo de código de erro não foi preenchido no CSV exportado.
 | 1 | Interpretar as primeiras interrupções | [01 — resultado geral](../evidencias/sanitizadas/IAM-006/EV-IAM-006-01-eventos-50055.md) e [02 — etapa de senha nos mesmos eventos](../evidencias/sanitizadas/IAM-006/EV-IAM-006-02-detalhes-autenticacao.md): eventos A/B. O evento C pertence à etapa posterior ao reset. |
 | 2 | Acompanhar tentativas de troca, recuperação e reset | [03 — auditoria de senha em ordem de horário](../evidencias/sanitizadas/IAM-006/EV-IAM-006-03-eventos-senha.md). Conferir a nova interrupção C entre reset e troca final, na linha do tempo. |
 | 3 | Validar o resultado posterior | [04 — entradas com êxito](../evidencias/sanitizadas/IAM-006/EV-IAM-006-04-login-posterior.md), após a troca das 20:33:21Z. |
-| 4 | Complemento operacional — 18/09 | [ServiceNow: classificação → investigação → tratamento/validação → resolução](../evidencias/sanitizadas/IAM-006/servicenow/README.md). Transcrição retrospectiva, sem nova intervenção ou prova de SLA histórico. |
 
 ## Riscos e reversão
 
@@ -477,6 +485,8 @@ exige validação da identidade e procedimento autorizado, com novo registro.
 Causa identificada, tratamento registrado e autenticação posterior
 bem-sucedida comprovada. Critério de resolução atendido.
 Status final registrado: Resolvido.
+
+**Complemento de 18/09.** [INC0010001 no ServiceNow PDI](../evidencias/sanitizadas/IAM-006/servicenow/README.md) documenta retrospectivamente classificação, investigação, tratamento e resolução.
 
 <a id="iam-007"></a>
 
@@ -510,13 +520,9 @@ verificar o método atual e localizar os eventos de cadastro.
 
 ## Validação
 
-- Estado atual: Authenticator utilizável, com dispositivo
-  identificado como “iPhone 12” e notificação como padrão.
-- Cadastro: duas atualizações com sucesso em 03/09/2026,
-  às 20:19:20 UTC, adicionaram os dados do aplicativo e os métodos.
-- Uso: entrada no My Signins em 03/09/2026, às 20:34:08 UTC,
-  com Success, Mobile app notification e resultado
-  “MFA completed in Azure AD”.
+- **Cadastro, 03/09 às 20:19:20 UTC.** Duas atualizações bem-sucedidas do mesmo cadastro adicionaram dados do aplicativo e métodos.
+- **Uso, 03/09 às 20:34:08 UTC.** Notificação móvel e MFA concluído no My Signins. Esse evento também aparece no IAM-006 e conta uma vez em uma consolidação.
+- **Consulta, 08/09.** Authenticator disponível, com notificação como método padrão na consulta.
 
 ## Evidências
 
@@ -667,6 +673,8 @@ Em 17/09, UTC−03:00: às 12:06:10 o grupo tem zero membros; às 12:07:07 a lei
 
 A sequência é compatível com manutenção do contexto de autorização da conexão anterior. As capturas demonstram o comportamento; não identificam o token, os tickets nem o protocolo de autenticação que o sustentaram.
 
+**Medidas do caso.** [Quatro verificações de leitura](../evidencias/sanitizadas/IAM-009/README.md) para a mesma identidade e arquivo. A observação da ausência no grupo e a negativa após reconexão ficaram **4 min 12 s** apartadas.
+
 ## Teste de acesso
 
 - **Positivo inicial:** leitura permitida com associação ao grupo.
@@ -778,10 +786,9 @@ A fonte de RH de 29/08 registra Ana como PRE_ADMISSAO. A ausência inicial da co
 
 ## Aprovação e fundamento
 
-- [RH original completo — consultar EMP0001](../evidencias/sanitizadas/fontes-rh/rh-2026-08-29.csv): Ana, Analista Financeiro, Financeiro, gestor Carlos Lima. [Recorte de Ana e comparação com o RH de 18/09](../evidencias/sanitizadas/IAM-011/EV-IAM-011-09-atualizacao-rh.md), com acesso aos dois arquivos completos. [Regra original do cargo](../evidencias/sanitizadas/IAM-001/EV-IAM-001-02-regra-matriz.csv): Analista Financeiro → GG_FIN_READ.
+- [RH original — EMP0001](../evidencias/sanitizadas/fontes-rh/rh-2026-08-29.csv): Ana, Analista Financeiro, Financeiro, gestor Carlos Lima. [Regra do cargo](../evidencias/sanitizadas/IAM-001/EV-IAM-001-02-regra-matriz.csv): Analista Financeiro → GG_FIN_READ.
 - Preparação bloqueada: aprovação simulada informada pelo operador em 14/09.
 - 15/09/2026, 11:24 UTC−03:00: confirmação simulada da admissão pelo RH e aprovação de Carlos Lima, Gestor Financeiro, registradas por Wesley na fila antes da execução.
-- Atualização do RH para ATIVO informada no fechamento de 15/09. Em 18/09, foi criada e anexada uma nova versão simulada do CSV, preservando a fonte de 29/08 (07–09).
 
 ## Ações realizadas
 
@@ -790,7 +797,6 @@ A fonte de RH de 29/08 registra Ana como PRE_ADMISSAO. A ausência inicial da co
 - **Concluído — 15/09:** registrar confirmação e aprovação simuladas; habilitar a conta e adicionar ao GG_FIN_READ (05).
 - **Concluído — 15/09:** trocar a senha no fluxo do usuário e cadastrar as informações de autenticação exigidas (05).
 - **Concluído — 15/09:** conferir entrada positiva com MFA, preservar os dois JSONs e anexar extratos sanitizados (06).
-- **Concluído — 18/09, complemento documental:** copiar a fonte fictícia de RH e atualizar somente EMP0001 de PRE_ADMISSAO para ATIVO; comparar as versões e preservar o histórico (07–09).
 
 ## Validação
 
@@ -802,6 +808,8 @@ Horários de Brasília (UTC−03:00). Auditoria: AccountEnabled false → true �
 - **Intermediário:** 15/09 às 11:37:59, Azure Portal, 50055 — troca de senha necessária; senha correta não concluiu o login.
 - **Positivo:** 15/09 às 11:40:18, Azure Portal, errorCode=0 e MFA completed in Azure AD.
 
+**Medidas do caso.** Três entradas documentadas em dois aplicativos. O [bloqueio antes da admissão](../evidencias/sanitizadas/IAM-011/EV-IAM-011-04-entrada-bloqueada.md) e as [entradas depois da ativação](../evidencias/sanitizadas/IAM-011/EV-IAM-011-06-entrada-positiva.md) verificam etapas diferentes do Joiner.
+
 ## Evidências
 
 [Roteiro do IAM-011](../evidencias/sanitizadas/IAM-011/README.md): Ana/EMP0001, da pré-admissão à ativação e validação.
@@ -812,15 +820,13 @@ Horários de Brasília (UTC−03:00). Auditoria: AccountEnabled false → true �
 | 2 | Validar o bloqueio anterior | [04 — tentativa negada](../evidencias/sanitizadas/IAM-011/EV-IAM-011-04-entrada-bloqueada.md). |
 | 3 | Ativar e validar — 15/09 | [Ações e testes intercalados por horário](../evidencias/sanitizadas/IAM-011/README.md#ativacao-e-testes): habilitar → grupo → tentativa interrompida → troca/cadastro → entrada positiva. |
 
-**Complemento de RH, documentado em 18/09:** [09 — linha de Ana, alteração e limites](../evidencias/sanitizadas/IAM-011/EV-IAM-011-09-atualizacao-rh.md). Os CSVs 07–08 integrais estão vinculados ali para verificar origem e preservação das demais pessoas; não representam execução sobre os outros oito registros nem aprovação retroativa.
-
 ## Riscos e reversão
 
 Risco: acesso antecipado ou excessivo. Conta mantida bloqueada até a admissão/aprovação. Reversão: bloquear a conta, remover concessões indevidas e avaliar/revogar sessões.
 
 ## Limitações e pendências
 
-- Aprovações são simuladas; conferência anterior à criação foi informada pelo operador. O CSV de RH de 18/09 é atualização manual simulada posterior à ativação, não evidência contemporânea de 15/09.
+- Aprovações são simuladas. A conferência anterior à criação foi informada pelo operador.
 - Estado após ativação comprovado por alterações auditadas e entrada, sem nova exportação cadastral anexada.
 - Cadastro do Authenticator e MFA concluído estão comprovados; o evento de entrada não detalha o método específico (null).
 - Grupo no Entra e entrada no Azure Portal não comprovam acesso ao relatório do AD ou privilégios administrativos Azure. Não há cálculo de SLA.
@@ -828,3 +834,5 @@ Risco: acesso antecipado ou excessivo. Conta mantida bloqueada até a admissão/
 ## Fechamento
 
 Encerrado em 15/09: pré-admissão bloqueada, ativação e grupo aprovados, troca de senha e entrada com MFA comprovadas no Entra.
+
+**Complemento de 18/09.** A [comparação do RH](../evidencias/sanitizadas/IAM-011/EV-IAM-011-09-atualizacao-rh.md) registra a atualização documental simulada de Ana para ATIVO e preserva as duas versões do CSV.

@@ -6,6 +6,8 @@ O roteiro principal usa as provas necessárias. Capturas repetidas ou fontes com
 
 RH, matriz e decisão definem o esperado. Capturas, logs e comparações sustentam o observado. Preparação, execução e complementos posteriores aparecem identificados por data, sem tratar uma coleta antiga como estado atual. Nos casos que usam RH, o recorte relevante oferece acesso ao [CSV completo da versão utilizada](sanitizadas/fontes-rh/README.md).
 
+**Comece pela investigação:** [IAM-006 — da entrada interrompida ao reteste](sanitizadas/IAM-006/README.md#linha-do-tempo) · [IAM-009 — efeito da troca de conexão no acesso ao recurso](sanitizadas/IAM-009/README.md#reconexao). Os tickets mostram as medidas auditáveis de cada caso. A próxima entrega tem um [roteiro de provas CIAM](../00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md#roteiro-das-provas).
+
 ## Tickets IAM
 
 | Caso | Pergunta que orienta a leitura | Roteiro das provas |
