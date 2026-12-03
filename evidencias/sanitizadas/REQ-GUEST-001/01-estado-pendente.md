@@ -1,6 +1,6 @@
 # Guest - estado Pending acceptance
 
-Transcrição dos campos visíveis na captura recebida em 22/09/2026. [Captura original](01-estado-pendente.png), publicada sem edição por autorização do operador, incluindo e-mail pessoal, UPN e Object ID do Guest. Cópia preservada em área privada; sem senha ou token visível.
+Transcrição dos campos relevantes da captura recebida em 22/09/2026, preservada em área privada. O convidado é identificado publicamente por GUEST-LAB-01.
 
 | Campo | Valor observado |
 |---|---|

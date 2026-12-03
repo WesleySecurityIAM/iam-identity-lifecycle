@@ -1,6 +1,6 @@
 # Emergência — eventos das duas contas e do grupo validado
 
-Recorte de leitura preparado em 07/10/2026 dos extratos 05–06, preservados sem alteração. Horários de 24/09/2026 em Brasília (UTC−03:00). Não é nova coleta.
+Recorte de leitura preparado em 07/10/2026 a partir dos registros 05–06. Horários de 24/09/2026 em Brasília (UTC−03:00). A publicação usa aliases dos eventos e objetos.
 
 <a id="criacao"></a>
 
@@ -29,13 +29,13 @@ Recorte de leitura preparado em 07/10/2026 dos extratos 05–06, preservados sem
 | 19:07:05 | bg-lab-01 | Azure Portal / 0 | Êxito; MFA satisfeita por claim anterior, sem identificar novo desafio. |
 | 19:21:25 | bg-lab-02 | Azure Portal / 0 | Êxito; MFA satisfeita por claim anterior, sem identificar novo desafio. |
 
-Esses eventos comprovam entrada na aplicação. As capturas de método 07–10 são eventos distintos, descritos no [roteiro cronológico](README.md).
+Esses eventos comprovam entrada na aplicação. As provas de método 07–10 são eventos distintos, descritos no [recorte das capturas](12-recortes-das-capturas.md#mfa).
 
 <a id="grupo"></a>
 
 ## 4. Operar e excluir o mesmo grupo — 19:12–19:26
 
-Object ID do grupo: `5e11f8b2-05a8-449f-96d9-cd91e708c85e`. A tabela abaixo reúne somente esse objeto.
+As três operações da tabela se referem ao mesmo objeto, identificado como `GRUPO-EMERG-01`.
 
 | Horário | Executor | Ação | Resultado |
 |---|---|---|---|
@@ -48,6 +48,6 @@ Criação com descrição “Teste administrativo bg-lab-01”; alteração para
 <details>
 <summary>Fontes e rastreabilidade — consultar somente se necessário</summary>
 
-[05 — Auditoria](05-audit-extrato.json) e [06 — Sign-ins](06-signins-extrato.json) preservam IDs de eventos e hashes das fontes privadas. O 05 também contém cadastro de passkeys e ensaio de outro grupo pelo administrador habitual; o 06 contém a entrada habitual e um desafio anterior. Esses registros não são necessários para provar a operação do grupo acima e não foram repetidos na leitura principal.
+[05 — Auditoria](05-audit-extrato.json) e [06 — Sign-ins](06-signins-extrato.json) identificam eventos e entidades por aliases e preservam os hashes das fontes privadas. O 05 também contém cadastro de passkeys e ensaio de outro grupo pelo administrador habitual. O 06 contém a entrada habitual e um desafio anterior.
 
 </details>

@@ -27,7 +27,7 @@ O campo AcceptedOn registra 17:17:22Z (14:17:22 Brasília); os eventos de atuali
 
 ## Conclusão e limites
 
-Convite, associação de sponsor e aceite comprovados em 22/09. Encerramento posteriormente concluído em 25/09: [estado final e auditoria](06-encerramento.md). As capturas confirmam a mudança de estado. Não foi fornecido arquivo de Sign-in logs nem inventário novo após a inclusão do Guest. Não alegar MFA, acesso a aplicação ou ausência de atribuições com base somente neste extrato.
+Convite, associação de sponsor e aceite comprovados em 22/09. O [estado final e a auditoria de encerramento](06-encerramento.md) documentam o fechamento em 25/09. Os recortes de estado registram a mudança observada nas capturas privadas. Não foi fornecido arquivo de Sign-in logs nem inventário novo após a inclusão do Guest. Não alegar MFA, acesso a aplicação ou ausência de atribuições com base somente neste extrato.
 
 IDs, endereços, IPs, tokens/identificadores de sessão e dados de convite foram omitidos. Não houve alteração no tenant nesta revisão documental.
 

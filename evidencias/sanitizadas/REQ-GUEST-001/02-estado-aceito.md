@@ -1,6 +1,6 @@
 # Guest - estado Accepted
 
-Transcrição dos campos visíveis na captura recebida em 22/09/2026. [Captura original](02-estado-aceito.png), publicada sem edição por autorização do operador, incluindo e-mail pessoal, UPN e Object ID do Guest. Cópia preservada em área privada; sem senha ou token visível.
+Transcrição dos campos relevantes da captura recebida em 22/09/2026, preservada em área privada. GUEST-LAB-01 é o mesmo convidado do estado pendente.
 
 | Campo | Valor observado |
 |---|---|

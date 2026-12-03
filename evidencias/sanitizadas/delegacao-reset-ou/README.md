@@ -4,7 +4,9 @@ Validação realizada em 11/09/2026 no laboratório `empresa.lab`, em `DC01.empr
 
 ## Objetivo e contexto
 
-Verificar se `EMPRESA\adm.wesley` consegue redefinir uma senha em Suporte e recebe acesso negado em Terceiros. A configuração informada pelo operador usa o grupo `GG_AD_SUP_RESET` para delegação na OU Suporte. As três capturas comprovam os resultados nos objetos testados; não contêm exportação da ACL nem da associação ao grupo.
+Verificar se `EMPRESA\adm.wesley` consegue redefinir uma senha em Suporte e recebe acesso negado em Terceiros. A configuração informada pelo operador usa o grupo `GG_AD_SUP_RESET` para delegação na OU Suporte. As três capturas de 11/09 comprovam os resultados nos objetos testados. A ACL da OU ficou fora do recorte de evidências.
+
+A [coleta posterior de 18/09](../inventario-ad-2026-09-18/associacoes-ad.csv) registra a associação direta de `adm.wesley` ao `GG_AD_SUP_RESET`.
 
 A janela está aberta na sessão administrativa, mas cada `Set-ADAccountPassword` fornece explicitamente `-Credential $credDelegada`, com a identidade `EMPRESA\adm.wesley`. A conta da sessão é usada na leitura de verificação; o reset usa a credencial delegada.
 

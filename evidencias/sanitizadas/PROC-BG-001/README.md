@@ -8,17 +8,17 @@ Horários de Brasília (UTC−03:00). Siga de cima para baixo; os números dos a
 
 | Ordem / horário | Por que e o que ocorreu | Prova necessária |
 |---|---|---|
-| 1 — 17:24:17 / 17:25:52 | Criar duas identidades alternativas. | [Criação auditada](11-eventos-do-teste.md#criacao); [01 — contas Member/cloud-only](01-contas-emergencia.png) confere o tipo e a origem. |
-| 2 — 18:55:22 | Verificar o método usado pela bg-lab-01. | [07 — identidade do evento](07-bg01-identidade-evento-mfa.png) + [08 — senha/notificação](08-bg01-senha-notificacao-mfa.png). As duas abas pertencem à mesma tentativa. |
-| 3 — 19:03:43 / 19:04:04 | Atribuir Global Administrator às contas alternativas. | [Atribuições auditadas](11-eventos-do-teste.md#papeis); [02 — atribuições diretas](02-atribuicoes-global-administrator.png). |
+| 1 — 17:24:17 / 17:25:52 | Criar duas identidades alternativas. | [Criação auditada](11-eventos-do-teste.md#criacao) e [01 — contas Member/cloud-only](12-recortes-das-capturas.md#contas). |
+| 2 — 18:55:22 | Verificar o método usado pela bg-lab-01. | [07–08 — identidade, senha e notificação da mesma tentativa](12-recortes-das-capturas.md#mfa). |
+| 3 — 19:03:43 / 19:04:04 | Atribuir Global Administrator às contas alternativas. | [Atribuições auditadas](11-eventos-do-teste.md#papeis) e [02 — atribuições diretas](12-recortes-das-capturas.md#contas). |
 | 4 — 19:07:05 | Confirmar entrada da bg-lab-01 no Azure Portal. | [Entrada com código 0](11-eventos-do-teste.md#entradas), MFA previamente satisfeita. |
-| 5 — 19:12:10 | Testar uma operação administrativa pela bg-lab-01. | [03 — grupo criado, sem membros](03-bg01-criacao-grupo.png); [evento Add group](11-eventos-do-teste.md#grupo). |
+| 5 — 19:12:10 | Testar uma operação administrativa pela bg-lab-01. | [03 — grupo criado, sem membros](12-recortes-das-capturas.md#operacoes) e [evento Add group](11-eventos-do-teste.md#grupo). |
 | 6 — 19:21:25 | Confirmar entrada da bg-lab-02 no Azure Portal. | [Entrada com código 0](11-eventos-do-teste.md#entradas), MFA previamente satisfeita. |
-| 7 — 19:23:09 | Identificar o método usado pela bg-lab-02. | [09 — identidade do evento](09-bg02-identidade-evento-mfa.png) + [10 — senha/código OATH](10-bg02-senha-codigo-oath-mfa.png). As duas abas pertencem à mesma tentativa. |
-| 8 — 19:24:38 | Testar alteração pela outra conta no mesmo objeto. | [04 — descrição alterada](04-bg02-alteracao-descricao.png); [evento Update group](11-eventos-do-teste.md#grupo). |
+| 7 — 19:23:09 | Identificar o método usado pela bg-lab-02. | [09–10 — identidade, senha e código OATH da mesma tentativa](12-recortes-das-capturas.md#mfa). |
+| 8 — 19:24:38 | Testar alteração pela outra conta no mesmo objeto. | [04 — descrição alterada](12-recortes-das-capturas.md#operacoes) e [evento Update group](11-eventos-do-teste.md#grupo). |
 | 9 — 19:26:14 | Limpar o recurso temporário. | [Delete group pela bg-lab-02](11-eventos-do-teste.md#grupo). |
 
-O grupo validado tem Object ID `5e11f8b2-05a8-449f-96d9-cd91e708c85e`. O recorte de eventos exclui da leitura principal o ensaio do administrador habitual em outro objeto. A conta habitual aparece nas provas 01–02 como contexto das listas e como executora da preparação.
+O grupo validado aparece como `GRUPO-EMERG-01`. O ensaio do administrador habitual usou outro objeto, `GRUPO-ENSAIO-01`. `ADMIN-LAB-001` aparece nas provas 01–02 como executor da preparação.
 
 <a id="preparacao"></a>
 <a id="operacao"></a>
@@ -26,9 +26,9 @@ O grupo validado tem Object ID `5e11f8b2-05a8-449f-96d9-cd91e708c85e`. O recorte
 
 ## Correlação e limites da autenticação
 
-Cada par 07–08 e 09–10 liga identidade à etapa de autenticação. As etapas têm `Succeeded=Yes` e MFA concluída, mas o status geral `Interrupted` corresponde à pergunta sobre permanecer conectado. Essas capturas sozinhas não comprovam conclusão do acesso à aplicação; os eventos de código 0 estão separados na sequência.
+Cada par 07–08 e 09–10 liga identidade à etapa de autenticação. As etapas têm `Succeeded=Yes` e MFA concluída. O status geral `Interrupted` corresponde à pergunta sobre permanecer conectado. Os eventos de entrada com código 0 estão separados na sequência.
 
-Request IDs das capturas: bg-lab-01 `cc3ffdbf-291f-4445-abff-9d6afca9a600`; bg-lab-02 `f51695f7-242a-4999-a26b-a338a5e81800`. Security Defaults aparece aplicado. As capturas foram coletadas às 20:25–20:26; o roteiro usa os horários dos eventos exibidos nelas.
+As tentativas dos pares 07–08 e 09–10 são identificadas pelos aliases MFA-BG-01 e MFA-BG-02 no recorte público. Security Defaults aparece aplicado. As telas foram coletadas às 20:25–20:26. O roteiro usa os horários dos eventos.
 
 <a id="limpeza-e-limites"></a>
 
@@ -39,9 +39,9 @@ Grupo temporário excluído; atribuições administrativas mantidas na captura 0
 <details>
 <summary>Registros adicionais e preservação — fora do roteiro essencial</summary>
 
-[05 — Auditoria preservada](05-audit-extrato.json): cadastro de passkeys às 18:53:29 e 19:20:49; ensaio do administrador habitual às 19:08:55–19:11:09 com outro Object ID. [06 — Sign-ins preservados](06-signins-extrato.json): inclui entrada habitual às 18:46:40 e desafio anterior da bg-lab-01 por notificação às 18:42:53. Não é necessário abrir esses registros para acompanhar o teste principal.
+[05 — Extrato de auditoria](05-audit-extrato.json) inclui cadastro de passkeys às 18:53:29 e 19:20:49 e ensaio do administrador habitual às 19:08:55–19:11:09 em GRUPO-ENSAIO-01. [06 — Extrato de entradas](06-signins-extrato.json) inclui a entrada habitual às 18:46:40 e um desafio anterior da bg-lab-01 por notificação às 18:42:53.
 
-Oito capturas originais sem edição. Extratos derivados de 171 eventos de auditoria e 93 entradas interativas; os JSONs completos e manifestos ficam privados. Os extratos preservam IDs e hashes de origem. Dados pessoais do operador nas capturas foram publicados com sua autorização.
+As oito capturas originais, os JSONs completos e os manifestos ficam na área privada. Os recortes públicos usam transcrições e aliases. Os extratos derivam de 171 eventos de auditoria e 93 entradas interativas e preservam os horários, resultados e hashes das fontes.
 
 </details>
 

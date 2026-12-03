@@ -3,7 +3,7 @@
 - Data: **24/09/2026**. Responsável e custodiante declarado: Wesley.
 - Estado: **validação administrativa concluída; independência da autenticação e custódia a validar**.
 - Escopo: tenant de laboratório Entra; entrega complementar à v0.3, sem criar um 12º ticket.
-- [Evidências: oito capturas, auditoria e entradas](../evidencias/sanitizadas/PROC-BG-001/README.md).
+- [Evidências de estado, auditoria e entradas](../evidencias/sanitizadas/PROC-BG-001/README.md).
 
 ## Objetivo e resultado
 

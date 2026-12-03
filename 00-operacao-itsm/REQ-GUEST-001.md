@@ -10,7 +10,7 @@
 
 ## Contexto e objetivo
 
-Demonstrar convite e aceite de uma identidade externa B2B com finalidade, responsável e prazo documentados. Usar endereço externo controlado pelo operador, diferente da conta administrativa do tenant. O operador autorizou publicar o e-mail pessoal nas duas capturas do Guest; JSON bruto, tokens e dados de sessão permanecem privados.
+Demonstrar convite e aceite de uma identidade externa B2B com finalidade, responsável e prazo documentados. Usar endereço externo controlado pelo operador, diferente da conta administrativa do tenant. O recorte público usa aliases. Capturas originais, JSON bruto, tokens e dados de sessão ficam privados.
 
 ## Estado anterior
 
@@ -26,7 +26,7 @@ Preparação solicitada por Wesley em 22/09/2026 para o próprio laboratório. F
 - **Concluído:** criar a identidade externa e processar o convite às 14:09:48 de 22/09 (UTC−03:00).
 - **Concluído:** registrar Guest e PendingAcceptance (01); ADMIN-LAB-001 associado como sponsor às 14:09:49 (03). Wesley responde pelo ciclo de vida e a conta administrativa é o executor técnico.
 - **Concluído:** aceite comprovado pela captura Accepted e pelos eventos Update user / Redeem external user invite às 14:17:23 (02–03).
-- **Concluído:** preservar auditoria complementar e duas capturas na área privada; publicar extratos sanitizados e cópias das capturas autorizadas pelo operador.
+- **Concluído:** preservar auditoria complementar e capturas na área privada. A evidência pública usa recortes textuais e extratos minimizados.
 - **Concluído — 25/09:** bloquear entrada às 11:38:41 e executar revogação às 11:40:20 (UTC−03:00), com auditoria success e alterações AccountEnabled / StsRefreshTokensValidFrom.
 - **Concluído:** conferir Disabled e contadores de grupos, aplicações e papéis iguais a zero no resumo do portal. Objeto preservado. Não houve novo CSV ou teste de entrada/aplicação; o fechamento se apoia no estado individual e na auditoria.
 
@@ -36,8 +36,8 @@ Preparação solicitada por Wesley em 22/09/2026 para o próprio laboratório. F
 
 | Ordem / data | O que acompanhar | Abrir somente essa etapa |
 |---|---|---|
-| 1 — 22/09, 14:09 | Convite, sponsor e estado pendente | [Eventos do convite](../evidencias/sanitizadas/REQ-GUEST-001/03-auditoria-convite-aceite.md#convite) e [captura 01](../evidencias/sanitizadas/REQ-GUEST-001/01-estado-pendente.md). |
-| 2 — 22/09, 14:17 | Resgate e estado aceito | [Eventos de aceite](../evidencias/sanitizadas/REQ-GUEST-001/03-auditoria-convite-aceite.md#aceite) e [captura 02](../evidencias/sanitizadas/REQ-GUEST-001/02-estado-aceito.md). |
+| 1 — 22/09, 14:09 | Convite, sponsor e estado pendente | [Eventos do convite](../evidencias/sanitizadas/REQ-GUEST-001/03-auditoria-convite-aceite.md#convite) e [01 — estado pendente](../evidencias/sanitizadas/REQ-GUEST-001/01-estado-pendente.md). |
+| 2 — 22/09, 14:17 | Resgate e estado aceito | [Eventos de aceite](../evidencias/sanitizadas/REQ-GUEST-001/03-auditoria-convite-aceite.md#aceite) e [02 — estado aceito](../evidencias/sanitizadas/REQ-GUEST-001/02-estado-aceito.md). |
 | 3 — 25/09 | Bloqueio/revogação e consulta final | [04–06 — encerramento](../evidencias/sanitizadas/REQ-GUEST-001/06-encerramento.md). Sem novo teste de entrada. |
 
 ## Riscos, limites e reversão

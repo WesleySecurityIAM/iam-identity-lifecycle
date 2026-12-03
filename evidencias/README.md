@@ -17,7 +17,7 @@ RH, matriz e decisão definem o esperado. Capturas, logs e comparações sustent
 | IAM-003 — Carla, Leaver | A divergência com RH desligado foi corrigida? | [Estado anterior → exceção → bloqueio/revogação/remoção → nova entrada e comparação](sanitizadas/IAM-003/README.md) |
 | IAM-004 — Diego, terceiro | O término do prazo teve efeito nos dois sistemas independentes? | [Prazo AD → autenticação expirada → bloqueio/revogação Entra → estado final](sanitizadas/IAM-004/README.md) |
 | IAM-005 — Conta de serviço | A rotina executou com a identidade e os acessos previstos? | [Preparação → execução/testes → repetição → desativação](sanitizadas/IAM-005/README.md) |
-| IAM-006 — Felipe, login | O que foi observado, tratado e validado na autenticação? | [Evidência inicial → eventos de senha → login posterior; ServiceNow como complemento](sanitizadas/IAM-006/README.md) |
+| IAM-006 — Felipe, login | O que foi observado, tratado e validado na autenticação? | [Investigação e reteste no Entra](sanitizadas/IAM-006/README.md) · [Registro retrospectivo no ServiceNow PDI](sanitizadas/IAM-006/servicenow/README.md) |
 | IAM-007 — Felipe, MFA | Método cadastrado e uso efetivo foram demonstrados? | [Cadastro → uso → consulta posterior do método](sanitizadas/IAM-007/README.md) |
 | IAM-008 — Felipe, acesso direto | Era necessário adicionar uma permissão individual? | [Associação → encadeamento → ACL → decisão de manter acesso por grupo](sanitizadas/IAM-008/README.md) |
 | IAM-009 — Felipe, contexto SMB | O que mudou ao abrir uma nova conexão após retirar Felipe do grupo? | [Leitura na conexão anterior → nova conexão aceita, leitura negada → grupo restaurado e leitura permitida](sanitizadas/IAM-009/README.md) |
@@ -53,4 +53,4 @@ São entregas de apoio com propósito próprio. Quando uma prova é reutilizada 
 
 ## Escopo e integridade
 
-Laboratório com identidades de negócio fictícias e decisões simuladas. Algumas capturas de Guest/emergência contêm dados pessoais do operador publicados com sua autorização; credenciais, tokens e exportações integrais permanecem privados. Os arquivos originais e as datas históricas são preservados. Um índice explicativo não representa nova coleta, e uma prova de associação no Entra não comprova acesso ao arquivo SMB do AD.
+Laboratório com identidades de negócio fictícias e decisões simuladas. Os casos de convidado e emergência usam extratos com aliases e recortes textuais. Capturas originais desses casos, credenciais, tokens e exportações integrais ficam privados. As provas têm as datas das coletas originais e seu escopo está indicado em cada caso.
