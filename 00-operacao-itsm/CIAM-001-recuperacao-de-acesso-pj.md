@@ -4,28 +4,28 @@
 
 ## Problema e hipótese
 
-Um operador troca de aparelho e precisa recuperar acesso à empresa. A hipótese é que explicar a pendência e indicar a próxima ação aumenta a conclusão da recuperação preservando a verificação. [Reinstalação do iToken](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro) · [Perfis de acesso](https://www.itau.com.br/atendimento-itau/para-empresas/acessos/quais-as-diferencas-do-acesso-basico-e-completo-no-login-itau)
+Um operador troca de aparelho e precisa recuperar acesso à empresa. A hipótese é que explicitar o estado, o responsável e a próxima ação ajuda o operador a entender como retomar a jornada. O teste de compreensão usa o protótipo. As taxas sintéticas verificam o cálculo. [Reinstalação do iToken](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro) · [Perfis de acesso](https://www.itau.com.br/atendimento-itau/para-empresas/acessos/quais-sao-os-tipos-de-clientes-que-possuem-acesso-aos-canais-digitais)
 
 ## Critérios de aceite e provas
 
 | Etapa da jornada | Resultado esperado e prova |
 |---|---|
-| **1. Iniciar e entrar** | Diagramar o login OIDC com Authorization Code e PKCE no provedor de clientes. Guardar uma entrada bem-sucedida e confirmar que, após o logout local, a página protegida volta a exigir autenticação. |
-| **2. Recuperar o acesso, quando necessário** | Na troca simulada de aparelho, a assistência começa na tela bloqueada. O estado **“Aguardando liberação do representante”** informa quem age e como retomar. Pendência ou cancelamento mantém o recurso protegido. Se houver desafio MFA executado, guardar o resultado. |
+| **1. Iniciar e entrar** | Diagramar o login OIDC com Authorization Code e PKCE. Guardar a entrada e comprovar o encerramento da sessão da aplicação após o logout local. Registrar eventual reentrada via SSO do provedor. |
+| **2. Recuperar o acesso, quando necessário** | No protótipo, o operador inicia a assistência sem o aparelho antigo e passa por verificação independente. A aprovação exige vínculo ativo e poder vigente do representante na empresa da solicitação. Percorrer um caso concluído e outro pendente ou expirado. Pendência, cancelamento e expiração mantêm o recurso protegido. Na tela **“Aguardando liberação do representante”**, conferir legibilidade e contraste e perguntar qual é o estado, quem deve agir e como retomar. Se houver MFA executado, guardar o resultado. |
 | **3. Consultar o recurso da empresa** | No servidor, associar `iss` + `sub` ao operador interno e conferir empresa, vínculo ativo e permissão. Na matriz esperado × observado, registrar A→A e B→B permitidos, A→B negado com o mesmo papel e acesso de A à própria empresa negado após inativar o vínculo, com a sessão ou o token ainda válido. Usar em B→B o mesmo recurso testado em A→B. |
 
 **API, se executada.** Registrar como a API valida assinatura, emissor, audiência, validade e escopo de leitura do access token conforme o contrato. Conferir `200` para acesso permitido, `401` para credencial ausente ou inválida e a negativa de autorização prevista para uma credencial válida. Guardar os resultados sanitizados.
 
 ## Indicadores da jornada
 
-Preparar um CSV com alvo de 20–30 tentativas sintéticas. Registrar `event_id`, `attempt_id`, horário UTC, aparelho no início, etapa, resultado e motivo. Deduplicar por `event_id` e medir por `attempt_id`, com um ID novo por tentativa. Registrar o início antes do login. Se houver vários desafios na mesma tentativa, usar `challenge_id`.
+Preparar um CSV com alvo de 20–30 tentativas sintéticas. Registrar `event_id`, `attempt_id`, horário UTC, jornada, aparelho no início, etapa, resultado e motivo. Deduplicar por `event_id` e contar uma vez cada `attempt_id` na sua jornada. Registrar o início antes do login. Se houver vários desafios na mesma tentativa, usar `challenge_id`.
 
 | Medida | Denominador e leitura |
 |---|---|
-| Conclusão do login | Tentativas que concluíram no prazo ÷ tentativas que iniciaram o login e têm janela completa. |
-| Conclusão da recuperação | Mesma regra para quem iniciou recuperação. Declarar janela e data de corte. Comparar por aparelho com numerador e denominador e marcar taxa indisponível quando o denominador for zero. |
+| Conclusão do login | Entre os logins iniciados com janela completa, proporção que concluiu no prazo. |
+| Conclusão da recuperação | Entre as recuperações iniciadas com janela completa, proporção com acesso retomado após verificação e dentro do prazo. A aprovação é intermediária. |
 
-Mostrar separadamente falha, pendência do representante, abandono registrado, janela aberta e tentativa sem desfecho observado após a janela. O bloqueio entre empresas pertence à matriz de segurança. Medir desafio MFA somente se os eventos de início e conclusão estiverem disponíveis.
+Declarar janela e data de corte e apresentar numerador e denominador por aparelho. Marcar taxa indisponível se o denominador for zero. Mostrar separadamente falha, pendência, abandono registrado, janela aberta e ausência de desfecho após a janela. O bloqueio entre empresas pertence à matriz de segurança. Medir desafio MFA com eventos de início e conclusão disponíveis.
 
 ## Roteiro das provas
 
