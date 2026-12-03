@@ -11,7 +11,7 @@
 | [IAM-001](#iam-001) | Provisionar Felipe no Entra | Identidade/grupo comprovados; cadastro complementado em 10/09. |
 | [IAM-002](#iam-002) | Mover de Suporte para Financeiro | Fechado: Suporte retirado/negado, Financeiro validado e comparação final conforme. |
 | [IAM-003](#iam-003) | Leaver de Carla no Entra | Fechado: conta/grupo tratados, revogação auditada, entrada bloqueada e comparação final conforme. |
-| [IAM-004](#iam-004) | Encerrar acesso de terceiro por prazo | Fechado em 29/09: expiração AD validada; Entra bloqueado, sessões revogadas e comparação final conforme. |
+| [IAM-004](#iam-004) | Encerrar acesso de terceiro por prazo | Fechado em 29/09. Expiração no AD validada, conta no Entra bloqueada, revogação dos tokens de renovação auditada e comparação final conforme. |
 | [IAM-005](#iam-005) | Executar rotina com conta de serviço | Duas execuções, escritas indevidas negadas e desativação final. |
 | [IAM-006](#iam-006) | Restabelecer autenticação | Alteração/redefinição de senha e entradas posteriores confirmadas. |
 | [IAM-007](#iam-007) | Verificar cadastro e uso de MFA | Método cadastrado e uso comprovados separadamente. |

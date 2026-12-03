@@ -14,7 +14,7 @@ Sou Wesley. A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identi
 
 - **[Provisionamento](evidencias/sanitizadas/IAM-001/README.md).** Conta criada no Entra, grupo previsto atribuído e quatro campos conferidos com o RH na coleta posterior.
 - **[Autenticação · IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo).** Cruzei logs de entrada e eventos de senha para diagnosticar a expiração da senha. O reteste confirmou o login.
-- **[MFA](evidencias/sanitizadas/IAM-007/README.md).** Cadastro, consulta do método e uso do Microsoft Authenticator comprovados por evidências próprias.
+- **[MFA](evidencias/sanitizadas/IAM-007/README.md).** Cadastro, consulta do método e uso do Microsoft Authenticator documentados. O evento de uso é o mesmo citado no IAM-006.
 - **[Autorização](evidencias/sanitizadas/agdlp-financeiro/README.md).** Leitura permitida ao perfil financeiro e criação negada. No [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao), a leitura persistiu na sessão SMB aberta e foi negada após reconexão.
 - **[Reconciliação · IAM-010](evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md).** Comparação reproduzível entre matriz e AD, com oito associações conformes e zero ausentes ou excedentes no recorte final.
 - **[SoD — segregação de funções](evidencias/sanitizadas/IAM-010/14-sod-resultado.md).** Um conflito de permissões detectado e resolvido no modelo fictício, com relatórios de antes e depois.
