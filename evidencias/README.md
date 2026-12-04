@@ -30,6 +30,7 @@ RH, matriz e decisão definem o esperado. Capturas, logs e comparações sustent
 |---|---|---|
 | PROC-BG-001 | Validar acesso administrativo pelas contas de emergência e registrar limites de independência | [Contas, autenticação e operações por horário, com limpeza ao final](sanitizadas/PROC-BG-001/README.md) |
 | REQ-GUEST-001 | Acompanhar convidado do convite ao encerramento | [Solicitação, aceite, bloqueio/revogação e estado final](sanitizadas/REQ-GUEST-001/README.md) |
+| Piloto híbrido AD → Entra | Validar sincronização seletiva, autoridade de atributos e recuperação do agente | [Escopo, resultados observados e diagnóstico](sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md) |
 
 ## Fundamentos e exercícios próprios
 
