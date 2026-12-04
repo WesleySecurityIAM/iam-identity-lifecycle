@@ -24,10 +24,14 @@ Sou Wesley. A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identi
 
 [Fila completa](00-operacao-itsm/05-fila-tickets.md) · [Índice de evidências](evidencias/README.md) · [Automação em PowerShell](05-automacao/readme.md)
 
-O laboratório usa identidades de negócio fictícias, aprovações simuladas e contas independentes no AD e no Entra. O índice descreve a origem e o alcance das evidências.
+O laboratório usa identidades de negócio fictícias e aprovações simuladas. Nos casos da v0.5, as contas do AD e do Entra eram independentes. O piloto híbrido documenta a sincronização seletiva posterior. O índice descreve a origem e o alcance das evidências.
 
 **Próximo estudo (planejado).** [CIAM-001 · Recuperação de acesso PJ após troca de aparelho](00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md).
 
 ## Uso de IA generativa
 
 Uso ChatGPT e Codex para estudar, formular hipóteses de diagnóstico e revisar scripts PowerShell e documentação. Avalio criticamente as sugestões, consulto a documentação oficial e, quando aplicável, valido comandos e conclusões com as saídas e os retestes do laboratório.
+
+## Laboratório complementar
+
+[Piloto híbrido AD → Microsoft Entra ID](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md). Sincronização com escopo por grupo, alteração e reversão de cargo no Entra e recuperação do agente comprovada no reteste.
