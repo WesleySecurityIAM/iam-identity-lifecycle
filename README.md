@@ -19,7 +19,7 @@ Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso 
 | Controle | Resultado demonstrado |
 |---|---|
 | **Provisionamento** | Criei a conta no Entra, atribuí o grupo previsto na matriz de acesso e conferi os dados cadastrais com a fonte de RH. [IAM-001](evidencias/sanitizadas/IAM-001/README.md) |
-| **Autenticação** | Cruzei os logs pelo `Request ID`. A senha passou na validação, mas a expiração interrompeu o login (`50055`). Após a troca, confirmei o acesso no reteste. [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) |
+| **Autenticação** | Cruzei os logs pelo `Request ID`. A senha passou na validação, mas a expiração interrompeu o login (`50055`). Após o usuário alterar a senha às 20:33:21 UTC, os logs registraram entradas bem-sucedidas no My Profile e no My Signins. [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) |
 | **Autenticação multifator (MFA)** | Verifiquei separadamente o cadastro do Microsoft Authenticator, a disponibilidade do método e seu uso no login bem-sucedido do IAM-006. [IAM-007](evidencias/sanitizadas/IAM-007/README.md) |
 | **Autorização** | O perfil financeiro pôde ler o relatório, mas não criar arquivos. Após a retirada do usuário do grupo, a leitura continuou permitida na conexão SMB aberta e foi negada após a reconexão. Não inspecionei os tokens nem confirmei o mecanismo responsável. [Permissões no AD](evidencias/sanitizadas/agdlp-financeiro/README.md) · [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao) |
 
