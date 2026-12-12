@@ -2,7 +2,7 @@
 
 Sou Wesley. Neste laboratório, investigo falhas de autenticação e valido controles de acesso com Microsoft Entra ID, Active Directory e PowerShell.
 
-A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa. No [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo), cruzei logs para entender por que o login foi interrompido mesmo com a senha correta. No [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao), removi o usuário de um grupo e testei a leitura de um arquivo. A sessão aberta ainda permitia a leitura, mas o acesso foi negado após a reconexão.
+A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa. No [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo), investiguei por que o Entra aceitou a senha na etapa de validação, mas interrompeu o login com o erro `50055`. No [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao), removi o usuário do grupo de leitura e comparei o acesso ao mesmo arquivo na conexão SMB existente e após a reconexão.
 
 ## CIAM-001 · Recuperação de acesso PJ após troca de aparelho
 
@@ -19,9 +19,9 @@ Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso 
 | Controle | Resultado demonstrado |
 |---|---|
 | **Provisionamento** | Criei a conta no Entra, atribuí o grupo previsto na matriz de acesso e conferi os dados cadastrais com a fonte de RH. [IAM-001](evidencias/sanitizadas/IAM-001/README.md) |
-| **Autenticação** | A senha foi aceita, mas o login foi interrompido. Cruzei o erro `50055` com os eventos de senha, identifiquei a expiração e confirmei o acesso no reteste. [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) |
+| **Autenticação** | Cruzei os logs pelo `Request ID`. A senha passou na validação, mas a expiração interrompeu o login (`50055`). Após a troca, confirmei o acesso no reteste. [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) |
 | **Autenticação multifator (MFA)** | Verifiquei separadamente o cadastro do Microsoft Authenticator, a disponibilidade do método e seu uso no login bem-sucedido do IAM-006. [IAM-007](evidencias/sanitizadas/IAM-007/README.md) |
-| **Autorização** | O perfil financeiro pôde ler o relatório, mas não criar arquivos. Após a retirada do grupo, a leitura continuou na sessão SMB aberta e foi negada na reconexão. [Permissões no AD](evidencias/sanitizadas/agdlp-financeiro/README.md) · [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao) |
+| **Autorização** | O perfil financeiro pôde ler o relatório, mas não criar arquivos. Após a retirada do usuário do grupo, a leitura continuou permitida na conexão SMB aberta e foi negada após a reconexão. Não inspecionei os tokens nem confirmei o mecanismo responsável. [Permissões no AD](evidencias/sanitizadas/agdlp-financeiro/README.md) · [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao) |
 
 ## Lifecycle/JML — Joiner | Mover | Leaver
 
