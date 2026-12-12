@@ -4,6 +4,16 @@ Sou Wesley. Neste laboratório, investigo falhas de autenticação e valido cont
 
 A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa. No [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo), cruzei logs para entender por que o login foi interrompido mesmo com a senha correta. No [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao), removi o usuário de um grupo e testei a leitura de um arquivo. A sessão aberta ainda permitia a leitura, mas o acesso foi negado após a reconexão.
 
+## CIAM-001 · Recuperação de acesso PJ após troca de aparelho
+
+**Planejado** · [Ver a jornada e os critérios de aceite](00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md)
+
+Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
+
+- **Jornada.** Vou testar se a tela de pendência orienta o operador sobre a próxima ação.
+- **Segurança.** Vou verificar se a aplicação bloqueia o acesso a outra empresa e se a retirada do vínculo impede a leitura mesmo com a sessão aberta.
+- **Indicadores.** Vou comparar as taxas de conclusão de login e de recuperação em dois períodos fictícios com Excel e SQL, distinguindo a aprovação do representante da retomada efetiva do acesso.
+
 ## Lifecycle/JML — Joiner | Mover | Leaver
 
 | Etapa | Resultado demonstrado |
@@ -27,8 +37,6 @@ A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corpora
 [Fila completa](00-operacao-itsm/05-fila-tickets.md) · [Índice de evidências](evidencias/README.md) · [Automação em PowerShell](05-automacao/readme.md)
 
 O laboratório usa identidades de negócio fictícias e aprovações simuladas. Nos casos da v0.5, as contas do AD e do Entra eram independentes. O piloto híbrido documenta a sincronização seletiva posterior. O índice descreve a origem e o alcance das evidências.
-
-**Próximo estudo (planejado).** [CIAM-001 · Recuperação de acesso PJ após troca de aparelho](00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md).
 
 ## Uso de IA generativa
 
