@@ -1,6 +1,8 @@
 # Portfólio IAM — ciclo de vida e governança de acessos
 
-Sou Wesley. A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa com Microsoft Entra ID, Active Directory e PowerShell. Os casos partem de uma regra de acesso e registram a decisão, a execução e a validação.
+Sou Wesley. Neste laboratório, investigo falhas de autenticação e valido controles de acesso com Microsoft Entra ID, Active Directory e PowerShell.
+
+A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa. No [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo), cruzei logs para entender por que o login foi interrompido mesmo com a senha correta. No [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao), removi o usuário de um grupo e testei a leitura de um arquivo. A sessão aberta ainda permitia a leitura, mas o acesso foi negado após a reconexão.
 
 ## Lifecycle/JML — Joiner | Mover | Leaver
 
