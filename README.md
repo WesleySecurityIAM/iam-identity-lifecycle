@@ -6,18 +6,13 @@ A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corpora
 
 ## CIAM-001 · Recuperação de acesso PJ após troca de aparelho
 
-**Planejado — laboratório com organizações, contas e eventos fictícios.** [Ver o ticket e os critérios de aceite](00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md)
+**Planejado** · [Ver a jornada e os critérios de aceite](00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md)
 
-Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação? O projeto pretende conectar a experiência de recuperação à proteção efetiva dos recursos da empresa.
+Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
 
-**Escopo e provas previstos (ainda não executados):**
-
-- **Jornada e orientação.** Mapear a troca de aparelho e testar se a tela de pendência deixa claro o estado da solicitação, quem deve agir e como retomar. Cancelamento, pendência e expiração devem manter o recurso protegido.
-- **Autorização por empresa.** Na matriz simulada, permitir A→A e B→B e negar A→B sobre o mesmo recurso. Também retestar o acesso da própria empresa após inativar o vínculo, mantendo a sessão válida. Uma variação retira a alçada do representante entre a abertura e a confirmação: a aprovação deve ser negada e a solicitação permanecer pendente.
-- **Indicadores e qualidade dos dados.** Comparar conclusão de login e conclusão de recuperação em dois períodos sintéticos. A aprovação do representante será tratada como etapa intermediária, não como recuperação concluída. Analisar também a composição por aparelho conhecido/novo e conferir os `attempt_id` que formam cada numerador e denominador. Uma tentativa que atravessa a meia-noite será atribuída ao período de início em UTC, desde que termine dentro da janela definida.
-- **Entregáveis planejados.** Jornada, tela de pendência, matriz de autorização, CSV sanitizado, cálculos reproduzidos em Excel e SQLite e três slides com achado, hipótese e próximo teste. A reprodução em Python ficará para o B3.
-
-Os cenários são sintéticos e servem para demonstrar método, critérios de segurança e qualidade da análise. Não representam dados, resultados ou comportamento medido de clientes do Itaú. O status permanecerá **Planejado** até que as provas sejam executadas e revisadas.
+- **Jornada.** Vou testar se a tela de pendência orienta o operador sobre a próxima ação.
+- **Segurança.** Vou verificar se a aplicação bloqueia o acesso a outra empresa e se a retirada do vínculo impede a leitura mesmo com a sessão aberta.
+- **Indicadores.** Vou comparar as taxas de conclusão de login e de recuperação em dois períodos fictícios com Excel e SQL, distinguindo a aprovação do representante da retomada efetiva do acesso.
 
 ## Lifecycle/JML — Joiner | Mover | Leaver
 
