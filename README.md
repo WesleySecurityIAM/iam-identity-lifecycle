@@ -14,6 +14,15 @@ Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso 
 - **Segurança.** Vou verificar se a aplicação bloqueia o acesso a outra empresa e se a retirada do vínculo impede a leitura mesmo com a sessão aberta.
 - **Indicadores.** Vou comparar as taxas de conclusão de login e de recuperação em dois períodos fictícios com Excel e SQL, distinguindo a aprovação do representante da retomada efetiva do acesso.
 
+## Do provisionamento à autorização
+
+| Controle | Resultado demonstrado |
+|---|---|
+| **Provisionamento** | Criei a conta no Entra, atribuí o grupo previsto na matriz de acesso e conferi os dados cadastrais com a fonte de RH. [IAM-001](evidencias/sanitizadas/IAM-001/README.md) |
+| **Autenticação** | A senha foi aceita, mas o login foi interrompido. Cruzei o erro `50055` com os eventos de senha, identifiquei a expiração e confirmei o acesso no reteste. [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) |
+| **Autenticação multifator (MFA)** | Verifiquei separadamente o cadastro do Microsoft Authenticator, a disponibilidade do método e seu uso no login bem-sucedido do IAM-006. [IAM-007](evidencias/sanitizadas/IAM-007/README.md) |
+| **Autorização** | O perfil financeiro pôde ler o relatório, mas não criar arquivos. Após a retirada do grupo, a leitura continuou na sessão SMB aberta e foi negada na reconexão. [Permissões no AD](evidencias/sanitizadas/agdlp-financeiro/README.md) · [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao) |
+
 ## Lifecycle/JML — Joiner | Mover | Leaver
 
 | Etapa | Resultado demonstrado |
@@ -22,12 +31,8 @@ Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso 
 | **Mover · Mudança de área** | A mesma identidade passou de Suporte para Financeiro. O acesso antigo foi negado, a leitura no Financeiro foi permitida e a criação de arquivo foi negada. [IAM-002](evidencias/sanitizadas/IAM-002/README.md) |
 | **Leaver · Desligamento** | A conta foi bloqueada, a revogação dos tokens de renovação foi registrada, o grupo foi removido e uma nova tentativa de entrada foi negada. [IAM-003](evidencias/sanitizadas/IAM-003/README.md) |
 
-## Fundamentos demonstrados
+## Governança de acessos
 
-- **[Provisionamento](evidencias/sanitizadas/IAM-001/README.md).** Conta criada no Entra, grupo previsto atribuído e quatro campos conferidos com o RH na coleta posterior.
-- **[Autenticação · IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo).** Cruzei logs de entrada e eventos de senha para diagnosticar a expiração da senha. O reteste confirmou o login.
-- **[MFA](evidencias/sanitizadas/IAM-007/README.md).** Cadastro, consulta do método e uso do Microsoft Authenticator documentados. O evento de uso é o mesmo citado no IAM-006.
-- **[Autorização](evidencias/sanitizadas/agdlp-financeiro/README.md).** Leitura permitida ao perfil financeiro e criação negada. No [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao), a leitura persistiu na sessão SMB aberta e foi negada após reconexão.
 - **[Reconciliação · IAM-010](evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md).** Comparação reproduzível entre matriz e AD, com oito associações conformes e zero ausentes ou excedentes no recorte final.
 - **[SoD — segregação de funções](evidencias/sanitizadas/IAM-010/14-sod-resultado.md).** Um conflito de permissões detectado e resolvido no modelo fictício, com relatórios de antes e depois.
 - **[Recertificação](evidencias/sanitizadas/IAM-010/08-recertificacao-simulada.md#decisoes-2809).** Quinze associações revisadas em uma rodada simulada. Três seguiram para investigação e tiveram a retirada documentada.
