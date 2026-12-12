@@ -2,7 +2,7 @@
 
 Sou Wesley. Neste laboratório, investigo falhas de autenticação e valido controles de acesso com Microsoft Entra ID, Active Directory e PowerShell.
 
-A [v0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa. No [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo), investiguei por que o Entra aceitou a senha na etapa de validação, mas interrompeu o login com o erro `50055`. No [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao), removi o usuário do grupo de leitura e comparei o acesso ao mesmo arquivo na conexão SMB existente e após a reconexão.
+A [versão 0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa. Eles mostram como conceder acessos na admissão, ajustá-los nas mudanças de função e revogá-los no desligamento. Também abrangem autenticação multifator (MFA), autorização e governança de acessos.
 
 ## CIAM-001 · Recuperação de acesso PJ após troca de aparelho
 
