@@ -14,6 +14,8 @@ Um operador troca de aparelho e precisa recuperar acesso à empresa. A hipótese
 | **2. Recuperar o acesso, quando necessário** | No protótipo, o operador inicia a assistência sem o aparelho antigo e passa por verificação independente. A aprovação exige vínculo ativo e poder vigente do representante na empresa da solicitação. Percorrer um caso concluído e outro pendente ou expirado. Pendência, cancelamento e expiração mantêm o recurso protegido. Na tela **“Aguardando liberação do representante”**, conferir legibilidade e contraste e perguntar qual é o estado, quem deve agir e como retomar. Se houver MFA executado, guardar o resultado. |
 | **3. Consultar o recurso da empresa** | No servidor, associar `iss` + `sub` ao operador interno e conferir empresa, vínculo ativo e permissão. Na matriz esperado × observado, registrar A→A e B→B permitidos, A→B negado com o mesmo papel e acesso de A à própria empresa negado após inativar o vínculo, com a sessão ou o token ainda válido. Usar em B→B o mesmo recurso testado em A→B. |
 
+**Antes de aprovar.** No protótipo, verificar se o representante consegue identificar o operador, a empresa, o aparelho, a operação solicitada e o efeito da aprovação. A liberação permite ao operador prosseguir com a recuperação. Só contar a recuperação como concluída após a verificação e a retomada efetiva do acesso. Conferir vínculo e alçada na empresa no momento da confirmação.
+
 **API, se executada.** Registrar como a API valida assinatura, emissor, audiência, validade e escopo de leitura do access token conforme o contrato. Conferir `200` para acesso permitido, `401` para credencial ausente ou inválida e a negativa de autorização prevista para uma credencial válida. Guardar os resultados sanitizados.
 
 ## Indicadores da jornada
@@ -26,6 +28,8 @@ Preparar um CSV com alvo de 20–30 tentativas sintéticas. Registrar `event_id`
 | Conclusão da recuperação | Entre as recuperações iniciadas com janela completa, proporção com acesso retomado após verificação e dentro do prazo. A aprovação é intermediária. |
 
 Declarar janela e data de corte e apresentar numerador e denominador por aparelho. Marcar taxa indisponível se o denominador for zero. Mostrar separadamente falha, pendência, abandono registrado, janela aberta e ausência de desfecho após a janela. O bloqueio entre empresas pertence à matriz de segurança. Medir desafio MFA com eventos de início e conclusão disponíveis.
+
+**Investigação da jornada.** No item de backlog, registrar o problema observado, a evidência de um `attempt_id`, a hipótese e o teste que poderia refutá-la. Distinguir falha de medição, falha de autenticação, negativa de autorização e dificuldade de compreensão. Propor uma melhoria ligada ao achado ou, se faltar evidência, indicar o que verificar antes de alterar a jornada.
 
 ## Roteiro das provas
 
