@@ -4,6 +4,16 @@
 
 **Em andamento · Recuperação de acesso PJ.** Os testes abaixo usarão contas de clientes e empresas fictícias. O próximo passo é verificar se o operador ainda pode consultar o recurso da empresa quando muda o vínculo e a sessão continua válida.
 
+| Entrega | Situação |
+|---|---|
+| Autenticação com Microsoft Entra ID e Flask | ✅ Concluída |
+| Sessão e cookies | ✅ Verificados |
+| Logout e comportamento de SSO | ✅ Testados e documentados. O encerramento global das sessões no Entra ficou indeterminado. |
+| Autorização de leitura no Flask | ✅ Concluída |
+| Recuperação de acesso PJ | 🟡 Em andamento |
+| Autorização contextual por empresa | ⚪ Planejada |
+| Indicadores em Excel e SQL | 🟡 Definições documentadas. Cálculo e comparação entre períodos planejados. |
+
 [Fluxograma do login](autenticacao-e-autorizacao/README.md#login-e-sessão) · [Autorização no Flask](autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) · [Portfólio](../README.md)
 
 ## Próximos testes da jornada PJ

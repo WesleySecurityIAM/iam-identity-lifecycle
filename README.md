@@ -6,7 +6,9 @@ Sou Wesley. Investigo problemas de login e acesso a recursos em laboratórios co
 
 **Jornada PJ em andamento.** Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
 
-**Autenticação e autorização concluídas no laboratório corporativo em 14/12/2026.** Isabela e Ana entraram pelo Entra. Na mesma rota do Flask, Isabela recebeu o relatório (`200`) e Ana recebeu apenas a negativa (`403`). Repeti o teste sem roteiro. Contar a negativa de leitura como falha de login distorceria o indicador de conclusão.
+**Autenticação e autorização de leitura concluídas em 14/12/2026.** Em um laboratório controlado com identidades fictícias, Isabela e Ana concluíram a autenticação pelo Microsoft Entra ID. Na mesma rota protegida do Flask, Isabela recebeu o relatório (`200`), enquanto Ana teve a leitura negada (`403`). Repeti o teste sem roteiro.
+
+Contar a negativa de leitura como falha de login distorceria o indicador de conclusão.
 
 | O que consultar | Evidências e próximos testes |
 |---|---|
