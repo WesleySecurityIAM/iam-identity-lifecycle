@@ -24,8 +24,6 @@
 
 **Solicitação complementar:** [REQ-GUEST-001 — Convidado externo B2B](REQ-GUEST-001.md): fechado em 25/09; convite, sponsor e aceite em 22/09; conta desabilitada, revogação auditada e estado final sem grupos/aplicações/papéis no resumo do portal. Registro separado dos 11 cenários IAM do plano.
 
-**[CIAM-001 — Recuperação de acesso PJ](CIAM-001-recuperacao-de-acesso-pj.md)** · Jornada PJ em andamento. [Autenticação, sessão e autorização no laboratório corporativo](../evidencias/sanitizadas/CIAM-001/README.md) concluídas em 14/12/2026.
-
 <a id="iam-001"></a>
 
 # IAM-001 — Provisionamento de identidade — EMP0006
@@ -265,7 +263,7 @@ Reativação indevida pode restaurar acesso por concessões mantidas. Eventual r
 
 Grupo cloud sem recurso financeiro integrado; sem teste de arquivo no Entra. Azure RBAC e permissões internas de aplicações não foram auditados. Revogação registrada não comprova fim imediato de toda sessão própria de aplicação. AD independente está fora deste caso. Sem cálculo de SLA desde o desligamento fictício. Nenhuma pendência de fechamento no escopo definido.
 
-**Aplicação integrada.** Conferir a sessão do aplicativo e as automações da pessoa após o bloqueio. O [CIAM-001](CIAM-001-recuperacao-de-acesso-pj.md#critérios-de-aceite-e-provas) prevê retestar o acesso com sessão aberta após a retirada do vínculo PJ. [Revogação de sessões](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access)
+**Aplicação integrada.** Conferir a sessão do aplicativo e as automações da pessoa após o bloqueio. [Revogação de sessões](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access)
 
 ## Fechamento
 

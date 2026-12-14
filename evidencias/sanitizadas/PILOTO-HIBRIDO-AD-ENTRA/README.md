@@ -33,7 +33,7 @@ Após iniciar o NAT, retestei a conexão HTTPS com sucesso. O agente ainda apare
 - **Habilidades demonstradas.** Definir o escopo e os critérios de aceite, cruzar IDs e horários entre sistemas, investigar uma falha por etapas e confirmar a recuperação com um reteste. A matriz registra o esperado, o observado e a evidência de cada decisão.
 - **Tecnologias usadas.** Active Directory Domain Services, Microsoft Entra ID, Entra Cloud Sync com Password Hash Sync, PowerShell, VMware Workstation em NAT e Microsoft Authenticator. A validação usou os logs de provisionamento e entrada do Entra.
 
-A prática de investigar falhas de acesso e comunicar resultados com evidência também orienta o [CIAM-001](../../../00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md), voltado à jornada de recuperação de acesso PJ e aos indicadores de produto.
+A prática de investigar falhas de acesso e comunicar resultados com evidência também orienta o [CIAM-001](../../../00-CIAM-001/README.md), voltado à jornada de recuperação de acesso PJ e aos indicadores de produto.
 
 
 ## Referências

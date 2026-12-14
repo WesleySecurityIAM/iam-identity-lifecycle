@@ -4,7 +4,7 @@
 
 Isabela e Ana viram as boas-vindas com o próprio nome. Só a Isabela recebeu o relatório. Para investigar a queixa “entrei, mas não consigo ver o relatório”, conferi primeiro até onde cada pessoa chegou. As respostas passaram a ser diferentes quando o Flask verificou quem podia ler o documento.
 
-**Jornada PJ em andamento** · [Recuperação de acesso após troca de aparelho](../../../00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md)
+**Jornada PJ em andamento** · [Recuperação de acesso após troca de aparelho](../README.md)
 
 ## Login e sessão
 
@@ -119,6 +119,6 @@ As cinco respostas usaram `text/plain` e `Cache-Control: no-store`. Nas quatro n
 - **Hipótese para testar.** Uma mensagem que explique quem precisa agir pode evitar que o operador tente trocar a senha quando aguarda liberação. No protótipo, observar a primeira ação sem dar pistas e depois perguntar como ele retomaria o acesso.
 - **Critério de aceite planejado.** Mesmo com sessão válida, a aplicação deve negar a leitura após a retirada do vínculo com a empresa, sem expor o relatório. Manter uma leitura autorizada como controle.
 
-O laboratório corporativo usou um leitor fixo. A recuperação em aparelho novo, o isolamento entre empresas, a retirada de vínculo e a comparação de indicadores em Excel e SQL pertencem à próxima etapa do [CIAM-001](../../../00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md#critérios-de-aceite-e-provas).
+O laboratório corporativo usou um leitor fixo. A recuperação em aparelho novo, o isolamento entre empresas, a retirada de vínculo e a comparação de indicadores em Excel e SQL pertencem à próxima etapa do [CIAM-001](../README.md#critérios-de-aceite-e-provas).
 
 **Referências técnicas** · [Amostra Flask da Microsoft](https://github.com/Azure-Samples/ms-identity-python-webapp) · [Authorization Code e PKCE](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-oauth2-auth-code-flow) · [Sessão no servidor](https://flask-session.readthedocs.io/en/latest/introduction.html) · [Saída OIDC](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-protocols-oidc#send-a-sign-out-request)

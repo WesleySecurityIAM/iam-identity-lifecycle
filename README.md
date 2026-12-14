@@ -1,26 +1,21 @@
-# Portfólio IAM — ciclo de vida e governança de acessos
+# Portfólio IAM e CIAM · Identidade e acesso
 
-Sou Wesley. Neste laboratório, investigo falhas de autenticação e valido controles de acesso com Microsoft Entra ID, Active Directory e PowerShell.
+Sou Wesley. Investigo problemas de login e acesso a recursos em laboratórios com Microsoft Entra ID, Python, Flask, Active Directory e PowerShell.
 
-A [versão 0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa. Eles mostram como conceder acessos na admissão, ajustá-los nas mudanças de função e revogá-los no desligamento. Também abrangem autenticação multifator (MFA), autorização e governança de acessos.
+## [CIAM-001 · Recuperação de acesso PJ após troca de aparelho](00-CIAM-001/)
 
-## CIAM-001 · Recuperação de acesso PJ após troca de aparelho
+**Jornada PJ em andamento.** Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
 
-**Concluído em 14/12/2026 · Autenticação, sessão e autorização no laboratório corporativo**
+**Autenticação e autorização concluídas no laboratório corporativo em 14/12/2026.** Isabela e Ana entraram pelo Entra. Na mesma rota do Flask, Isabela recebeu o relatório (`200`) e Ana recebeu apenas a negativa (`403`). Repeti o teste sem roteiro. Contar a negativa de leitura como falha de login distorceria o indicador de conclusão.
 
-Isabela e Ana entraram com o Microsoft Entra ID e abriram a mesma página de boas-vindas. Ao consultar o mesmo relatório, Isabela recebeu o conteúdo (`200`) e Ana recebeu só a mensagem de acesso negado (`403`). Repeti o teste sem roteiro. A diferença apareceu na permissão de leitura, depois do login.
-
-[Como o login funciona](evidencias/sanitizadas/CIAM-001/README.md#login-e-sessão) · [Como o Flask decidiu o acesso](evidencias/sanitizadas/CIAM-001/README.md#onde-o-servidor-decidiu) · [Logs e reteste](evidencias/sanitizadas/CIAM-001/README.md#mesma-leitura-duas-decisões)
-
-**Em andamento · [Jornada de recuperação PJ](00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md)**
-
-Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
-
-- **Jornada.** Vou testar se a tela de pendência orienta o operador sobre a próxima ação.
-- **Segurança.** Vou verificar se a aplicação bloqueia o acesso a outra empresa e se a retirada do vínculo impede a leitura mesmo com a sessão aberta.
-- **Indicadores.** Vou comparar as taxas de conclusão de login e de recuperação em dois períodos fictícios com Excel e SQL, distinguindo a aprovação do representante da retomada efetiva do acesso.
+| O que consultar | Evidências e próximos testes |
+|---|---|
+| Jornada e produto | [Hipótese e critérios de aceite](00-CIAM-001/README.md#problema-e-hipótese) · [Indicadores planejados](00-CIAM-001/README.md#indicadores-da-jornada) |
+| Engenharia de identidade | [Fluxo de login](00-CIAM-001/autenticacao-e-autorizacao/README.md#login-e-sessão) · [Decisão de acesso no Flask](00-CIAM-001/autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) |
 
 ## Do provisionamento à autorização
+
+A [versão 0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa. [Consultar a fila de tickets realizados](00-operacao-itsm/05-fila-tickets.md).
 
 | Controle | Resultado demonstrado |
 |---|---|

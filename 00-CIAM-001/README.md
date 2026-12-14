@@ -1,8 +1,16 @@
 # CIAM-001 · Recuperação de acesso após troca de aparelho
 
-**Concluído em 14/12/2026 · Autenticação e autorização no laboratório corporativo.** Isabela e Ana concluíram a entrada pelo Entra. O Flask aplicou a regra de leitura a cada consulta e entregou o relatório apenas à Isabela. [Fluxo de login, regra e reteste](../evidencias/sanitizadas/CIAM-001/README.md)
+**Concluído em 14/12/2026 · Autenticação e autorização no laboratório corporativo.** Isabela e Ana concluíram a entrada pelo Entra. O Flask aplicou a regra de leitura a cada consulta e entregou o relatório apenas à Isabela. [Fluxo de login, regra e reteste](autenticacao-e-autorizacao/README.md)
 
 **Em andamento · Recuperação de acesso PJ.** Os testes abaixo usarão contas de clientes e empresas fictícias. O próximo passo é verificar se o operador ainda pode consultar o recurso da empresa quando muda o vínculo e a sessão continua válida.
+
+[Fluxograma do login](autenticacao-e-autorizacao/README.md#login-e-sessão) · [Autorização no Flask](autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) · [Portfólio](../README.md)
+
+## Próximos testes da jornada PJ
+
+- **Jornada.** Vou testar se a tela de pendência orienta o operador sobre a próxima ação.
+- **Segurança.** Vou verificar se a aplicação bloqueia o acesso a outra empresa e se a retirada do vínculo impede a leitura mesmo com a sessão aberta.
+- **Indicadores.** Vou comparar as taxas de conclusão de login e de recuperação em dois períodos fictícios com Excel e SQL, distinguindo a aprovação do representante da retomada efetiva do acesso.
 
 ## Problema e hipótese
 
