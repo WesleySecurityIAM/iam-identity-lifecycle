@@ -24,7 +24,7 @@
 
 **Solicitação complementar:** [REQ-GUEST-001 — Convidado externo B2B](REQ-GUEST-001.md): fechado em 25/09; convite, sponsor e aceite em 22/09; conta desabilitada, revogação auditada e estado final sem grupos/aplicações/papéis no resumo do portal. Registro separado dos 11 cenários IAM do plano.
 
-**Caso planejado:** [CIAM-001 — Recuperação de acesso PJ](CIAM-001-recuperacao-de-acesso-pj.md), com critérios de teste e definições de indicadores.
+**Em andamento** · [CIAM-001 — Recuperação de acesso PJ](CIAM-001-recuperacao-de-acesso-pj.md) · [Login e autorização verificados no laboratório corporativo](../evidencias/sanitizadas/CIAM-001/README.md). A recuperação PJ e os indicadores seguem planejados.
 
 <a id="iam-001"></a>
 

@@ -1,6 +1,6 @@
 # CIAM-001 · Recuperação de acesso após troca de aparelho
 
-**Status:** planejado. Laboratório de clientes PJ com organizações, contas e eventos fictícios.
+**Em andamento.** [Login, sessão e autorização no laboratório corporativo](../evidencias/sanitizadas/CIAM-001/README.md) verificados em 14/12/2026. As duas contas entraram e apenas a leitora autorizada recebeu o relatório. A jornada PJ abaixo será testada separadamente com organizações, contas e eventos fictícios.
 
 ## Problema e hipótese
 
@@ -10,8 +10,8 @@ Um operador troca de aparelho e precisa recuperar acesso à empresa. A hipótese
 
 | Etapa da jornada | Resultado esperado e prova |
 |---|---|
-| **1. Iniciar e entrar** | Diagramar o login OIDC com Authorization Code e PKCE. Guardar a entrada e comprovar o encerramento da sessão da aplicação após o logout local. Registrar eventual reentrada via SSO do provedor. |
-| **2. Recuperar o acesso, quando necessário** | No protótipo, o operador inicia a assistência sem o aparelho antigo e passa por verificação independente. A aprovação exige vínculo ativo e poder vigente do representante na empresa da solicitação. Percorrer um caso concluído e outro pendente ou expirado. Pendência, cancelamento e expiração mantêm o recurso protegido. Na tela **“Aguardando liberação do representante”**, conferir legibilidade e contraste e perguntar qual é o estado, quem deve agir e como retomar. Se houver MFA executado, guardar o resultado. |
+| **1. Iniciar e entrar** | Diagramar o login OIDC com Authorization Code e PKCE. Guardar a entrada e conferir o acesso à rota após sair, distinguindo o efeito na aplicação da saída no provedor. Registrar eventual reentrada via SSO do provedor. |
+| **2. Recuperar o acesso, quando necessário** | No protótipo, o operador inicia a assistência sem o aparelho antigo e passa por verificação independente. A aprovação exige vínculo ativo e poder vigente do representante na empresa da solicitação. Percorrer um caso concluído e outro pendente ou expirado. Pendência, cancelamento e expiração mantêm o recurso protegido. Na tela **“Aguardando liberação do representante”**, conferir legibilidade e contraste. Observar a primeira ação sem dar pistas e depois perguntar qual é o estado, quem deve agir e como retomar. Se houver MFA executado, guardar o resultado. |
 | **3. Consultar o recurso da empresa** | No servidor, associar `iss` + `sub` ao operador interno e conferir empresa, vínculo ativo e permissão. Na matriz esperado × observado, registrar A→A e B→B permitidos, A→B negado com o mesmo papel e acesso de A à própria empresa negado após inativar o vínculo, com a sessão ou o token ainda válido. Usar em B→B o mesmo recurso testado em A→B. |
 
 **Antes de aprovar.** No protótipo, verificar se o representante consegue identificar o operador, a empresa, o aparelho, a operação solicitada e o efeito da aprovação. A liberação permite ao operador prosseguir com a recuperação. Só contar a recuperação como concluída após a verificação e a retomada efetiva do acesso. Conferir vínculo e alçada na empresa no momento da confirmação.
@@ -27,7 +27,7 @@ Preparar um CSV com alvo de 20–30 tentativas sintéticas. Registrar `event_id`
 | Conclusão do login | Entre os logins iniciados com janela completa, proporção que concluiu no prazo. |
 | Conclusão da recuperação | Entre as recuperações iniciadas com janela completa, proporção com acesso retomado após verificação e dentro do prazo. A aprovação é intermediária. |
 
-Declarar janela e data de corte e apresentar numerador e denominador por aparelho. Marcar taxa indisponível se o denominador for zero. Mostrar separadamente falha, pendência, abandono registrado, janela aberta e ausência de desfecho após a janela. O bloqueio entre empresas pertence à matriz de segurança. Medir desafio MFA com eventos de início e conclusão disponíveis.
+Comparar dois períodos fictícios com a mesma elegibilidade, contagem, janela e definição de conclusão. Declarar a data de corte e apresentar numerador e denominador por aparelho conhecido ou novo. Conferir a composição dos grupos e separar quem aguarda liberação de quem já obteve aprovação e ainda não retomou o acesso. Marcar taxa indisponível se o denominador for zero. Mostrar separadamente falha, pendência, abandono registrado, janela aberta e ausência de desfecho após a janela. O bloqueio entre empresas pertence à matriz de segurança. Medir desafio MFA com eventos de início e conclusão disponíveis.
 
 **Investigação da jornada.** No item de backlog, registrar o problema observado, a evidência de um `attempt_id`, a hipótese e o teste que poderia refutá-la. Distinguir falha de medição, falha de autenticação, negativa de autorização e dificuldade de compreensão. Propor uma melhoria ligada ao achado ou, se faltar evidência, indicar o que verificar antes de alterar a jornada.
 

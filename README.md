@@ -6,9 +6,11 @@ A [versão 0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade 
 
 ## CIAM-001 · Recuperação de acesso PJ após troca de aparelho
 
-**Planejado** · [Ver a jornada e os critérios de aceite](00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md)
+**Em andamento** · [Evidências de login e autorização](evidencias/sanitizadas/CIAM-001/README.md) · [Jornada PJ e critérios de aceite](00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md)
 
-Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
+**Primeiro resultado no laboratório corporativo.** Duas contas entraram pelo Microsoft Entra ID. Na mesma rota do Flask, a leitora autorizada recebeu o relatório (`200`) e a outra conta recebeu uma negativa sem o conteúdo (`403`). Reproduzi as duas decisões. Essa distinção evita classificar um bloqueio de permissão como falha de login.
+
+**Próxima etapa no laboratório PJ.** Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
 
 - **Jornada.** Vou testar se a tela de pendência orienta o operador sobre a próxima ação.
 - **Segurança.** Vou verificar se a aplicação bloqueia o acesso a outra empresa e se a retirada do vínculo impede a leitura mesmo com a sessão aberta.
