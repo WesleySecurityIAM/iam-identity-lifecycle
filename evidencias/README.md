@@ -10,7 +10,9 @@ RH, matriz e decisão definem o esperado. Capturas, logs e comparações sustent
 
 ## CIAM-001 · Recuperação de acesso PJ
 
-[Login, sessão e autorização no Flask](sanitizadas/CIAM-001/README.md) · Duas contas autenticadas, uma leitura permitida e uma negada na mesma rota. A prova inclui o fluxo OIDC, as respostas do servidor e o reteste. A [jornada de clientes e seus indicadores](../00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md#roteiro-das-provas) seguem planejados.
+**Concluído · [Autenticação, sessão e autorização](sanitizadas/CIAM-001/README.md).** Duas contas entraram pelo Entra. O Flask entregou o relatório a uma delas e negou a leitura à outra. A prova inclui o fluxo OIDC, a comparação dos identificadores, os logs e o reteste.
+
+**Em andamento · [Jornada PJ e indicadores](../00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md#roteiro-das-provas).** A próxima validação cobre a recuperação após troca de aparelho e o vínculo do operador com a empresa.
 
 ## Tickets IAM
 

@@ -1,10 +1,66 @@
-# CIAM-001 · Login concluído, leitura negada
+# CIAM-001 · Duas contas entraram. Por que só uma viu o relatório?
 
-[Voltar ao caso de recuperação PJ](../../../00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md) · **14/12/2026** · Laboratório com contas corporativas de teste no Microsoft Entra ID e uma aplicação Python/Flask local.
+**Etapa concluída em 14/12/2026** · Autenticação, sessão e autorização em uma aplicação Python/Flask com contas corporativas de teste no Microsoft Entra ID.
 
-**A Ana conseguiu entrar. Por que não viu o relatório?** Comparei duas contas autenticadas na mesma rota. Só a Isabela tinha permissão de leitura. O Flask entregou o relatório à Isabela e recusou a consulta da Ana, como previsto. Repeti a comparação sem roteiro e obtive as mesmas respostas.
+Isabela e Ana viram as boas-vindas com o próprio nome. Só a Isabela recebeu o relatório. Para investigar a queixa “entrei, mas não consigo ver o relatório”, conferi primeiro até onde cada pessoa chegou. As respostas passaram a ser diferentes quando o Flask verificou quem podia ler o documento.
 
-Para investigar um relato de “não consigo acessar”, eu começaria pela última etapa concluída. Aqui, pedir uma nova senha à Ana repetiria uma etapa que já funcionou. A próxima verificação é se a pessoa deveria ter acesso ao recurso solicitado.
+**Jornada PJ em andamento** · [Recuperação de acesso após troca de aparelho](../../../00-operacao-itsm/CIAM-001-recuperacao-de-acesso-pj.md)
+
+## Login e sessão
+
+**1. Como o Flask reconheceu as duas pessoas?** O Microsoft Entra confirmou a identidade de cada uma. O Flask guardou os dados de identidade na sessão do servidor. As duas contas percorreram este caminho em sessões distintas.
+
+![Login em seis etapas. O Entra autentica a pessoa, o navegador volta com o código e o Flask o troca por tokens e associa a identidade à sessão.](login-entra-flask.svg)
+
+Ao recarregar a página, o navegador envia o cookie `session`. O Flask usa o identificador desse cookie para localizar a sessão no servidor. **A autorização para ler o relatório é verificada a cada consulta.**
+
+## Onde o servidor decidiu
+
+**2. Quem pode ler o relatório?** No arquivo `app_config.py`, configurei a Isabela como única leitora em `B2_LEITOR_RELATORIO`. A permissão vale para a consulta `GET /relatorio`. Ana também pode entrar na aplicação.
+
+Para reconhecer a leitora, o Flask compara **dois identificadores juntos**. Em Python, a rota agrupa esses valores na ordem `(tid, oid)`. Essa estrutura chama-se *tupla*.
+
+| Posição no par | Pergunta | Isabela | Ana |
+|---|---|---|---|
+| Primeiro valor · `tid` | Em qual diretório do Entra está a conta? | Diretório 1 | Diretório 1 |
+| Segundo valor · `oid` | Qual é a conta dentro desse diretório? | **Conta 7** | **Conta 8** |
+
+No exemplo, a regra permite **(Diretório 1, Conta 7)**. Usei números fictícios para representar os identificadores das contas e dos diretórios.
+
+![Decisão de leitura. O Flask permite a Conta 7 da Isabela no Diretório 1 e nega a Conta 8 da Ana no mesmo diretório.](leitura-relatorio.svg)
+
+**Por que conferir os dois?** Se a aplicação verificasse apenas o diretório, as duas passariam. Se verificasse apenas o número da conta, aceitaria também a Conta 7 do Diretório 2 no exemplo simulado. O servidor só libera a leitura quando os dois valores estão presentes e coincidem com os da configuração. [Microsoft Learn · Identificação por `tid` e `oid`](https://learn.microsoft.com/en-us/entra/identity-platform/claims-validation)
+
+### Como a regra funciona no código
+
+1. Ao iniciar, o Flask carrega a configuração de `app_config.py` com `app.config.from_object(app_config)`.
+2. A cada `GET /relatorio`, o decorador `@auth.login_required` exige uma sessão autenticada. A biblioteca fornece à rota os dados da pessoa em `context["user"]`.
+3. A função monta a tupla `(tid, oid)`. O operador `!=` significa “diferente”. Se a tupla divergir de `B2_LEITOR_RELATORIO`, a função encerra a requisição com `403` antes de entregar o conteúdo. A rota é somente de leitura.
+
+<details>
+<summary>Ver o código da rota em app.py</summary>
+
+```python
+@app.get("/relatorio")
+@auth.login_required
+def relatorio(*, context):
+    usuario = context["user"]
+    identidade = (usuario.get("tid"), usuario.get("oid"))
+    if identidade != app.config["B2_LEITOR_RELATORIO"]:
+        return Response(
+            "Acesso negado. Sua conta está autenticada, mas não tem permissão de leitura.",
+            status=403,
+            mimetype="text/plain",
+            headers={"Cache-Control": "no-store"},
+        )
+    return Response(
+        "Relatório fictício do B2\n\nÁrea: Financeiro\nSituação: revisão concluída.\n",
+        mimetype="text/plain",
+        headers={"Cache-Control": "no-store"},
+    )
+```
+
+</details>
 
 ## Mesma leitura, duas decisões
 
@@ -29,61 +85,27 @@ Ana
 2026-12-14T14:14:29-03:00 GET /relatorio 403
 ```
 
-## Onde o servidor decidiu
+### Verificação da regra com identidades simuladas
 
-O decorador `@auth.login_required` exige uma identidade autenticada. A cada leitura, a rota compara o diretório (`tid`) e o objeto do usuário (`oid`) da sessão com o par configurado para o leitor. Se faltar um desses dados ou o par divergir, a função retorna antes de entregar o relatório. A operação é somente de leitura.
+Com apoio do Codex, testei a mesma rota com o cliente de testes do Flask. Em cada cenário, simulei a identidade que a biblioteca entregaria à rota. Isso permitiu alterar um único campo por vez e conferir o corpo de cada resposta.
 
-<details>
-<summary>Ver o trecho da rota e as verificações locais com identidades simuladas</summary>
+| Diretório | Conta | Condição testada | Esperado | Observado | Relatório entregue? |
+|---|---|---|---|---|---|
+| 1 | 7 | Par autorizado | 200 | 200 | Sim |
+| 1 | 8 | Outra conta | 403 | 403 | Não |
+| 2 | 7 | Outro diretório | 403 | 403 | Não |
+| Ausente | 7 | Falta `tid` | 403 | 403 | Não |
+| 1 | Ausente | Falta `oid` | 403 | 403 | Não |
 
-```python
-@app.get("/relatorio")
-@auth.login_required
-def relatorio(*, context):
-    usuario = context["user"]
-    identidade = (usuario.get("tid"), usuario.get("oid"))
-    if identidade != app.config["B2_LEITOR_RELATORIO"]:
-        return Response(
-            "Acesso negado. Sua conta está autenticada, mas não tem permissão de leitura.",
-            status=403,
-            mimetype="text/plain",
-            headers={"Cache-Control": "no-store"},
-        )
-    return Response(
-        "Relatório fictício do B2\n\nÁrea: Financeiro\nSituação: revisão concluída.\n",
-        mimetype="text/plain",
-        headers={"Cache-Control": "no-store"},
-    )
-```
+As cinco respostas usaram `text/plain` e `Cache-Control: no-store`. Nas quatro negativas, a resposta trouxe apenas a mensagem de acesso negado. Os testes simulados cobrem a regra de leitura. A integração com o Entra foi verificada nas duas entradas pelo navegador.
 
-Em uma checagem local adicional com apoio do Codex, o cliente de teste do Flask usou identidades simuladas na saída da biblioteca. O par esperado recebeu `200`. Outra conta no mesmo diretório, outro diretório com o mesmo `oid` fictício, ausência de `tid` e ausência de `oid` produziram `403` sem o conteúdo financeiro. As cinco respostas usaram `text/plain` e `Cache-Control: no-store`. Essa checagem isola a regra da rota. Os dois logins da tabela foram realizados no navegador com o Entra.
+### Como conferi o login, a sessão e a saída
 
-</details>
-
-## Login e sessão
-
-```mermaid
-sequenceDiagram
-    participant N as Navegador
-    participant F as Flask
-    participant E as Microsoft Entra ID
-    N->>F: GET / sem sessão autenticada
-    F-->>N: Inicia a entrada
-    N->>E: GET /authorize com desafio PKCE
-    E-->>N: Retorno após autenticação
-    N->>F: GET /redirect com código
-    F->>E: POST /token com código, credencial do cliente e verificador PKCE
-    E-->>F: Resposta com ID token
-    F->>F: Associa a identidade à sessão
-    F-->>N: 302 para /
-    N->>F: GET / com cookie da sessão
-    F-->>N: 200 e boas-vindas
-    N->>F: GET /relatorio
-    F->>F: Verifica o leitor autorizado
-    F-->>N: 200 com relatório ou 403 sem relatório
-```
-
-**Como verifiquei o fluxo.** Observei a ida ao Entra no navegador, o retorno no log e o conteúdo da página protegida. O `302` isolado só indica redirecionamento. A troca em `/token` ocorre entre servidores. Conferi no código da biblioteca o fluxo OIDC com Authorization Code e PKCE S256 para o cliente confidencial. Não capturei tokens.
+| Etapa do login OIDC | Evidência e interpretação |
+|---|---|
+| Navegador → Entra · `/authorize` | Observei a tela de entrada do Entra. O aplicativo usa Authorization Code com PKCE S256. |
+| Navegador → Flask · `/redirect` | O log registrou o retorno e um `302`. Confirmei o resultado final pela página protegida com o nome de cada conta. |
+| Flask → Entra · `POST /token` | Conferi no código da biblioteca o envio do código, do Client ID, do valor do segredo do aplicativo e do verificador PKCE ao Entra. Essa troca ocorre entre servidores. A biblioteca usa os dados do ID token para identificar a pessoa na sessão. |
 
 | Verificação | Resultado e limite |
 |---|---|

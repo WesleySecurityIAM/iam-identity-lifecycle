@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="758" viewBox="0 0 840 758" role="img" aria-labelledby="title desc">
+<title id="title">Como Isabela e Ana entraram na aplicação</title>
+<desc id="desc">Seis etapas de cima para baixo. O navegador vai ao Entra, retorna ao Flask com um código e o servidor obtém os tokens. A identidade fica associada à sessão e a pessoa vê as boas-vindas.</desc>
+<rect width="840" height="758" fill="#f0f5fa" rx="16"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<g transform="translate(0 20)">
+<rect x="22" y="0" width="796" height="88" rx="12" fill="#ffffff" stroke="#bacddd" stroke-width="1.5"/>
+<circle cx="62" cy="44" r="22" fill="#304b63"/>
+<text x="62" y="52" font-size="23" font-weight="700" text-anchor="middle" fill="white">1</text>
+<text x="102" y="35" font-size="23" font-weight="700" text-anchor="start" fill="#102c46">A pessoa abre a aplicação</text>
+<text x="102" y="67" font-size="18.5" font-weight="400" text-anchor="start" fill="#304b63">O navegador pede a página protegida ao Flask.</text>
+<rect x="644" y="10" width="154" height="33" rx="8" fill="#304b63" stroke="#304b63" stroke-width="1.5"/>
+<text x="721" y="33" font-size="17" font-weight="700" text-anchor="middle" fill="white">GET /</text>
+<path d="M420 91v22" stroke="#395674" stroke-width="4" fill="none"/><path d="M410 109h20l-10 13z" fill="#395674"/>
+</g>
+<g transform="translate(0 147)">
+<rect x="22" y="0" width="796" height="88" rx="12" fill="#ffffff" stroke="#bacddd" stroke-width="1.5"/>
+<circle cx="62" cy="44" r="22" fill="#12518a"/>
+<text x="62" y="52" font-size="23" font-weight="700" text-anchor="middle" fill="white">2</text>
+<text x="102" y="35" font-size="23" font-weight="700" text-anchor="start" fill="#102c46">O Flask inicia o login</text>
+<text x="102" y="67" font-size="18.5" font-weight="400" text-anchor="start" fill="#304b63">O navegador vai ao Entra, que verifica a identidade da pessoa.</text>
+<rect x="644" y="10" width="154" height="33" rx="8" fill="#12518a" stroke="#12518a" stroke-width="1.5"/>
+<text x="721" y="33" font-size="17" font-weight="700" text-anchor="middle" fill="white">/authorize</text>
+<path d="M420 91v22" stroke="#395674" stroke-width="4" fill="none"/><path d="M410 109h20l-10 13z" fill="#395674"/>
+</g>
+<g transform="translate(0 274)">
+<rect x="22" y="0" width="796" height="88" rx="12" fill="#ffffff" stroke="#bacddd" stroke-width="1.5"/>
+<circle cx="62" cy="44" r="22" fill="#6148a0"/>
+<text x="62" y="52" font-size="23" font-weight="700" text-anchor="middle" fill="white">3</text>
+<text x="102" y="35" font-size="23" font-weight="700" text-anchor="start" fill="#102c46">O navegador volta ao Flask</text>
+<text x="102" y="67" font-size="18.5" font-weight="400" text-anchor="start" fill="#304b63">O Entra envia um código de autorização pelo navegador.</text>
+<rect x="644" y="10" width="154" height="33" rx="8" fill="#6148a0" stroke="#6148a0" stroke-width="1.5"/>
+<text x="721" y="33" font-size="17" font-weight="700" text-anchor="middle" fill="white">/redirect</text>
+<path d="M420 91v22" stroke="#395674" stroke-width="4" fill="none"/><path d="M410 109h20l-10 13z" fill="#395674"/>
+</g>
+<g transform="translate(0 401)">
+<rect x="22" y="0" width="796" height="88" rx="12" fill="#ffffff" stroke="#bacddd" stroke-width="1.5"/>
+<circle cx="62" cy="44" r="22" fill="#12518a"/>
+<text x="62" y="52" font-size="23" font-weight="700" text-anchor="middle" fill="white">4</text>
+<text x="102" y="35" font-size="23" font-weight="700" text-anchor="start" fill="#102c46">O Flask troca o código por tokens</text>
+<text x="102" y="67" font-size="18.5" font-weight="400" text-anchor="start" fill="#304b63">O servidor apresenta o código, sua credencial e o verificador PKCE ao Entra.</text>
+<rect x="644" y="10" width="154" height="33" rx="8" fill="#12518a" stroke="#12518a" stroke-width="1.5"/>
+<text x="721" y="33" font-size="17" font-weight="700" text-anchor="middle" fill="white">POST /token</text>
+<path d="M420 91v22" stroke="#395674" stroke-width="4" fill="none"/><path d="M410 109h20l-10 13z" fill="#395674"/>
+</g>
+<g transform="translate(0 528)">
+<rect x="22" y="0" width="796" height="88" rx="12" fill="#ffffff" stroke="#bacddd" stroke-width="1.5"/>
+<circle cx="62" cy="44" r="22" fill="#6148a0"/>
+<text x="62" y="52" font-size="23" font-weight="700" text-anchor="middle" fill="white">5</text>
+<text x="102" y="35" font-size="23" font-weight="700" text-anchor="start" fill="#102c46">O Flask reconhece a pessoa</text>
+<text x="102" y="67" font-size="18.5" font-weight="400" text-anchor="start" fill="#304b63">A biblioteca valida o retorno e associa os dados do ID token à sessão.</text>
+<rect x="644" y="10" width="154" height="33" rx="8" fill="#6148a0" stroke="#6148a0" stroke-width="1.5"/>
+<text x="721" y="33" font-size="17" font-weight="700" text-anchor="middle" fill="white">Sessão</text>
+<path d="M420 91v22" stroke="#395674" stroke-width="4" fill="none"/><path d="M410 109h20l-10 13z" fill="#395674"/>
+</g>
+<g transform="translate(0 655)">
+<rect x="22" y="0" width="796" height="88" rx="12" fill="#e3f6ef" stroke="#6fb39e" stroke-width="1.5"/>
+<circle cx="62" cy="44" r="22" fill="#086558"/>
+<text x="62" y="52" font-size="23" font-weight="700" text-anchor="middle" fill="white">6</text>
+<text x="102" y="35" font-size="23" font-weight="700" text-anchor="start" fill="#102c46">A pessoa vê as boas-vindas</text>
+<text x="102" y="67" font-size="18.5" font-weight="400" text-anchor="start" fill="#304b63">Isabela e Ana chegaram aqui. A leitura do relatório exige outra decisão.</text>
+<rect x="644" y="10" width="154" height="33" rx="8" fill="#086558" stroke="#086558" stroke-width="1.5"/>
+<text x="721" y="33" font-size="17" font-weight="700" text-anchor="middle" fill="white">200 OK</text>
+
+</g>
+</g>
+</svg>
