@@ -1,8 +1,10 @@
 # CIAM-001 · Recuperação de acesso após troca de aparelho
 
-**Concluído em 14/12/2026 · Autenticação e autorização no laboratório corporativo.** Isabela e Ana concluíram a entrada pelo Entra. O Flask aplicou a regra de leitura a cada consulta e entregou o relatório apenas à Isabela. [Fluxo de login, regra e reteste](autenticacao-e-autorizacao/README.md)
+**Concluído em 14/12/2026 · Autenticação e autorização no laboratório corporativo.** Isabela e Ana concluíram a entrada pelo Entra. O Flask aplicou a regra de leitura a cada consulta e entregou o relatório apenas à Isabela.
 
-**Em andamento · Recuperação de acesso PJ.** Os testes abaixo usarão contas de clientes e empresas fictícias. O próximo passo é verificar se o operador ainda pode consultar o recurso da empresa quando muda o vínculo e a sessão continua válida.
+**Evidências desta etapa:** [Fluxograma do login](autenticacao-e-autorizacao/README.md#login-e-sessão) · [Autorização no Flask](autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) · [Portfólio](../README.md)
+
+## Situação das entregas
 
 | Entrega | Situação |
 |---|---|
@@ -14,7 +16,7 @@
 | Autorização contextual por empresa | ⚪ Planejada |
 | Indicadores em Excel e SQL | 🟡 Definições documentadas. Cálculo e comparação entre períodos planejados. |
 
-[Fluxograma do login](autenticacao-e-autorizacao/README.md#login-e-sessão) · [Autorização no Flask](autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) · [Portfólio](../README.md)
+**Em andamento · Recuperação de acesso PJ.** Os próximos testes usarão contas de clientes e empresas fictícias. O foco é verificar se o operador ainda pode consultar o recurso da empresa quando o vínculo muda e a sessão continua válida.
 
 ## Próximos testes da jornada PJ
 
