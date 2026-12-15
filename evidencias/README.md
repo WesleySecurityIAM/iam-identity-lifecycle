@@ -12,7 +12,9 @@ RH, matriz e decisão definem o esperado. Capturas, logs e comparações sustent
 
 **Concluído · [Autenticação, sessão e autorização](../00-CIAM-001/autenticacao-e-autorizacao/README.md).** Duas contas entraram pelo Entra. O Flask entregou o relatório a uma delas e negou a leitura à outra. A prova inclui o fluxo OIDC, a comparação dos identificadores, os logs e o reteste.
 
-**Em andamento · [Jornada PJ e indicadores](../00-CIAM-001/README.md#roteiro-das-provas).** A próxima validação cobre a recuperação após troca de aparelho e o vínculo do operador com a empresa.
+**Testado no Flask local · [Recuperação PJ e autorização](../00-CIAM-001/recuperacao-pj/README.md).** Com sessões e dados simulados, conferi a retirada do vínculo, a alçada na confirmação e a retomada pelo novo aparelho. [Matriz](../00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes) · [Reprodução](../00-CIAM-001/recuperacao-pj/README.md#como-reproduzir)
+
+**Em andamento · [Jornada PJ e indicadores](../00-CIAM-001/README.md#roteiro-das-provas).** OIDC de clientes, teste de compreensão e cálculos em Excel e SQL ainda estão previstos.
 
 ## Tickets IAM
 

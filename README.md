@@ -6,14 +6,16 @@ Sou Wesley. Investigo problemas de login e acesso a recursos em laboratórios co
 
 **Jornada PJ em andamento.** Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
 
-**Autenticação e autorização de leitura concluídas em 14/12/2026.** Em um laboratório controlado com identidades fictícias, Isabela e Ana concluíram a autenticação pelo Microsoft Entra ID. Na mesma rota protegida do Flask, Isabela recebeu o relatório (`200`), enquanto Ana teve a leitura negada (`403`). Repeti o teste sem roteiro.
+**[Recuperação no Flask local · 15/12/2026](00-CIAM-001/recuperacao-pj/README.md).** Com sessões e dados simulados, testei o que acontece depois da aprovação. Quando a verificação falhou, o celular novo continuou bloqueado. Quando passou, a leitura no novo aparelho confirmou a retomada e o antigo já estava revogado. O login OIDC de clientes é a próxima etapa.
+
+**Login corporativo e autorização de leitura · 14/12/2026.** Em um laboratório controlado com identidades fictícias, Isabela e Ana concluíram a autenticação pelo Microsoft Entra ID. Na mesma rota protegida do Flask, Isabela recebeu o relatório (`200`), enquanto Ana teve a leitura negada (`403`). Repeti o teste sem roteiro.
 
 Contar a negativa de leitura como falha de login distorceria o indicador de conclusão.
 
 | O que consultar | Evidências e próximos testes |
 |---|---|
-| Jornada e produto | [Hipótese e critérios de aceite](00-CIAM-001/README.md#problema-e-hipótese) · [Indicadores planejados](00-CIAM-001/README.md#indicadores-da-jornada) |
-| Engenharia de identidade | [Fluxo de login](00-CIAM-001/autenticacao-e-autorizacao/README.md#login-e-sessão) · [Decisão de acesso no Flask](00-CIAM-001/autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) |
+| Jornada e produto | [Decisão sobre a tela de pendência](00-CIAM-001/recuperacao-pj/README.md#decisão-de-produto) · [Hipótese e critérios de aceite](00-CIAM-001/README.md#problema-e-hipótese) · [Indicadores planejados](00-CIAM-001/README.md#indicadores-da-jornada) |
+| Engenharia de identidade | [Matriz de 12 cenários](00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes) · [Reproduzir](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Fluxo de login](00-CIAM-001/autenticacao-e-autorizacao/README.md#login-e-sessão) · [Decisão de acesso no Flask](00-CIAM-001/autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) |
 
 ## Do provisionamento à autorização
 

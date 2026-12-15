@@ -2,7 +2,11 @@
 
 **Concluído em 14/12/2026 · Autenticação e autorização no laboratório corporativo.** Isabela e Ana concluíram a entrada pelo Entra. O Flask aplicou a regra de leitura a cada consulta e entregou o relatório apenas à Isabela.
 
-**Evidências desta etapa:** [Fluxograma do login](autenticacao-e-autorizacao/README.md#login-e-sessão) · [Autorização no Flask](autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) · [Portfólio](../README.md)
+**Provas do login corporativo** · [Fluxograma do login](autenticacao-e-autorizacao/README.md#login-e-sessão) · [Autorização no Flask](autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) · [Portfólio](../README.md)
+
+**Testado em 15/12/2026 · Recuperação PJ no Flask local.** Com dados e sessões simulados, testei o acesso entre empresas, a perda de alçada e a troca de aparelho. A aprovação permite verificar a identidade. A primeira leitura permitida no novo celular marca a retomada do acesso.
+
+[Decisão de Produto](recuperacao-pj/README.md#decisão-de-produto) · [Matriz de testes](recuperacao-pj/README.md#matriz-de-testes) · [Comparação em Python](recuperacao-pj/README.md#por-que-comparar-dois-pedidos-em-python) · [Saída da rodada](recuperacao-pj/rodada-01.txt) · [Reproduzir no Flask](recuperacao-pj/README.md#como-reproduzir)
 
 ## Situação das entregas
 
@@ -12,21 +16,21 @@
 | Sessão e cookies | ✅ Verificados |
 | Logout e comportamento de SSO | ✅ Testados e documentados. O encerramento global das sessões no Entra ficou indeterminado. |
 | Autorização de leitura no Flask | ✅ Concluída |
-| Recuperação de acesso PJ | 🟡 Em andamento |
-| Autorização contextual por empresa | ⚪ Planejada |
+| Recuperação de acesso PJ | 🟡 Aprovação, verificação simulada, retomada e uso único testados localmente. OIDC de clientes pendente. |
+| Autorização contextual por empresa | ✅ Testada em sessões simuladas, inclusive após inativar o vínculo. |
 | Indicadores em Excel e SQL | 🟡 Definições documentadas. Cálculo e comparação entre períodos planejados. |
 
-**Em andamento · Recuperação de acesso PJ.** Os próximos testes usarão contas de clientes e empresas fictícias. O foco é verificar se o operador ainda pode consultar o recurso da empresa quando o vínculo muda e a sessão continua válida.
+**Em andamento · Recuperação de acesso PJ.** A próxima etapa técnica é integrar o login de clientes via OIDC e repetir a matriz de leitura com a sessão criada pelo login.
 
 ## Próximos testes da jornada PJ
 
 - **Jornada.** Vou testar se a tela de pendência orienta o operador sobre a próxima ação.
-- **Segurança.** Vou verificar se a aplicação bloqueia o acesso a outra empresa e se a retirada do vínculo impede a leitura mesmo com a sessão aberta.
+- **Segurança.** Vou conferir o mapeamento da identidade do provedor para o operador interno e repetir os cenários L01 a L04.
 - **Indicadores.** Vou comparar as taxas de conclusão de login e de recuperação em dois períodos fictícios com Excel e SQL, distinguindo a aprovação do representante da retomada efetiva do acesso.
 
 ## Problema e hipótese
 
-Um operador troca de aparelho e precisa recuperar acesso à empresa. A hipótese é que explicitar o estado, o responsável e a próxima ação ajuda o operador a entender como retomar a jornada. O teste de compreensão usa o protótipo. As taxas sintéticas verificam o cálculo. [Reinstalação do iToken](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro) · [Perfis de acesso](https://www.itau.com.br/atendimento-itau/para-empresas/acessos/quais-sao-os-tipos-de-clientes-que-possuem-acesso-aos-canais-digitais)
+Um operador troca de aparelho e precisa recuperar acesso à empresa. A hipótese é que explicitar o estado, o responsável e a próxima ação ajuda o operador a entender como retomar a jornada. A leitura guiada motivou um ajuste na mensagem. O teste com participante e o cálculo das taxas com dados sintéticos estão planejados. [Reinstalação do iToken](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro) · [Perfis de acesso](https://www.itau.com.br/atendimento-itau/para-empresas/acessos/quais-sao-os-tipos-de-clientes-que-possuem-acesso-aos-canais-digitais)
 
 ## Critérios de aceite e provas
 
@@ -55,6 +59,6 @@ Comparar dois períodos fictícios com a mesma elegibilidade, contagem, janela e
 
 ## Roteiro das provas
 
-**Fechamento previsto.** Entregar diagrama, tela de pendência, matriz com saídas sanitizadas e passos de reprodução. Revisar a mensagem de pendência com apoio de IA e registrar a decisão humana. Validar um recorte do CSV à mão e reproduzir as duas taxas no Excel e no SQLite. Resumir em três slides a jornada, o achado e o próximo teste. Registrar um item de backlog com hipótese e critério de aceite que preserve a verificação. Identificar quais provas foram executadas e quais etapas ficaram modeladas.
+**Próximas provas.** Registrar a sessão OIDC de clientes, repetir a matriz e testar a compreensão da tela de pendência. Revisar a mensagem de pendência com apoio de IA e registrar a decisão humana. Validar um recorte do CSV à mão e reproduzir as duas taxas no Excel e no SQLite. Resumir em três slides a jornada, o achado e o próximo teste. Registrar um item de backlog com hipótese e critério de aceite que preserve a verificação. Identificar quais provas foram executadas e quais etapas ficaram modeladas.
 
 O [IAM-006](../evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) inspira a linha do tempo da investigação, o [IAM-007](../evidencias/sanitizadas/IAM-007/README.md) mostra como documentar uso de MFA e o [IAM-009](../evidencias/sanitizadas/IAM-009/README.md#reconexao) motiva o reteste após mudança de permissão.

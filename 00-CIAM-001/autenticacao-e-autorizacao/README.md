@@ -117,8 +117,8 @@ As cinco respostas usaram `text/plain` e `Cache-Control: no-store`. Nas quatro n
 
 - **Indicadores.** Registrar entrada concluída e consulta negada como eventos distintos. Contar a negativa da Ana como falha de login distorceria a taxa. As duas contas são casos de teste, sem estimativa de conversão de clientes.
 - **Hipótese para testar.** Uma mensagem que explique quem precisa agir pode evitar que o operador tente trocar a senha quando aguarda liberação. No protótipo, observar a primeira ação sem dar pistas e depois perguntar como ele retomaria o acesso.
-- **Critério de aceite planejado.** Mesmo com sessão válida, a aplicação deve negar a leitura após a retirada do vínculo com a empresa, sem expor o relatório. Manter uma leitura autorizada como controle.
+- **Reteste no laboratório PJ.** Com a mesma sessão simulada, a leitura passou de `200` para `403` após a inativação do vínculo, sem entregar o relatório. [Cenário L04](../recuperacao-pj/rodada-01.txt#L21)
 
-O laboratório corporativo usou um leitor fixo. A recuperação em aparelho novo, o isolamento entre empresas, a retirada de vínculo e a comparação de indicadores em Excel e SQL pertencem à próxima etapa do [CIAM-001](../README.md#critérios-de-aceite-e-provas).
+O laboratório corporativo usou um leitor fixo. A [matriz de recuperação PJ](../recuperacao-pj/README.md#matriz-de-testes) usa operadores, empresas e aparelhos fictícios. A integração OIDC de clientes e os [indicadores](../README.md#indicadores-da-jornada) seguem planejados.
 
 **Referências técnicas** · [Amostra Flask da Microsoft](https://github.com/Azure-Samples/ms-identity-python-webapp) · [Authorization Code e PKCE](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-oauth2-auth-code-flow) · [Sessão no servidor](https://flask-session.readthedocs.io/en/latest/introduction.html) · [Saída OIDC](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-protocols-oidc#send-a-sign-out-request)
