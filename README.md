@@ -10,29 +10,32 @@ Investigo falhas de login e decisões de acesso em jornadas de clientes e de col
 
 **O representante aprovou o pedido. O operador já consegue voltar a trabalhar?**
 
-No laboratório, a aprovação libera a verificação de identidade. Considero a recuperação concluída quando o operador consegue abrir o relatório da empresa no celular novo pela primeira vez, dentro do prazo da tentativa. O caso usa dados fictícios e referências públicas sobre a jornada PJ.
+A aprovação libera a verificação de identidade. No laboratório, a recuperação só termina quando o operador abre o relatório da empresa no novo celular. Na simulação em que a verificação falhou, o novo aparelho continuou bloqueado.
 
-| O que aconteceu na simulação | Efeito para o operador |
+| Pergunta | O que conferir |
 |---|---|
-| [A verificação falhou após a aprovação](00-CIAM-001/recuperacao-pj/rodada-02.txt#L87-L94) | O celular novo continuou bloqueado. O antigo manteve a leitura. |
-| [A verificação passou e o operador abriu o relatório](00-CIAM-001/recuperacao-pj/rodada-02.txt#L96-L106) | O operador abriu o relatório no novo aparelho. O antigo perdeu o acesso e o pedido não pôde ser reutilizado. |
-
-**Hipótese de Produto.** Enquanto a empresa ainda precisa agir, o botão “Continuar recuperação” pode sugerir que o operador já consegue avançar. A [proposta de tela](00-CIAM-001/recuperacao-pj/README.md#decisão-de-produto) identifica quem deve aprovar e oferece “Consultar andamento”. O efeito dessa mudança ainda precisa ser observado.
+| **Produto** · Quem deve agir enquanto o pedido está pendente? | [Duas versões da tela de espera e como testar a compreensão](00-CIAM-001/provas/tela-de-espera.md) |
+| **Jornada** · Como saber se o acesso voltou? | [Duas tentativas aprovadas com desfechos diferentes](00-CIAM-001/provas/retomada.md) |
+| **Dados** · Como medir a conclusão? | [Definições de login e recuperação, com análise pendente](00-CIAM-001/README.md#indicadores-da-jornada) |
 
 <a id="engenharia-ciam"></a>
 
 <a id="login-de-clientes-com-keycloak-e-autorização-no-flask"></a>
 
-### Como o acesso é decidido
+### Engenharia de identidade · Como o acesso é decidido
 
-O Keycloak autentica o operador via OpenID Connect. O Flask associa a identidade à sessão e confere, a cada leitura, a permissão, o vínculo com a empresa do relatório e o estado do aparelho.
+O Keycloak autentica o operador via OpenID Connect. O Flask associa a identidade à sessão e decide se pode entregar o relatório. As três provas abaixo isolam regras do Flask com sessões simuladas. Cada página traz o resultado, o trecho de código e o comando para repetir o teste.
+
+- [**Vínculo empresarial** · A sessão continuou ativa e a leitura passou de 200 para 403](00-CIAM-001/provas/vinculo.md)
+- [**Alçada** · O representante abriu o pedido, mas perdeu o direito de confirmar](00-CIAM-001/provas/alcada.md)
+- [**Dispositivos** · O celular antigo perdeu a leitura com a sessão aberta](00-CIAM-001/provas/aparelhos.md)
 
 | Ambiente | Evidência disponível |
 |---|---|
-| [Flask local · 12 de 12 cenários passaram](00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes) | Reteste de 20/12/2026 com sessões, aparelhos e verificação simulados. As regras cobrem isolamento entre empresas, alçada, troca de aparelho e uso único do pedido. |
+| [Flask local · 12 de 12 cenários passaram](00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes) | Reteste de 20/12/2026 com sessões, aparelhos e verificação simulados. |
 | [Navegador · Keycloak e Flask](00-CIAM-001/login-clientes/README.md#resultados-no-navegador) | Em 16/12/2026, o login de A criou uma sessão e a leitura do relatório da Empresa A retornou `200` com o conteúdo esperado (L01). |
 
-[Diagrama do login](00-CIAM-001/login-clientes/README.md#onde-o-acesso-é-decidido) · [Regra em Python](00-CIAM-001/recuperacao-pj/primeiro_teste.py) · [Teste de dois pedidos independentes](00-CIAM-001/recuperacao-pj/teste_aprovacao_por_pedido.py) · [Como reproduzir a matriz](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Saída do reteste](00-CIAM-001/recuperacao-pj/rodada-02.txt)
+[Diagrama do login](00-CIAM-001/login-clientes/README.md#onde-o-acesso-é-decidido) · [Regra em Python](00-CIAM-001/recuperacao-pj/primeiro_teste.py#L25-L47) · [Teste de dois pedidos independentes](00-CIAM-001/recuperacao-pj/teste_aprovacao_por_pedido.py) · [Como reproduzir a matriz](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Saída do reteste](00-CIAM-001/recuperacao-pj/rodada-02.txt)
 
 <a id="keycloak"></a>
 
@@ -59,7 +62,7 @@ A matriz automatizada usa sessões preparadas. A recuperação completa com logi
 - [ ] **Autorização** — completar as evidências de L02 e L03 e executar [L04 na mesma sessão iniciada pelo Keycloak](00-CIAM-001/login-clientes/README.md#próxima-verificação).
 - [ ] **Experiência do operador** — testar o protótipo local com um participante e registrar a primeira ação. Avaliar a sugestão de texto gerada com IA, justificar a decisão e retestar a orientação.
 - [ ] **Dados** — calcular as [taxas de conclusão de login e recuperação](00-CIAM-001/README.md#indicadores-da-jornada) com dados sintéticos de dois períodos. Conferir no Excel e no SQL as contagens por aparelho e investigar aprovações sem retomada registrada.
-- [ ] **Comunicação** — apresentar em três slides no PowerPoint o problema, os achados e a próxima decisão, com os limites da análise.
+- [ ] **Comunicação** — resumir o problema, os achados e a próxima decisão em três slides no PowerPoint. Reproduzir e explicar uma decisão de acesso sem apoio de IA.
 
 <a id="investigacoes-iam"></a>
 <a id="do-provisionamento-à-autorização"></a>

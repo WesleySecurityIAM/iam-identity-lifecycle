@@ -6,7 +6,7 @@
 |---|---|---|
 | Recuperação e autorização | 12 de 12 cenários passaram no Flask local com sessões e dados simulados. | [Matriz e resultados](recuperacao-pj/README.md#matriz-de-testes) · [Reprodução](recuperacao-pj/README.md#como-reproduzir) |
 | Login de clientes | O Keycloak autenticou A e o Flask entregou o relatório de A. L02 e L03 têm registros parciais. L04 aguarda o teste no navegador. | [Resultados por teste](login-clientes/README.md#resultados-no-navegador) · [Diagrama](login-clientes/README.md#onde-o-acesso-é-decidido) |
-| Experiência do operador | A leitura guiada levou à separação entre consultar o andamento e continuar a recuperação. Falta testar com participante. | [Estados e ações da tela](recuperacao-pj/README.md#decisão-de-produto) |
+| Experiência do operador | A leitura guiada levou à separação entre consultar o andamento e continuar a recuperação. Falta testar com participante. | [Estados e ações da tela](provas/tela-de-espera.md) |
 | Indicadores | Regras de contagem definidas. Cálculos em Excel e SQL pendentes. | [Definições e plano de análise](#indicadores-da-jornada) |
 
 ## Problema e hipótese
@@ -23,10 +23,10 @@ O laboratório usa alçada simples e contas fictícias. A verificação simulada
 
 | Pergunta | Como o laboratório verifica | Evidência |
 |---|---|---|
-| A empresa do recurso está correta? | Dois leitores pedem o mesmo relatório. O Flask confere o vínculo com a empresa do recurso em cada leitura. | [L01 a L04 · leitura por empresa](recuperacao-pj/README.md#leitura-e-aparelhos) |
-| Quem pode aprovar? | O representante usa a própria sessão. Se perder a alçada depois de abrir o pedido, a confirmação deve falhar e o pedido deve continuar pendente. | [A01 a A04 · decisão na confirmação](recuperacao-pj/README.md#aprovação-pelo-representante) |
-| O aparelho antigo ainda funciona? | Repetir a leitura nos dois aparelhos antes e depois de mudar a autorização. | [D01 · estado dos aparelhos](recuperacao-pj/rodada-02.txt#L30-L39) |
-| A aprovação basta para concluir? | A falha de verificação mantém o novo aparelho bloqueado. Após o sucesso, confirmar a primeira leitura, impedir o reúso e exigir aprovação própria para outro pedido. | [V01 a V03 · verificação e retomada](recuperacao-pj/README.md#verificação-retomada-e-uso-único) |
+| A empresa do recurso está correta? | Dois leitores pedem o mesmo relatório. O Flask confere o vínculo com a empresa do recurso em cada leitura. | [L02–L04 · vínculo e isolamento](provas/vinculo.md) |
+| Quem pode aprovar? | O representante usa a própria sessão. Se perder a alçada depois de abrir o pedido, a confirmação deve falhar e o pedido deve continuar pendente. | [A01 e A02 · alçada na confirmação](provas/alcada.md) |
+| O aparelho antigo ainda funciona? | Repetir a leitura nos dois aparelhos antes e depois de mudar a autorização. | [D01 · estado dos aparelhos](provas/aparelhos.md) |
+| A aprovação basta para concluir? | A falha de verificação mantém o novo aparelho bloqueado. Após o sucesso, confirmar a primeira leitura, impedir o reúso e exigir aprovação própria para outro pedido. | [V01 e V02 · retomada](provas/retomada.md) · [V03 · pedidos independentes](recuperacao-pj/README.md#por-que-comparar-dois-pedidos-em-python) |
 
 **Limite.** Os cenários acima começam com sessões preparadas. A [prova no navegador](login-clientes/README.md) cobre o login OIDC e parte das consultas de leitura. A recuperação completa com login integrado ainda não foi demonstrada.
 

@@ -8,8 +8,10 @@ Cada caso abre com o resultado e indica como conferi a decisão. Os links nas ta
 |---|---|
 | [Recuperação após troca de aparelho](../00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes) | 12/12 cenários passaram no Flask local com sessões simuladas. [Saída de 20/12](../00-CIAM-001/recuperacao-pj/rodada-02.txt) · [Reproduzir](../00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) |
 | [Login de clientes com Keycloak](../00-CIAM-001/login-clientes/README.md) | Login, sessão e L01 demonstrados no navegador. L02 e L03 têm status registrados. L04 foi testado apenas com sessão preparada. |
-| [Decisão sobre a tela de pendência](../00-CIAM-001/recuperacao-pj/README.md#decisão-de-produto) | Texto revisto após leitura guiada. Teste com participante pendente. |
+| [Decisão sobre a tela de pendência](../00-CIAM-001/provas/tela-de-espera.md) | Texto revisto após leitura guiada. Teste com participante pendente. |
 | [Indicadores da jornada](../00-CIAM-001/README.md#indicadores-da-jornada) | Regras de cálculo definidas. Análise em Excel e SQL planejada. |
+
+**Provas por assunto** · [Vínculo empresarial](../00-CIAM-001/provas/vinculo.md) · [Alçada do representante](../00-CIAM-001/provas/alcada.md) · [Celular antigo e novo](../00-CIAM-001/provas/aparelhos.md) · [Retomada após aprovação](../00-CIAM-001/provas/retomada.md)
 
 ## Autenticação corporativa
 
