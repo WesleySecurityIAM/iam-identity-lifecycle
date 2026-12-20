@@ -3,10 +3,10 @@
 Sincronizei uma usuária fictícia e o grupo do piloto de um Active Directory local para o Microsoft Entra ID com Cloud Sync. Validei o provisionamento, o acesso ao My Apps, a propagação e a reversão do cargo e o comportamento de uma conta fora do escopo.
 
 ```mermaid
-flowchart LR
-    AD["AD DS local<br/>Grupo com uma usuária piloto"] --> AG["Agente do Cloud Sync<br/>Servidor Windows em VMware NAT"]
-    AG --> EN["Microsoft Entra ID<br/>Usuária e grupo sincronizados"]
-    EN --> APP["My Apps<br/>Entrada conferida separadamente"]
+flowchart TD
+    AD["AD DS local · Grupo com uma usuária piloto"] --> AG["Agente do Cloud Sync · Servidor Windows em VMware NAT"]
+    AG --> EN["Microsoft Entra ID · Usuária e grupo sincronizados"]
+    EN --> APP["My Apps · Entrada conferida separadamente"]
 ```
 
 ## Escopo e validação
@@ -33,9 +33,8 @@ Após iniciar o NAT, retestei a conexão HTTPS com sucesso. O agente ainda apare
 - **Habilidades demonstradas.** Definir o escopo e os critérios de aceite, cruzar IDs e horários entre sistemas, investigar uma falha por etapas e confirmar a recuperação com um reteste. A matriz registra o esperado, o observado e a evidência de cada decisão.
 - **Tecnologias usadas.** Active Directory Domain Services, Microsoft Entra ID, Entra Cloud Sync com Password Hash Sync, PowerShell, VMware Workstation em NAT e Microsoft Authenticator. A validação usou os logs de provisionamento e entrada do Entra.
 
-A prática de investigar falhas de acesso e comunicar resultados com evidência também orienta o [CIAM-001](../../../00-CIAM-001/README.md), voltado à jornada de recuperação de acesso PJ e aos indicadores de produto.
-
-
 ## Referências
 
 [Configurar o Cloud Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-configure) · [Diagnosticar o Cloud Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-troubleshoot) · [Interpretar os eventos de MFA](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-reporting#note-about-interpreting-mfa)
+
+[Voltar ao portfólio](../../../README.md#investigacoes-iam)

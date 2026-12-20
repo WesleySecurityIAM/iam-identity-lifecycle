@@ -1,10 +1,10 @@
-# CIAM-001 · O representante aprovou. O operador já recuperou o acesso?
+# Recuperação PJ · O representante aprovou. O acesso voltou?
 
-**Ainda falta verificar a identidade e retomar o acesso no celular novo.** No teste V01, o representante aprovou o pedido e a verificação falhou. O novo celular continuou bloqueado. No V02, a verificação passou e o operador conseguiu abrir o relatório no novo aparelho. Só essa leitura concluiu a recuperação no laboratório.
+**A aprovação permite iniciar a verificação de identidade.** Quando a verificação falhou em [V01](rodada-02.txt#L87-L94), o novo celular continuou bloqueado. Em [V02](rodada-02.txt#L96-L106), o operador abriu o relatório no celular novo, o antigo perdeu a leitura e a nova tentativa de usar o pedido foi recusada.
 
-**15/12/2026 · Flask local · 12 de 12 cenários passaram.** Usei dados, sessões, aparelhos e resultados de verificação simulados. O teste começa com a identidade já associada à sessão. A [entrada pelo Entra corporativo](../autenticacao-e-autorizacao/README.md) foi demonstrada em outra etapa. O [login de clientes com Keycloak](../login-clientes/README.md) foi demonstrado no navegador em 16/12. A matriz abaixo usa sessões preparadas e continua reproduzível sem o provedor.
+**12 de 12 cenários passaram no Flask local.** A [rodada de 15/12](rodada-01.txt) e o [reteste de 20/12/2026](rodada-02.txt) produziram os mesmos resultados. O cliente de testes começa com a identidade na sessão. Dados, aparelhos e verificações são simulados, sem login em um provedor externo.
 
-[Decisão de Produto](#decisão-de-produto) · [Matriz](#matriz-de-testes) · [Saída da rodada](rodada-01.txt) · [Reproduzir](#como-reproduzir) · [Caso completo](../README.md)
+[Matriz de testes](#matriz-de-testes) · [Regra de leitura](#onde-o-flask-decide) · [Decisão de Produto](#decisão-de-produto) · [Como reproduzir](#como-reproduzir)
 
 ## Decisão de Produto
 
@@ -15,10 +15,6 @@ Na leitura guiada do protótipo, o botão “Continuar recuperação” deu a im
 | Aguardando liberação | Um representante com poder de aprovação na empresa abre o pedido no portal, em computador habilitado. | **Consultar andamento** |
 | Aprovado, aguardando verificação | O operador conclui a verificação no novo aparelho. | **Continuar recuperação** |
 | Verificado, aguardando retomada | O operador tenta abrir o relatório da empresa. | **Abrir relatório**. O servidor confere novamente os direitos. |
-
-**Como investigaria uma queda na recuperação.** Separaria quem ainda aguarda aprovação de quem já obteve liberação e continua sem acesso. No segundo grupo, conferiria a verificação e a primeira leitura pelo mesmo identificador de tentativa. Um bloqueio por vínculo inativo exige uma investigação diferente de uma verificação mal-sucedida.
-
-**Como medir.** Para cada período, dividir as tentativas distintas com acesso retomado no prazo pelas recuperações iniciadas e elegíveis com janela completa. Uma nova confirmação recusada do mesmo pedido não soma outra conclusão. Os [cálculos em Excel e SQL](../README.md#indicadores-da-jornada) estão planejados. Os 12 cenários medem o comportamento das regras testadas.
 
 **Próximo teste de compreensão.** Mostrar a tela sem instruções, observar a primeira ação e pedir à pessoa que explique quem deve agir e como voltar. Se a pessoa ainda tentar avançar antes da aprovação, revisar a mensagem. Se entender a tela e continuar bloqueada, investigar a próxima etapa antes de mudar o texto. Esse teste com participante está pendente.
 
@@ -39,11 +35,9 @@ flowchart TD
 
 O Flask consulta o vínculo **a cada leitura**. Isso permite aplicar uma retirada de acesso já na próxima requisição, mesmo com a sessão aberta. Se o cadastro fosse externo, a decisão também dependeria do tempo de resposta e da disponibilidade dessa fonte.
 
-No [IAM-009, com AD e SMB](../../evidencias/sanitizadas/IAM-009/README.md#reconexao), a leitura continuou na conexão aberta após a remoção do grupo e foi negada após reconectar. A causa interna ficou indeterminada. Aqui, o teste L04 isola a mudança de vínculo e o código mostra onde a aplicação a consulta.
-
 ## Matriz de testes
 
-Cada ID abre a saída da rodada. Cada cenário conta uma vez, mesmo quando contém várias requisições. O teste compara o resultado com a previsão e interrompe a execução se houver divergência.
+**12/12 passaram no Flask local com sessões simuladas.** Clique no ID para abrir o trecho do reteste de 20/12/2026. Cada cenário conta uma vez, mesmo quando contém várias requisições. O executor para na primeira divergência.
 
 ### Leitura e aparelhos
 
@@ -51,11 +45,11 @@ Cada ID abre a saída da rodada. Cada cenário conta uma vez, mesmo quando cont�
 
 | ID | Ação e condição | Esperado | Observado |
 |---|---|---|---|
-| [L01](rodada-01.txt#L3) | A lê o relatório A | Permitir | `200` com o relatório A |
-| [L02](rodada-01.txt#L9) | B lê o relatório B | Permitir | `200` com o relatório B |
-| [L03](rodada-01.txt#L15) | A pede o mesmo relatório B de L02 | Negar por falta de vínculo com B | `403` sem relatório |
-| [L04](rodada-01.txt#L21) | Inativar só o vínculo de A e repetir A → A na mesma sessão | Negar na próxima leitura | `200 → 403`. Operador, aparelho e recurso mantidos |
-| [D01](rodada-01.txt#L30) | Alterar os estados dos dois aparelhos de A e repetir a leitura | Permitir apenas no autorizado | Novo `403 → 200`. Antigo `200 → 403`, com o mesmo cookie antes e depois |
+| [L01](rodada-02.txt#L3-L7) | A lê o relatório A | Permitir | `200` com o relatório A |
+| [L02](rodada-02.txt#L9-L13) | B lê o relatório B | Permitir | `200` com o relatório B |
+| [L03](rodada-02.txt#L15-L19) | A pede o mesmo relatório B de L02 | Negar por falta de vínculo com B | `403` sem relatório |
+| [L04](rodada-02.txt#L21-L28) | Inativar só o vínculo de A e repetir A → A na mesma sessão | Negar na próxima leitura | `200 → 403`. Operador, aparelho e recurso mantidos |
+| [D01](rodada-02.txt#L30-L39) | Alterar os estados dos dois aparelhos de A e repetir a leitura | Permitir apenas no autorizado | Novo `403 → 200`. Antigo `200 → 403`, com o mesmo cookie antes e depois |
 
 ### Aprovação pelo representante
 
@@ -63,10 +57,10 @@ Cada ID abre a saída da rodada. Cada cenário conta uma vez, mesmo quando cont�
 
 | ID | Condição na REC-001 | Esperado | Observado |
 |---|---|---|---|
-| [A01](rodada-01.txt#L41) | Representante habilitado da empresa A | Liberar a verificação | `200` na confirmação. Pedido aguarda verificação |
-| [A02](rodada-01.txt#L51) | Perdeu só a alçada após abrir o pedido | Recusar a confirmação | Abertura `200`, confirmação `403`. Pedido pendente |
-| [A03](rodada-01.txt#L62) | Representante de B tenta aprovar por A | Ocultar o pedido e negar a ação | `403` nas duas operações. Pedido pendente |
-| [A04](rodada-01.txt#L71) | Após a recusa, outro representante habilitado assume o mesmo pedido | Registrar quem aprovou | Primeiro `403`, segundo `200`. Aprovador registrado como `representante-a2` |
+| [A01](rodada-02.txt#L41-L49) | Representante habilitado da empresa A | Liberar a verificação | `200` na confirmação. Pedido aguarda verificação |
+| [A02](rodada-02.txt#L51-L60) | Perdeu só a alçada após abrir o pedido | Recusar a confirmação | Abertura `200`, confirmação `403`. Pedido pendente |
+| [A03](rodada-02.txt#L62-L69) | Representante de B tenta aprovar por A | Ocultar o pedido e negar a ação | `403` nas duas operações. Pedido pendente |
+| [A04](rodada-02.txt#L71-L85) | Após a recusa, outro representante habilitado assume o mesmo pedido | Registrar quem aprovou | Primeiro `403`, segundo `200`. Aprovador registrado como `representante-a2` |
 
 ### Verificação, retomada e uso único
 
@@ -74,9 +68,9 @@ Cada ID abre a saída da rodada. Cada cenário conta uma vez, mesmo quando cont�
 
 | ID | Condição | Esperado | Observado |
 |---|---|---|---|
-| [V01](rodada-01.txt#L87) | Pedido aprovado, verificação falha | Preservar os aparelhos e aguardar verificação | Verificação `403`. Novo `403`, antigo `200` |
-| [V02](rodada-01.txt#L96) | Verificar, ler no novo e tentar usar a REC-001 outra vez | Trocar os estados e concluir uma vez | Novo `200`, antigo `403`. Repetição `409` sem alterar aparelhos nem horário de conclusão |
-| [V03](rodada-01.txt#L108) | Mesmo operador e empresa, pedidos para aparelhos distintos | Exigir aprovação própria da REC-002 | Bloqueado até a própria aprovação. [Comparação em Python](#por-que-comparar-dois-pedidos-em-python) |
+| [V01](rodada-02.txt#L87-L94) | Pedido aprovado, verificação falha | Preservar os aparelhos e aguardar verificação | Verificação `403`. Novo `403`, antigo `200` |
+| [V02](rodada-02.txt#L96-L106) | Verificar, ler no novo e tentar usar a REC-001 outra vez | Trocar os estados e concluir uma vez | Novo `200`, antigo `403`. Repetição `409` sem alterar aparelhos nem horário de conclusão |
+| [V03](rodada-02.txt#L108-L113) | Mesmo operador e empresa, pedidos para aparelhos distintos | Exigir aprovação própria da REC-002 | Bloqueado até a própria aprovação. [Comparação em Python](#por-que-comparar-dois-pedidos-em-python) |
 
 ### Por que comparar dois pedidos em Python?
 
@@ -91,7 +85,7 @@ Cada ID abre a saída da rodada. Cada cenário conta uma vez, mesmo quando cont�
 | Só a REC-001 foi aprovada | `409` | `403` | REC-002 pendente, sem relatório. Pedidos e aparelhos preservados |
 | Representante aprova também a REC-002 | `200` | `200` | REC-002 consumida após a leitura. REC-001 continua aprovada e seu aparelho continua pendente |
 
-O script compara o corpo das respostas e o estado dos cadastros. Assim, detecta inclusive uma recusa que devolvesse o código esperado e alterasse o pedido indevidamente. [Ver a saída de V03](rodada-01.txt#L108)
+O script compara o corpo das respostas e o estado dos cadastros. Assim, detecta inclusive uma recusa que devolvesse o código esperado e alterasse o pedido indevidamente. [Ver a saída de V03](rodada-02.txt#L108-L113)
 
 **Por que dois conflitos?** Em V02 o pedido já foi consumido. Em V03 ainda está pendente. O `409` indica que a etapa solicitada é incompatível com o estado do pedido.
 
@@ -115,8 +109,8 @@ python3.12 -m venv .venv
 .venv/bin/python reproduzir.py
 ```
 
-A última linha esperada é `12/12 cenarios passaram.` Para repetir só a perda de alçada, a conclusão e a separação dos pedidos, acrescente `A02 V02 V03` depois de `reproduzir.py`. Compare os IDs com a [rodada registrada](rodada-01.txt).
+A última linha esperada é `12/12 cenarios passaram.` Para repetir só a perda de alçada, a conclusão e a separação dos pedidos, acrescente `A02 V02 V03` depois de `reproduzir.py`. Compare cada ID com o [reteste de 20/12](rodada-02.txt).
 
-**Alcance da prova.** Os pedidos começam em memória. A troca planejada foi testada em sequência, sem concorrência ou persistência transacional. A simulação não comprova identidade real, posse criptográfica do aparelho, revogação emergencial, expiração ou cancelamento. O [reteste de 20/12](../login-clientes/README.md#reteste-local) confirmou os 12 cenários locais. O L04 com sessão criada pelo login no navegador ainda está pendente.
+**Alcance da prova.** Os pedidos começam em memória. A troca planejada foi testada em sequência, sem concorrência ou persistência transacional. A simulação não comprova identidade real, posse criptográfica do aparelho, revogação emergencial, expiração ou cancelamento.
 
-[Voltar ao CIAM-001](../README.md) · [Portfólio](../../README.md)
+[Voltar à jornada PJ e aos indicadores](../README.md) · [Portfólio](../../README.md#recuperacao-pj)

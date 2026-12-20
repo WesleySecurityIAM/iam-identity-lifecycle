@@ -19,6 +19,6 @@ As capturas seguem as etapas registradas, sem comprovar o horário original de c
 - Categoria Software / Operating System foi a classificação escolhida no exercício; não é uma causa de falha do sistema operacional nem uma taxonomia IAM validada. Service e Configuration item estão vazios.
 - Quatro capturas preservadas sem edição; origens e hashes no manifesto privado. Sem exportação do registro ou das definições de SLA.
 
-[IAM-006 e evidências técnicas](../../../../00-operacao-itsm/05-fila-tickets.md#iam-006).
+[Evidências técnicas do IAM-006](../README.md#linha-do-tempo) · [Ticket IAM-006](../../../../00-operacao-itsm/05-fila-tickets.md#iam-006)
 
 Referências: [condições de SLA](https://www.servicenow.com/docs/r/it-service-management/service-level-management/c_SLAConditions.html) e [definição, agenda e fuso](https://www.servicenow.com/docs/r/it-service-management/service-level-management/t_CreateAnSLADefinition.html).

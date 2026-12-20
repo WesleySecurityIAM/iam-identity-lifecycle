@@ -1,10 +1,10 @@
 # IAM-009 — Acesso após remoção de grupo
 
-**Objetivo:** comparar a leitura de Felipe (EMP0006) na conexão existente e após reconexão, depois de retirar temporariamente sua associação ao `GG_FIN_READ`. **Resultado:** Felipe ainda leu após sair do grupo; após reconexão, a leitura foi negada. Associação restaurada e leitura final permitida em **17/09/2026**.
+**Após a retirada de Felipe do grupo `GG_FIN_READ`, a leitura continuou na conexão SMB aberta.** Quando ele se reconectou, o servidor aceitou a conexão e negou a leitura. Após restaurar o grupo e reconectar, Felipe voltou a abrir o arquivo em 17/09/2026.
 
 O [ticket](../../../00-operacao-itsm/05-fila-tickets.md#iam-009) registra a aprovação simulada do exercício e a restauração prevista. A aprovação de 11:50 é um horário fictício do cenário; os horários abaixo são exibidos junto dos comandos, em UTC−03:00.
 
-**Etapas:** [Antes](#1-estado-e-teste-antes-da-retirada) · [Retirada](#2-retirada-do-grupo-e-leitura-na-conexão-mantida) · [Reconexão](#3-nova-conexão-e-leitura-negada) · [Restauração](#4-restauração-e-validação-final) · [Conclusão](#o-que-a-sequência-permite-concluir) · [Limites](#origem-e-limites).
+**Etapas** · [Antes](#1-estado-e-teste-antes-da-retirada) · [Retirada](#2-retirada-do-grupo-e-leitura-na-conexão-mantida) · [Reconexão](#3-nova-conexão-e-leitura-negada) · [Restauração](#4-restauração-e-validação-final) · [Conclusão](#o-que-a-sequência-permite-concluir) · [Limites](#origem-e-limites).
 
 <a id="antes"></a>
 
@@ -49,3 +49,5 @@ O resultado distingue alteração de associação no diretório de acesso pela c
 - Get-Date registra o relógio próximo ao teste, não o instante auditado de cada operação. A remoção é sustentada pelo estado posterior e relato; não há evento de auditoria anexado.
 - A identificação do token/protocolo e um inventário completo das sessões não foram coletados. Não generalizar o comportamento para toda aplicação ou sessão.
 - Senhas foram solicitadas por entrada oculta; nenhum valor aparece. IP privado do laboratório mantido como contexto. Origens e SHA-256 preservados no manifesto privado.
+
+[Voltar ao portfólio](../../../README.md#investigacoes-iam)

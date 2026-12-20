@@ -1,59 +1,89 @@
 # Portfólio IAM e CIAM · Identidade e acesso
 
-Sou Wesley. Investigo problemas de login e acesso a recursos em laboratórios com Microsoft Entra ID, Keycloak, Python, Flask, Active Directory e PowerShell.
+Sou Wesley. Investigo falhas de login e testo controles de acesso com Microsoft Entra ID, Keycloak, Active Directory, Python, Flask e PowerShell. Comparo o que a pessoa vê na tela com o que o servidor registra.
 
-## [CIAM-001 · Recuperação de acesso PJ após troca de aparelho](00-CIAM-001/)
+[Recuperação PJ](00-CIAM-001/recuperacao-pj/README.md) · [Keycloak](00-CIAM-001/login-clientes/README.md) · [Entra e Flask](00-CIAM-001/autenticacao-e-autorizacao/README.md) · [Investigações IAM](#investigacoes-iam) · [Ciclo de vida](#ciclo-de-vida) · [Governança](#governança-de-acessos)
 
-**Jornada PJ em andamento.** Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
+<a id="recuperacao-pj"></a>
 
-**[Login de clientes com Keycloak e Flask · 16/12/2026](00-CIAM-001/login-clientes/README.md).** O Operador A entrou por OIDC e leu o relatório da própria empresa. Ao consultar o mesmo Relatório B, o Operador B recebeu `200` e A recebeu `403`. O registro separa o que foi observado no navegador do que foi confirmado nos testes locais.
+## [CIAM-001 · Recuperação de acesso PJ após troca de aparelho](00-CIAM-001/README.md)
 
-**[Recuperação no Flask local · 15/12/2026](00-CIAM-001/recuperacao-pj/README.md).** Com sessões e dados simulados, testei o que acontece depois da aprovação. Quando a verificação falhou, o celular novo continuou bloqueado. Quando passou, a leitura no novo aparelho confirmou a retomada e o antigo já estava revogado.
+**A aprovação do representante ainda não conclui a recuperação.** No laboratório, só a primeira leitura autorizada no celular novo confirma que o operador recuperou o acesso. Se a verificação de identidade falha, o novo aparelho continua bloqueado.
 
-**Login corporativo e autorização de leitura · 14/12/2026.** Em um laboratório controlado com identidades fictícias, Isabela e Ana concluíram a autenticação pelo Microsoft Entra ID. Na mesma rota protegida do Flask, Isabela recebeu o relatório (`200`), enquanto Ana teve a leitura negada (`403`). Repeti o teste sem roteiro.
+**[Matriz de 12 cenários](00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes) · 12/12 passaram no Flask local.** A rodada de 15/12 foi reproduzida em 20/12/2026 com dados, sessões e aparelhos simulados. A matriz cobre leitura por empresa, troca de aparelho, alçada do representante e uso único do pedido.
 
-Contar a negativa de leitura como falha de login distorceria o indicador de conclusão.
+[Saída do reteste](00-CIAM-001/recuperacao-pj/rodada-02.txt) · [Como reproduzir](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Decisão sobre a tela de pendência](00-CIAM-001/recuperacao-pj/README.md#decisão-de-produto)
 
-| O que consultar | Evidências e próximos testes |
+**Em andamento.** Falta testar a compreensão da tela com um participante e calcular os [indicadores de conclusão](00-CIAM-001/README.md#indicadores-da-jornada) no Excel e no SQL.
+
+<a id="keycloak"></a>
+
+### [Login de clientes com Keycloak e autorização no Flask](00-CIAM-001/login-clientes/README.md)
+
+O Keycloak autentica o operador por OpenID Connect (OIDC). O Flask cria a sessão e verifica se ele pode ler o relatório daquela empresa.
+
+**Resultados no navegador em 16/12/2026**
+
+| Teste | O que foi observado | Situação da prova |
+|---|---|---|
+| Antes do login | Mensagem de sessão ausente. | **Parcial** · confirmar o status HTTP previsto (`401`). |
+| [Login e sessão](00-CIAM-001/login-clientes/README.md#extrato-sanitizado-do-login-e-de-l01) | A entrou e `/sessao` identificou o operador com `200`. | **Comprovado** |
+| L01 · A lê o relatório A | `200` e conteúdo da Empresa A. | **Comprovado** |
+| L02 · B lê o relatório B | `200` registrado. | **Parcial** · guardar o conteúdo esperado de B. |
+| L03 · A pede o mesmo relatório B | `403` registrado. | **Parcial** · verificar a ausência do relatório e o motivo da recusa no log. |
+| [L04 · A perde o vínculo com a Empresa A](00-CIAM-001/login-clientes/README.md#próxima-verificação) | Ainda sem execução no navegador. | **Pendente** · repetir a leitura na mesma sessão após retirar apenas o vínculo. |
+
+**[Reteste local de L04](00-CIAM-001/login-clientes/README.md#reteste-local) · 20/12/2026.** Com a sessão preparada no Flask, `/sessao` continuou em `200` para A e a leitura passou de `200` para `403`.
+
+[Diagrama do login e da decisão de acesso](00-CIAM-001/login-clientes/README.md#onde-o-acesso-é-decidido) · [Evidências e limites por teste](00-CIAM-001/login-clientes/README.md#resultados-no-navegador)
+
+<a id="entra-flask"></a>
+
+## Autenticação corporativa e autorização
+
+**[Login corporativo e autorização de leitura · 14/12/2026.](00-CIAM-001/autenticacao-e-autorizacao/README.md)** O Microsoft Entra ID autenticou Isabela e Ana. Na mesma rota `GET /relatorio`, o Flask autorizou Isabela (`200`) e negou a leitura a Ana (`403`), sem expor o relatório. Repeti o teste sem roteiro e obtive os mesmos resultados.
+
+[Logs e reteste](00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) · [Fluxo OIDC e sessão](00-CIAM-001/autenticacao-e-autorizacao/README.md#login-e-sessão) · [Regra de leitura em Python](00-CIAM-001/autenticacao-e-autorizacao/README.md#como-a-regra-funciona-no-código)
+
+<a id="investigacoes-iam"></a>
+<a id="do-provisionamento-à-autorização"></a>
+
+## Investigações IAM
+
+| Caso e evidências | Resultado e limite |
 |---|---|
-| Jornada e produto | [Decisão sobre a tela de pendência](00-CIAM-001/recuperacao-pj/README.md#decisão-de-produto) · [Hipótese e critérios de aceite](00-CIAM-001/README.md#problema-e-hipótese) · [Indicadores planejados](00-CIAM-001/README.md#indicadores-da-jornada) |
-| Engenharia de identidade | [Matriz de 12 cenários](00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes) · [Reproduzir](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Fluxo de login](00-CIAM-001/autenticacao-e-autorizacao/README.md#login-e-sessão) · [Decisão de acesso no Flask](00-CIAM-001/autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) · [Logs e reteste](00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) |
+| [IAM-006 · Senha aceita, entrada interrompida](evidencias/sanitizadas/IAM-006/README.md) | Correlacionei os eventos pelo `Request ID`. A senha estava expirada (`50055`). Após a troca pelo usuário, os logs confirmaram entradas no My Profile e no My Signins. |
+| [IAM-009 · Leitura após remoção de grupo](evidencias/sanitizadas/IAM-009/README.md) | A leitura continuou na conexão SMB aberta, foi negada após reconectar e voltou após restaurar o grupo e reconectar. Não inspecionei os tokens. |
+| [Piloto híbrido · Active Directory e Entra Cloud Sync](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md) | Investiguei uma falha de sincronização. Após restabelecer a rede e reiniciar o serviço, confirmei o agente ativo, o evento `Update` e a reversão do cargo. |
+| [IAM-007 · Autenticação multifator](evidencias/sanitizadas/IAM-007/README.md) | Separei o cadastro do Authenticator, a disponibilidade do método e seu uso em uma entrada bem-sucedida. |
+| [Permissões no Active Directory](evidencias/sanitizadas/agdlp-financeiro/README.md) | Felipe leu o relatório sem poder criar arquivos. Bruno se autenticou no servidor e teve a leitura negada. |
 
-## Do provisionamento à autorização
+<a id="ciclo-de-vida"></a>
+<a id="lifecyclejml--joiner--mover--leaver"></a>
 
-A [versão 0.5](CHANGELOG.md#v05--2026-09-29) reúne 11 cenários de identidade corporativa. [Consultar a fila de tickets realizados](00-operacao-itsm/05-fila-tickets.md).
-
-| Controle | Resultado demonstrado |
-|---|---|
-| **Provisionamento** | Criei a conta no Entra, atribuí o grupo previsto na matriz de acesso e conferi os dados cadastrais com a fonte de RH. [IAM-001](evidencias/sanitizadas/IAM-001/README.md) |
-| **Autenticação** | Cruzei os logs pelo `Request ID`. A senha passou na validação, mas a expiração interrompeu o login (`50055`). Após o usuário alterar a senha às 20:33:21 UTC, os logs registraram entradas bem-sucedidas no My Profile e no My Signins. [IAM-006](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) |
-| **Autenticação multifator (MFA)** | Verifiquei separadamente o cadastro do Microsoft Authenticator, a disponibilidade do método e seu uso no login bem-sucedido do IAM-006. [IAM-007](evidencias/sanitizadas/IAM-007/README.md) |
-| **Autorização** | O perfil financeiro pôde ler o relatório, mas não criar arquivos. Após a retirada do usuário do grupo, a leitura continuou permitida na conexão SMB aberta e foi negada após a reconexão. Não inspecionei os tokens nem confirmei o mecanismo responsável. [Permissões no AD](evidencias/sanitizadas/agdlp-financeiro/README.md) · [IAM-009](evidencias/sanitizadas/IAM-009/README.md#reconexao) |
-
-## Lifecycle/JML — Joiner | Mover | Leaver
+## Ciclo de vida da identidade
 
 | Etapa | Resultado demonstrado |
 |---|---|
-| **Joiner · Entrada** | A conta ficou bloqueada na pré-admissão. Após a ativação, foram validados o grupo previsto, a troca de senha e a entrada com MFA. [IAM-011](evidencias/sanitizadas/IAM-011/README.md) |
-| **Mover · Mudança de área** | A mesma identidade passou de Suporte para Financeiro. O acesso antigo foi negado, a leitura no Financeiro foi permitida e a criação de arquivo foi negada. [IAM-002](evidencias/sanitizadas/IAM-002/README.md) |
-| **Leaver · Desligamento** | A conta foi bloqueada, a revogação dos tokens de renovação foi registrada, o grupo foi removido e uma nova tentativa de entrada foi negada. [IAM-003](evidencias/sanitizadas/IAM-003/README.md) |
+| [IAM-001 · Provisionamento](evidencias/sanitizadas/IAM-001/README.md) | Criei a conta no Entra, atribuí o grupo previsto e conferi o cadastro com a fonte de RH. |
+| [IAM-011 · Admissão (Joiner)](evidencias/sanitizadas/IAM-011/README.md) | A conta ficou bloqueada na pré-admissão. Após a ativação, validei grupo, troca de senha e entrada com MFA. |
+| [IAM-002 · Mudança de área (Mover)](evidencias/sanitizadas/IAM-002/README.md) | Gabriela perdeu o acesso de Suporte e passou a ler no Financeiro, sem conseguir criar arquivos. |
+| [IAM-003 · Desligamento (Leaver)](evidencias/sanitizadas/IAM-003/README.md) | Confirmei o bloqueio da conta, a revogação dos tokens de renovação, a remoção do grupo e a recusa de uma nova entrada. |
 
 ## Governança de acessos
 
-- **[Reconciliação · IAM-010](evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md).** Comparação reproduzível entre matriz e AD, com oito associações conformes e zero ausentes ou excedentes no recorte final.
-- **[SoD — segregação de funções](evidencias/sanitizadas/IAM-010/14-sod-resultado.md).** Um conflito de permissões detectado e resolvido no modelo fictício, com relatórios de antes e depois.
-- **[Recertificação](evidencias/sanitizadas/IAM-010/08-recertificacao-simulada.md#decisoes-2809).** Quinze associações revisadas em uma rodada simulada. Três seguiram para investigação e tiveram a retirada documentada.
+- **[Reconciliação no AD](evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md)** · Oito associações conformes, nenhuma ausente ou excedente no recorte final. Inclui arquivos e comandos para reproduzir.
+- **[Segregação de funções](evidencias/sanitizadas/IAM-010/14-sod-resultado.md)** · Um conflito detectado e resolvido no modelo fictício de Compras. Relatórios antes e depois da correção.
+- **[Recertificação simulada](evidencias/sanitizadas/IAM-010/08-recertificacao-simulada.md)** · Das 15 associações revisadas, 12 foram mantidas e três foram removidas após investigação.
 
-## Fila de tickets
+<a id="fila-de-tickets"></a>
 
-[Fila completa](00-operacao-itsm/05-fila-tickets.md) · [Índice de evidências](evidencias/README.md) · [Automação em PowerShell](05-automacao/readme.md)
+## Índice e escopo
 
-O laboratório usa identidades de negócio fictícias e aprovações simuladas. Nos casos da v0.5, as contas do AD e do Entra eram independentes. O piloto híbrido documenta a sincronização seletiva posterior. O índice descreve a origem e o alcance das evidências.
+[Índice de evidências por assunto](evidencias/README.md) · [11 tickets IAM](00-operacao-itsm/05-fila-tickets.md) · [Automação em PowerShell](05-automacao/readme.md) · [Versão 0.5](CHANGELOG.md#v05--2026-09-29)
 
-## Uso de IA generativa
+O laboratório usa identidades fictícias e aprovações simuladas. Na versão 0.5, as contas do AD e do Entra eram independentes. O piloto híbrido documenta a sincronização seletiva posterior.
 
-Uso ChatGPT e Codex para estudar, formular hipóteses de diagnóstico e revisar scripts PowerShell e documentação. Avalio criticamente as sugestões, consulto a documentação oficial e, quando aplicável, valido comandos e conclusões com as saídas e os retestes do laboratório.
+### Uso de IA generativa
 
-## Laboratório complementar
-
-[Piloto híbrido AD → Microsoft Entra ID](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md). Sincronização com escopo por grupo, alteração e reversão de cargo no Entra e recuperação do agente comprovada no reteste.
+Uso ChatGPT e Codex para estudar, formular hipóteses, revisar scripts e documentação e apoiar retestes locais. Confiro as sugestões com a documentação oficial e os resultados do laboratório.

@@ -1,21 +1,21 @@
-# CIAM-001 · Quem entrou pode ler o relatório desta empresa?
+# Login de clientes · Keycloak e autorização por empresa no Flask
 
-**O Keycloak autenticou o Operador A e o Flask entregou o Relatório A.** No mesmo recurso da Empresa B, o navegador mostrou `200` para B e `403` para A. A diferença está na leitura, depois do login. Para atribuir o bloqueio de A a uma regra específica no navegador, ainda falta conferir o corpo da resposta e o motivo interno.
+**O Operador A entrou pelo Keycloak e leu o relatório da Empresa A.** No relatório da Empresa B, B recebeu `200` e A recebeu `403`. Os registros de navegador dessas duas consultas ainda são parciais.
 
-[Resultados no navegador](#resultados-no-navegador) · [Reteste local](#reteste-local) · [Próxima verificação](#próxima-verificação) · [Jornada PJ](../README.md)
+[Provas no navegador](#resultados-no-navegador) · [Arquitetura](#onde-o-acesso-é-decidido) · [Teste das rotas sem login](#reteste-local) · [Pendências](#próxima-verificação)
 
 ## Resultados no navegador
 
-**16/12/2026.** Laboratório local com contas fictícias, cliente Flask e Keycloak no realm `ciam-lab`. As permissões, os vínculos empresariais e os aparelhos vêm de um cadastro simulado. O login OIDC ocorreu no navegador. A recuperação completa de um aparelho não foi executada nessa sessão.
+**16/12/2026 · Login OpenID Connect (OIDC) com contas fictícias.** O Keycloak autentica no realm `ciam-lab`. O Flask consulta permissões, vínculos e aparelhos em um cadastro simulado.
 
-| Teste | Esperado | Observado e alcance da evidência |
-|---|---|---|
-| Visita a `/sessao` antes do login | `401` sem identidade | O navegador exibiu “Sessão Flask ausente. Acesse / para entrar.” O status é o previsto no código. Não houve registro independente do número nessa visita. |
-| Login e retorno a `/sessao` | `200` com a identidade de A | O navegador mostrou `operador-a` e o emissor do realm. O servidor registrou a criação da sessão e o `200`. |
-| L01 · A lê `/relatorios/relatorio-a` | `200` e conteúdo de A | O navegador mostrou `Relatorio A - Empresa A`. O log registrou duas leituras com `200`. |
-| L02 · B lê `/relatorios/relatorio-b` | `200` e conteúdo de B | Status `200` informado no teste. O corpo da resposta não foi preservado. |
-| L03 · A lê `/relatorios/relatorio-b` | `403` sem conteúdo de B | Status `403` informado no teste. Faltam o corpo sanitizado e o motivo interno dessa execução. |
-| L04 · A perde o vínculo com A na mesma sessão | Sessão reconhecida e leitura negada após a mudança | Pendente no navegador. O resultado automatizado aparece separadamente abaixo. |
+| Teste | Esperado | Evidência disponível | Situação |
+|---|---|---|---|
+| Antes do login · `/sessao` | `401` sem identidade | A página mostrou “Sessão Flask ausente. Acesse / para entrar.” O código prevê `401`. Falta o registro HTTP dessa visita. | Parcial |
+| Login e retorno a `/sessao` | `200` e identidade de A | O navegador exibiu `operador-a` e o emissor do realm. O servidor registrou a criação da sessão e o `200`. | Comprovado |
+| L01 · A lê `/relatorios/relatorio-a` | `200` com relatório A | A tela mostrou `Relatorio A - Empresa A`. O servidor registrou duas leituras com `200`. | Comprovado |
+| L02 · B lê `/relatorios/relatorio-b` | `200` com relatório B | Status `200` anotado. Falta preservar o conteúdo da resposta. | Parcial |
+| L03 · A pede o mesmo relatório B | `403` sem relatório | Status `403` anotado. Faltam o corpo sanitizado e o motivo interno da decisão. | Parcial |
+| L04 · A perde o vínculo com a Empresa A | Sessão de A mantida, leitura negada | A retirada do vínculo ainda precisa ser testada na sessão criada pelo login OIDC. | Pendente |
 
 ### Extrato sanitizado do login e de L01
 
@@ -57,10 +57,7 @@ O Flask associa o par `iss` e `sub` da identidade validada a um operador interno
 
 ## Reteste local
 
-**20/12/2026 · Sessões preparadas pelo cliente de testes do Flask.** Duas verificações distintas passaram.
-
-1. A [matriz pública](../recuperacao-pj/README.md#como-reproduzir) passou nos 12 cenários. Para repetir apenas os quatro casos de leitura, use `python reproduzir.py L01 L02 L03 L04` no ambiente da matriz.
-2. Nas rotas da aplicação local que integra o Keycloak, o teste preparou identidades fictícias diretamente na sessão. A tabela abaixo resume essa execução adicional. O executor público do item 1 não executa o login nem consulta `/sessao` dessa aplicação.
+**20/12/2026 · Rotas do Flask com sessão preparada.** O cliente de testes inseriu identidades fictícias na sessão da aplicação que integra o Keycloak. Assim foi possível alterar apenas o vínculo e observar a decisão do Flask. Esta execução dispensou o login pelo provedor.
 
 | Condição | Resultado verificado nas rotas locais |
 |---|---|
@@ -70,16 +67,13 @@ O Flask associa o par `iss` e `sub` da identidade validada a um operador interno
 | L04 antes | A sessão identificou A com `200`. O Relatório A retornou `200` e `Relatorio A - Empresa A`. |
 | L04 depois | Apenas o vínculo de A com a Empresa A foi inativado na simulação. A leitura retornou `403` e `Leitura negada.`. O log indicou ausência de vínculo ativo. A consulta a `/sessao` continuou em `200` para A e o identificador da sessão permaneceu igual. |
 
-O reteste das rotas confirmou a decisão do Flask com sessão preparada. Não houve nova autenticação no Keycloak. O resultado não comprova revogação de token, encerramento de SSO ou bloqueio físico de aparelho.
+**Limite da evidência.** A tabela resume o teste das rotas locais. O executor público da matriz de recuperação usa sessões simuladas e não reproduz a consulta a `/sessao`. O resultado acima não comprova revogação de tokens, encerramento de SSO ou bloqueio físico de aparelho.
 
 ## Próxima verificação
 
+- **Antes da entrada.** Registrar o status HTTP de `/sessao` sem uma sessão ativa.
 - **L02 e L03.** Usar duas sessões distintas para pedir o mesmo Relatório B. Conferir o conteúdo de B na resposta permitida. Para A, conferir a ausência de conteúdo protegido e identificar a regra no log interno.
 - **L04.** Confirmar A em `/sessao` e ler o Relatório A. Manter sessão, operador, aparelho, permissão e recurso. Inativar apenas o vínculo empresarial e repetir as duas consultas sem novo login. Se a sessão cair ou o motivo da recusa for outro, a comparação é inconclusiva.
 - **Evidência.** Registrar horário com fuso, método, rota sem parâmetros, status, corpo sanitizado e motivo. Não publicar credenciais, identificadores de sessão ou URLs de retorno completas.
 
-### O que muda na recuperação do aparelho?
-
-L04 testa o direito de ler um recurso durante uma sessão aberta. Na [matriz de recuperação](../recuperacao-pj/README.md#matriz-de-testes), D01 muda a autorização do aparelho e A02 retira a alçada do representante entre a abertura e a confirmação. A perda do vínculo do **operador** entre a aprovação da troca e a retomada seria outro cenário.
-
-**Impacto para Produto.** Uma leitura negada após o login deve ser classificada na etapa de autorização. Na recuperação, a aprovação do representante é uma etapa intermediária. A conclusão exige a retomada efetiva no aparelho novo segundo a regra da jornada.
+[Voltar ao portfólio](../../README.md#keycloak)

@@ -1,8 +1,8 @@
 # IAM-006 — Diagnóstico e recuperação da autenticação de Felipe
 
-**Resultado:** a senha de Felipe (EMP0006) era aceita, mas a entrada no Entra era interrompida por expiração/exigência de troca. A auditoria e os logs de **03/09/2026** registram o tratamento e a autenticação restabelecida. Ticket fechado em **04/09**.
+**A senha passou na validação, mas o Entra interrompeu o login por expiração (`50055`).** Cruzei os detalhes da autenticação e os eventos de entrada de Felipe pelo `Request ID`. Depois da alteração de senha das 20:33:21 UTC de 03/09/2026, os registros confirmam entradas bem-sucedidas. Ticket encerrado em 04/09.
 
-**Etapas:** [Diagnóstico e ações](#1-diagnóstico-e-tratamento--0309-horários-utc) · [Validação](#2-validação-e-fechamento-original--030409) · [ServiceNow](#3-documentação-posterior--1809) · [Limites](#origem-e-limites).
+**Etapas** · [Diagnóstico e ações](#1-diagnóstico-e-tratamento--0309-horários-utc) · [Validação](#2-validação-e-fechamento-original--030409) · [ServiceNow](#3-documentação-posterior--1809) · [Limites](#origem-e-limites).
 
 <a id="linha-do-tempo"></a>
 
@@ -26,7 +26,7 @@ Os extratos não esclarecem por que foi solicitada recuperação/reset após a a
 
 Na [prova 04](EV-IAM-006-04-login-posterior.md), o êxito das 20:33:27Z vem do log principal, sem etapa correspondente no arquivo de detalhes. Às 20:33:43Z, o primeiro fator foi satisfeito por informação no token; não significa nova digitação de senha.
 
-O evento das 20:34:08Z comprova uso de MFA e é reutilizado no [IAM-007](../IAM-007/README.md), sem nova execução.
+Às 20:34:08Z, o log de entrada registrou a conclusão da autenticação multifator no My Signins.
 
 ## 3. Documentação posterior — 18/09
 
@@ -36,4 +36,4 @@ O evento das 20:34:08Z comprova uso de MFA e é reutilizado no [IAM-007](../IAM-
 
 Extratos 01–04 sanitizados; logs originais e identificadores de correlação privados. Os resultados comprovam autenticação nos aplicativos listados, sem demonstrar acesso financeiro, cadastro do MFA ou exigência de MFA em todos os acessos.
 
-[Ticket IAM-006](../../../00-operacao-itsm/05-fila-tickets.md#iam-006).
+[Ticket IAM-006](../../../00-operacao-itsm/05-fila-tickets.md#iam-006) · [Voltar ao portfólio](../../../README.md#investigacoes-iam)

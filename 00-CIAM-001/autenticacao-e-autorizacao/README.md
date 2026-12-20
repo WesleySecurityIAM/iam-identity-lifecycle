@@ -1,14 +1,37 @@
-# CIAM-001 · Duas contas entraram. Por que só uma viu o relatório?
+# Login corporativo e autorização de leitura · Entra ID e Flask
 
-**Etapa concluída em 14/12/2026** · Autenticação, sessão e autorização em uma aplicação Python/Flask com contas corporativas de teste no Microsoft Entra ID.
+**14/12/2026 · Teste concluído e repetido sem roteiro.** O Microsoft Entra ID autenticou as duas contas corporativas fictícias. O Flask entregou o relatório financeiro a Isabela e negou a leitura a Ana. As duas viram as boas-vindas com o próprio nome.
 
-Isabela e Ana viram as boas-vindas com o próprio nome. Só a Isabela recebeu o relatório. Para investigar a queixa “entrei, mas não consigo ver o relatório”, conferi primeiro até onde cada pessoa chegou. As respostas passaram a ser diferentes quando o Flask verificou quem podia ler o documento.
+[Resultados e logs](#mesma-leitura-duas-decisões) · [Fluxo OIDC](#login-e-sessão) · [Decisão do Flask](#onde-o-servidor-decidiu) · [Código Python](#como-a-regra-funciona-no-código) · [Sessão, SSO e saída](#como-conferi-o-login-a-sessão-e-a-saída)
 
-**Jornada PJ em andamento** · [Recuperação de acesso após troca de aparelho](../README.md)
+## Mesma leitura, duas decisões
+
+Mantive a aplicação, a operação `GET /relatorio`, o relatório fictício e a regra de acesso. Alternei a conta em sessões distintas. Em cada uma, conferi a identidade na página de boas-vindas, abri a rota e comparei a resposta exibida com o log do Flask.
+
+| Conta de teste | Esperado | Observado no navegador | Reteste sem roteiro |
+|---|---|---|---|
+| Isabela · leitora configurada | Permitir | `200` e conteúdo do relatório | `200` |
+| Ana · sem permissão | Negar | `403` e apenas a mensagem de acesso negado, sem o relatório | `403` |
+
+**Extrato do primeiro teste.** Horários de São Paulo (UTC−03:00). Cada bloco começa no retorno do Entra e termina na primeira consulta. A ordem dos testes e a conta exibida no navegador identificam os blocos. O log sanitizado não contém o nome do usuário. O reteste da última coluna foi anotado separadamente.
+
+```text
+Isabela
+2026-12-14T13:48:12-03:00 GET /redirect 302
+2026-12-14T13:48:12-03:00 GET / 200
+2026-12-14T13:48:18-03:00 GET /relatorio 200
+
+Ana
+2026-12-14T14:14:24-03:00 GET /redirect 302
+2026-12-14T14:14:24-03:00 GET / 200
+2026-12-14T14:14:29-03:00 GET /relatorio 403
+```
+
+**Diagnóstico.** O retorno do Entra e o acesso à página inicial ocorreram nas duas sessões. A diferença apareceu na consulta do relatório. A regra configurada, o conteúdo das respostas e o reteste permitem atribuir o `403` de Ana à autorização de leitura. Contar esse evento como falha de login distorceria o indicador de autenticação.
 
 ## Login e sessão
 
-**1. Como o Flask reconheceu as duas pessoas?** O Microsoft Entra confirmou a identidade de cada uma. O Flask guardou os dados de identidade na sessão do servidor. As duas contas percorreram este caminho em sessões distintas.
+**Como o Flask reconheceu as duas pessoas?** O Microsoft Entra confirmou a identidade de cada uma. O Flask guardou os dados de identidade na sessão do servidor. As duas contas percorreram este caminho em sessões distintas.
 
 ![Login em seis etapas. O Entra autentica a pessoa, o navegador volta com o código e o Flask o troca por tokens e associa a identidade à sessão.](login-entra-flask.svg)
 
@@ -16,9 +39,9 @@ Ao recarregar a página, o navegador envia o cookie `session`. O Flask usa o ide
 
 ## Onde o servidor decidiu
 
-**2. Quem pode ler o relatório?** No arquivo `app_config.py`, configurei a Isabela como única leitora em `B2_LEITOR_RELATORIO`. A permissão vale para a consulta `GET /relatorio`. Ana também pode entrar na aplicação.
+**Quem pode ler o relatório?** No arquivo `app_config.py`, configurei a Isabela como única leitora em `B2_LEITOR_RELATORIO`. A permissão vale para a consulta `GET /relatorio`. Ana também pode entrar na aplicação.
 
-Para reconhecer a leitora, o Flask compara **dois identificadores juntos**. Em Python, a rota agrupa esses valores na ordem `(tid, oid)`. Essa estrutura chama-se *tupla*.
+Para reconhecer a leitora, o Flask compara **dois identificadores juntos**. Em Python, a rota agrupa esses valores na ordem `(tid, oid)`.
 
 | Posição no par | Pergunta | Isabela | Ana |
 |---|---|---|---|
@@ -62,29 +85,6 @@ def relatorio(*, context):
 
 </details>
 
-## Mesma leitura, duas decisões
-
-Mantive a aplicação, a operação `GET /relatorio`, o relatório fictício e a regra de acesso. Alternei a conta em sessões distintas. Em cada uma, conferi a identidade na página de boas-vindas, abri a rota e comparei a resposta exibida com o log do Flask.
-
-| Conta de teste | Esperado | Observado no navegador | Reteste sem roteiro |
-|---|---|---|---|
-| Isabela · leitora configurada | Permitir | `200` e conteúdo do relatório | `200` |
-| Ana · sem permissão | Negar | `403` e apenas a mensagem de acesso negado, sem o relatório | `403` |
-
-**Extrato do primeiro teste.** Horários de São Paulo (UTC−03:00). Cada bloco começa no retorno do Entra e termina na primeira consulta. A ordem dos testes e a conta exibida no navegador identificam os blocos. O log sanitizado não contém o nome do usuário. O reteste da última coluna foi anotado separadamente.
-
-```text
-Isabela
-2026-12-14T13:48:12-03:00 GET /redirect 302
-2026-12-14T13:48:12-03:00 GET / 200
-2026-12-14T13:48:18-03:00 GET /relatorio 200
-
-Ana
-2026-12-14T14:14:24-03:00 GET /redirect 302
-2026-12-14T14:14:24-03:00 GET / 200
-2026-12-14T14:14:29-03:00 GET /relatorio 403
-```
-
 ### Verificação da regra com identidades simuladas
 
 Com apoio do Codex, testei a mesma rota com o cliente de testes do Flask. Em cada cenário, simulei a identidade que a biblioteca entregaria à rota. Isso permitiu alterar um único campo por vez e conferir o corpo de cada resposta.
@@ -99,7 +99,7 @@ Com apoio do Codex, testei a mesma rota com o cliente de testes do Flask. Em cad
 
 As cinco respostas usaram `text/plain` e `Cache-Control: no-store`. Nas quatro negativas, a resposta trouxe apenas a mensagem de acesso negado. Os testes simulados cobrem a regra de leitura. A integração com o Entra foi verificada nas duas entradas pelo navegador.
 
-### Como conferi o login, a sessão e a saída
+## Como conferi o login, a sessão e a saída
 
 | Etapa do login OIDC | Evidência e interpretação |
 |---|---|
@@ -113,12 +113,9 @@ As cinco respostas usaram `text/plain` e `Cache-Control: no-store`. Nas quatro n
 | Sair e voltar à rota protegida | Às 10:49:35, `GET /logout` retornou `302`. Ao reabrir a rota, o navegador voltou ao Entra antes de exibir o conteúdo privado. |
 | Comparar uma nova entrada antes e depois da saída | Em teste separado, com o portal aberto, selecionei a conta e entrei sem repetir senha ou MFA (SSO). Após a saída, o endpoint do Entra respondeu `200` e a nova entrada pediu senha. A aba do portal ainda mostrava a conta após recarregar. Não foi possível concluir que todas as sessões foram encerradas. |
 
-## Decisão para a jornada PJ
-
-- **Indicadores.** Registrar entrada concluída e consulta negada como eventos distintos. Contar a negativa da Ana como falha de login distorceria a taxa. As duas contas são casos de teste, sem estimativa de conversão de clientes.
-- **Hipótese para testar.** Uma mensagem que explique quem precisa agir pode evitar que o operador tente trocar a senha quando aguarda liberação. No protótipo, observar a primeira ação sem dar pistas e depois perguntar como ele retomaria o acesso.
-- **Reteste no laboratório PJ.** Com a mesma sessão simulada, a leitura passou de `200` para `403` após a inativação do vínculo, sem entregar o relatório. [Cenário L04](../recuperacao-pj/rodada-01.txt#L21)
-
-O laboratório corporativo usou um leitor fixo. A [matriz de recuperação PJ](../recuperacao-pj/README.md#matriz-de-testes) usa operadores, empresas e aparelhos fictícios. A integração OIDC de clientes e os [indicadores](../README.md#indicadores-da-jornada) seguem planejados.
+**Alcance.** A regra de leitura foi configurada no Flask para uma única identidade corporativa. O teste de logout observou a aplicação e o navegador local. O encerramento global das sessões do Entra permaneceu indeterminado.
 
 **Referências técnicas** · [Amostra Flask da Microsoft](https://github.com/Azure-Samples/ms-identity-python-webapp) · [Authorization Code e PKCE](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-oauth2-auth-code-flow) · [Sessão no servidor](https://flask-session.readthedocs.io/en/latest/introduction.html) · [Saída OIDC](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-protocols-oidc#send-a-sign-out-request)
+
+
+[Voltar ao portfólio](../../README.md#entra-flask)
