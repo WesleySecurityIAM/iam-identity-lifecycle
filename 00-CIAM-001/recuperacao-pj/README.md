@@ -2,7 +2,7 @@
 
 **Ainda falta verificar a identidade e retomar o acesso no celular novo.** No teste V01, o representante aprovou o pedido e a verificação falhou. O novo celular continuou bloqueado. No V02, a verificação passou e o operador conseguiu abrir o relatório no novo aparelho. Só essa leitura concluiu a recuperação no laboratório.
 
-**15/12/2026 · Flask local · 12 de 12 cenários passaram.** Usei dados, sessões, aparelhos e resultados de verificação simulados. O teste começa com a identidade já associada à sessão. A [entrada pelo Entra corporativo](../autenticacao-e-autorizacao/README.md) foi demonstrada em outra etapa. **O próximo passo é integrar o login de clientes via OIDC.**
+**15/12/2026 · Flask local · 12 de 12 cenários passaram.** Usei dados, sessões, aparelhos e resultados de verificação simulados. O teste começa com a identidade já associada à sessão. A [entrada pelo Entra corporativo](../autenticacao-e-autorizacao/README.md) foi demonstrada em outra etapa. O [login de clientes com Keycloak](../login-clientes/README.md) foi demonstrado no navegador em 16/12. A matriz abaixo usa sessões preparadas e continua reproduzível sem o provedor.
 
 [Decisão de Produto](#decisão-de-produto) · [Matriz](#matriz-de-testes) · [Saída da rodada](rodada-01.txt) · [Reproduzir](#como-reproduzir) · [Caso completo](../README.md)
 
@@ -117,6 +117,6 @@ python3.12 -m venv .venv
 
 A última linha esperada é `12/12 cenarios passaram.` Para repetir só a perda de alçada, a conclusão e a separação dos pedidos, acrescente `A02 V02 V03` depois de `reproduzir.py`. Compare os IDs com a [rodada registrada](rodada-01.txt).
 
-**Alcance da prova.** Os pedidos começam em memória. A troca planejada foi testada em sequência, sem concorrência ou persistência transacional. A simulação não comprova identidade real, posse criptográfica do aparelho, revogação emergencial, expiração ou cancelamento. Na próxima etapa, a integração OIDC de clientes deverá associar a identidade validada ao operador e permitir repetir a matriz de leitura.
+**Alcance da prova.** Os pedidos começam em memória. A troca planejada foi testada em sequência, sem concorrência ou persistência transacional. A simulação não comprova identidade real, posse criptográfica do aparelho, revogação emergencial, expiração ou cancelamento. O [reteste de 20/12](../login-clientes/README.md#reteste-local) confirmou os 12 cenários locais. O L04 com sessão criada pelo login no navegador ainda está pendente.
 
 [Voltar ao CIAM-001](../README.md) · [Portfólio](../../README.md)

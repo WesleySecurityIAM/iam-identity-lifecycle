@@ -1,12 +1,14 @@
 # Portfólio IAM e CIAM · Identidade e acesso
 
-Sou Wesley. Investigo problemas de login e acesso a recursos em laboratórios com Microsoft Entra ID, Python, Flask, Active Directory e PowerShell.
+Sou Wesley. Investigo problemas de login e acesso a recursos em laboratórios com Microsoft Entra ID, Keycloak, Python, Flask, Active Directory e PowerShell.
 
 ## [CIAM-001 · Recuperação de acesso PJ após troca de aparelho](00-CIAM-001/)
 
 **Jornada PJ em andamento.** Depois de trocar de celular, como o operador sabe quem precisa liberar o acesso e o que fazer após a aprovação?
 
-**[Recuperação no Flask local · 15/12/2026](00-CIAM-001/recuperacao-pj/README.md).** Com sessões e dados simulados, testei o que acontece depois da aprovação. Quando a verificação falhou, o celular novo continuou bloqueado. Quando passou, a leitura no novo aparelho confirmou a retomada e o antigo já estava revogado. O login OIDC de clientes é a próxima etapa.
+**[Login de clientes com Keycloak e Flask · 16/12/2026](00-CIAM-001/login-clientes/README.md).** O Operador A entrou por OIDC e leu o relatório da própria empresa. Ao consultar o mesmo Relatório B, o Operador B recebeu `200` e A recebeu `403`. O registro separa o que foi observado no navegador do que foi confirmado nos testes locais.
+
+**[Recuperação no Flask local · 15/12/2026](00-CIAM-001/recuperacao-pj/README.md).** Com sessões e dados simulados, testei o que acontece depois da aprovação. Quando a verificação falhou, o celular novo continuou bloqueado. Quando passou, a leitura no novo aparelho confirmou a retomada e o antigo já estava revogado.
 
 **Login corporativo e autorização de leitura · 14/12/2026.** Em um laboratório controlado com identidades fictícias, Isabela e Ana concluíram a autenticação pelo Microsoft Entra ID. Na mesma rota protegida do Flask, Isabela recebeu o relatório (`200`), enquanto Ana teve a leitura negada (`403`). Repeti o teste sem roteiro.
 

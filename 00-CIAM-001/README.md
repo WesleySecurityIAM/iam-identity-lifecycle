@@ -8,6 +8,8 @@
 
 [Decisão de Produto](recuperacao-pj/README.md#decisão-de-produto) · [Matriz de testes](recuperacao-pj/README.md#matriz-de-testes) · [Comparação em Python](recuperacao-pj/README.md#por-que-comparar-dois-pedidos-em-python) · [Saída da rodada](recuperacao-pj/rodada-01.txt) · [Reproduzir no Flask](recuperacao-pj/README.md#como-reproduzir)
 
+**Testado em 16/12/2026 · [Login de clientes com Keycloak e Flask](login-clientes/README.md).** A sessão criada pelo login OIDC permitiu ao Operador A ler o relatório da Empresa A. No Relatório B, foram registrados os status de B e de A em sessões distintas. [Fluxo e decisão de acesso](login-clientes/README.md#onde-o-acesso-é-decidido) · [Limites e reteste](login-clientes/README.md#reteste-local)
+
 ## Situação das entregas
 
 | Entrega | Situação |
@@ -16,16 +18,18 @@
 | Sessão e cookies | ✅ Verificados |
 | Logout e comportamento de SSO | ✅ Testados e documentados. O encerramento global das sessões no Entra ficou indeterminado. |
 | Autorização de leitura no Flask | ✅ Concluída |
-| Recuperação de acesso PJ | 🟡 Aprovação, verificação simulada, retomada e uso único testados localmente. OIDC de clientes pendente. |
+| Login de clientes com Keycloak | ✅ Login OIDC, sessão local e leitura de A em L01 demonstrados no navegador. |
+| Leitura por empresa após login OIDC | 🟡 L02 e L03 com status informados. Faltam completar os registros e executar L04 no navegador. |
+| Recuperação de acesso PJ | 🟡 Aprovação, verificação simulada, retomada e uso único testados localmente com sessões preparadas. Teste de compreensão pendente. |
 | Autorização contextual por empresa | ✅ Testada em sessões simuladas, inclusive após inativar o vínculo. |
 | Indicadores em Excel e SQL | 🟡 Definições documentadas. Cálculo e comparação entre períodos planejados. |
 
-**Em andamento · Recuperação de acesso PJ.** A próxima etapa técnica é integrar o login de clientes via OIDC e repetir a matriz de leitura com a sessão criada pelo login.
+**Em andamento.** A [matriz local](recuperacao-pj/README.md#matriz-de-testes) passou nos 12 cenários no reteste de 20/12/2026. A confirmação no navegador usa outro procedimento, com uma sessão criada pelo Keycloak e pelo Flask.
 
 ## Próximos testes da jornada PJ
 
 - **Jornada.** Vou testar se a tela de pendência orienta o operador sobre a próxima ação.
-- **Segurança.** Vou conferir o mapeamento da identidade do provedor para o operador interno e repetir os cenários L01 a L04.
+- **Segurança.** Vou registrar o corpo das respostas de L02 e L03 e conferir o motivo interno da negativa. Em [L04](login-clientes/README.md#próxima-verificação), vou retirar apenas o vínculo com a Empresa A e comparar a sessão e a leitura antes e depois.
 - **Indicadores.** Vou comparar as taxas de conclusão de login e de recuperação em dois períodos fictícios com Excel e SQL, distinguindo a aprovação do representante da retomada efetiva do acesso.
 
 ## Problema e hipótese
@@ -59,6 +63,6 @@ Comparar dois períodos fictícios com a mesma elegibilidade, contagem, janela e
 
 ## Roteiro das provas
 
-**Próximas provas.** Registrar a sessão OIDC de clientes, repetir a matriz e testar a compreensão da tela de pendência. Revisar a mensagem de pendência com apoio de IA e registrar a decisão humana. Validar um recorte do CSV à mão e reproduzir as duas taxas no Excel e no SQLite. Resumir em três slides a jornada, o achado e o próximo teste. Registrar um item de backlog com hipótese e critério de aceite que preserve a verificação. Identificar quais provas foram executadas e quais etapas ficaram modeladas.
+**Próximas provas.** Completar as evidências de leitura no navegador e testar a compreensão da tela de pendência. Revisar a mensagem de pendência com apoio de IA e registrar a decisão humana. Validar um recorte do CSV à mão e reproduzir as duas taxas no Excel e no SQLite. Resumir em três slides a jornada, o achado e o próximo teste. Registrar um item de backlog com hipótese e critério de aceite que preserve a verificação. Identificar quais provas foram executadas e quais etapas ficaram modeladas.
 
 O [IAM-006](../evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) inspira a linha do tempo da investigação, o [IAM-007](../evidencias/sanitizadas/IAM-007/README.md) mostra como documentar uso de MFA e o [IAM-009](../evidencias/sanitizadas/IAM-009/README.md#reconexao) motiva o reteste após mudança de permissão.
