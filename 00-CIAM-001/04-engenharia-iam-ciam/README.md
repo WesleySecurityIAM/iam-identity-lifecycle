@@ -4,16 +4,9 @@
 
 ## 12 cenários automatizados no Flask local
 
-**[Abrir a matriz dos 12 cenários](../recuperacao-pj/README.md)** · O cliente de testes do Flask prepara sessões com identidades e aparelhos fictícios. Cada prova liga a decisão do servidor ao trecho de código, à resposta e ao estado do pedido ou do cadastro.
+**12/12 passaram.** O cliente de testes prepara sessões e aparelhos fictícios. A [matriz com esperado e observado](../recuperacao-pj/README.md#matriz-de-testes) liga cada regra à resposta e ao estado final. [Executar em Python](../recuperacao-pj/README.md#como-reproduzir) · [Saída integral](../recuperacao-pj/rodada-02.txt)
 
-| Prova local | O que a tarefa investiga |
-|---|---|
-| [Autorização por empresa · L01 a L04](autorizacao-por-empresa.md) | Quem pode ler o relatório de cada empresa e o que acontece se o vínculo mudar durante a sessão? |
-| [Alçada do representante · A01 a A04](alcada-na-confirmacao.md) | Quem pode confirmar um pedido se o representante perder a alçada, pertencer a outra empresa ou for substituído? |
-| [Troca de aparelho · D01](troca-de-aparelho.md) | Ao trocar de celular, como verificar o acesso no novo e no antigo sem confundir as duas sessões? |
-| [Verificação e uso único · V01 a V03](recuperacao-e-uso-unico.md) | O que encerra uma recuperação e como testar se a aprovação de um pedido interfere em outro? |
-
-[Reproduzir no ambiente local](../recuperacao-pj/README.md#como-reproduzir) · [Código e registro de cada grupo](../recuperacao-pj/README.md#codigo-completo) · [Saída integral](../recuperacao-pj/rodada-02.txt)
+**Exemplo de diagnóstico.** Em [L04](autorizacao-por-empresa.md#vinculo) e [D01](troca-de-aparelho.md), o operador recebeu a mesma mensagem de recusa. No primeiro caso o vínculo mudou. No segundo, o servidor revogou o aparelho antigo. O teste confere o motivo interno e o corpo da resposta. Assim, uma recusa pela razão errada faz o teste falhar.
 
 ## Como localizar uma recusa
 
@@ -29,6 +22,8 @@
 O protótipo simula a jornada sem conexão com o servidor. Nos testes integrados, o operador entra pelo Keycloak e o Flask avalia a leitura na sessão criada pelo login. As telas ajudam a definir **o que testar**. A resposta do servidor mostra **o que aconteceu**.
 
 [Fluxo OIDC e decisão de leitura](arquitetura-oidc.md) · [Evidências no navegador](../login-clientes/README.md#resultados-no-navegador) · [Roteiro de reteste](../login-clientes/README.md#próxima-verificação)
+
+**Como ler a cobertura.** Dos 12 cenários, quatro compõem a verificação prioritária com login OIDC. L01 já tem evidência. Restam três verificações prioritárias (L02 a L04) e até três extensões (D01, A01 e A02). Cinco cenários permanecem na simulação. Cada execução vale apenas para o ambiente em que ocorreu.
 
 ### Prioridade · O operador tenta abrir o relatório
 
@@ -51,21 +46,21 @@ Manter o recurso de L02 e mudar a conta. Conferir se a resposta omite os dados d
 
 **Operador A perde o vínculo com a empresa durante a sessão · L04**
 
-Repetir a leitura de L01 sem novo login. Conferir a sessão antes e depois de retirar o vínculo para distinguir perda de identidade de perda de autorização. [Teste local concluído](autorizacao-por-empresa.md#vinculo) e [reteste no navegador pendente](../login-clientes/README.md#próxima-verificação). Esse cenário investiga uma possível causa da tela de leitura negada, sem reproduzir a recuperação inteira.
+Confirmar a leitura de L01, retirar só o vínculo, repetir a leitura e restaurar a condição inicial. Conferir a sessão, a resposta e a decisão do servidor nas três etapas. Um novo login torna a comparação inconclusiva. [Teste local concluído](autorizacao-por-empresa.md#vinculo) e [reteste no navegador pendente](../login-clientes/README.md#próxima-verificação). Esse cenário investiga uma possível causa da tela de leitura negada, sem reproduzir a recuperação inteira.
 
-### Opcionais · Após Produto, Dados e apresentação
+### Extensões que dependem da integração
 
 <a id="dois-celulares"></a>
 
 **1. Operador troca de celular e testa a leitura nos dois aparelhos · D01**
 
-Após a verificação, a tela informa que o aparelho anterior foi desativado. Tentar abrir o mesmo relatório no novo celular e na sessão antiga. A integração precisa distinguir os dois aparelhos. [Simulação local e código de D01](troca-de-aparelho.md).
+Após a verificação, a tela informa que o aparelho anterior foi desativado. Tentar abrir o mesmo relatório no novo celular e na sessão antiga. O fluxo OIDC atual associa um aparelho conhecido a cada operador. Para comparar dois aparelhos do mesmo operador, a aplicação precisa distingui-los em sessões independentes. [Simulação local e código de D01](troca-de-aparelho.md).
 
 <a id="confirmacao"></a>
 
 **2. Confirmar a liberação enquanto o operador aguarda no celular · A01 e A02**
 
-O protótipo [simula a liberação externa](../01-produto-e-experiencia/prototipo/README.md#espera). Para testar os dois casos no navegador, a aplicação precisa de uma conta de representante e das rotas de aprovação integradas.
+O protótipo [simula a liberação externa](../01-produto-e-experiencia/prototipo/README.md#espera). Para testar os dois casos no navegador, a aplicação precisa de uma conta de representante e das rotas de aprovação integradas. Usar um pedido novo em cada teste e manter A01 como controle positivo de A02.
 
 - **Representante confirma o pedido com alçada vigente · A01.** Conferir a passagem da espera para a verificação, com o novo aparelho ainda pendente.
 - **Representante perde a alçada com o pedido aberto · A02.** Repetir a confirmação e verificar se o pedido continua pendente, sem aprovador.

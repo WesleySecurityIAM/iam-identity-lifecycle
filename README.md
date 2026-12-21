@@ -1,37 +1,33 @@
-# Wesley de Sousa Lima · Produto digital e IAM/CIAM
+# Wesley de Sousa Lima · Produtos Digitais e IAM/CIAM
 
-Busco estágio em **Produtos Digitais** e quero crescer em Engenharia de Identidade e Acesso. Neste portfólio, investigo dificuldades dos clientes, proponho melhorias na jornada e testo as regras que protegem os dados da empresa.
-
-[Produto e indicadores](#produto-e-indicadores) · [Engenharia IAM/CIAM](#engenharia-ciam) · [IAM corporativo](#iam-corporativo) · [Índice de evidências](evidencias/README.md)
+Busco estágio em **Produtos Digitais com foco em identidade e acesso**. Investigo onde o cliente encontra dificuldades e testo as regras que protegem os dados da empresa.
 
 <a id="recuperacao-pj"></a>
 <a id="ciam-001--recuperação-de-acesso-pj-após-troca-de-aparelho"></a>
 
-## [CIAM-001 · Recuperação de acesso PJ](00-CIAM-001/README.md) · Em andamento
+## [CIAM-001 · Recuperação de acesso PJ](00-CIAM-001/README.md)
 
-**“Troquei de celular e a empresa já aprovou meu pedido. Por que ainda não consigo acessar o relatório?”**
+**“Troquei de celular e a empresa já aprovou meu pedido. Por que ainda não consigo abrir o relatório?”**
 
-Neste laboratório de identidade e acesso de clientes (CIAM), investigo onde um operador fictício parou e como ajudá-lo a retomar o trabalho. O protótipo simula a espera, a aprovação e três desfechos no celular.
+No laboratório, considerei o acesso recuperado quando o operador abriu o relatório no celular novo. **Dos quatro pedidos fictícios, três completaram a janela de 15 minutos. A empresa aprovou os três, mas só um registrou a abertura do relatório no prazo.** Em um dos outros dois, a verificação falhou. No último, os registros terminam na aprovação.
 
-**[Investigar o pedido já aprovado](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md)** · [Ver as telas do protótipo](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md) · [Baixar a versão interativa (ZIP)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip)
+**[Produto · Investigar os pedidos](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md)** · **[Engenharia · Conferir os 12 testes no Flask](00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes)** · [IAM corporativo](#iam-corporativo)
 
 <p align="center">
-  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#espera"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/espera.png" width="27%" alt="Pedido pendente. O operador pode consultar o andamento."></a>
-  &nbsp;
-  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#aprovado"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/aprovado.png" width="27%" alt="Pedido aprovado. Falta verificar a identidade no celular novo."></a>
-  &nbsp;
-  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#desfechos"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/retomada.png" width="27%" alt="Acesso recuperado após abrir o relatório da empresa."></a>
+  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#aprovado"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/aprovado.png" width="29%" alt="Pedido aprovado. O operador ainda precisa verificar sua identidade."></a>
+  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#desfechos"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/falha.png" width="29%" alt="Se a verificação falhar, o novo celular continua bloqueado."></a>
+  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#desfechos"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/retomada.png" width="29%" alt="Se o relatório abrir no novo celular, a recuperação termina."></a>
 </p>
+
+As telas mostram a aprovação e dois desfechos possíveis. O [protótipo](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#desfechos) também simula uma leitura negada depois de a identidade ser verificada. As telas e os eventos do CSV são exercícios independentes.
 
 ### Produto e indicadores
 
-| O que investigar | Objetivo |
-|---|---|
-| [Jornada no celular e no computador](00-CIAM-001/01-produto-e-experiencia/README.md) | Identificar quem precisa agir em cada etapa da recuperação. |
-| [Pedidos aprovados sem retomada](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md) | Seguir quatro tentativas fictícias e distinguir uma falha de uma lacuna nos registros. |
-| [Indicadores de login e recuperação](00-CIAM-001/02-dados-e-desempenho/README.md) | Definir o que conta como conclusão e como comparar períodos sem duplicar tentativas. |
-| [Teste da mensagem de espera](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md) | Decidir quando mudar a orientação e como verificar se o operador entendeu o próximo passo. |
-| [Revisão do texto sugerido pela IA](00-CIAM-001/01-produto-e-experiencia/avaliacao-da-ia.md) | Conferir se o botão promete uma ação que o operador pode realizar. |
+**O que eu investigaria primeiro?** No pedido REC-C, compararia os registros do servidor com os eventos coletados. Uma leitura autorizada no prazo que ficou fora da coleta mudaria a contagem. Na REC-A, procuraria o motivo da falha de verificação.
+
+Para quem **ainda aguarda aprovação**, preparei com apoio de IA uma [proposta de orientação](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md). O próximo teste é observar se o operador identifica quem deve agir e como voltar ao pedido.
+
+[Comparar as telas de espera](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#espera) · [Conferir os indicadores](00-CIAM-001/02-dados-e-desempenho/README.md) · [Baixar o protótipo interativo (ZIP)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip)
 
 <a id="engenharia-ciam"></a>
 <a id="keycloak"></a>
@@ -40,36 +36,19 @@ Neste laboratório de identidade e acesso de clientes (CIAM), investigo onde um 
 
 ### Engenharia IAM/CIAM
 
-**[12 cenários automatizados no Flask local](00-CIAM-001/recuperacao-pj/README.md)** · Testar as regras da jornada com sessões e aparelhos simulados, sem login pelo Keycloak. [Como reproduzir](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Código por cenário](00-CIAM-001/recuperacao-pj/README.md#codigo-completo)
+**Os 12 testes locais passaram com sessões simuladas no Flask.** Ao retirar apenas o [vínculo com a empresa](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo), a sessão continuou identificando o operador. A leitura passou de `200` para `403` e o servidor preservou o conteúdo protegido.
 
-| Regra em teste | Objetivo |
+| Pergunta técnica | Resultado e prova |
 |---|---|
-| [Autorização por empresa · L01–L04](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md) | Testar o isolamento entre empresas e o efeito da retirada de um vínculo durante a sessão. |
-| [Alçada do representante · A01–A04](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md) | Conferir se a permissão para aprovar continua válida ao confirmar o pedido. |
-| [Troca de celular · D01](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md) | Testar o acesso nos dois aparelhos, mantendo aberta a sessão do antigo. |
-| [Recuperação e uso único · V01–V03](00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) | Testar quando a recuperação termina e se uma aprovação vale para outro pedido. |
+| Quando uma permissão retirada deixa de valer? | [Na aplicação, a próxima leitura foi negada. No arquivo de rede, a leitura persistiu até a reconexão.](evidencias/investigacao-iam.md#retirada) |
+| O representante pode confirmar depois de perder a alçada? | [O servidor recusou a confirmação e manteve o pedido pendente.](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md#codigo) |
+| O que já foi demonstrado com login pelo Keycloak? | [Login e leitura de A confirmados. L02 e L03 têm registros parciais. L04 aguarda reteste no navegador.](00-CIAM-001/login-clientes/README.md#resultados-no-navegador) |
 
-#### [Do protótipo ao teste com Keycloak no navegador](00-CIAM-001/04-engenharia-iam-ciam/README.md#keycloak)
-
-A ação **Abrir Relatório A** do protótipo orienta os testes de leitura após o [login com Keycloak e Flask](00-CIAM-001/login-clientes/README.md).
-
-- **Prioridade.** [Abrir o relatório da própria empresa com cada operador (L01 e L02)](00-CIAM-001/04-engenharia-iam-ciam/README.md#propria-empresa), [pedir o relatório de outra empresa (L03)](00-CIAM-001/04-engenharia-iam-ciam/README.md#outra-empresa) e [repetir a leitura após perder o vínculo, sem sair da sessão (L04)](00-CIAM-001/04-engenharia-iam-ciam/README.md#perda-de-vinculo).
-- **Opcionais após Produto, Dados e apresentação.** Primeiro, [comparar o acesso no celular novo e no antigo (D01)](00-CIAM-001/04-engenharia-iam-ciam/README.md#dois-celulares). Depois, [confirmar o pedido com alçada e após perdê-la (A01 e A02)](00-CIAM-001/04-engenharia-iam-ciam/README.md#confirmacao).
-- **Só no Flask local.** [Testar a empresa do aprovador e sua substituição (A03 e A04)](00-CIAM-001/04-engenharia-iam-ciam/README.md#apenas-local) e [verificar falha, uso único e independência dos pedidos (V01 a V03)](00-CIAM-001/provas/retomada.md).
-
-[Diagramas de arquitetura e fluxo OIDC](00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md) · Localizar falhas de login, sessão ou autorização entre navegador, Flask e Keycloak.
+[Reproduzir a matriz](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Arquitetura e fluxo OIDC](00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md) · [Investigar as regras da jornada](00-CIAM-001/04-engenharia-iam-ciam/README.md)
 
 <a id="entregas-pendentes-do-ciam-001"></a>
 
-<details>
-<summary>Próximas entregas do CIAM-001</summary>
-
-- [Observar um participante no protótipo](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#teste) para decidir se a orientação ajuda a retomar o pedido.
-- [Comparar dois períodos no Excel e conferir as tentativas em SQL](00-CIAM-001/02-dados-e-desempenho/README.md#proximas-entregas) para investigar diferenças nas taxas.
-- [Preparar três slides em PowerPoint](00-CIAM-001/03-comunicacao-executiva/README.md) para apresentar o problema, a evidência e a próxima decisão.
-- [Completar a investigação no navegador](00-CIAM-001/login-clientes/README.md#próxima-verificação) para conferir a sessão, o conteúdo da resposta e o motivo da decisão.
-
-</details>
+**Em andamento.** [Próximas verificações de Produto, Dados e Engenharia](00-CIAM-001/README.md#próximos-testes-da-jornada-pj).
 
 ## IAM corporativo
 

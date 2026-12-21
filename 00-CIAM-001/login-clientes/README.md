@@ -67,6 +67,8 @@ Uma identidade sem associação e um operador sem vínculo podem receber o mesmo
 
 ## Próxima verificação
 
+A primeira leitura autorizada (L01) serve de referência para o reteste. Três verificações prioritárias continuam abertas. [Ver como os demais casos se dividem entre prioridade e extensões](../04-engenharia-iam-ciam/README.md#keycloak).
+
 - **Antes da entrada.** Registrar o status HTTP de `/sessao` sem uma sessão ativa.
 - **Comparar dois operadores no mesmo Relatório B · L02 e L03.** Usar duas sessões distintas para pedir o mesmo Relatório B. Conferir o conteúdo de B na resposta permitida. Para A, conferir a ausência de conteúdo protegido e identificar a regra no log interno.
 - **Retirar o vínculo durante a sessão · L04.** Confirmar A em `/sessao` e ler o Relatório A. Manter sessão, operador, aparelho, permissão e recurso. Inativar apenas o vínculo empresarial e repetir as duas consultas sem novo login. Se a sessão cair ou o motivo da recusa for outro, a comparação é inconclusiva. Restaurar o vínculo e confirmar a leitura ao final.

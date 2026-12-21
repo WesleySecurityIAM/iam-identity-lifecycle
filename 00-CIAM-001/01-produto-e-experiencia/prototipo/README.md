@@ -56,6 +56,8 @@ Observe a primeira ação. Pergunte quem deve agir, em qual canal e como a pesso
 
 **O que observar.** A pessoa distingue consultar de aprovar? Depois da liberação, procura a verificação e tenta abrir o relatório? [Usar a observação para decidir o reteste](../hipotese-e-reteste.md#decisao).
 
+**Se a leitura for negada.** A barra chega à etapa 5 de 5 e a mensagem informa que o acesso continua indisponível. Pergunte “O que você consegue fazer agora?” e registre a resposta espontânea. Se a pessoa entender que já recuperou o acesso, reteste uma versão que diferencie o fim das etapas do sucesso da leitura. Essa possível confusão ainda precisa ser observada.
+
 **Validação técnica da interface.** Os [30 percursos automatizados no Edge](teste-navegacao.cjs) combinaram duas versões, três desfechos e cinco larguras de tela (320, 390, 820, 1366 e 1440 px). Não houve erro de script nem requisição externa. Esse teste verifica navegação em computador. A interface não autentica pessoas, persiste pedidos ou se conecta ao Flask.
 
 <details>

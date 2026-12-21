@@ -1,6 +1,6 @@
 # A empresa aprovou. Por que o operador continua sem acesso?
 
-**Dois pedidos aprovados ficaram sem retomada registrada no prazo.** Em um deles a verificação falhou. No outro, falta informação para identificar a causa. A prioridade é investigar esses dois casos separadamente.
+**Dois pedidos aprovados ficaram sem retomada registrada no prazo.** Em um deles a verificação falhou. No outro, falta informação para identificar a causa. Eu começaria pela REC-C. Se o servidor registrou uma leitura válida que a coleta perdeu, a contagem precisa ser corrigida. Na REC-A, o próximo passo é investigar a falha de verificação.
 
 ## Seguindo uma tentativa no [CSV de eventos fictícios](tentativas.csv)
 
@@ -10,6 +10,8 @@
 |---|---|
 | REC-A · Verificação falhou | Conferir o motivo com a equipe de identidade e verificar se a [orientação para tentar novamente](../01-produto-e-experiencia/prototipo/README.md#desfechos) está clara. |
 | REC-C · Último evento é a aprovação (`EV-009`) | Comparar os registros do servidor e da coleta pelo mesmo pedido. Se houve leitura autorizada no servidor, corrigir a medição. Sem essa confirmação, a causa continua aberta. |
+
+Na [tela de falha](../01-produto-e-experiencia/prototipo/README.md#desfechos), o operador pode tentar novamente. A REC-C não permite concluir qual tela a pessoa viu.
 
 O [cenário V01 no Flask](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) mostra como o servidor trata uma falha como a de REC-A. O CSV é um exercício independente da execução do Flask.
 

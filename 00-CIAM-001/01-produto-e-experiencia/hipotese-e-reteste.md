@@ -20,6 +20,8 @@ Como operador, quero saber quem pode liberar meu pedido e como retomá-lo no cel
 - **Identifica o representante e retoma sem ajuda.** Manter a proposta para outro teste. Uma a três observações ajudam a escolher o próximo passo, sem estimar impacto na população.
 - **Já recebeu a aprovação e continua bloqueado.** [Seguir a verificação e a leitura](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) antes de mudar a espera.
 
+**Como avaliar a orientação.** Primeiro, registrar se a pessoa identifica o responsável, o canal e a próxima ação sem ajuda. Depois, verificar se ela distingue o fim das etapas da abertura do relatório. Uma diferença na taxa geral de recuperação também pode refletir demora na aprovação, falha de verificação ou perda de eventos.
+
 **Acompanhamento proposto.** Comparar a [recuperação no prazo](../02-dados-e-desempenho/README.md) por aparelho em períodos equivalentes. Revisar as aprovadas sem retomada. Se houver aprovação indevida ou bloqueio de acesso legítimo, interromper a mudança, corrigir e retestar.
 
 [Revisar a sugestão da IA](avaliacao-da-ia.md) · [Plano da apresentação](../03-comunicacao-executiva/README.md) · [Voltar à jornada](README.md)
