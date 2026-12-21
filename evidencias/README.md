@@ -16,24 +16,28 @@
 | [Hipótese e critérios de aceite da nova mensagem](../00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md) | Qual observação justificaria mudar o texto ou investigar o bloqueio. |
 | [Análise do texto sugerido pela IA](../00-CIAM-001/01-produto-e-experiencia/avaliacao-da-ia.md) | O que o botão promete, o que faz e o que falta para a decisão humana. |
 | [Taxas de login e de recuperação](../00-CIAM-001/02-dados-e-desempenho/README.md) | Numerador, denominador, prazo e cuidados para evitar contagem duplicada. |
-| [Pedidos aprovados sem retomada registrada](../00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md) | Uma falha identificada e um desfecho ausente no [CSV de quatro tentativas fictícias](../00-CIAM-001/02-dados-e-desempenho/tentativas.csv). |
+| [Pedidos aprovados sem retomada registrada](../00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md) | Como distinguir falha de verificação de ausência de registro no [CSV de quatro tentativas fictícias](../00-CIAM-001/02-dados-e-desempenho/tentativas.csv). |
 
 **Próximas entregas** · [Teste de compreensão com participante](../00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#teste) · [Comparação no Excel e conferência em SQL](../00-CIAM-001/02-dados-e-desempenho/README.md#proximas-entregas) · [Plano dos três slides](../00-CIAM-001/03-comunicacao-executiva/README.md)
 
 ### Engenharia CIAM
 
-- [Fluxo OIDC e decisão de leitura](../00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md) · Dois diagramas separam o login da autorização por empresa.
-- [Login com Keycloak no navegador](../00-CIAM-001/login-clientes/README.md#resultados-no-navegador) · Sessão de A, conteúdo recebido e limites do registro das consultas a B.
-- [Reteste das rotas com sessão preparada](../00-CIAM-001/login-clientes/README.md#reteste-local) · Comparação entre `/sessao` e o relatório antes e depois de retirar o vínculo.
+**[12 cenários no Flask local · esperado e observado](../00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes)** · Isolar as regras do servidor com sessões simuladas, sem login pelo Keycloak.
 
 | Regra e impacto para o operador | Resultado no Flask local | Código Python |
 |---|---|---|
-| [Isolamento entre empresas e perda de vínculo](../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md) | [Leitura permitida e negada · L01–L04](../00-CIAM-001/provas/vinculo.md) | [Consulta ao vínculo atual](../00-CIAM-001/recuperacao-pj/primeiro_teste.py#L25-L47) |
-| [Alçada no momento da aprovação](../00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md) | [Confirmação e recusas · A01–A04](../00-CIAM-001/provas/alcada.md) | [Abertura e confirmação do pedido](../00-CIAM-001/recuperacao-pj/teste_aprovacao.py#L19-L51) |
-| [Troca de celular e bloqueio do aparelho antigo](../00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md) | [Leituras antes e depois · D01](../00-CIAM-001/provas/aparelhos.md) | [Comparação de duas sessões](../00-CIAM-001/recuperacao-pj/primeiro_teste.py#L128-L157) |
-| [Retomada e uso único do pedido](../00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) | [Falha, conclusão e reúso · V01–V03](../00-CIAM-001/provas/retomada.md) | [Primeira leitura](../00-CIAM-001/recuperacao-pj/teste_verificacao.py#L46-L59) · [Pedidos independentes](../00-CIAM-001/recuperacao-pj/teste_aprovacao_por_pedido.py#L42-L71) |
+| [Isolamento entre empresas e perda de vínculo](../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md) | [Leitura por empresa · L01–L04](../00-CIAM-001/provas/vinculo.md) | [Consulta ao vínculo atual](../00-CIAM-001/recuperacao-pj/primeiro_teste.py#L25-L47) |
+| [Alçada no momento da aprovação](../00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md) | [Tentativas de aprovação · A01–A04](../00-CIAM-001/provas/alcada.md) | [Abertura e confirmação do pedido](../00-CIAM-001/recuperacao-pj/teste_aprovacao.py#L19-L51) |
+| [Troca de celular e acesso no aparelho antigo](../00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md) | [Leituras antes e depois · D01](../00-CIAM-001/provas/aparelhos.md) | [Comparação de duas sessões](../00-CIAM-001/recuperacao-pj/primeiro_teste.py#L128-L157) |
+| [Retomada e uso único do pedido](../00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) | [Estados do pedido · V01–V03](../00-CIAM-001/provas/retomada.md) | [Primeira leitura](../00-CIAM-001/recuperacao-pj/teste_verificacao.py#L46-L59) · [Pedidos independentes](../00-CIAM-001/recuperacao-pj/teste_aprovacao_por_pedido.py#L42-L71) |
 
-[Extratos por assunto](../00-CIAM-001/provas/README.md) · [Esperado e observado nos 12 cenários](../00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes) · [Comandos para reproduzir a matriz](../00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Registro integral do reteste](../00-CIAM-001/recuperacao-pj/rodada-02.txt)
+[Extratos por assunto](../00-CIAM-001/provas/README.md) · [Comandos para reproduzir a matriz](../00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Registro integral do reteste](../00-CIAM-001/recuperacao-pj/rodada-02.txt)
+
+**[Plano de testes com login pelo Keycloak](../00-CIAM-001/04-engenharia-iam-ciam/README.md#keycloak)** · Conferir os quatro cenários prioritários, os três opcionais e os cinco mantidos no Flask local.
+
+- [Fluxo OIDC e decisão de leitura](../00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md) · Identificar as responsabilidades do navegador, do Flask e do Keycloak.
+- [Login pelo navegador · L01 a L04](../00-CIAM-001/login-clientes/README.md#resultados-no-navegador) · Conferir a identidade da sessão e o conteúdo de cada resposta.
+- [Reteste das rotas com sessão preparada](../00-CIAM-001/login-clientes/README.md#reteste-local) · Comparar a sessão e o relatório antes e depois da retirada do vínculo.
 
 <a id="tickets-iam"></a>
 
@@ -43,24 +47,24 @@ A [fila dos 11 tickets](../00-operacao-itsm/05-fila-tickets.md) reúne as decis�
 
 ### Investigações IAM
 
-| Prova individual | Resultado documentado |
+| Prova individual | Objetivo |
 |---|---|
-| [Senha expirada e recuperação do login · IAM-006](sanitizadas/IAM-006/README.md) | Correlação pelo `Request ID`, erro `50055` e entradas bem-sucedidas após a troca. [Registro posterior no ServiceNow](sanitizadas/IAM-006/servicenow/README.md). |
-| [Remoção de grupo com sessão SMB aberta · IAM-009](sanitizadas/IAM-009/README.md) | Leitura mantida na conexão antiga, negada na nova e recuperada após a restauração. |
-| [Cadastro e uso de MFA · IAM-007](sanitizadas/IAM-007/README.md) | Eventos de cadastro e uso do segundo fator e verificação posterior do método. |
+| [Diagnóstico de login interrompido · IAM-006](sanitizadas/IAM-006/README.md) | Correlacionar os eventos da entrada e verificar a recuperação. [Documentação posterior no ServiceNow](sanitizadas/IAM-006/servicenow/README.md). |
+| [Remoção de grupo com sessão SMB aberta · IAM-009](sanitizadas/IAM-009/README.md) | Comparar a mesma leitura na conexão aberta, após a reconexão e depois da restauração. |
+| [Cadastro e uso de MFA · IAM-007](sanitizadas/IAM-007/README.md) | Distinguir o cadastro de um método, sua disponibilidade e o uso durante a autenticação. |
 
 ### Ciclo de vida (JML)
 
-| Prova individual | Resultado documentado |
+| Prova individual | Objetivo |
 |---|---|
-| [Criação de conta e inclusão em grupo no Entra · IAM-001](sanitizadas/IAM-001/README.md) | Conferência da matrícula e da associação ao grupo financeiro. |
-| [Admissão e ativação com MFA · IAM-011](sanitizadas/IAM-011/README.md) | Entrada bloqueada na pré-admissão e confirmada após a ativação. |
-| [Mudança de área e retirada do acesso anterior · IAM-002](sanitizadas/IAM-002/README.md) | Suporte negado, leitura financeira permitida e criação bloqueada. |
-| [Desligamento e tentativa de nova entrada · IAM-003](sanitizadas/IAM-003/README.md) | Bloqueio da conta, retirada do grupo e nova entrada recusada. |
+| [Criação de conta e inclusão em grupo no Entra · IAM-001](sanitizadas/IAM-001/README.md) | Conferir se a conta e o grupo atribuídos correspondem à matrícula e à função previstas. |
+| [Admissão e ativação com MFA · IAM-011](sanitizadas/IAM-011/README.md) | Validar o acesso antes da admissão e após a ativação com autenticação multifator. |
+| [Mudança de área e retirada do acesso anterior · IAM-002](sanitizadas/IAM-002/README.md) | Comparar o acesso ao recurso anterior com a leitura e a criação de arquivos na nova área. |
+| [Desligamento e tentativa de nova entrada · IAM-003](sanitizadas/IAM-003/README.md) | Conferir o bloqueio, as associações a grupos e a tentativa de nova entrada após o desligamento. |
 
 ### Autenticação corporativa
 
-[Microsoft Entra ID e Flask](../00-CIAM-001/autenticacao-e-autorizacao/README.md) · [Fluxo OIDC e sessão](../00-CIAM-001/autenticacao-e-autorizacao/README.md#login-e-sessão) · [Duas contas e decisões diferentes na mesma rota](../00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões)
+[Microsoft Entra ID e Flask](../00-CIAM-001/autenticacao-e-autorizacao/README.md) · [Fluxo OIDC e sessão](../00-CIAM-001/autenticacao-e-autorizacao/README.md#login-e-sessão) · [Comparação de duas contas na mesma rota](../00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões)
 
 ### Identidade híbrida
 
@@ -68,12 +72,12 @@ A [fila dos 11 tickets](../00-operacao-itsm/05-fila-tickets.md) reúne as decis�
 
 ### Governança e automação
 
-| Prova individual | Resultado documentado |
+| Prova individual | Objetivo |
 |---|---|
-| [Fim do acesso de um terceiro · IAM-004](sanitizadas/IAM-004/README.md) | Autenticação recusada no AD e bloqueio no Entra após o fim do vínculo. |
-| [Conta de serviço e rotina financeira · IAM-005](sanitizadas/IAM-005/README.md) | Duas execuções, permissões verificadas e desativação da tarefa e da conta. |
-| [Permissão individual redundante · IAM-008](sanitizadas/IAM-008/README.md) | A cadeia de grupos já atendia à leitura. A decisão simulada preservou a ACL. |
-| [Recertificação e conferência final no AD · IAM-010](sanitizadas/IAM-010/README.md) | Decisões por associação e oito vínculos conformes no recorte final do AD. |
+| [Fim do acesso de um terceiro · IAM-004](sanitizadas/IAM-004/README.md) | Verificar no AD e no Entra se a data de encerramento do contrato foi respeitada. |
+| [Conta de serviço e rotina financeira · IAM-005](sanitizadas/IAM-005/README.md) | Testar as permissões de execução da rotina e conferir a desativação da tarefa e da conta. |
+| [Pedido de permissão individual · IAM-008](sanitizadas/IAM-008/README.md) | Investigar se a associação a grupos já atende à solicitação de leitura. |
+| [Recertificação e conferência final no AD · IAM-010](sanitizadas/IAM-010/README.md) | Relacionar as decisões de revisão com a situação observada nos grupos do AD. |
 
 [Decisões sobre 15 associações](sanitizadas/IAM-010/08-recertificacao-simulada.md) · [Conferência das permissões no AD](sanitizadas/IAM-010/conferencia-final-ad/README.md) · [Segregação de funções](sanitizadas/IAM-010/14-sod-resultado.md) · [Scripts e reprodução em PowerShell](../05-automacao/readme.md)
 
@@ -89,7 +93,7 @@ A [fila dos 11 tickets](../00-operacao-itsm/05-fila-tickets.md) reúne as decis�
 ## Fundamentos e exercícios próprios
 
 - [AGDLP financeiro](sanitizadas/agdlp-financeiro/README.md) · configuração de grupos/ACL e testes com Felipe e Bruno.
-- [Delegação de reset por OU](sanitizadas/delegacao-reset-ou/README.md) · operação permitida em Suporte e negada em Terceiros.
+- [Delegação de reset por OU](sanitizadas/delegacao-reset-ou/README.md) · comparar o alcance da delegação em Suporte e Terceiros.
 - [Preparação inicial da conta de serviço](sanitizadas/conta-servico/README.md) · estado histórico anterior à rotina do IAM-005.
 - [ADUC indisponível](../06-troubleshooting/2026-09-11-aduc-rede-nat/README.md) · diagnóstico e recuperação do console.
 

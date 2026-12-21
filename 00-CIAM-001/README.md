@@ -2,7 +2,7 @@
 
 **“Troquei de celular. O representante já aprovou, mas continuo sem acesso.”** Este relato fictício orienta o laboratório. O objetivo é localizar onde o operador parou, indicar o próximo passo e impedir a leitura de dados de outra empresa.
 
-No protótipo, a pessoa pede a recuperação pelo celular. Na simulação do servidor, a aprovação permite verificar a identidade. A recuperação só termina quando o operador consegue abrir o relatório certo no aparelho novo.
+O protótipo permite avaliar a orientação no celular. Nos testes do servidor, a investigação acompanha a mesma jornada para verificar quem pode aprovar um pedido e quais condições controlam a leitura do relatório.
 
 **[Ver as telas e os três desfechos](01-produto-e-experiencia/prototipo/README.md)** · [Baixar o protótipo (ZIP)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip) · [Ir à engenharia](#critérios-de-aceite-e-provas)
 
@@ -23,26 +23,29 @@ No protótipo, a pessoa pede a recuperação pelo celular. Na simulação do ser
 
 [Indicadores de login e recuperação · regras de cálculo](02-dados-e-desempenho/README.md) · [Aprovações sem retomada · quatro tentativas](02-dados-e-desempenho/aprovacoes-sem-retomada.md)
 
-Quatro tentativas sintéticas mostram como uma falha, um evento ausente e uma janela em aberto mudam a leitura dos dados. As próximas entregas são a [análise de dois períodos no Excel](02-dados-e-desempenho/README.md#excel) e a [reconciliação em SQL](02-dados-e-desempenho/README.md#sql).
+O objetivo é distinguir dificuldades no login de problemas durante a recuperação. Na próxima etapa, a [comparação de dois períodos no Excel](02-dados-e-desempenho/README.md#excel) e a [reconciliação em SQL](02-dados-e-desempenho/README.md#sql) vão conferir se as mesmas tentativas entram no cálculo das duas ferramentas.
 
 ## 03 · Comunicação executiva
 
-[Plano da apresentação de três slides](03-comunicacao-executiva/README.md) · A apresentação em PowerPoint depende da análise dos períodos e da decisão sobre a hipótese.
+[Plano da apresentação de três slides](03-comunicacao-executiva/README.md) · Dar à liderança elementos para escolher o próximo teste da jornada. A preparação do PowerPoint depende da análise dos períodos e da avaliação da hipótese.
 
 <a id="dispositivos-pj"></a>
 <a id="critérios-de-aceite-e-provas"></a>
 
 ## 04 · [Engenharia IAM/CIAM](04-engenharia-iam-ciam/README.md)
 
-| Prova | Resultado e alcance |
+**[Matriz de 12 cenários no Flask local](recuperacao-pj/README.md)** · Isolar as regras de acesso com sessões e aparelhos simulados, sem login no provedor. [Comandos para repetir a execução](recuperacao-pj/README.md#como-reproduzir).
+
+| Tarefa | Objetivo |
 |---|---|
-| [Arquitetura · do login OIDC à leitura](04-engenharia-iam-ciam/arquitetura-oidc.md) | O navegador conduz o login. O Flask troca o código com o Keycloak e decide cada leitura. |
-| [Login com Keycloak e Flask](login-clientes/README.md) | No navegador, o operador A entrou e leu o relatório A. L02 e L03 têm registros parciais. L04 segue pendente nesse ambiente. |
-| [Autorização por empresa e perda de vínculo](04-engenharia-iam-ciam/autorizacao-por-empresa.md) | Na sessão simulada, a retirada do vínculo mudou a leitura de `200` para `403`. |
-| [Alçada do representante na confirmação](04-engenharia-iam-ciam/alcada-na-confirmacao.md) | Perder a autorização entre abrir e confirmar manteve o pedido pendente. |
-| [Gestão de dispositivos · troca de celular](04-engenharia-iam-ciam/troca-de-aparelho.md) | Após a troca simulada, o antigo perdeu a leitura e o novo recebeu o relatório. |
-| [Recuperação e uso único do pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) | A primeira leitura concluiu o pedido. O servidor recusou a repetição com `409`. |
-| [Matriz automatizada e reprodução dos 12 testes](recuperacao-pj/README.md) | 12 de 12 cenários passaram com sessões preparadas no cliente de testes do Flask. |
+| [Vínculo empresarial · L01–L04](04-engenharia-iam-ciam/autorizacao-por-empresa.md) | Comparar o acesso de duas empresas e investigar mudanças de vínculo com a sessão aberta. |
+| [Alçada do representante · A01–A04](04-engenharia-iam-ciam/alcada-na-confirmacao.md) | Verificar quem pode confirmar uma solicitação em nome da empresa. |
+| [Gestão de dispositivos · D01](04-engenharia-iam-ciam/troca-de-aparelho.md) | Verificar os direitos de leitura de cada celular durante a troca. |
+| [Recuperação e uso único · V01–V03](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) | Testar a conclusão, a repetição e a independência dos pedidos. |
+| [Arquitetura e fluxo OIDC](04-engenharia-iam-ciam/arquitetura-oidc.md) | Localizar onde o sistema identifica o operador e onde verifica a permissão sobre o relatório. |
+| [Login com Keycloak e Flask](login-clientes/README.md) | Conferir no navegador se a identidade da sessão está associada ao operador e à empresa corretos. |
+
+**[Plano de integração com Keycloak](04-engenharia-iam-ciam/README.md#keycloak)** · A prioridade é repetir L01–L04. D01 e o par A01/A02 são opcionais. A03, A04 e V01–V03 permanecem na matriz local.
 
 <a id="referências-públicas-e-escolhas-do-laboratório"></a>
 <a id="próximos-testes-da-jornada-pj"></a>
