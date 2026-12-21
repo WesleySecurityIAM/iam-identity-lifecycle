@@ -1,6 +1,6 @@
 # Repete os 30 percursos de interface do protótipo do CIAM-001 quando ele muda.
-# Abre o index.html local no Microsoft Edge do runner. Não usa segredos nem credenciais.
-# A rede só é usada para instalar o Node.js e o Playwright.
+# No main, publica só o index.html no GitHub Pages, e apenas depois que os 30 percursos passam.
+# Não usa segredos nem credenciais. A rede só é usada para instalar o Node.js e o Playwright.
 name: Protótipo CIAM-001 · 30 percursos
 
 on:
@@ -47,3 +47,38 @@ jobs:
           echo "### Protótipo CIAM-001" >> "$GITHUB_STEP_SUMMARY"
           echo "Última linha: \`${ultima}\`" >> "$GITHUB_STEP_SUMMARY"
           test "${ultima}" = "30 percursos, sem erros de script nem requisições externas."
+
+  publicar:
+    name: GitHub Pages · protótipo clicável
+    needs: percursos
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Separar só o protótipo
+        run: |
+          mkdir -p site
+          cp 00-CIAM-001/01-produto-e-experiencia/prototipo/index.html site/index.html
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+      - id: publicacao
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
