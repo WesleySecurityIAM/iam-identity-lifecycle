@@ -1,44 +1,23 @@
 # CIAM-001 · Recuperação de acesso PJ após troca de aparelho
 
-**Em andamento · 20/12/2026.** Um operador troca de celular. Quem precisa liberar a próxima etapa e como saber se o acesso voltou? No laboratório, o pedido só termina quando o operador consegue abrir o relatório no novo aparelho após a verificação.
+**Em andamento · Evidências até 20/12/2026**  
+Um operador trocou de celular. Mesmo depois da aprovação da empresa, a leitura do relatório pode falhar. Para localizar a dificuldade, acompanho o pedido até a primeira leitura autorizada no novo aparelho.
 
-| Assunto | O que já foi observado | Onde conferir |
-|---|---|---|
-| Recuperação e autorização | 12 de 12 cenários passaram no Flask local com sessões e dados simulados. | [Matriz e resultados](recuperacao-pj/README.md#matriz-de-testes) · [Reprodução](recuperacao-pj/README.md#como-reproduzir) |
-| Login de clientes | O Keycloak autenticou A e o Flask entregou o relatório de A. L02 e L03 têm registros parciais. L04 aguarda o teste no navegador. | [Resultados por teste](login-clientes/README.md#resultados-no-navegador) · [Diagrama](login-clientes/README.md#onde-o-acesso-é-decidido) |
-| Experiência do operador | A leitura guiada levou à separação entre consultar o andamento e continuar a recuperação. Falta testar com participante. | [Estados e ações da tela](provas/tela-de-espera.md) |
-| Indicadores | Regras de contagem definidas. Cálculos em Excel e SQL pendentes. | [Definições e plano de análise](#indicadores-da-jornada) |
+[Experiência do operador](#problema-e-hipótese) · [Indicadores](#indicadores-da-jornada) · [Autenticação e autorização](#critérios-de-aceite-e-provas) · [Pendências](#próximos-testes-da-jornada-pj)
 
 ## Problema e hipótese
 
-Enquanto aguarda liberação, o operador pode interpretar “Continuar recuperação” como uma ação disponível. A hipótese é que mostrar **o estado do pedido, quem deve agir e a próxima ação** ajude a pessoa a saber quando voltar. A leitura guiada gerou uma proposta de texto. O efeito dessa mudança ainda precisa ser observado.
+Na leitura guiada do protótipo local, “Continuar recuperação” sugeria que o operador já podia avançar enquanto aguardava o representante. A hipótese é que indicar quem deve agir e em qual canal ajude a pessoa a escolher o próximo passo. O teste com participante está pendente.
 
-### Referências públicas e escolhas do laboratório
-
-O Itaú Empresas descreve [perfis com permissões distintas](https://www.itau.com.br/atendimento-itau/para-empresas/acessos/quais-sao-os-tipos-de-clientes-que-possuem-acesso-aos-canais-digitais), a [liberação do iToken do operador pelo representante legal em computador habilitado](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro) e a [necessidade de alçada para liberar o iToken](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/consigo-gerenciar-todos-os-aplicativos-e-itokens-nos-computadores-habilitados).
-
-O laboratório usa alçada simples e contas fictícias. A verificação simulada após aprovação, a revogação do aparelho antigo, o uso único do pedido e a primeira leitura como medida de conclusão são escolhas deste exercício. O projeto não reproduz a arquitetura interna do banco.
-
-## Critérios de aceite e provas
-
-| Pergunta | Como o laboratório verifica | Evidência |
+| Etapa | O que muda para o operador | Evidência |
 |---|---|---|
-| A empresa do recurso está correta? | Dois leitores pedem o mesmo relatório. O Flask confere o vínculo com a empresa do recurso em cada leitura. | [L02–L04 · vínculo e isolamento](provas/vinculo.md) |
-| Quem pode aprovar? | O representante usa a própria sessão. Se perder a alçada depois de abrir o pedido, a confirmação deve falhar e o pedido deve continuar pendente. | [A01 e A02 · alçada na confirmação](provas/alcada.md) |
-| O aparelho antigo ainda funciona? | Repetir a leitura nos dois aparelhos antes e depois de mudar a autorização. | [D01 · estado dos aparelhos](provas/aparelhos.md) |
-| A aprovação basta para concluir? | A falha de verificação mantém o novo aparelho bloqueado. Após o sucesso, confirmar a primeira leitura, impedir o reúso e exigir aprovação própria para outro pedido. | [V01 e V02 · retomada](provas/retomada.md) · [V03 · pedidos independentes](recuperacao-pj/README.md#por-que-comparar-dois-pedidos-em-python) |
-
-**Limite.** Os cenários acima começam com sessões preparadas. A [prova no navegador](login-clientes/README.md) cobre o login OIDC e parte das consultas de leitura. A recuperação completa com login integrado ainda não foi demonstrada.
-
-## Próximos testes da jornada PJ
-
-1. **Acesso por empresa.** Completar o conteúdo de L02, o conteúdo e o motivo de L03 e o [reteste de L04 na mesma sessão](login-clientes/README.md#próxima-verificação).
-2. **Compreensão.** Mostrar a tela de pendência sem instruções e observar a primeira ação. Pedir que a pessoa indique o estado, o responsável e como voltar. Conferir legibilidade e contraste. Se a pessoa tentar continuar antes da aprovação, revisar a mensagem.
-3. **Recuperação.** Conferir no protótipo se o representante identifica operador, empresa, aparelho, operação e efeito da aprovação. Testar o início sem o aparelho antigo, um pedido pendente e outro concluído. Expiração e cancelamento continuam fora da matriz executada.
+| Aguardando a empresa | O representante com alçada precisa agir em um computador habilitado. A nova mensagem orienta o operador a consultar o andamento. | [Texto inicial e proposta para a tela de espera](provas/tela-de-espera.md) |
+| Pedido aprovado | O operador pode iniciar a verificação de identidade. Se ela falhar, o novo celular permanece bloqueado. | [Verificação malsucedida no Flask](recuperacao-pj/rodada-02.txt#L87-L94) |
+| Após a verificação | O operador tenta abrir o relatório. Só a leitura permitida confirma que ele recuperou o acesso. | [Comparação entre dois desfechos](provas/retomada.md) |
 
 ## Indicadores da jornada
 
-**Análise planejada com dados sintéticos.** Os testes da matriz verificam regras. Para medir conclusão, a unidade de análise será uma tentativa da jornada.
+**Análise planejada com dados sintéticos** · Cada tentativa da jornada será contada uma vez. Os 12 testes do Flask verificam regras e ficam fora do cálculo das taxas.
 
 | Taxa | Numerador | Denominador |
 |---|---|---|
@@ -48,14 +27,50 @@ O laboratório usa alçada simples e contas fictícias. A verificação simulada
 <details>
 <summary>Como evitar dupla contagem e comparar os períodos</summary>
 
-Preparar 20 a 30 tentativas sintéticas em CSV com `event_id`, `attempt_id`, horário UTC, jornada, aparelho no início, etapa, resultado e motivo. Registrar o início antes do login. Se houver vários desafios na mesma tentativa, usar `challenge_id`. Remover eventos duplicados por `event_id` e contar cada `attempt_id` uma vez na jornada.
+Preparar 20 a 30 tentativas sintéticas em CSV com `event_id`, `attempt_id`, horário UTC, jornada, aparelho no início, etapa, resultado e motivo. Registrar o início antes do login. Se houver vários desafios na mesma tentativa, usar `challenge_id`. Remover cópias idênticas pelo `event_id`, investigar IDs com conteúdo divergente e contar cada `attempt_id` uma vez na jornada.
 
 Comparar dois períodos com a mesma janela, elegibilidade e definição de conclusão. Informar a data de corte, as contagens e a composição por aparelho novo ou conhecido. Se o denominador for zero, indicar taxa indisponível. Separar pendência de aprovação, aprovação sem retomada, falha, abandono registrado, janela aberta e ausência de desfecho. Medir MFA apenas com eventos de início e conclusão disponíveis.
 
 </details>
 
-## Roteiro das provas
+**Aprovações sem retomada** · Contar os pedidos aprovados sem leitura registrada no prazo. Para cada tentativa, conferir o último evento e distinguir falha de verificação, recusa de leitura e possível lacuna na coleta. Uma resposta negativa após o login pode ser uma decisão correta de autorização.
 
-Validar uma amostra à mão e reproduzir as duas taxas no Excel e no SQLite. Para investigar uma diferença, seguir uma tentativa pelos eventos e distinguir erro de medição, falha de login, recusa de acesso e dúvida na tela. Registrar a hipótese, o dado que poderia refutá-la e um critério de aceite que preserve a verificação. Revisar a sugestão de texto da IA e justificar a decisão. Apresentar jornada, achado e próximo teste em três slides.
+## Critérios de aceite e provas
+
+**[Login no navegador](login-clientes/README.md)** · O Keycloak autenticou o operador A e o Flask entregou o relatório da empresa A (L01). As provas de L02 e L03 são parciais. L04 aguarda execução com a mesma sessão iniciada pelo login.
+
+[Diagrama OIDC](login-clientes/README.md#onde-o-acesso-é-decidido) · [Resultados no navegador](login-clientes/README.md#resultados-no-navegador) · [Reteste com sessão preparada](login-clientes/README.md#reteste-local)
+
+**Regras no Flask local** · Os [12 cenários da matriz](recuperacao-pj/README.md#matriz-de-testes) passaram com sessões, aparelhos e verificação simulados. A recuperação completa com login integrado ainda não foi demonstrada.
+
+| Regra | Resultado observado | Prova |
+|---|---|---|
+| Vínculo com a empresa do recurso | Após a retirada do vínculo, o operador manteve a sessão e perdeu a leitura. | [L02–L04 · Isolamento e retirada](provas/vinculo.md) |
+| Alçada na confirmação | A perda de alçada impediu a aprovação e preservou a pendência. | [A01 e A02 · Aprovação](provas/alcada.md) |
+| Estado do aparelho | O novo celular recebeu o relatório. O antigo perdeu a leitura na sessão já aberta. | [D01 · Revogação](provas/aparelhos.md) |
+| Conclusão e uso único | O pedido foi consumido na primeira leitura autorizada. O servidor recusou o reúso. | [V01 e V02 · Retomada](provas/retomada.md) |
+| Independência entre pedidos | A aprovação do primeiro pedido não liberou o segundo aparelho. | [V03 · Dois pedidos em Python](recuperacao-pj/README.md#por-que-comparar-dois-pedidos-em-python) |
+
+[Regra de leitura](recuperacao-pj/primeiro_teste.py#L25-L47) · [Reprodução por cenário](recuperacao-pj/README.md#como-reproduzir) · [Saída da rodada](recuperacao-pj/rodada-02.txt)
+
+## Referências públicas e escolhas do laboratório
+
+O Itaú Empresas descreve [perfis com permissões distintas](https://www.itau.com.br/atendimento-itau/para-empresas/acessos/quais-sao-os-tipos-de-clientes-que-possuem-acesso-aos-canais-digitais), a [liberação do iToken do operador pelo representante legal em computador habilitado](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro) e a [necessidade de alçada para liberar o iToken](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/consigo-gerenciar-todos-os-aplicativos-e-itokens-nos-computadores-habilitados).
+
+O laboratório usa alçada simples e contas fictícias. A verificação simulada após aprovação, a revogação do aparelho antigo, o uso único do pedido e a primeira leitura como medida de conclusão são escolhas deste exercício. O projeto não reproduz a arquitetura interna do banco.
+
+<a id="próximos-testes-da-jornada-pj"></a>
+<a id="roteiro-das-provas"></a>
+
+<details>
+<summary><strong>Próximos testes e entregas pendentes</strong></summary>
+
+- [ ] **Experiência** · Observar a primeira ação sem orientar o participante. Conferir estado, responsável, canal, legibilidade, contraste e próxima ação. Se a pessoa tentar avançar antes da aprovação, revisar a mensagem. Avaliar a sugestão de IA, registrar a decisão e retestar.
+- [ ] **Recuperação** · Testar o início sem o aparelho antigo e os estados pendente e concluído. Conferir se o representante identifica o operador, a empresa, o aparelho, a operação e o efeito da aprovação. Expiração e cancelamento seguem fora da matriz executada.
+- [ ] **Dados** · Conferir uma amostra à mão e comparar no Excel e no SQLite as tentativas, os denominadores e as taxas por período e aparelho.
+- [ ] **Comunicação** · Apresentar o problema, o achado e o próximo teste em três slides. Explicar o critério de aceite, o controle de segurança e o resultado que faria rever a hipótese.
+- [ ] **Engenharia** · Conferir o status `401` antes do login. Em L02, registrar o conteúdo do relatório B. Em L03, confirmar que A não recebeu esse conteúdo e conferir o motivo da recusa no log. Em [L04](login-clientes/README.md#próxima-verificação), retirar somente o vínculo de A e comparar sessão, relatório e motivo da decisão antes e depois. Restaurar o vínculo e retestar. Reproduzir e explicar uma decisão de acesso sem IA.
+
+</details>
 
 [Voltar ao portfólio](../README.md#recuperacao-pj)
