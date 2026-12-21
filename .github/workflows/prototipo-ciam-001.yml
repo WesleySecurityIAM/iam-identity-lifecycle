@@ -1,0 +1,49 @@
+# Repete os 30 percursos de interface do protótipo do CIAM-001 quando ele muda.
+# Abre o index.html local no Microsoft Edge do runner. Não usa segredos nem credenciais.
+# A rede só é usada para instalar o Node.js e o Playwright.
+name: Protótipo CIAM-001 · 30 percursos
+
+on:
+  push:
+    paths:
+      - "00-CIAM-001/01-produto-e-experiencia/prototipo/**"
+      - ".github/workflows/prototipo-ciam-001.yml"
+  pull_request:
+    paths:
+      - "00-CIAM-001/01-produto-e-experiencia/prototipo/**"
+      - ".github/workflows/prototipo-ciam-001.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  percursos:
+    name: Edge headless · 5 larguras, 2 versões, 3 desfechos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: 00-CIAM-001/01-produto-e-experiencia/prototipo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.24.0"
+
+      - name: Instalar o Playwright fixado
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
+
+      - name: Executar os 30 percursos
+        run: node teste-navegacao.cjs | tee saida.txt
+
+      - name: Conferir a contagem final
+        run: |
+          ultima="$(tail -n 1 saida.txt)"
+          echo "### Protótipo CIAM-001" >> "$GITHUB_STEP_SUMMARY"
+          echo "Última linha: \`${ultima}\`" >> "$GITHUB_STEP_SUMMARY"
+          test "${ultima}" = "30 percursos, sem erros de script nem requisições externas."
