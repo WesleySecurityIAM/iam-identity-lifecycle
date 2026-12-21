@@ -1,0 +1,2 @@
+# Matriz local do CIAM-001. Mesma versão usada nas rodadas de 15/12 e 20/12/2026.
+Flask==3.1.3

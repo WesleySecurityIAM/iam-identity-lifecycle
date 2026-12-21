@@ -60,7 +60,9 @@ No [plano de acompanhamento](00-CIAM-001/README.md#acompanhar-melhoria), explico
 
 O operador pode ter entrado e, mesmo assim, receber uma recusa ao abrir o relatório. Nos [diagramas de autenticação com OpenID Connect (OIDC)](00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md), veja onde o Keycloak confirma a identidade e onde o Flask decide a leitura. Os [registros do navegador](00-CIAM-001/login-clientes/README.md) mostram quais dessas etapas já têm evidência após o login.
 
-**Os 12 cenários locais passaram com sessões simuladas.** Na [matriz de testes do Flask](00-CIAM-001/recuperacao-pj/README.md), compare cada previsão com a resposta do servidor e o estado final do pedido.
+[![Matriz CIAM-001 · 12 cenários](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml)
+
+**Os 12 cenários locais passaram com sessões simuladas.** Na [matriz de testes do Flask](00-CIAM-001/recuperacao-pj/README.md), compare cada previsão com a resposta do servidor e o estado final do pedido. O GitHub Actions repete os 12 cenários a cada push.
 
 | Pergunta que a jornada traz | O que a prova ajuda a decidir |
 |---|---|

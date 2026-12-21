@@ -1,0 +1,42 @@
+# Repete a matriz local do CIAM-001 (12 cenarios com sessoes simuladas) a cada push.
+# Nao usa Keycloak, segredos nem credenciais. A rede so e usada para instalar o Flask.
+name: Matriz CIAM-001 · 12 cenários
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  matriz:
+    name: Flask local · dados simulados
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+        working-directory: 00-CIAM-001/recuperacao-pj
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Instalar o Flask fixado
+        run: python -m pip install -r requirements.txt
+
+      - name: Executar os 12 cenários
+        run: python reproduzir.py | tee saida.txt
+
+      - name: Conferir a contagem final
+        run: |
+          ultima="$(tail -n 1 saida.txt)"
+          echo "### Matriz CIAM-001" >> "$GITHUB_STEP_SUMMARY"
+          echo "Última linha: \`${ultima}\`" >> "$GITHUB_STEP_SUMMARY"
+          test "${ultima}" = "12/12 cenarios passaram."

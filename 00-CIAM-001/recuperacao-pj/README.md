@@ -2,7 +2,7 @@
 
 **Quais decisões do servidor precisam continuar corretas se a jornada no celular mudar?** Acompanhe uma aprovação, a troca de aparelho e a primeira leitura. Para Produto, a matriz mostra quando a interface pode orientar o operador a avançar. Para Engenharia, cada ID liga uma condição controlada à resposta e ao estado que o teste confere.
 
-**12 de 12 cenários passaram no Flask local.** A [rodada de 15/12](rodada-01.txt) e o [reteste de 20/12/2026](rodada-02.txt) produziram os mesmos resultados. O executor prepara sessões com identidades e aparelhos fictícios. Não precisa de Keycloak.
+**12 de 12 cenários passaram no Flask local.** A [rodada de 15/12](rodada-01.txt) e o [reteste de 20/12/2026](rodada-02.txt) produziram os mesmos resultados. O executor prepara sessões com identidades e aparelhos fictícios. Não precisa de Keycloak. Desde 21/12, o [GitHub Actions](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml) repete a rodada a cada push.
 
 [Conferir quem pode aprovar](#aprovação-pelo-representante) · [Comparar a leitura nos dois aparelhos](#leitura-e-aparelhos) · [Verificar quando o pedido termina](#verificação-retomada-e-uso-único) · [Repetir um cenário em Python](#como-reproduzir)
 
@@ -63,13 +63,13 @@ Depois da [tela de aprovação](../01-produto-e-experiencia/prototipo/README.md#
 
 ## Como reproduzir
 
-Usei Python 3.12.16 e Flask 3.1.3. Baixe o repositório e abra o terminal em `00-CIAM-001/recuperacao-pj`. O [executor](reproduzir.py) usa o cliente de testes do Flask em processos isolados. Dispensa navegador, servidor em execução, conta e credenciais.
+Usei Python 3.12.16 e Flask 3.1.3, versão fixada em [requirements.txt](requirements.txt). Baixe o repositório e abra o terminal em `00-CIAM-001/recuperacao-pj`. O [executor](reproduzir.py) usa o cliente de testes do Flask em processos isolados. Dispensa navegador, servidor em execução, conta e credenciais.
 
 **Windows · PowerShell**
 
 ```powershell
 py -3.12 -m venv .venv
-& '.\.venv\Scripts\python.exe' -m pip install Flask==3.1.3
+& '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt
 & '.\.venv\Scripts\python.exe' reproduzir.py
 ```
 
@@ -77,11 +77,11 @@ py -3.12 -m venv .venv
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install Flask==3.1.3
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python reproduzir.py
 ```
 
-A última linha esperada é `12/12 cenarios passaram.` Para executar apenas um cenário ou assunto, acrescente os IDs ao último comando. Por exemplo, use `reproduzir.py A02` para repetir a perda de alçada com o mesmo interpretador.
+A última linha esperada é `12/12 cenarios passaram.` O [workflow do GitHub Actions](../../.github/workflows/matriz-ciam-001.yml) roda os mesmos comandos no Linux com Python 3.12 e falha se essa linha mudar. Para executar apenas um cenário ou assunto, acrescente os IDs ao último comando. Por exemplo, use `reproduzir.py A02` para repetir a perda de alçada com o mesmo interpretador.
 
 <a id="codigo-completo"></a>
 
