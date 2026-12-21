@@ -4,9 +4,9 @@
 
 As telas simulam a experiência. Os testes de navegação conferem o comportamento dos botões. A decisão sobre qual versão é mais clara depende de observar uma pessoa usando o protótipo.
 
-**[Baixar o protótipo interativo (ZIP)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip)** para percorrer a jornada no navegador.
+**[Abrir o protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** para percorrer a jornada, inclusive no celular.
 
-Extraia o ZIP e abra `index.html`. Funciona sem instalação, servidor ou conta. Para ler sem baixar, veja [quando o operador volta a agir](#aprovado), [o que muda nas três respostas finais](#desfechos) e [como observar a compreensão sem dar pistas](#teste).
+Funciona sem instalação nem conta. A página publica o mesmo `index.html` desta pasta, e só depois que os 30 percursos passam. Para usar sem internet, [baixe o ZIP](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip), extraia e abra `index.html`. Para ler sem abrir, veja [quando o operador volta a agir](#aprovado), [o que muda nas três respostas finais](#desfechos) e [como observar a compreensão sem dar pistas](#teste).
 
 <a id="espera"></a>
 

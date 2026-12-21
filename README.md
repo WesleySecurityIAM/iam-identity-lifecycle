@@ -33,7 +33,7 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
   <img src="00-CIAM-001/01-produto-e-experiencia/prototipo/retomada.png" width="29%" alt="Se o relatório abrir no novo celular, a recuperação termina.">
 </p>
 
-*Aprovação, verificação sem sucesso e acesso recuperado. Para percorrer as telas, [baixe o ZIP](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip), extraia os arquivos e abra `index.html`. Os 30 percursos de navegação rodam no GitHub Actions a cada mudança no protótipo.*
+*Aprovação, verificação sem sucesso e acesso recuperado. Para percorrer as telas, [abra o protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/), inclusive no celular. Os 30 percursos de navegação rodam no GitHub Actions a cada mudança, e a página só é atualizada quando todos passam.*
 
 [![Protótipo CIAM-001 · 30 percursos](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml)
 
