@@ -97,7 +97,7 @@ def testar_verificacao(resultado, testar_consumo=False):
         estado_esperado = "aguardando_retomada" if sucesso else "aprovado_aguardando_verificacao"
         conferir(resposta.status_code == (200 if sucesso else 403), "Resultado de verificacao inesperado.")
         conferir(pedido["estado"] == estado_esperado, "Estado do pedido incorreto.")
-        print(f"Estado antes da leitura: {estado_esperado}")
+        print(f'Verificacao simulada: {resposta.status}\nEstado antes da leitura: {pedido["estado"]}')
         if not sucesso:
             conferir(APARELHOS == anteriores, "Uma verificacao sem sucesso alterou os aparelhos.")
 
@@ -110,13 +110,13 @@ def testar_verificacao(resultado, testar_consumo=False):
         conferir(negada.status_code == 403 and negada.get_data(as_text=True) == "Leitura negada.",
                  "O aparelho bloqueado deveria receber apenas a negativa.")
 
-        print(f"Verificacao simulada: {resposta.status}")
-        print(f'Estado do pedido: {pedido["estado"]}')
+        # A verificacao libera a retomada. Na V02, a leitura no celular novo consome o pedido.
         print(f"Celular novo: {APARELHOS[(operador, empresa, novo)]} | leitura {novo_leitura.status}")
         print(f"Celular antigo: {APARELHOS[(operador, empresa, antigo)]} | leitura {antigo_leitura.status}")
-        if sucesso:
-            conferir(pedido["estado"] == "consumido", "A leitura no novo deveria encerrar o pedido.")
-            print("Estado depois da leitura: consumido")
+        estado_final = "consumido" if sucesso else estado_esperado
+        conferir(pedido["estado"] == estado_final,
+                 "A leitura no novo deveria encerrar o pedido." if sucesso else "A leitura alterou o pedido sem verificacao.")
+        print(f'Estado depois da leitura: {pedido["estado"]}')
         print("PASSOU - decisao de acesso coerente com a verificacao.")
         if testar_consumo:
             estado_dos_aparelhos = APARELHOS.copy()

@@ -35,7 +35,7 @@ resposta = cliente_novo.post(f"/recuperacoes/{pedido_id}/verificacao")
 estado_esperado = "aguardando_retomada" if sucesso else "aprovado_aguardando_verificacao"
 conferir(resposta.status_code == (200 if sucesso else 403), "Resultado de verificacao inesperado.")
 conferir(pedido["estado"] == estado_esperado, "Estado do pedido incorreto.")
-print(f"Estado antes da leitura: {estado_esperado}")
+print(f'Verificacao simulada: {resposta.status}\nEstado antes da leitura: {pedido["estado"]}')
 if not sucesso:
     conferir(APARELHOS == anteriores, "Uma verificacao sem sucesso alterou os aparelhos.")
 ```
