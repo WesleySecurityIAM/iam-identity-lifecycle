@@ -31,10 +31,12 @@ A [revisão do texto sugerido pela IA](../avaliacao-da-ia.md) compara o que cada
 ## O pedido foi aprovado. E agora?
 
 <p align="center">
-  <img src="aprovado.png" width="235" alt="Pedido aprovado. O operador precisa confirmar sua identidade neste celular para prosseguir.">
+  <img src="aprovado.png" width="235" alt="Falta um passo: confirme sua identidade. A Empresa A aprovou o pedido e o acesso continua bloqueado até a verificação.">
 </p>
 
 Agora é a vez do operador. O botão **Continuar recuperação** abre a verificação no novo celular. Se ele relatar que continua sem acesso, [investigue o último evento do pedido](../../02-dados-e-desempenho/aprovacoes-sem-retomada.md).
+
+**Mudança de 21/12.** Até 20/12, esta tela se chamava “Pedido aprovado” e usava o mesmo símbolo de sucesso da tela final. O risco era a pessoa entender a aprovação como acesso de volta. Agora o título diz o que falta, e o símbolo de sucesso aparece só em “Acesso recuperado”. A nova versão ainda precisa passar pelo [teste de compreensão](#teste).
 
 <a id="desfechos"></a>
 
@@ -64,11 +66,13 @@ Observe a primeira ação. Pergunte quem deve agir, em qual canal e como a pesso
 
 **O que observar.** A pessoa distingue consultar de aprovar? Depois da liberação, procura a verificação e tenta abrir o relatório? [Usar a observação para decidir o reteste](../hipotese-e-reteste.md#decisao).
 
-**Se a leitura for negada.** A barra chega à etapa 5 de 5 e a mensagem informa que o acesso continua indisponível. Pergunte “O que você consegue fazer agora?” e registre a resposta espontânea. Se a pessoa entender que já recuperou o acesso, reteste uma versão que diferencie o fim das etapas do sucesso da leitura. Essa possível confusão ainda precisa ser observada.
+**Se a leitura for negada.** A barra chega à etapa 5 de 5, mas a última etapa aparece em outra cor, e a mensagem informa que o acesso continua indisponível. Na falha de verificação, a etapa 4 recebe a mesma marcação. Só a leitura permitida completa a barra em verde. Pergunte “O que você consegue fazer agora?” e registre a resposta espontânea. Se a pessoa ainda entender que recuperou o acesso, reveja a mensagem antes de mudar a barra outra vez. Essa compreensão ainda precisa ser observada.
 
 <a id="validacao-tecnica"></a>
 
-**Validação técnica da interface.** Os [30 percursos automatizados no Edge](teste-navegacao.cjs) combinaram duas versões, três desfechos e cinco larguras de tela (320, 390, 820, 1366 e 1440 px). Não houve erro de script nem requisição externa. Esse teste verifica navegação em computador. A interface não autentica pessoas, persiste pedidos ou se conecta ao Flask.
+**Validação técnica da interface.** Os [30 percursos automatizados no Edge](teste-navegacao.cjs) combinaram duas versões, três desfechos e cinco larguras de tela (320, 390, 820, 1366 e 1440 px). Não houve erro de script nem requisição externa. Desde 21/12, o [GitHub Actions](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml) repete os 30 percursos a cada mudança no protótipo. Ele também confere que o símbolo de sucesso e a barra completa aparecem só no acesso recuperado. Esse teste verifica navegação em computador. A interface não autentica pessoas, persiste pedidos ou se conecta ao Flask.
+
+[![Protótipo CIAM-001 · 30 percursos](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml)
 
 <details>
 <summary>Como reproduzir só a verificação da interface</summary>
@@ -76,11 +80,11 @@ Observe a primeira ação. Pergunte quem deve agir, em qual canal e como a pesso
 Na pasta que contém [index.html](index.html) e [teste-navegacao.cjs](teste-navegacao.cjs), com Node.js e Microsoft Edge instalados, execute em uma cópia local do repositório. O ZIP de demonstração inclui apenas a interface.
 
 ```sh
-npm install --no-save --no-package-lock playwright@1.62.1
+npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
 node teste-navegacao.cjs
 ```
 
-A execução de referência usou Node.js 24.24.0. O teste confere as mensagens, a consulta sem aprovação, os dois caminhos de liberação, os desfechos e a largura da página.
+A execução de referência usou Node.js 24.24.0, a mesma versão fixada no [workflow](../../../.github/workflows/prototipo-ciam-001.yml). O teste confere as mensagens, a consulta sem aprovação, os dois caminhos de liberação, os desfechos, o símbolo de sucesso, a barra de etapas e a largura da página.
 
 </details>
 

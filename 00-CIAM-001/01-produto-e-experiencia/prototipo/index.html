@@ -51,7 +51,7 @@ select{max-width:63%;font-size:14px;background:#fff;border:1px solid #bccdc7;bor
 .company .icon{color:var(--green)}
 .steps{display:flex;gap:5px;margin:21px 0 9px}
 .steps span{height:4px;border-radius:6px;background:#e4ece9;flex:1}
-.steps .on{background:#00836a}
+.steps .on{background:#00836a}.steps .warn{background:#985015}.steps .stop{background:#554387}
 .meta{font-size:11px;letter-spacing:1.2px}
 .hero{width:100%;height:157px;margin:14px 0 18px;overflow:hidden;border-radius:19px;background:#e3f5ea;color:#00735d}
 .hero svg{width:100%;height:100%}
@@ -176,7 +176,7 @@ const screens = {
  start:[1,'Novo celular','shield','Recupere seu acesso','Solicite a liberação para usar este celular na Empresa A. Você pode começar sem o aparelho antigo.','Este celular','O pedido será enviado a um representante da empresa.','Solicitar recuperação','phoneIcon'],
  waiting:[2,'REC-001','clock','Aguardando liberação','Um representante da Empresa A com permissão para aprovar precisa liberar seu pedido em um computador habilitado.','O que faço agora?','Consulte o andamento aqui. Após a aprovação, volte a esta tela para verificar sua identidade.','Consultar andamento','clock'],
  old:[2,'REC-001','clock','Pedido em análise','A liberação está pendente no canal da empresa.','Pedido registrado','Acompanhe sua solicitação por aqui.','Continuar recuperação','clock'],
- approved:[3,'REC-001','check','Pedido aprovado','A Empresa A liberou a próxima etapa. Agora você precisa confirmar sua identidade neste celular.','O acesso ainda está bloqueado','Você poderá tentar abrir o relatório depois da verificação.','Continuar recuperação','lock'],
+ approved:[3,'REC-001','arrow','Falta um passo: confirme sua identidade','A Empresa A aprovou seu pedido. Agora a próxima ação é sua, neste celular.','O acesso ainda está bloqueado','Você poderá tentar abrir o relatório depois da verificação.','Continuar recuperação','lock'],
  verify:[4,'REC-001','shield','Verifique sua identidade','Confirme sua identidade para prosseguir com a troca de celular.','Verificação simulada','Esta demonstração não solicita senha, foto ou código.','Simular verificação','shield'],
  ready:[5,'REC-001','report','Identidade verificada','Abra o Relatório A para confirmar se o acesso da empresa já funciona neste celular.','Troca de aparelho','O celular anterior foi desativado. Sua permissão será conferida ao abrir o relatório.','Abrir Relatório A','phoneIcon'],
  fail:[4,'REC-001','alert','Verificação sem sucesso','Não foi possível confirmar sua identidade. O acesso neste celular continua bloqueado.','Como prosseguir','Tente verificar novamente. Se o problema continuar, peça ajuda.','Tentar novamente','alert','warn'],
@@ -188,7 +188,8 @@ function render(next, focus=true) {
  state=next;
  const waiting=state==='waiting';
  const [step,tag,icon,title,message,tip,detail,button,hint,tone='']=screens[waiting && el('variant').value==='old'?'old':state];
- document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i<step));
+ // Só a leitura permitida completa a barra. Falha e recusa marcam a etapa interrompida.
+ document.querySelectorAll('.steps span').forEach((s,i)=>s.className=i===step-1&&tone?tone:i<step?'on':'');
  el('step').textContent='Etapa '+step+' de 5';
  for(const [id,value] of Object.entries({tag,title,message,tip,detail}))el(id).textContent=value;
  el('action').firstElementChild.textContent=button;
