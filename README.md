@@ -13,9 +13,9 @@ Busco estágio em **Produtos Digitais com foco em identidade e acesso**. Investi
 
 > “Troquei de celular. A empresa já aprovou meu pedido. Por que ainda não consigo abrir o relatório?”
 
-Neste caso de identidade e acesso de clientes (CIAM), o operador de uma conta empresarial solicita a recuperação no celular novo. Um representante da empresa precisa aprová-la no computador. De volta ao celular, como o operador sabe que já pode trabalhar?
+O operador de uma conta empresarial pediu a recuperação no celular novo. O representante aprovou o pedido no computador. Agora o operador precisa voltar ao celular, confirmar sua identidade e abrir o relatório. **Neste estudo de identidade e acesso de clientes (CIAM), é essa primeira leitura autorizada que confirma a volta ao trabalho.**
 
-Na [história do pedido, do celular à primeira leitura](00-CIAM-001/README.md), acompanhe o que o cliente vê e o que a aplicação precisa conferir em cada etapa. O objetivo é **ajudar o operador a voltar ao trabalho e garantir que só quem tem autorização possa ler os dados da empresa**.
+Na [história do pedido, do celular à primeira leitura](00-CIAM-001/README.md), acompanhe como investigo onde o operador parou, escolho uma melhoria para testar e verifico se os dados da empresa continuam protegidos.
 
 <p align="center">
   <img src="00-CIAM-001/01-produto-e-experiencia/prototipo/aprovado.png" width="29%" alt="Pedido aprovado. O operador ainda precisa verificar sua identidade.">
@@ -29,11 +29,11 @@ Para experimentar a jornada, [baixe o protótipo em ZIP](https://github.com/Wesl
 
 ### Produto e indicadores
 
-**O que aconteceu depois da aprovação?** Segui [quatro pedidos fictícios até o último evento de cada um](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md). Dos três que pude acompanhar por 15 minutos, só um registrou a abertura do relatório. A prova mostra por que os outros dois pedem investigações diferentes.
+**O que aconteceu depois da aprovação?** Segui [quatro pedidos fictícios até o último evento de cada um](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md). Dos três que pude acompanhar por 15 minutos, só um registrou a abertura do relatório. Nos outros dois, o último evento registrado muda o que eu investigaria primeiro.
 
 **Como medir a volta ao trabalho?** Nas [regras de contagem de login e recuperação](00-CIAM-001/02-dados-e-desempenho/README.md), explico como separar quem conseguiu entrar de quem conseguiu usar o serviço. Essa distinção ajuda a localizar dificuldades que uma taxa de login pode esconder.
 
-**E se o pedido ainda estiver em análise?** Preparei [duas versões da tela de espera](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md) para testar se o operador entende quem deve agir. O [roteiro de reteste](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md) descreve que comportamento justificaria rever a orientação. Ainda falta observar uma pessoa usando o protótipo sem ajuda.
+**E se o pedido ainda estiver em análise?** Preparei [duas versões da tela de espera](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md) para testar se o operador entende quem deve agir. Na [proposta de melhoria e nos critérios de aceite](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md#proposta-para-o-backlog), explico como testar se a instrução ajuda sem permitir que uma consulta aprove o pedido. Ainda falta observar uma pessoa usando o protótipo sem ajuda.
 
 <a id="engenharia-ciam"></a>
 <a id="keycloak"></a>
@@ -59,7 +59,7 @@ O operador pode ter entrado e, mesmo assim, receber uma recusa ao abrir o relat�
 
 ### O que as próximas entregas vão esclarecer
 
-**Se mais pessoas conseguirem entrar, mas menos conseguirem abrir o relatório, por onde começar?** Essa é a próxima pergunta do estudo. A comparação entre períodos ainda será feita com dados fictícios.
+**E se a taxa de login subir e a de recuperação cair?** Quero descobrir se a dificuldade está na orientação, na autorização ou na coleta de dados. A comparação entre períodos ainda será feita com dados fictícios.
 
 | Próxima entrega | Evidência que pretendo reunir | Para que vai servir |
 |---|---|---|
@@ -68,6 +68,8 @@ O operador pode ter entrado e, mesmo assim, receber uma recusa ao abrir o relat�
 | [Excel · Onde a recuperação mudou?](00-CIAM-001/02-dados-e-desempenho/README.md#excel) | Comparar em uma tabela dinâmica as taxas de login e recuperação em dois períodos, por tipo de aparelho. | Localizar em qual grupo investigar os pedidos aprovados que ficaram sem leitura registrada. |
 | [SQL · Quais pedidos explicam a diferença?](00-CIAM-001/02-dados-e-desempenho/README.md#sql) | Recalcular as taxas no SQLite e conferir os pedidos do Excel, inclusive duplicidades e tentativas ainda no prazo. | Corrigir erros de contagem antes de atribuir uma queda à experiência do cliente. |
 | [PowerPoint · O que testar primeiro?](00-CIAM-001/03-comunicacao-executiva/README.md) | Apresentar em três slides a dificuldade observada, os números conferidos e a recomendação. | Propor à liderança uma ação, como medir seu efeito e qual regra de acesso precisa continuar válida. |
+
+**Como decidir se vale manter a mudança?** O [plano de acompanhamento](00-CIAM-001/README.md#acompanhar-melhoria) mostra como combinar a observação do operador, a taxa de recuperação e os testes de autorização para decidir quando manter, revisar ou interromper a proposta.
 
 ## IAM corporativo
 

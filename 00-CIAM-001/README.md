@@ -79,7 +79,21 @@ Imagine que, em um segundo período fictício, a taxa de login aumente e a de re
 2. **[SQL · Conferir a contagem no SQLite](02-dados-e-desempenho/README.md#sql).** Verificar os mesmos pedidos nas duas ferramentas. O REC-B, por exemplo, atravessa a meia-noite e tem uma leitura duplicada. Ele deve contar uma vez, na data em que começou. Se os pedidos divergirem, corrigir a conta antes de recomendar uma mudança.
 3. **[PowerPoint · Defender a próxima decisão](03-comunicacao-executiva/README.md).** Nos três slides, relacionar a dificuldade observada, os números conferidos e a regra de autorização. Se a pessoa interpretar a aprovação como acesso recuperado, propor um teste da mensagem que a orienta a voltar ao celular.
 
-**O que pode mudar a recomendação?** Mesmo que Excel e SQL concordem, ambos usam a mesma fonte. Se o servidor mostrar que uma leitura do REC-C ficou fora da coleta, a prioridade passa a ser corrigir a medição. A comparação com dados fictícios permite testar esse raciocínio sem estimar o impacto em clientes reais.
+Mesmo que Excel e SQL concordem, ambos usam a mesma fonte. Se o registro do servidor revelar uma leitura do REC-C que a coleta perdeu, a prioridade passa a ser corrigir a medição.
+
+<a id="acompanhar-melhoria"></a>
+
+## 6. Como eu saberia se a mudança ajudou?
+
+Suponha que, ao ver “Aprovado”, a pessoa guarde o celular sem tentar abrir o relatório. Eu testaria uma instrução que deixe claro o próximo passo. **Essa é uma hipótese para o teste com participante.** Os pedidos fictícios, sozinhos, não revelam o que a pessoa entendeu.
+
+| O que acompanhar após a mudança | Como decidir |
+|---|---|
+| **Compreensão.** No [reteste da tela](01-produto-e-experiencia/prototipo/README.md#teste), a pessoa inicia a verificação sem ajuda e identifica quando o acesso voltou? | Se ainda parar na aprovação, rever a instrução. Se tentar abrir o relatório e receber uma recusa, investigar a autorização. |
+| **Resultado para o cliente.** A [taxa de recuperação no prazo](02-dados-e-desempenho/README.md) melhorou em períodos comparáveis, com a mesma janela e o mesmo tipo de aparelho? | Conferir os pedidos e a cobertura dos eventos. Se os dois períodos serviram para descobrir o problema, será preciso medir de novo depois da mudança. |
+| **Proteção da empresa.** Repetir os [testes de alçada](04-engenharia-iam-ciam/alcada-na-confirmacao.md#codigo) e [comparar os dois aparelhos](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao). Só quem tem alçada pode aprovar. O celular novo deve continuar bloqueado se a verificação falhar. | Se a mudança permitir uma aprovação indevida ou bloquear uma leitura legítima, interromper a mudança, corrigir e retestar. |
+
+Eu recomendaria manter a proposta se a observação e os indicadores sustentassem a hipótese e os controles continuassem válidos. Uma diferença entre dois períodos fictícios permite exercitar essa decisão, sem provar que a mensagem causou uma melhora para clientes reais.
 
 <a id="referências-públicas-e-escolhas-do-laboratório"></a>
 
