@@ -2,49 +2,85 @@
 
 **Um operador precisa abrir um relatório no celular novo.** A empresa diz que já aprovou o pedido. Antes de sugerir outra tentativa, quero saber até onde o operador chegou e se a aplicação pode entregar aquele relatório.
 
-O caso acompanha uma empresa fictícia. As telas ilustram escolhas de interface. Os eventos sintéticos servem para investigar a jornada. As requisições ao servidor testam as regras de acesso. Cada fonte responde a uma pergunta diferente.
+Neste laboratório com dados fictícios, as telas, os eventos e os testes de acesso são exercícios independentes. As telas mostram o que o cliente pode fazer. Os eventos ajudam a medir a jornada. Os testes verificam o que o servidor permite.
 
 <a id="produto--qual-problema-investigar-primeiro"></a>
 <a id="problema-e-hipótese"></a>
+<a id="1-o-operador-pede-ajuda-no-celular-novo"></a>
 
-## 1. O operador pede ajuda no celular novo
+## 1. Evoluir a jornada no celular · Quem precisa agir agora?
 
-Na [jornada do operador e do representante](01-produto-e-experiencia/README.md), acompanhe a passagem do celular para o computador da empresa. O objetivo é identificar onde uma instrução imprecisa pode levar o operador a repetir uma ação que depende de outra pessoa.
+Reconstruí [o caminho entre o celular e o computador](01-produto-e-experiencia/README.md). O mesmo botão, “Continuar recuperação”, pode sugerir ações diferentes conforme o estado do pedido. Enquanto a empresa decide, o operador só pode consultar o andamento. Assim que o representante aprova, o operador já pode iniciar a verificação.
 
-| Para melhorar a experiência | Para proteger a empresa |
-|---|---|
-| Compare [as duas mensagens de espera](01-produto-e-experiencia/prototipo/README.md). O operador consegue identificar quem aprova, onde e como acompanhar o pedido? | Confira [a alçada do representante quando ele confirma](04-engenharia-iam-ciam/alcada-na-confirmacao.md). Como agir se a permissão mudar com o pedido já aberto? |
+| Momento da jornada | O que a tela precisa explicar | O que a aplicação precisa conferir |
+|---|---|---|
+| O pedido está em análise. | Compare [as duas orientações de espera](01-produto-e-experiencia/prototipo/README.md#espera). Fica claro quem pode liberar o pedido e onde? | [A permissão do representante no momento da confirmação](04-engenharia-iam-ciam/alcada-na-confirmacao.md) determina se ele ainda pode aprovar. |
+| A empresa aprovou. | Na [tela de aprovação](01-produto-e-experiencia/prototipo/README.md#aprovado), a ação volta para o operador. O que falta fazer? | [Os estados dos dois celulares](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) mostram o que muda se a verificação falhar ou passar. |
+| O operador quer voltar ao trabalho. | Percorra [os três desfechos](01-produto-e-experiencia/prototipo/README.md#desfechos) para comparar o que fazer quando a verificação falha, a leitura é negada ou o relatório abre. | [A primeira leitura e a tentativa de reutilizar o pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) permitem conferir quando a recuperação termina. |
 
 <a id="dispositivos-pj"></a>
+<a id="2-a-empresa-aprova-e-o-operador-volta-ao-celular"></a>
+<a id="3-o-relatório-ainda-não-abriu"></a>
 
-## 2. A empresa aprova e o operador volta ao celular
+## 2. Investigar problemas e oportunidades · A empresa aprovou. Por que o relatório não abriu?
 
-O operador ainda precisa passar pela verificação de identidade. Se ele disser que terminou, que evidência permite saber se já consegue trabalhar?
+O relato do operador pode corresponder a situações diferentes. Segui [os horários de quatro pedidos fictícios](02-dados-e-desempenho/aprovacoes-sem-retomada.md) e encontrei dois que receberam aprovação sem registrar a leitura no prazo.
 
-| Para melhorar a experiência | Para proteger a empresa |
-|---|---|
-| Percorra [os três desfechos do protótipo](01-produto-e-experiencia/prototipo/README.md#desfechos). Compare o próximo passo oferecido quando a verificação falha e quando a leitura é recusada. | Compare [as sessões do celular antigo e do novo](04-engenharia-iam-ciam/troca-de-aparelho.md) para testar a troca. Depois siga [a aprovação até o encerramento do pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) para verificar o risco de reutilização. |
+- **REC-A · A verificação falhou.** Eu investigaria o motivo da falha e se a orientação para tentar de novo é compreensível.
+- **REC-C · O último evento foi a aprovação.** Eu começaria por este pedido. Se o servidor registrou a leitura e a coleta a perdeu, a correção é na medição. Sem essa comparação, a causa continua aberta.
+
+**E se houve uma recusa de leitura?** Essa hipótese foi testada à parte. Segui o [fluxo de autenticação pelo Keycloak](04-engenharia-iam-ciam/arquitetura-oidc.md) para localizar onde o Flask identifica o operador. Em um teste local do Flask com sessão simulada, [retirei apenas o vínculo com a empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo). A sessão continuou identificando A, mas a resposta passou de `200` para `403`, sem expor o relatório.
+
+O [teste com as sessões dos dois celulares](04-engenharia-iam-ciam/troca-de-aparelho.md) também produziu uma recusa quando o aparelho antigo perdeu a autorização. Para orientar o cliente, eu conferiria o motivo registrado pelo servidor antes de recomendar outro login. Esses testes ilustram causas possíveis e não identificam a causa do REC-C.
 
 <a id="indicadores-da-jornada"></a>
 
-## 3. O relatório ainda não abriu
+## 3. Acompanhar indicadores e desempenho · O operador voltou a trabalhar?
 
-**Produto.** Nos [quatro pedidos fictícios](02-dados-e-desempenho/aprovacoes-sem-retomada.md), siga os horários e o último evento disponível. A decisão é se vale investigar a verificação, a autorização ou a própria coleta. Use as [regras dos dois indicadores](02-dados-e-desempenho/README.md) para conferir como cada tentativa afeta as taxas de login e recuperação.
+Defini [duas taxas de conclusão](02-dados-e-desempenho/README.md). O login acompanha a entrada. A recuperação exige aprovação, verificação e primeira leitura autorizada no novo aparelho dentro do prazo.
 
-**Engenharia.** Siga o [fluxo de autenticação pelo Keycloak](04-engenharia-iam-ciam/arquitetura-oidc.md) para localizar a sessão. Na [prova de autorização por empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md), compare dois operadores e depois retire apenas o vínculo de um deles. Isso permite investigar por que a mesma pessoa poderia perder a leitura sem sair da aplicação.
+**O que consegui medir.** Na [contagem manual](02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo), REC-A, REC-B e REC-C completaram a janela de 15 minutos. Só o REC-B registrou a retomada no prazo, portanto a fração foi **1 de 3**. O REC-D ainda tinha oito minutos. A amostra contém apenas recuperações e não permite calcular a taxa de login.
+
+**Como vou investigar uma diferença entre períodos.** Se a taxa de login subir e a de recuperação cair, quero descobrir em quais aparelhos a dificuldade aparece e se a contagem explica a diferença. Essa comparação ainda será feita com uma base fictícia ampliada.
+
+- **[Excel · Localizar a diferença](02-dados-e-desempenho/README.md#excel).** Comparar períodos e aparelhos em uma tabela dinâmica. No grupo com queda, separar os pedidos aprovados pelo último evento.
+- **[SQL · Conferir os pedidos no SQLite](02-dados-e-desempenho/README.md#sql).** Comparar os identificadores das tentativas nas duas ferramentas. O REC-B atravessa a meia-noite e tem uma leitura duplicada. Deve contar uma vez, na data de início.
+
+Mesmo que Excel e SQL concordem, a dúvida do REC-C permanece se a fonte estiver incompleta. E a contagem, por si só, não revela o que a pessoa entendeu ao ver “Aprovado”.
+
+<a id="próximos-testes-da-jornada-pj"></a>
+<a id="discovery-e-delivery"></a>
+
+## 4. Discovery e delivery · Que mudança levar a Produto e Tecnologia?
+
+**Discovery · Observar antes de escolher o que mudar.** No [teste com participante](01-produto-e-experiencia/prototipo/README.md#teste), vou observar a primeira ação sem ajuda e perguntar quando a pessoa considera que o acesso voltou. Se tentar avançar enquanto depende da empresa, vou avaliar a [sugestão de texto da IA](01-produto-e-experiencia/avaliacao-da-ia.md). Se souber aguardar, mas parar depois da aprovação, o próximo teste será a mensagem que orienta a voltar à verificação.
+
+**Delivery · Definir o que precisa funcionar.** Preparei uma [proposta de backlog com critérios de aceite](01-produto-e-experiencia/hipotese-e-reteste.md#proposta-para-o-backlog). No protótipo, consultar o andamento deve manter o pedido pendente. No servidor, quem perdeu a alçada deve ficar impedido de aprovar. A primeira leitura permitida no aparelho novo é o critério para comunicar sucesso.
+
+**Decisão para a liderança.** O [roteiro do PowerPoint](03-comunicacao-executiva/README.md) organiza em três slides o momento da dificuldade, os indicadores conferidos e a primeira mudança a testar. A apresentação e a observação com participante ainda estão planejadas. O caso é um exercício individual de como eu levaria essa decisão a Produto e Engenharia.
+
+<a id="acompanhar-melhoria"></a>
+
+<a id="6-como-eu-saberia-se-a-mudança-ajudou"></a>
+
+### Como eu saberia se a mudança ajudou?
+
+Se a proposta avançar, acompanharia três aspectos. O primeiro indica se a instrução ficou clara, o segundo se a jornada terminou e o terceiro se a autorização continua correta.
+
+| O que acompanhar após a mudança | Como decidir |
+|---|---|
+| **Compreensão.** No [reteste da tela](01-produto-e-experiencia/prototipo/README.md#teste), a pessoa inicia a verificação sem ajuda e identifica quando o acesso voltou? | Se ainda parar na aprovação, rever a instrução. Se tentar abrir o relatório e receber uma recusa, investigar a autorização. |
+| **Resultado para o cliente.** A [taxa de recuperação no prazo](02-dados-e-desempenho/README.md) melhorou em períodos comparáveis, com a mesma janela e o mesmo tipo de aparelho? | Conferir os pedidos e a cobertura dos eventos. Se os dois períodos serviram para descobrir o problema, será preciso medir de novo depois da mudança. |
+| **Proteção da empresa.** Repetir os [testes de alçada](04-engenharia-iam-ciam/alcada-na-confirmacao.md#codigo) e [comparar os dois aparelhos](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao). Só quem tem alçada pode aprovar. O celular novo deve continuar bloqueado se a verificação falhar. | Se a mudança permitir uma aprovação indevida ou bloquear uma leitura legítima, interromper a mudança, corrigir e retestar. |
+
+Eu recomendaria manter a proposta se a observação e os indicadores sustentassem a hipótese e os controles continuassem válidos. Uma diferença entre dois períodos fictícios permite exercitar essa decisão, sem provar que a mensagem causou uma melhora para clientes reais.
 
 <a id="engenharia--qual-regra-protege-cada-etapa"></a>
 <a id="critérios-de-aceite-e-provas"></a>
 
 <a id="4-como-conferir-o-que-foi-provado"></a>
 
-## 4. O que a investigação mostrou e o que eu faria agora
-
-**Produto · Conferir a medição antes de mudar a tela.** Dos três pedidos com uma janela completa de 15 minutos, só o REC-B teve leitura registrada no prazo. No REC-A, a verificação falhou. No REC-C, o último evento foi a aprovação. Eu começaria procurando uma leitura autorizada do REC-C no servidor. Se ela ocorreu no prazo e a coleta a perdeu, a contagem muda. A ausência de registro, sozinha, não demonstra abandono.
-
-**Engenharia · Conferir a autorização antes de pedir outro login.** Ao retirar apenas o vínculo com a empresa no Flask local, a mesma sessão continuou identificando o operador. A leitura passou de `200` para `403` e o relatório ficou protegido. Na [prova de retirada do vínculo](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo), confira como o teste distingue essa recusa de um bloqueio do aparelho.
-
-**Como conferir os resultados e seus limites**
+### Resultados e limites das provas
 
 | Evidência | O que ela permite concluir | O que continua em aberto |
 |---|---|---|
@@ -55,45 +91,14 @@ O operador ainda precisa passar pela verificação de identidade. Se ele disser 
 Os [extratos por etapa](provas/README.md) levam da dúvida do operador à tela, ao teste ou à saída original. Os pedidos do CSV são fictícios e independentes desses testes. Eles ajudam a validar a forma de contar e não medem impacto em clientes reais.
 
 <a id="próximas-verificações"></a>
-<a id="próximos-testes-da-jornada-pj"></a>
 <a id="roteiro-das-provas"></a>
 
-## 5. Qual evidência falta para escolher a próxima melhoria?
+<a id="5-qual-evidência-falta-para-escolher-a-próxima-melhoria"></a>
 
-Para decidir o que mudar, preciso observar a pessoa usando a tela, repetir a autorização após o login e conferir a medição. As entregas a seguir estão planejadas.
-
-### A autorização funciona com uma sessão iniciada pelo cliente?
+### Próximas verificações de Engenharia
 
 - **Prioridade.** No [reteste com Keycloak](login-clientes/README.md#próxima-verificação), registrar as respostas sanitizadas das consultas de B e A ao mesmo relatório da Empresa B (L02 e L03). Em seguida, repetir a leitura de A com vínculo ativo, retirado e restaurado na mesma sessão (L04). Conferir identidade, resposta e motivo no servidor permite decidir se a recusa está ligada à autorização ou se a sessão precisa ser investigada.
 - **Extensões condicionais.** Se a aplicação passar a distinguir os dois aparelhos, [comparar as sessões em D01](04-engenharia-iam-ciam/README.md#dois-celulares) ajudará a verificar se o aparelho antigo ainda tem acesso. Com uma conta própria de representante e rotas de aprovação, [comparar A01 e A02](04-engenharia-iam-ciam/README.md#confirmacao) permitirá testar a retirada de alçada entre abrir e confirmar. Essas extensões vêm depois das entregas de Produto e Dados.
-
-### A orientação ajuda a pessoa a retomar o pedido?
-
-No [teste com participante](01-produto-e-experiencia/prototipo/README.md#teste), registrar a primeira ação, quem a pessoa espera que aprove e em que momento considera que o acesso voltou. Usar a observação para [decidir sobre a sugestão da IA](01-produto-e-experiencia/avaliacao-da-ia.md) e [retestar uma mudança de cada vez](01-produto-e-experiencia/hipotese-e-reteste.md). Isso orienta a próxima versão da tela. Uma observação individual não estima o efeito sobre todos os clientes.
-
-### Uma diferença nas taxas merece uma mudança na jornada?
-
-Imagine que, em um segundo período fictício, a taxa de login aumente e a de recuperação caia. Para saber se vale mexer na tela, eu seguiria os pedidos que formaram esses números.
-
-1. **[Excel · Localizar a diferença](02-dados-e-desempenho/README.md#excel).** Comparar as taxas em aparelhos novos e conhecidos. Se a queda se concentrar nos novos, separar os pedidos já aprovados pelo último evento registrado.
-2. **[SQL · Conferir a contagem no SQLite](02-dados-e-desempenho/README.md#sql).** Verificar os mesmos pedidos nas duas ferramentas. O REC-B, por exemplo, atravessa a meia-noite e tem uma leitura duplicada. Ele deve contar uma vez, na data em que começou. Se os pedidos divergirem, corrigir a conta antes de recomendar uma mudança.
-3. **[PowerPoint · Defender a próxima decisão](03-comunicacao-executiva/README.md).** Nos três slides, relacionar a dificuldade observada, os números conferidos e a regra de autorização. Se a pessoa interpretar a aprovação como acesso recuperado, propor um teste da mensagem que a orienta a voltar ao celular.
-
-Mesmo que Excel e SQL concordem, ambos usam a mesma fonte. Se o registro do servidor revelar uma leitura do REC-C que a coleta perdeu, a prioridade passa a ser corrigir a medição.
-
-<a id="acompanhar-melhoria"></a>
-
-## 6. Como eu saberia se a mudança ajudou?
-
-Suponha que, ao ver “Aprovado”, a pessoa guarde o celular sem tentar abrir o relatório. Eu testaria uma instrução que deixe claro o próximo passo. **Essa é uma hipótese para o teste com participante.** Os pedidos fictícios, sozinhos, não revelam o que a pessoa entendeu.
-
-| O que acompanhar após a mudança | Como decidir |
-|---|---|
-| **Compreensão.** No [reteste da tela](01-produto-e-experiencia/prototipo/README.md#teste), a pessoa inicia a verificação sem ajuda e identifica quando o acesso voltou? | Se ainda parar na aprovação, rever a instrução. Se tentar abrir o relatório e receber uma recusa, investigar a autorização. |
-| **Resultado para o cliente.** A [taxa de recuperação no prazo](02-dados-e-desempenho/README.md) melhorou em períodos comparáveis, com a mesma janela e o mesmo tipo de aparelho? | Conferir os pedidos e a cobertura dos eventos. Se os dois períodos serviram para descobrir o problema, será preciso medir de novo depois da mudança. |
-| **Proteção da empresa.** Repetir os [testes de alçada](04-engenharia-iam-ciam/alcada-na-confirmacao.md#codigo) e [comparar os dois aparelhos](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao). Só quem tem alçada pode aprovar. O celular novo deve continuar bloqueado se a verificação falhar. | Se a mudança permitir uma aprovação indevida ou bloquear uma leitura legítima, interromper a mudança, corrigir e retestar. |
-
-Eu recomendaria manter a proposta se a observação e os indicadores sustentassem a hipótese e os controles continuassem válidos. Uma diferença entre dois períodos fictícios permite exercitar essa decisão, sem provar que a mensagem causou uma melhora para clientes reais.
 
 <a id="referências-públicas-e-escolhas-do-laboratório"></a>
 
