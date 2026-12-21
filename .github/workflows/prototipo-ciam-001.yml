@@ -48,22 +48,12 @@ jobs:
           echo "Última linha: \`${ultima}\`" >> "$GITHUB_STEP_SUMMARY"
           test "${ultima}" = "30 percursos, sem erros de script nem requisições externas."
 
-  publicar:
-    name: GitHub Pages · protótipo clicável
+  empacotar:
+    name: Pacote do Pages · só o index.html
     needs: percursos
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.publicacao.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,11 +64,39 @@ jobs:
           mkdir -p site
           cp 00-CIAM-001/01-produto-e-experiencia/prototipo/index.html site/index.html
 
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
 
-      - id: publicacao
+  # O pacote é enviado num job e publicado em outro. No mesmo job, a lista de pacotes
+  # às vezes ainda não mostra o envio (actions/deploy-pages#451). Se a primeira tentativa
+  # falhar, o job espera 60 s e tenta mais uma vez. Reexecutar só este job também funciona,
+  # porque ele não envia um segundo pacote.
+  publicar:
+    name: GitHub Pages · protótipo clicável
+    needs: empacotar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.primeira.outputs.page_url || steps.segunda.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - id: primeira
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        continue-on-error: true
+
+      - name: Esperar a lista de pacotes atualizar
+        if: steps.primeira.outcome == 'failure'
+        run: sleep 60
+
+      - id: segunda
+        if: steps.primeira.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
