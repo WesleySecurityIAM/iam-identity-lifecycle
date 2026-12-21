@@ -12,4 +12,4 @@
 
 **Decisão humana a registrar.** Observar a primeira ação e pedir à pessoa que explique quem aprova e quando o acesso volta. Usar essa evidência para justificar a escolha no [item de backlog](hipotese-e-reteste.md). Se a mesma pessoa testar as duas versões, considerar o efeito da ordem.
 
-[Comparar as telas](prototipo/README.md#espera) · [Produto](README.md) · [CIAM-001](../README.md)
+[Comparar as telas](prototipo/README.md#espera) · [Aplicar o roteiro de observação](prototipo/README.md#teste) · [Voltar à jornada](README.md)

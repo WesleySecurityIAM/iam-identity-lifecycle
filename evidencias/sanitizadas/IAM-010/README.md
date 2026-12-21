@@ -79,3 +79,5 @@ A coleta vem antes da comparação, mesmo com os identificadores 18 e 17. Não h
 RH fictício completo disponível nas versões de [28/09 — coleta inicial](../fontes-rh/rh-2026-09-28-mover.csv) e [29/09 — fechamento](../fontes-rh/rh-2026-09-29.csv). Inventários brutos AD/Entra e manifestos permanecem privados. Sem sincronização híbrida executada.
 
 [Voltar ao ticket IAM-010](../../../00-operacao-itsm/05-fila-tickets.md#iam-010).
+
+[Roteiro de investigação](../../investigacao-iam.md#controles) · [Casos IAM](../../README.md#governança-e-automação) · [Portfólio](../../../README.md#iam-corporativo)

@@ -57,3 +57,5 @@ O ticket registra Wesley como responsável pela decisão didática e Fernanda So
 - CSV comprova cadastro; contadores comprovam o resumo consultado, sem auditoria de permissões internas de todos os aplicativos. Não houve remoção de vínculos inexistentes.
 - Employee type não foi alterado nem integrou o controle; User type=Member não define contrato.
 - Capturas, JSON, CSV e hashes de origem preservados em área privada.
+
+[Roteiro de investigação](../../investigacao-iam.md) · [Casos IAM](../../README.md#governança-e-automação) · [Portfólio](../../../README.md#iam-corporativo)

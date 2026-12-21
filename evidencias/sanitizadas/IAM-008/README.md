@@ -31,3 +31,5 @@ A validação **de configuração** sustenta a [decisão simulada do Gestor Fina
 - `IsInherited=False` indica entradas explícitas na pasta. `ContainerInherit/ObjectInherit` permitem propagação aos filhos, sem comprovar a ACL efetiva de cada arquivo ou subpasta.
 - As consultas não reavaliam todos os caminhos de acesso de Felipe.
 - Capturas originais sem edição, renomeadas por conteúdo. Datas/horários nominais dos arquivos: 17/09 às 10:54:45, 10:56:07 e 10:58:13; as telas não exibem relógio. Origem e hashes preservados no manifesto privado.
+
+[Roteiro de investigação](../../investigacao-iam.md#leitura) · [Casos IAM](../../README.md#governança-e-automação) · [Portfólio](../../../README.md#iam-corporativo)

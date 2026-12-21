@@ -1,8 +1,9 @@
-# Quem precisa agir para o operador voltar a trabalhar?
+# Em que etapa o operador ficou sem acesso?
 
-**O operador pode pedir a recuperação sem o celular antigo. Ele depende de outra pessoa para liberar a próxima etapa.** O desafio é explicar essa passagem entre canais e orientar o retorno ao celular.
+O operador trocou de celular e precisa consultar um relatório da empresa. **A primeira pergunta é se a empresa já aprovou este pedido.** A resposta muda tanto a orientação no celular quanto a investigação.
 
-[Ver o protótipo](prototipo/README.md) · [Baixar a simulação (ZIP)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip)
+- **Já aprovou.** [Seguir o pedido até a verificação e a leitura](../02-dados-e-desempenho/aprovacoes-sem-retomada.md). Um registro de falha e a ausência de um evento pedem ações diferentes.
+- **Ainda está pendente.** [Comparar as duas mensagens de espera](prototipo/README.md#espera). Observar se o operador reconhece quem precisa agir antes de tentar continuar.
 
 <a id="aprovacao"></a>
 
@@ -10,14 +11,16 @@
 
 | Momento | Quem age e onde | O que o operador precisa saber |
 |---|---|---|
-| 1. Solicitação | O operador inicia a recuperação no celular novo. | O pedido foi registrado. O relatório ainda está protegido. |
+| 1. Solicitação | O operador inicia o pedido no celular novo, sem o antigo. | O pedido foi registrado. O relatório ainda está protegido. |
 | 2. Espera | Um representante com poder de aprovação, a **alçada**, avalia o pedido em computador habilitado. | O operador pode consultar o andamento. Tocar de novo no botão não aprova o pedido. |
-| 3. Aprovação | O operador volta ao celular para verificar a identidade. | Se a verificação falhar, o novo aparelho continua bloqueado. |
+| 3. Após a aprovação | O operador volta ao celular para [verificar a identidade](prototipo/README.md#aprovado). | Se a verificação falhar, o novo aparelho continua bloqueado. |
 | 4. Retomada | O operador abre o relatório e o servidor confere a permissão para aquela empresa. | Só a primeira leitura autorizada confirma a recuperação neste exercício. |
 
-**O que investigar primeiro.** Se a pessoa ainda aguarda a empresa, testar se a [mensagem de espera](prototipo/README.md#espera) orienta a ação. Se já houve aprovação, localizar a verificação e a primeira leitura pelo mesmo pedido. Sem desfecho registrado, conferir a coleta antes de atribuir a dificuldade à tela.
+## O que priorizar
 
-[Hipótese e critérios de aceite](hipotese-e-reteste.md) · [Avaliação do texto sugerido pela IA](avaliacao-da-ia.md)
+Para o relato de quem já recebeu a aprovação, investigaria primeiro **a última etapa registrada para aquele pedido**. Uma mudança na tela anterior pode orientar melhor a espera, mas não resolve uma falha de verificação. A [regra de conclusão](../02-dados-e-desempenho/README.md) permite medir se o operador voltou a trabalhar.
+
+Para quem ainda aguarda, a proposta é [testar uma orientação mais específica](hipotese-e-reteste.md). A decisão sobre o texto depende de observar a primeira ação da pessoa.
 
 <a id="referencias"></a>
 
@@ -27,4 +30,4 @@ O atendimento do Itaú Empresas descreve a [passagem do celular do operador para
 
 O caso é independente. Alçada simples, verificação simulada, troca dos aparelhos, uso único e leitura do relatório como sinal de retomada são escolhas deste laboratório. O protótipo mostra a visão do operador. A aprovação externa é simulada pelo facilitador.
 
-[CIAM-001](../README.md) · [Portfólio](../../README.md)
+[Investigar os quatro pedidos](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) · [Abrir o protótipo](prototipo/README.md) · [Voltar a Produto](../../README.md#produto-e-indicadores)

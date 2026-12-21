@@ -22,6 +22,24 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\05-automacao\Compare-
 
 O [script](../../../../05-automacao/Compare-FinalAdGroups.ps1) valida chaves, referências e contagens; depois compara esperado e observado nos dois sentidos. Gera `comparacao.csv` com 35 verificações e `resumo.json`. As 35 linhas são oito associações e três verificações por grupo: presença, escopo e categoria. [Resultado conferido](comparacao.csv) · [Resumo](resumo.json).
 
-**Origem e limites:** os quatro hashes das fontes originais foram conferidos contra o manifesto privado antes da extração. Membros foram relacionados por GUID e substituídos por matrícula/alias; grupos, tipos e contagens foram preservados. Logins, UPNs, GUIDs e DNs não integram este recorte. [Datas, método e hashes](origem.json). Os hashes permitem conferir integridade; não certificam externamente a origem dos logs.
+<details>
+<summary>Código da conferência · como distinguir um membro ausente de um excedente</summary>
+
+[Ver no script completo](../../../../05-automacao/Compare-FinalAdGroups.ps1#L101-L106)
+
+```powershell
+$associations = @(foreach ($key in @(@($expected.Keys) + @($observed.Keys) | Sort-Object -Unique)) {
+    $state = if (-not $observed.ContainsKey($key)) { 'AUSENTE' } elseif (-not $expected.ContainsKey($key)) { 'EXCEDENTE' } else { 'CONFORME' }
+    Result-Row 'Associacao direta' $key ($expected.ContainsKey($key)) ($observed.ContainsKey($key)) $state
+})
+$results += $associations
+$exceptions = @($results | Where-Object Resultado -ne 'CONFORME')
+```
+
+</details>
+
+**Origem e limites** · os quatro hashes das fontes originais foram conferidos contra o manifesto privado antes da extração. Membros foram relacionados por GUID e substituídos por matrícula/alias; grupos, tipos e contagens foram preservados. Logins, UPNs, GUIDs e DNs não integram este recorte. [Datas, método e hashes](origem.json). Os hashes permitem conferir integridade; não certificam externamente a origem dos logs.
 
 A reprodução pública cobre grupos e membros diretos. Cadastro, OU, expiração, tarefa de serviço e preservação histórica dos GUIDs continuam descritos na [conferência completa](../17-conferencia-final-ad.md). Não há consulta ao AD/Entra nem validação de ACLs ou sessões. Diferenças retornam código 1; erro de entrada interrompe a análise sem gerar novo resultado.
+
+[Decisões de recertificação](../08-recertificacao-simulada.md) · [Provas do IAM-010](../README.md#fechamento) · [Investigações](../../../investigacao-iam.md#controles)

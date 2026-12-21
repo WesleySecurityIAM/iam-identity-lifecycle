@@ -45,7 +45,7 @@ Após a confirmação/aprovação simulada das 11:24, a sequência foi a seguint
 | 11:39:49–11:40:18 | Cadastrar Authenticator e concluir informações exigidas. | [05 — eventos do cadastro](EV-IAM-011-05-ativacao-grupo-autenticacao.md#senha-e-cadastro). |
 | 11:40:18 | Validar entrada no Azure Portal com errorCode=0 e MFA concluído. | [06 — resultado positivo](EV-IAM-011-06-entrada-positiva.md#entrada-positiva). |
 
-A auditoria demonstra as mudanças; o sign-in demonstra a autenticação.
+A habilitação às 11h30 ainda não bastou para entrar. A interrupção das 11h37 e o sucesso das 11h40 mostram por que o fechamento exige conferir a tentativa de entrada além da auditoria da conta.
 
 ## 4. Complemento documental do RH — 18/09
 
@@ -61,3 +61,5 @@ As fontes integrais 07–08 ficam no relatório 09 para consulta opcional de ori
 - Grupo no Entra e login no Azure Portal não comprovam acesso ao relatório financeiro no AD nem privilégios administrativos no Azure. Os ambientes eram independentes.
 
 [Voltar ao ticket: decisões, ações, reversão prevista e conclusão](../../../00-operacao-itsm/05-fila-tickets.md#iam-011).
+
+[Roteiro de investigação](../../investigacao-iam.md#ciclo) · [Casos IAM](../../README.md#ciclo-de-vida-jml) · [Portfólio](../../../README.md#iam-corporativo)

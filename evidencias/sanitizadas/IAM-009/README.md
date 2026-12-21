@@ -8,12 +8,14 @@ O [ticket](../../../00-operacao-itsm/05-fila-tickets.md#iam-009) registra a apro
 
 <a id="antes"></a>
 
+**Como conferir a retirada.** Compare a associação no AD com a leitura do mesmo arquivo por Felipe. Se apenas o grupo tivesse sido consultado, a leitura ainda possível às 12h07 passaria despercebida.
+
 ## 1. Estado e teste antes da retirada
 
 | Prova | Horário | Resultado |
 |---|---|---|
-| [01 — Grupo e compartilhamento iniciais](01-grupo-e-compartilhamento-iniciais.png) | 11:51:53 | Felipe no GG_FIN_READ; RelatoriosFin e caminho conferidos. |
-| [02 — Conexão e leitura como Felipe](02-conexao-felipe-leitura-permitida.png) | 11:55:20 | `net use` com EMPRESA\felipe.gomes aceito; conteúdo lido antes da retirada. |
+| [01 — Grupo e pasta antes do teste](01-grupo-e-compartilhamento-iniciais.png) | 11:51:53 | Felipe no grupo de leitura. Pasta RelatoriosFin e caminho conferidos. |
+| [02 — Conexão e leitura como Felipe](02-conexao-felipe-leitura-permitida.png) | 11:55:20 | `net use` aceito como Felipe. Arquivo lido antes da retirada. |
 
 <a id="retirada"></a>
 
@@ -42,6 +44,8 @@ O [ticket](../../../00-operacao-itsm/05-fila-tickets.md#iam-009) registra a apro
 
 O resultado distingue alteração de associação no diretório de acesso pela conexão existente. A manutenção do contexto de autorização anterior é uma explicação compatível com a sequência, sem inspeção direta de tokens. A conexão SMB aceita na prova 05 não significa autorização para ler o arquivo.
 
+[Comparar com L04 no Flask](../../../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) · A mesma pergunta sobre uma sessão já aberta foi testada em outra aplicação, com vínculo consultado a cada leitura.
+
 ## Origem e limites
 
 - Capturas sem edição. Ordenação pelos horários dos comandos: o arquivo original de 12:25:23 mostra o teste das 12:10:22 e foi capturado novamente pelo operador para incluir mais contexto; vem antes do arquivo de 12:17:44, que mostra a restauração.
@@ -50,4 +54,4 @@ O resultado distingue alteração de associação no diretório de acesso pela c
 - A identificação do token/protocolo e um inventário completo das sessões não foram coletados. Não generalizar o comportamento para toda aplicação ou sessão.
 - Senhas foram solicitadas por entrada oculta; nenhum valor aparece. IP privado do laboratório mantido como contexto. Origens e SHA-256 preservados no manifesto privado.
 
-[Voltar ao portfólio](../../../README.md#investigacoes-iam)
+[Roteiro de investigação](../../investigacao-iam.md#retirada) · [Casos IAM](../../README.md#investigações-iam) · [Portfólio](../../../README.md#iam-corporativo)

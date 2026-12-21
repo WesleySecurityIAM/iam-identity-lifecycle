@@ -41,8 +41,28 @@ O script lê os direitos de Gabriela no CSV fictício: manter fornecedores **e**
 
 ## 4. Como o script compara e quais são os limites
 
-O [novo script PowerShell](../../../05-automacao/SoD-001/Invoke-SoDCase.ps1) lê **regra.json** (esperado), **acessos.csv** (observado fictício) e **decisao.json** (tratamento simulado). Confere pessoa, escopo, campos e duplicidades. A presença de A e B gera conflito; Depois retira A em memória, preserva B e compara novamente. Cada etapa exporta JSON e HTML; as imagens desta página são capturas desses HTMLs. [Entradas e reprodução](../../../05-automacao/SoD-001/README.md) · [arquivos da demonstração](sod-demonstracao/README.md).
+O [script PowerShell](../../../05-automacao/SoD-001/Invoke-SoDCase.ps1) lê **regra.json** (esperado), **acessos.csv** (observado fictício) e **decisao.json** (tratamento simulado). Confere pessoa, escopo, campos e duplicidades. A presença de A e B gera conflito. Na segunda execução, o script retira A em memória, preserva B e compara novamente. Cada etapa exporta JSON e HTML; as imagens desta página são capturas desses HTMLs. [Entradas e reprodução](../../../05-automacao/SoD-001/README.md) · [arquivos da demonstração](sod-demonstracao/README.md).
+
+<details>
+<summary>Código da simulação · verificar o conflito, aplicar a decisão e testar novamente</summary>
+
+[Ver no script completo](../../../05-automacao/SoD-001/Invoke-SoDCase.ps1#L55-L64)
+
+```powershell
+$before = @($rows.direito | Sort-Object -Unique)
+$after = @($before)
+$wasConflict = ($before -contains $rule.direito_a) -and ($before -contains $rule.direito_b)
+if ($Etapa -eq 'Depois') {
+    if (-not $wasConflict) { throw 'Nao ha conflito A+B para tratar neste microcaso.' }
+    $after = @($before | Where-Object { $_ -ne $decision.retirar })
+    if ($after -notcontains $decision.manter) { throw 'O direito aprovado nao foi preservado.' }
+}
+$conflict = ($after -contains $rule.direito_a) -and ($after -contains $rule.direito_b)
+$result = if ($conflict) { 'CONFLITO' } else { 'SEM_CONFLITO' }
+```
+
+</details>
 
 Cada execução recria os dados. As provas demonstram detecção e tratamento no modelo local, sem revogação em aplicação real. SoD estática: sem ERP, transações financeiras, API de concessão, prevenção implantada ou avaliação de conluio. A decisão é simulada, sem aprovação corporativa externa. `GG_FIN_READ` não concede esses direitos, e **zero conflitos não comprova necessidade de cada acesso**.
 
-[Voltar ao índice por assunto](README.md).
+[Provas do IAM-010](README.md#sod) · [Investigações](../../investigacao-iam.md#controles)

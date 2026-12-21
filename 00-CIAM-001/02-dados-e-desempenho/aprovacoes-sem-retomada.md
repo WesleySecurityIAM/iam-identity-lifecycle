@@ -1,20 +1,31 @@
-# Quantos pedidos aprovados ficaram sem retomada registrada?
+# A empresa aprovou. Por que o operador continua sem acesso?
 
-**Dois pedidos na amostra fictícia.** Em REC-A há uma falha de verificação. Em REC-C o registro termina na aprovação. A segunda situação exige conferir a coleta antes de concluir que o operador desistiu ou ficou bloqueado.
+**Dois pedidos aprovados ficaram sem retomada registrada no prazo.** Em um deles a verificação falhou. No outro, falta informação para identificar a causa. A prioridade é investigar esses dois casos separadamente.
 
-## Como conferir no [CSV de quatro tentativas](tentativas.csv)
+## Seguindo uma tentativa no [CSV de eventos fictícios](tentativas.csv)
 
-O exemplo usa uma janela de **15 minutos a partir do início** e corte em **16/12/2026 às 00h20 UTC**. Só entram na taxa tentativas cuja janela inteira já passou. Este prazo é uma convenção de análise, independente da validade do pedido no Flask.
+**REC-A · 15/12/2026, em UTC.** O operador iniciou a recuperação às 23h46 (`EV-001`). A empresa aprovou às 23h48 (`EV-002`). Às 23h50 a verificação falhou (`EV-003`). Não há leitura autorizada até 00h01. O registro localiza a etapa da falha, mas não explica por que a verificação falhou.
 
-| Tentativa | Janela em UTC | Último marco observado | Entra na taxa? |
-|---|---|---|---|
-| REC-A | 23h46 a 00h01 | Verificação falhou após a aprovação. | Sim, sem retomada. |
-| REC-B | 23h59 a 00h14 | Verificação concluída e relatório aberto às 00h03. | Sim, concluída. |
-| REC-C | 00h02 a 00h17 | Aprovação às 00h04, sem evento posterior. | Sim, sem retomada registrada. |
-| REC-D | 00h13 a 00h28 | Aprovação às 00h16. Restam oito minutos no corte. | Ainda não. |
+| Caso | O que investigar em seguida |
+|---|---|
+| REC-A · Verificação falhou | Conferir o motivo com a equipe de identidade e verificar se a [orientação para tentar novamente](../01-produto-e-experiencia/prototipo/README.md#desfechos) está clara. |
+| REC-C · Último evento é a aprovação (`EV-009`) | Comparar os registros do servidor e da coleta pelo mesmo pedido. Se houve leitura autorizada no servidor, corrigir a medição. Sem essa confirmação, a causa continua aberta. |
 
-**Conferência do exemplo.** Uma das três tentativas elegíveis terminou no prazo (1/3). REC-B pertence a 15/12, dia de início. A leitura `EV-008` aparece duas vezes com os mesmos dados e conta uma vez. REC-D fica em aberto mesmo já tendo aprovação.
+O [cenário V01 no Flask](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) mostra como o servidor trata uma falha como a de REC-A. O CSV é um exercício independente da execução do Flask.
 
-**Decisão.** Investigar a verificação de REC-A e a cobertura dos eventos de REC-C. Esses registros não mostram se alguém entendeu a tela de espera. A amostra serve para conferir a regra de cálculo. A comparação de períodos em Excel e SQL permanece pendente.
+<a id="calculo"></a>
 
-[Indicadores](README.md) · [CIAM-001](../README.md) · [Portfólio](../../README.md)
+## Como conferir os quatro pedidos
+
+A janela é de **15 minutos a partir do início**. O corte é **16/12/2026 às 00h20 UTC**. Esse prazo serve para a análise e independe da validade do pedido no Flask.
+
+| Pedido | Janela em UTC | Decisão de contagem |
+|---|---|---|
+| REC-A | 23h46 a 00h01 | Entra sem retomada. |
+| REC-B | 23h59 a 00h14 | Entra com retomada. Verificação às 00:02:30 e leitura às 00h03. |
+| REC-C | 00h02 a 00h17 | Entra sem retomada registrada após a aprovação das 00h04. |
+| REC-D | 00h13 a 00h28 | Fica em aberto. Apesar da aprovação às 00h16, faltam oito minutos no corte. |
+
+**12 linhas, 11 eventos únicos, 4 pedidos.** A leitura `EV-008` aparece duas vezes. REC-B pertence a 15/12, data de início. Das três tentativas com janela completa, **uma terminou no prazo (1/3)**. As outras duas tiveram aprovação sem retomada registrada. A amostra não mede o impacto da mensagem de espera.
+
+**[Próximo passo · conferir como medir a recuperação](README.md)** · [Ver a hipótese para quem ainda aguarda](../01-produto-e-experiencia/hipotese-e-reteste.md) · [Voltar à jornada](../01-produto-e-experiencia/README.md)

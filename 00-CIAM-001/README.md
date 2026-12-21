@@ -2,9 +2,9 @@
 
 **“Troquei de celular. O representante já aprovou, mas continuo sem acesso.”** Este relato fictício orienta o laboratório. O objetivo é localizar onde o operador parou, indicar o próximo passo e impedir a leitura de dados de outra empresa.
 
-O protótipo permite avaliar a orientação no celular. Nos testes do servidor, a investigação acompanha a mesma jornada para verificar quem pode aprovar um pedido e quais condições controlam a leitura do relatório.
+**Se a empresa já aprovou**, [siga uma tentativa até o último registro](02-dados-e-desempenho/aprovacoes-sem-retomada.md). **Se o operador ainda espera**, [compare o que as duas telas pedem que ele faça](01-produto-e-experiencia/prototipo/README.md#espera).
 
-**[Ver as telas e os três desfechos](01-produto-e-experiencia/prototipo/README.md)** · [Baixar o protótipo (ZIP)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip) · [Ir à engenharia](#critérios-de-aceite-e-provas)
+**[Ver os três desfechos no celular](01-produto-e-experiencia/prototipo/README.md#desfechos)** · [Baixar o protótipo (ZIP)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip) · [Ir à engenharia](#critérios-de-aceite-e-provas)
 
 <a id="problema-e-hipótese"></a>
 
@@ -45,7 +45,7 @@ O objetivo é distinguir dificuldades no login de problemas durante a recuperaç
 | [Arquitetura e fluxo OIDC](04-engenharia-iam-ciam/arquitetura-oidc.md) | Localizar onde o sistema identifica o operador e onde verifica a permissão sobre o relatório. |
 | [Login com Keycloak e Flask](login-clientes/README.md) | Conferir no navegador se a identidade da sessão está associada ao operador e à empresa corretos. |
 
-**[Plano de integração com Keycloak](04-engenharia-iam-ciam/README.md#keycloak)** · A prioridade é repetir L01–L04. D01 e o par A01/A02 são opcionais. A03, A04 e V01–V03 permanecem na matriz local.
+**[Do botão “Abrir Relatório A” aos testes com Keycloak](04-engenharia-iam-ciam/README.md#keycloak)** · Primeiro, comparar a leitura entre empresas e repetir a consulta após perder o vínculo (L01 a L04). Depois das entregas de Produto, Dados e apresentação, ficam como opcionais a troca de celular (D01) e a confirmação com e sem alçada (A01 e A02).
 
 <a id="referências-públicas-e-escolhas-do-laboratório"></a>
 <a id="próximos-testes-da-jornada-pj"></a>

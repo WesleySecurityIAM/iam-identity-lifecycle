@@ -20,8 +20,8 @@ A aprovação simulada do Gestor Financeiro em 15/09, sem horário informado, au
 
 | Caminho da concessão | Finalidade |
 |---|---|
-| svc_relatorio_fin → GG_SVC_RELATORIO_FIN → DL_FIN_RELATORIOS_READ | Ler `C:\IAM-Lab\Relatorios-Financeiros\relatorio-teste.txt`. |
-| svc_relatorio_fin → GG_SVC_RELATORIO_FIN → DL_FIN_SAIDA_WRITE | Gravar/atualizar `C:\IAM-Lab\Saidas-Relatorios-Financeiros\resumo.json`. |
+| svc_relatorio_fin → GG_SVC_RELATORIO_FIN → DL_FIN_RELATORIOS_READ | Ler `C:\IAM-Lab\Relatorios-Financeiroselatorio-teste.txt`. |
+| svc_relatorio_fin → GG_SVC_RELATORIO_FIN → DL_FIN_SAIDA_WRITE | Gravar/atualizar `C:\IAM-Lab\Saidas-Relatorios-Financeirosesumo.json`. |
 | Pasta `C:\IAM-Lab\Scripts-Relatorios` | Ler/executar o script; alteração reservada à administração. Concessão descrita no atendimento e teste negativo mostrado adiante. |
 
 | Prova | O que observar | Limite |
@@ -61,3 +61,5 @@ Consulta opcional: [estado posterior das concessões da mesma conta, em 29/09](.
 - Os negativos foram reportados pelo script; os erros brutos não foram anexados. Exclusão e alteração de ACL não foram testadas.
 - Não há tentativa de logon interativo/RDP anexada nem teste de rotação de credencial. Conferência de sintaxe do script não equivale a nova execução.
 - Capturas do operador preservadas sem edição; datas de execução vêm dos resultados. Origens e hashes no manifesto privado; credenciais omitidas.
+
+[Roteiro de investigação](../../investigacao-iam.md) · [Casos IAM](../../README.md#governança-e-automação) · [Portfólio](../../../README.md#iam-corporativo)

@@ -47,6 +47,8 @@ Regra: retirar GG_SUP_TICKET e conceder GG_FIN_READ; [fundamento e matriz consol
 
 ## 4. Alteração e testes no AD — 28/09/2026
 
+**Critério de aceite.** A mudança exige retirar a leitura de Suporte, permitir a leitura financeira e impedir a criação de arquivos. Conferir apenas o novo grupo deixaria o acesso antigo e o excesso de permissão sem teste.
+
 | Prova | O que demonstra — UTC−03:00 |
 |---|---|
 | [15 — Remoção de Suporte](15-ad-remocao-suporte.png) | 11:33:46: GabrielaPresente=False, GG_SUP_TICKET sem membros no AD. |
@@ -92,3 +94,5 @@ Se a prévia da prova 23 apresentar erro ao abrir, [ler o mesmo arquivo em texto
 - Provas 02 e 05 sem horário interno. No AD, horários vêm de Get-Date junto às consultas/testes; no Entra, 14 e 20–21 usam o relógio da estação, e 22 usa timestamps dos eventos. As datas 22/09 exibidas em campos da prova 14 não datam a coleta.
 - A movimentação de OU é demonstrada pelas consultas antes/depois, sem captura do comando. Não foram verificadas GPOs ou ACLs de delegação. A sequência completa de encerramento de conexões não foi capturada; 28 não repete a identidade da conexão.
 - Originais, nomes de origem e hashes preservados na área privada; imagens sem edição. [RH completo utilizado no Mover](../fontes-rh/rh-2026-09-28-mover.csv), conforme a cópia histórica preservada com o inventário, anterior à revisão do prazo de Diego.
+
+[Roteiro de investigação](../../investigacao-iam.md#ciclo) · [Casos IAM](../../README.md#ciclo-de-vida-jml) · [Portfólio](../../../README.md#iam-corporativo)

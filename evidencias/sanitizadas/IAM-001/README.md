@@ -51,3 +51,5 @@ Felipe (EMP0006): identidade cloud-only criada, associada a GG_FIN_READ e matrí
 - Matrícula preenchida manualmente, sem sincronização RH–Entra. O complemento de 10/09 não prova o cargo em 03–04/09 nem altera o fechamento original.
 - Ausência anterior da conta consta do ticket, sem coleta nesta pasta. MFA e conflito SoD da matriz não foram testados neste provisionamento.
 - Extratos identificam as fontes; logs e exportações integrais permanecem privados.
+
+[Roteiro de investigação](../../investigacao-iam.md#ciclo) · [Casos IAM](../../README.md#ciclo-de-vida-jml) · [Portfólio](../../../README.md#iam-corporativo)

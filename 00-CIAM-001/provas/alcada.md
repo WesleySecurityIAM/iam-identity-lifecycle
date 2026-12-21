@@ -2,14 +2,19 @@
 
 A confirmação da REC-001 depende da permissão vigente. Em A02, a alçada mudou entre a abertura e a confirmação. O pedido ficou pendente, sem liberar o aparelho.
 
-**[Objetivo, regra e interpretação do teste](../04-engenharia-iam-ciam/alcada-na-confirmacao.md)** · [Fonte da rodada](../recuperacao-pj/rodada-02.txt#L41-L85)
+**[Como interpretar a decisão do servidor](../04-engenharia-iam-ciam/alcada-na-confirmacao.md)** · [Código da regra e dos testes](../04-engenharia-iam-ciam/alcada-na-confirmacao.md#codigo) · [Fonte da rodada](../recuperacao-pj/rodada-02.txt#L41-L85)
 
 ## Extrato do Flask local · 20/12/2026
 
-Sessões e dados simulados. Os horários da rodada usam UTC−03:00. Abra cada cenário para conferir o resultado individual.
+Sessões e aparelhos simulados. Cada trecho vem da mesma rodada local, em UTC−03:00.
 
-<details>
-<summary>A01 · Alçada mantida</summary>
+<a id="a01"></a>
+
+### Representante confirma o pedido com alçada vigente · A01
+
+A confirmação libera a verificação do operador. Os aparelhos continuam como estavam.
+
+[Ver o teste em Python](../recuperacao-pj/teste_aprovacao.py#L80-L100) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L41-L49)
 
 ```text
 [A01] python teste_aprovacao.py --caso permitida
@@ -23,10 +28,13 @@ Celular antigo: autorizado
 PASSOU - estados dos aparelhos preservados.
 ```
 
-</details>
+<a id="a02"></a>
 
-<details open>
-<summary>A02 · Alçada retirada</summary>
+### Representante perde a alçada com o pedido aberto · A02
+
+O teste retira a alçada entre a abertura e a confirmação. A leitura anterior do pedido não basta para aprová-lo.
+
+[Ver o teste em Python](../recuperacao-pj/teste_aprovacao.py#L91-L108) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L51-L60)
 
 ```text
 [A02] python teste_aprovacao.py --caso perda-alcada
@@ -41,10 +49,13 @@ Celular antigo: autorizado
 PASSOU - estados dos aparelhos preservados.
 ```
 
-</details>
+<a id="a03"></a>
 
-<details>
-<summary>A03 · Outra empresa</summary>
+### Representante de outra empresa tenta aprovar o pedido · A03
+
+Sem vínculo com a empresa do pedido, o representante não recebe seus dados nem consegue aprová-lo.
+
+[Ver o teste em Python](../recuperacao-pj/teste_aprovacao.py#L80-L108) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L62-L69)
 
 ```text
 [A03] python teste_aprovacao.py --caso outra-empresa
@@ -57,10 +68,13 @@ Celular antigo: autorizado
 PASSOU - estados dos aparelhos preservados.
 ```
 
-</details>
+<a id="a04"></a>
 
-<details>
-<summary>A04 · Segundo representante</summary>
+### Outro representante assume o pedido pendente · A04
+
+Após a primeira recusa, outra sessão confirma a mesma solicitação. O registro identifica o segundo representante como aprovador.
+
+[Ver o teste em Python](../recuperacao-pj/teste_aprovacao.py#L116-L131) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L71-L85)
 
 ```text
 [A04] python teste_aprovacao.py --caso segundo-representante
@@ -80,8 +94,6 @@ Aprovado por: representante-a2
 PASSOU - mesma solicitacao e aparelhos preservados.
 ```
 
-</details>
+[Reproduzir apenas este grupo](../recuperacao-pj/README.md#como-reproduzir) · Use os identificadores `A01 A02 A03 A04` após `reproduzir.py`.
 
-[Preparar o ambiente](../recuperacao-pj/README.md#como-reproduzir) e executar `python reproduzir.py A01 A02 A03 A04`.
-
-[Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md)
+[Matriz completa](../recuperacao-pj/README.md) · [Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md)

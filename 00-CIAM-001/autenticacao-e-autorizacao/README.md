@@ -118,4 +118,4 @@ As cinco respostas usaram `text/plain` e `Cache-Control: no-store`. Nas quatro n
 **Referências técnicas** · [Amostra Flask da Microsoft](https://github.com/Azure-Samples/ms-identity-python-webapp) · [Authorization Code e PKCE](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-oauth2-auth-code-flow) · [Sessão no servidor](https://flask-session.readthedocs.io/en/latest/introduction.html) · [Saída OIDC](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-protocols-oidc#send-a-sign-out-request)
 
 
-[Voltar ao portfólio](../../README.md#entra-flask)
+[Investigação de acesso corporativo](../../evidencias/investigacao-iam.md#leitura) · [Comparar com o vínculo empresarial no CIAM](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) · [Portfólio](../../README.md#entra-flask)

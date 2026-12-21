@@ -80,4 +80,4 @@ São **duas associações adicionais** às quinze de 28/09. Entra permanece plan
 
 IAM-010 fechado em 29/09 no escopo das associações exportadas e finalidades documentadas; sem revalidação integral de ACLs, papéis, aplicações, licenças ou sessões.
 
-[Voltar ao índice por assunto](README.md).
+[Código e reprodução da conferência de grupos](conferencia-final-ad/README.md) · [Provas do IAM-010](README.md) · [Investigações](../../investigacao-iam.md#controles)

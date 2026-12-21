@@ -13,3 +13,5 @@
 Cadastro, estado consultado e uso são comprovados por registros distintos. Eles não demonstram uma política que exija MFA em todos os acessos. Os limites de identificação do aparelho, do ator e das propriedades constam nas respectivas provas.
 
 [Ticket IAM-007](../../../00-operacao-itsm/05-fila-tickets.md#iam-007).
+
+[Roteiro de investigação](../../investigacao-iam.md#login) · [Casos IAM](../../README.md#investigações-iam) · [Portfólio](../../../README.md#iam-corporativo)

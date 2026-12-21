@@ -10,14 +10,16 @@
 
 **16/12/2026 · Login OpenID Connect (OIDC) com contas fictícias.** O Keycloak autentica no realm `ciam-lab`. O Flask consulta permissões, vínculos e aparelhos em um cadastro simulado.
 
-| Teste | Esperado | Evidência disponível | Situação |
-|---|---|---|---|
-| Antes do login · `/sessao` | `401` sem identidade | A página mostrou “Sessão Flask ausente. Acesse / para entrar.” O código prevê `401`. Falta o registro HTTP dessa visita. | Parcial |
-| Login e retorno a `/sessao` | `200` e identidade de A | O navegador exibiu `operador-a` e o emissor do realm. O servidor registrou a criação da sessão e o `200`. | Comprovado |
-| L01 · A lê `/relatorios/relatorio-a` | `200` com relatório A | A tela mostrou `Relatorio A - Empresa A`. O servidor registrou duas leituras com `200`. | Comprovado |
-| L02 · B lê `/relatorios/relatorio-b` | `200` com relatório B | Status `200` anotado. Falta preservar o conteúdo da resposta. | Parcial |
-| L03 · A pede o mesmo relatório B | `403` sem relatório | Status `403` anotado. Faltam o corpo sanitizado e o motivo interno da decisão. | Parcial |
-| L04 · A perde o vínculo com a Empresa A | Sessão de A mantida, leitura negada | A retirada do vínculo ainda precisa ser testada na sessão criada pelo login OIDC. | Pendente |
+| Cenário e expectativa | O que foi observado no navegador e no servidor |
+|---|---|
+| Antes do login · `401` | **Parcial.** A página informou que a sessão estava ausente. Falta registrar o status HTTP de `/sessao`. |
+| Login · sessão de A | **Comprovado.** A página exibiu `operador-a` e o emissor. O servidor registrou a criação da sessão e o `200`. |
+| L01 · A pode ler A | **Comprovado.** A tela mostrou `Relatorio A - Empresa A`. O servidor registrou duas leituras com `200`. |
+| L02 · B pode ler B | **Parcial.** Status `200` anotado. Falta preservar o conteúdo da resposta. |
+| L03 · A não pode ler B | **Parcial.** Status `403` anotado. Faltam o corpo sanitizado e o motivo interno da recusa. |
+| L04 · A perde o vínculo e a leitura, mantendo a sessão | **Pendente.** Repetir a retirada do vínculo após a entrada pelo Keycloak. |
+
+As rotas de leitura são `/relatorios/relatorio-a` em L01 e L04 e `/relatorios/relatorio-b` em L02 e L03.
 
 ### Extrato sanitizado do login e de L01
 
@@ -47,6 +49,8 @@ if operador is None:
 
 Uma identidade sem associação e um operador sem vínculo podem receber o mesmo `403`. O motivo fica no servidor. Para o operador associado, a regra consulta a empresa do recurso, a permissão de leitura, o vínculo atual e o aparelho.
 
+[Conferir a regra de vínculo em Python na simulação local](../04-engenharia-iam-ciam/autorizacao-por-empresa.md#codigo) · [Comparar com o login corporativo pelo Entra](../autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões)
+
 ## Reteste local
 
 **20/12/2026 · Rotas do Flask com sessão preparada.** O cliente de testes inseriu identidades fictícias na sessão da aplicação que integra o Keycloak. Assim foi possível alterar apenas o vínculo e observar a decisão do Flask. Esta execução dispensou o login pelo provedor.
@@ -64,8 +68,8 @@ Uma identidade sem associação e um operador sem vínculo podem receber o mesmo
 ## Próxima verificação
 
 - **Antes da entrada.** Registrar o status HTTP de `/sessao` sem uma sessão ativa.
-- **L02 e L03.** Usar duas sessões distintas para pedir o mesmo Relatório B. Conferir o conteúdo de B na resposta permitida. Para A, conferir a ausência de conteúdo protegido e identificar a regra no log interno.
-- **L04.** Confirmar A em `/sessao` e ler o Relatório A. Manter sessão, operador, aparelho, permissão e recurso. Inativar apenas o vínculo empresarial e repetir as duas consultas sem novo login. Se a sessão cair ou o motivo da recusa for outro, a comparação é inconclusiva. Restaurar o vínculo e confirmar a leitura ao final.
+- **Comparar dois operadores no mesmo Relatório B · L02 e L03.** Usar duas sessões distintas para pedir o mesmo Relatório B. Conferir o conteúdo de B na resposta permitida. Para A, conferir a ausência de conteúdo protegido e identificar a regra no log interno.
+- **Retirar o vínculo durante a sessão · L04.** Confirmar A em `/sessao` e ler o Relatório A. Manter sessão, operador, aparelho, permissão e recurso. Inativar apenas o vínculo empresarial e repetir as duas consultas sem novo login. Se a sessão cair ou o motivo da recusa for outro, a comparação é inconclusiva. Restaurar o vínculo e confirmar a leitura ao final.
 - **Evidência.** Registrar horário com fuso, método, rota sem parâmetros, status, corpo sanitizado e motivo. Não publicar credenciais, identificadores de sessão ou URLs de retorno completas.
 
-[Vínculo e isolamento](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) · [Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md) · [Portfólio](../../README.md#keycloak)
+[Matriz local](../recuperacao-pj/README.md) · [Simulações ligadas às telas do protótipo](../04-engenharia-iam-ciam/README.md#keycloak) · [CIAM-001](../README.md) · [Portfólio](../../README.md#keycloak)

@@ -42,6 +42,8 @@ Horários de eventos em UTC−03:00; capturas de perfil sem fuso explícito. Os 
 
 ## 4. Validar estado e nova tentativa de entrada
 
+**Critério de aceite.** Cruzar o estado da conta e a retirada dos grupos com uma nova tentativa de login. O evento de bloqueio identifica a causa da recusa e complementa a auditoria administrativa.
+
 | Horário | Prova | O que demonstra |
 |---|---|---|
 | Relógio 17:15 | [02 — Perfil desabilitado](02-carla-conta-desabilitada.png) | EMP0003, Account enabled=No. |
@@ -62,3 +64,5 @@ Horários de eventos em UTC−03:00; capturas de perfil sem fuso explícito. Os 
 - Comparação cadastral não verifica grupos; retirada de GG_FIN_READ tem auditoria e captura próprias. Sem aplicação financeira integrada, não houve teste de acesso ao recurso.
 - Azure RBAC, permissões internas de aplicações e AD independente ficaram fora do caso. As telas de grupos, papéis e aplicações não têm horário/fuso interno.
 - Capturas sem edição e logs brutos preservados em área privada; extratos omitem IPs e identificadores de sessão. O relatório 08 identifica a origem do CSV compartilhado e apresenta somente o resultado EMP0003.
+
+[Roteiro de investigação](../../investigacao-iam.md#ciclo) · [Casos IAM](../../README.md#ciclo-de-vida-jml) · [Portfólio](../../../README.md#iam-corporativo)

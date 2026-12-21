@@ -6,48 +6,54 @@
 
 <a id="decisão-de-produto"></a>
 
-**Para Produto.** Uma recusa esperada protege o relatório e pode deixar a recuperação incompleta. Os 12 cenários medem o comportamento das regras. A [conclusão da jornada](../02-dados-e-desempenho/README.md) é medida por tentativa.
+**Da [jornada no protótipo](../01-produto-e-experiencia/prototipo/README.md) à regra no servidor.** Durante a espera, quem pode aprovar? Após a aprovação, quando trocar os aparelhos? Ao abrir o relatório, quem pode ler? A matriz testa essas regras no servidor e amplia a jornada com uma segunda empresa, outro representante e um segundo pedido. Os 12 resultados ficam fora da [taxa de recuperação](../02-dados-e-desempenho/README.md).
 
 <a id="onde-o-flask-decide"></a>
 
-**Para Engenharia.** Os testes comparam a resposta com a regra para o ator, a ação e o recurso. Conforme o cenário, conferem o corpo da resposta, o motivo interno e o estado dos cadastros após a ação. [Decisão de leitura no servidor](primeiro_teste.py#L25-L47) · [Fluxo de autorização](../04-engenharia-iam-ciam/decisao-leitura.svg)
+Os testes comparam a resposta com a regra para o ator, a ação e o recurso. Conforme o cenário, conferem o corpo da resposta, o motivo interno e o estado dos cadastros após a ação. [Decisão de leitura no servidor](primeiro_teste.py#L25-L47) · [Fluxo de autorização](../04-engenharia-iam-ciam/decisao-leitura.svg)
 
 ## Matriz de testes
 
-**12/12 passaram no Flask local com sessões simuladas.** O nome do cenário abre o trecho do reteste de 20/12/2026. Cada cenário conta uma vez, mesmo quando contém várias requisições. O [executor](reproduzir.py) interrompe a rodada na primeira divergência.
+O nome de cada cenário leva ao resultado e ao teste em Python. Cada cenário conta uma vez. O [executor dos 12 cenários](reproduzir.py#L8-L39) roda cada um em um processo separado e interrompe a rodada na primeira divergência.
 
 ### Leitura e aparelhos
 
-[Regra e testes de leitura](primeiro_teste.py) · Os dois operadores estão na lista de leitores. Cada um começa vinculado à própria empresa. As negativas retornam apenas `Leitura negada.`. Nos cenários abaixo, o teste confere o motivo interno e verifica se a consulta preservou os cadastros.
+[L01 a L04 · Como testar o vínculo por empresa](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) · [D01 · Como comparar as duas sessões](../04-engenharia-iam-ciam/troca-de-aparelho.md)
 
-| Cenário e registro da execução | Esperado | Observado |
+A ação **Abrir Relatório A** exige autorização de leitura. Os dois operadores estão na lista de leitores, cada um vinculado à própria empresa. As negativas retornam apenas `Leitura negada.`. Nos cenários abaixo, o teste confere o motivo interno e verifica se a consulta preservou os cadastros.
+
+| Simulação e evidência | Esperado | Observado |
 |---|---|---|
-| [A lê o relatório A · L01](rodada-02.txt#L3-L7) | Permitir | `200` com o relatório A |
-| [B lê o relatório B · L02](rodada-02.txt#L9-L13) | Permitir | `200` com o relatório B |
-| [A pede o relatório de outra empresa · L03](rodada-02.txt#L15-L19) | Negar por falta de vínculo com B | `403` sem relatório |
-| [A perde o vínculo com a própria empresa na mesma sessão · L04](rodada-02.txt#L21-L28) | Negar na próxima leitura | `200 → 403`. Operador, aparelho e recurso mantidos |
-| [Troca de celular e bloqueio do aparelho antigo · D01](rodada-02.txt#L30-L39) | Permitir apenas no autorizado | Novo `403 → 200`. Antigo `200 → 403`, com o mesmo cookie antes e depois |
+| [Operador A abre o relatório da Empresa A · L01](../provas/vinculo.md#l01) | Permitir | `200` com o relatório A |
+| [Operador B abre o relatório da Empresa B · L02](../provas/vinculo.md#l02) | Permitir | `200` com o relatório B |
+| [Operador A tenta abrir o relatório da Empresa B · L03](../provas/vinculo.md#l03) | Negar por falta de vínculo com B | `403` sem relatório |
+| [Operador A perde o vínculo com a empresa durante a sessão · L04](../provas/vinculo.md#l04) | Negar na próxima leitura | `200 → 403`. Operador, aparelho e recurso mantidos |
+| [Operador troca de celular e testa a leitura nos dois aparelhos · D01](../provas/aparelhos.md#d01) | Permitir apenas no autorizado | Novo `403 → 200`. Antigo `200 → 403`, com o mesmo cookie antes e depois |
 
 ### Aprovação pelo representante
 
-[Abertura e confirmação](teste_aprovacao.py) · O representante atua em sessão própria. A alçada é o poder de aprovar aquela operação pela empresa do pedido. O servidor verifica vínculo e alçada tanto na abertura (`GET`) quanto na confirmação (`POST`). Nos quatro cenários, o novo aparelho permaneceu pendente e o antigo autorizado.
+[A01 a A04 · Como testar a alçada na confirmação](../04-engenharia-iam-ciam/alcada-na-confirmacao.md) · [Código da regra](teste_aprovacao.py#L19-L51)
 
-| Cenário e registro da execução | Esperado | Observado |
+Na [tela de espera](../01-produto-e-experiencia/prototipo/README.md#espera), o operador depende da empresa. O representante atua em sessão própria. A alçada é o poder de aprovar aquela operação pela empresa do pedido. O servidor verifica vínculo e alçada tanto na abertura (`GET`) quanto na confirmação (`POST`). Nos quatro cenários, o novo aparelho permaneceu pendente e o antigo autorizado.
+
+| Simulação e evidência | Esperado | Observado |
 |---|---|---|
-| [Representante habilitado da empresa A · A01](rodada-02.txt#L41-L49) | Liberar a verificação | `200` na confirmação. Pedido aguarda verificação |
-| [Perda de alçada entre abrir e confirmar · A02](rodada-02.txt#L51-L60) | Recusar a confirmação | Abertura `200`, confirmação `403`. Pedido pendente |
-| [Representante de B tenta aprovar por A · A03](rodada-02.txt#L62-L69) | Ocultar o pedido e negar a ação | `403` nas duas operações. Pedido pendente |
-| [Outro representante assume o pedido recusado · A04](rodada-02.txt#L71-L85) | Registrar quem aprovou | Primeiro `403`, segundo `200`. Aprovador registrado como `representante-a2` |
+| [Representante confirma o pedido com alçada vigente · A01](../provas/alcada.md#a01) | Liberar a verificação | `200` ao confirmar. Pedido aguarda verificação |
+| [Representante perde a alçada com o pedido aberto · A02](../provas/alcada.md#a02) | Negar ao confirmar | `200` ao abrir, `403` ao confirmar. Pedido pendente |
+| [Representante de outra empresa tenta aprovar o pedido · A03](../provas/alcada.md#a03) | Ocultar o pedido e negar a ação | `403` nas duas operações. Pedido pendente |
+| [Outro representante assume o pedido pendente · A04](../provas/alcada.md#a04) | Registrar quem aprovou | Primeiro `403`, segundo `200`. Autoria do segundo confirmada |
 
 ### Verificação, retomada e uso único
 
-[Verificação e conclusão](teste_verificacao.py) · [Aprovação por pedido](teste_aprovacao_por_pedido.py). O teste prepara no servidor o resultado da verificação para o pedido, operador e aparelho. A mudança de aparelho ocorre após verificação favorável. O pedido passa a `aguardando_retomada` e só fica `consumido` quando a sessão correspondente recebe o relatório esperado.
+[V01 e V02 · Quando a recuperação termina](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) · [V03 · Como isolar a aprovação por pedido](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#dois-testes-de-uso-indevido)
 
-| Cenário e registro da execução | Esperado | Observado |
+Depois da [tela de aprovação](../01-produto-e-experiencia/prototipo/README.md#aprovado), o operador deve verificar a identidade. O teste prepara no servidor o resultado da verificação para o pedido, operador e aparelho. A mudança de aparelho ocorre após verificação favorável. O pedido passa a `aguardando_retomada` e só fica `consumido` quando a sessão correspondente recebe o relatório esperado.
+
+| Simulação e evidência | Esperado | Observado |
 |---|---|---|
-| [Pedido aprovado, verificação falha · V01](rodada-02.txt#L87-L94) | Preservar os aparelhos e aguardar verificação | Verificação `403`. Novo `403`, antigo `200` |
-| [Primeira leitura e tentativa de reúso da REC-001 · V02](rodada-02.txt#L96-L106) | Trocar os estados e concluir uma vez | Novo `200`, antigo `403`. Repetição `409` sem alterar aparelhos nem horário de conclusão |
-| [Dois pedidos para aparelhos diferentes · V03](rodada-02.txt#L108-L113) | Exigir aprovação própria da REC-002 | Bloqueado até a própria aprovação. [Por que o segundo pedido ficou pendente?](#por-que-comparar-dois-pedidos-em-python) |
+| [Verificação de identidade falha após a aprovação · V01](../provas/retomada.md#v01) | Preservar os aparelhos e aguardar verificação | Verificação `403`. Novo `403`, antigo `200` |
+| [Operador abre o relatório e tenta reutilizar o pedido · V02](../provas/retomada.md#v02) | Trocar os estados e concluir uma vez | Novo `200`, antigo `403`. Repetição `409` sem alterar aparelhos nem horário de conclusão |
+| [Operador tenta verificar um segundo pedido sem nova aprovação · V03](../provas/retomada.md#v03) | Exigir aprovação própria da REC-002 | `409` antes e `200` após a própria aprovação. [Comparar os pedidos](#por-que-comparar-dois-pedidos-em-python) |
 
 <a id="por-que-comparar-dois-pedidos-em-python"></a>
 
@@ -73,7 +79,21 @@ python3.12 -m venv .venv
 .venv/bin/python reproduzir.py
 ```
 
-A última linha esperada é `12/12 cenarios passaram.` Para repetir só a perda de alçada, a conclusão e a separação dos pedidos, acrescente `A02 V02 V03` depois de `reproduzir.py`. Compare cada ID com o [reteste de 20/12](rodada-02.txt).
+A última linha esperada é `12/12 cenarios passaram.` Para executar apenas um cenário ou assunto, acrescente os IDs ao último comando. Por exemplo, use `reproduzir.py A02` para repetir a perda de alçada com o mesmo interpretador.
+
+<a id="codigo-completo"></a>
+
+### Código e resultados por assunto
+
+| IDs | Código da simulação | Registro do grupo |
+|---|---|---|
+| `L01 L02 L03 L04` | [Leitura por empresa](primeiro_teste.py#L61-L89) e [vínculo inativo](primeiro_teste.py#L92-L118) | [Quatro testes de leitura](../provas/vinculo.md) |
+| `D01` | [Duas sessões e troca de aparelho](primeiro_teste.py#L128-L166) | [Antes e depois nos dois celulares](../provas/aparelhos.md) |
+| `A01 A02 A03 A04` | [Confirmação pelo representante](teste_aprovacao.py#L59-L135) | [Alçada, empresa e autoria](../provas/alcada.md) |
+| `V01 V02` | [Verificação e consumo do pedido](teste_verificacao.py#L62-L129) | [Falha, sucesso e repetição](rodada-02.txt#L87-L106) |
+| `V03` | [Dois pedidos do mesmo operador](teste_aprovacao_por_pedido.py#L35-L72) | [Aprovação própria](rodada-02.txt#L108-L113) |
+
+[Arquivos da simulação](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/tree/main/00-CIAM-001/recuperacao-pj) · [Executor completo](reproduzir.py) · [Saída dos 12 cenários](rodada-02.txt)
 
 **Alcance da prova.** Os pedidos começam em memória. A troca planejada foi testada em sequência, sem concorrência ou persistência transacional. A simulação não comprova identidade real, posse criptográfica do aparelho, revogação emergencial, expiração ou cancelamento.
 

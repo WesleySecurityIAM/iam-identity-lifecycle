@@ -31,19 +31,19 @@
 | [Troca de celular e acesso no aparelho antigo](../00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md) | [Leituras antes e depois · D01](../00-CIAM-001/provas/aparelhos.md) | [Comparação de duas sessões](../00-CIAM-001/recuperacao-pj/primeiro_teste.py#L128-L157) |
 | [Retomada e uso único do pedido](../00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) | [Estados do pedido · V01–V03](../00-CIAM-001/provas/retomada.md) | [Primeira leitura](../00-CIAM-001/recuperacao-pj/teste_verificacao.py#L46-L59) · [Pedidos independentes](../00-CIAM-001/recuperacao-pj/teste_aprovacao_por_pedido.py#L42-L71) |
 
-[Extratos por assunto](../00-CIAM-001/provas/README.md) · [Comandos para reproduzir a matriz](../00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Registro integral do reteste](../00-CIAM-001/recuperacao-pj/rodada-02.txt)
+[Código e extratos por cenário](../00-CIAM-001/recuperacao-pj/README.md#codigo-completo) · [Comandos para reproduzir a matriz](../00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Registro integral do reteste](../00-CIAM-001/recuperacao-pj/rodada-02.txt)
 
-**[Plano de testes com login pelo Keycloak](../00-CIAM-001/04-engenharia-iam-ciam/README.md#keycloak)** · Conferir os quatro cenários prioritários, os três opcionais e os cinco mantidos no Flask local.
+**[Do protótipo ao teste com Keycloak](../00-CIAM-001/04-engenharia-iam-ciam/README.md#keycloak)** · Conferir a leitura entre empresas e após perda de vínculo. Ver também as simulações opcionais de troca de celular e aprovação pelo representante.
 
 - [Fluxo OIDC e decisão de leitura](../00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md) · Identificar as responsabilidades do navegador, do Flask e do Keycloak.
-- [Login pelo navegador · L01 a L04](../00-CIAM-001/login-clientes/README.md#resultados-no-navegador) · Conferir a identidade da sessão e o conteúdo de cada resposta.
+- [Acesso ao relatório após o login · L01 a L04](../00-CIAM-001/login-clientes/README.md#resultados-no-navegador) · Conferir a identidade da sessão e o conteúdo de cada resposta.
 - [Reteste das rotas com sessão preparada](../00-CIAM-001/login-clientes/README.md#reteste-local) · Comparar a sessão e o relatório antes e depois da retirada do vínculo.
 
 <a id="tickets-iam"></a>
 
 ## IAM corporativo
 
-A [fila dos 11 tickets](../00-operacao-itsm/05-fila-tickets.md) reúne as decisões e os procedimentos. Cada título abre o caso individual com registros, decisão e limites.
+**[Investigar pelo sintoma](investigacao-iam.md)** · Localizar a falha no login, na autorização ou na retirada de acesso. A [fila dos 11 tickets](../00-operacao-itsm/05-fila-tickets.md) reúne decisões e procedimentos.
 
 ### Investigações IAM
 
