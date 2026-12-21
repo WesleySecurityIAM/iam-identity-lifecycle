@@ -53,6 +53,8 @@ Segunda tentativa na REC-001: 409 CONFLICT
 PASSOU - pedido consumido, sem nova troca de aparelho.
 ```
 
+**Ordem das linhas.** Nas saídas de V01 e V02 desta rodada, o estado antes da leitura aparece antes da verificação. Em V02, `Estado do pedido: consumido` aparece antes das leituras, embora o pedido só seja consumido na leitura do celular novo. Desde 21/12, o executor imprime a verificação, o estado antes da leitura, as duas leituras e o estado depois da leitura, nessa ordem. [Ver a rodada mais recente no GitHub Actions](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml)
+
 <a id="v03"></a>
 
 ### Operador tenta verificar um segundo pedido sem nova aprovação · V03
