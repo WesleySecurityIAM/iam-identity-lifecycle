@@ -6,10 +6,14 @@ const { chromium } = require('playwright');
 
 const tamanhos = [[320, 640], [390, 844], [820, 1000], [1366, 768], [1440, 900]];
 const finais = { ok: 'Acesso recuperado', fail: 'Verificação sem sucesso', denied: 'Acesso indisponível' };
+// Só a leitura permitida completa a barra. Falha e recusa marcam a etapa interrompida.
+const barras = { ok: 'on,on,on,on,on', fail: 'on,on,on,warn,', denied: 'on,on,on,on,stop' };
 
 async function testar(page, versao, cenario) {
   const agir = () => page.click('#action');
   const titulo = () => page.textContent('#title');
+  const simbolo = () => page.getAttribute('#symbol', 'href');
+  const barra = () => page.$$eval('.steps span', etapas => etapas.map(e => e.className).join(','));
   const cabeNaTela = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
   await page.click('#reset');
@@ -38,7 +42,10 @@ async function testar(page, versao, cenario) {
     await page.click('#mode');
   }
   await agir();
-  assert.equal(await titulo(), 'Pedido aprovado');
+  // A aprovação devolve a ação ao operador, sem o símbolo reservado ao acesso recuperado.
+  assert.equal(await titulo(), 'Falta um passo: confirme sua identidade');
+  assert.notEqual(await simbolo(), '#check');
+  assert.equal(await barra(), 'on,on,on,,');
   await agir();
   assert.equal(await titulo(), 'Verifique sua identidade');
   await agir();
@@ -47,6 +54,8 @@ async function testar(page, versao, cenario) {
     await agir();
   }
   assert.equal(await titulo(), finais[cenario]);
+  assert.equal(await simbolo() === '#check', cenario === 'ok');
+  assert.equal(await barra(), barras[cenario]);
   assert(await cabeNaTela());
   await agir();
   if (cenario === 'fail') {
