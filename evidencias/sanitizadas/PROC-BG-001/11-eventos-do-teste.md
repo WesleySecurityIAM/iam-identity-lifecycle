@@ -1,5 +1,7 @@
 # Emergência — eventos das duas contas e do grupo validado
 
+Qual conta de emergência executou cada operação? Siga os horários e os responsáveis para verificar a ação administrativa e a limpeza ao fim do exercício.
+
 Recorte de leitura preparado em 07/10/2026 a partir dos registros 05–06. Horários de 24/09/2026 em Brasília (UTC−03:00). A publicação usa aliases dos eventos e objetos.
 
 <a id="criacao"></a>

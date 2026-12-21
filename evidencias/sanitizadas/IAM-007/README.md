@@ -1,5 +1,7 @@
 # IAM-007 — Cadastro, estado e uso de MFA de Felipe
 
+O suporte precisa saber se Felipe tinha um método disponível e se ele foi usado naquela entrada. Compare o cadastro, o estado do método e os detalhes do evento para responder a cada pergunta.
+
 **Resultado da verificação em 08/09/2026:** cadastro e uso de MFA de Felipe (EMP0006) localizados em eventos de **03/09**; Authenticator utilizável na consulta de **08/09**. Ticket resolvido sem novo cadastro ou alteração de configuração.
 
 ## Provas em ordem cronológica

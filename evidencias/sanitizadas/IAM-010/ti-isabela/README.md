@@ -1,5 +1,7 @@
 # TI — Isabela e acesso a procedimentos
 
+Qual leitura Isabela precisa para consultar procedimentos de TI? Acompanhe a permissão da matriz até a pasta e confira os limites do acesso na prática.
+
 Em 29/09/2026, Isabela (EMP0009) foi provisionada no AD com leitura de procedimentos por GG → DL → ACL, conforme a [matriz de 29/09](../../../../00-operacao-itsm/MAT-2026-09-29-acessos-por-sistema.md), sem privilégio administrativo pelo cargo. Sem provisionamento no Entra ou sincronização híbrida nesta etapa.
 
 **Antes das provas técnicas:** leia o [RH e a lacuna da matriz](../00-fontes-rh-e-lacuna-ti.md). Isabela já pertencia a TI; a revisão definiu o perfil de acesso que ainda não estava coberto. A decisão veio antes de avaliar as duas associações novas na recertificação.

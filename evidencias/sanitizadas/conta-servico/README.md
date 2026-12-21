@@ -1,5 +1,7 @@
 # Conta de relatórios aguardando integração
 
+Antes de integrar uma rotina financeira, confira o estado inicial da conta e a identificação do responsável. Este registro serve de referência para comparar a ativação posterior.
+
 [Captura da consulta no AD](01-conta-relatorios-desabilitada.png), em 11/09/2026 às 15:58:23 pelo relógio da VM (contexto de Brasília).
 
 ## Estado observado

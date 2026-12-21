@@ -1,5 +1,7 @@
 # EV-IAM-006-01 — Eventos de entrada interrompidos
 
+Felipe relata que não consegue entrar. Localize as tentativas interrompidas e use seus horários para comparar o resultado geral com a etapa de senha.
+
 - Ticket: IAM-006
 - Identidade: EMP0006 — Felipe Gomes
 - Fonte: logs de entrada do Microsoft Entra ID

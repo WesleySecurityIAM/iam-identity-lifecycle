@@ -1,51 +1,88 @@
 # CIAM-001 · Recuperação de acesso PJ após troca de celular
 
-**A empresa aprovou o pedido. O operador já consegue voltar a trabalhar?** Neste laboratório, a resposta depende da primeira leitura autorizada do relatório no aparelho novo. O representante aprova no computador. O operador verifica a identidade e tenta abrir o relatório no celular.
+**Um operador precisa abrir um relatório no celular novo.** A empresa diz que já aprovou o pedido. Antes de sugerir outra tentativa, quero saber até onde o operador chegou e se a aplicação pode entregar aquele relatório.
 
-[Ver a jornada do operador](01-produto-e-experiencia/README.md) · [Comparar os desfechos no celular](01-produto-e-experiencia/prototipo/README.md#desfechos) · [Reproduzir a matriz em Python](recuperacao-pj/README.md#como-reproduzir)
+O caso acompanha uma empresa fictícia. As telas ilustram escolhas de interface. Os eventos sintéticos servem para investigar a jornada. As requisições ao servidor testam as regras de acesso. Cada fonte responde a uma pergunta diferente.
 
+<a id="produto--qual-problema-investigar-primeiro"></a>
 <a id="problema-e-hipótese"></a>
-<a id="indicadores-da-jornada"></a>
 
-## Produto · Qual problema investigar primeiro?
+## 1. O operador pede ajuda no celular novo
 
-Na [amostra de eventos fictícios](02-dados-e-desempenho/aprovacoes-sem-retomada.md), três dos quatro pedidos tiveram 15 minutos completos de observação. Todos os três foram aprovados. Apenas REC-B registrou a retomada no prazo.
+Na [jornada do operador e do representante](01-produto-e-experiencia/README.md), acompanhe a passagem do celular para o computador da empresa. O objetivo é identificar onde uma instrução imprecisa pode levar o operador a repetir uma ação que depende de outra pessoa.
 
-| Último registro | Decisão para a jornada | Como conferir |
-|---|---|---|
-| REC-A · Verificação sem sucesso | Investigar a falha e verificar se o operador sabe como tentar novamente. | [Comparar falha e sucesso na verificação](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) |
-| REC-C · Aprovação | Conferir a coleta antes de classificar o caso como abandono ou bloqueio. | [Rastrear o evento pelo pedido](02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) |
-| REC-D · Janela ainda aberta | Aguardar o fim do prazo para incluir o pedido no cálculo. | [Regras de login e recuperação](02-dados-e-desempenho/README.md) |
-
-**E se o pedido ainda estiver pendente?** Essa é uma pergunta separada. A [hipótese de Produto](01-produto-e-experiencia/hipotese-e-reteste.md) é que indicar quem aprova e oferecer “Consultar andamento” ajude o operador a entender a espera. A [comparação das telas](01-produto-e-experiencia/prototipo/README.md#espera) está pronta para o teste com participante.
+| Para melhorar a experiência | Para proteger a empresa |
+|---|---|
+| Compare [as duas mensagens de espera](01-produto-e-experiencia/prototipo/README.md). O operador consegue identificar quem aprova, onde e como acompanhar o pedido? | Confira [a alçada do representante quando ele confirma](04-engenharia-iam-ciam/alcada-na-confirmacao.md). Como agir se a permissão mudar com o pedido já aberto? |
 
 <a id="dispositivos-pj"></a>
+
+## 2. A empresa aprova e o operador volta ao celular
+
+O operador ainda precisa passar pela verificação de identidade. Se ele disser que terminou, que evidência permite saber se já consegue trabalhar?
+
+| Para melhorar a experiência | Para proteger a empresa |
+|---|---|
+| Percorra [os três desfechos do protótipo](01-produto-e-experiencia/prototipo/README.md#desfechos). Compare o próximo passo oferecido quando a verificação falha e quando a leitura é recusada. | Compare [as sessões do celular antigo e do novo](04-engenharia-iam-ciam/troca-de-aparelho.md) para testar a troca. Depois siga [a aprovação até o encerramento do pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) para verificar o risco de reutilização. |
+
+<a id="indicadores-da-jornada"></a>
+
+## 3. O relatório ainda não abriu
+
+**Produto.** Nos [quatro pedidos fictícios](02-dados-e-desempenho/aprovacoes-sem-retomada.md), siga os horários e o último evento disponível. A decisão é se vale investigar a verificação, a autorização ou a própria coleta. Use as [regras dos dois indicadores](02-dados-e-desempenho/README.md) para conferir como cada tentativa afeta as taxas de login e recuperação.
+
+**Engenharia.** Siga o [fluxo de autenticação pelo Keycloak](04-engenharia-iam-ciam/arquitetura-oidc.md) para localizar a sessão. Na [prova de autorização por empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md), compare dois operadores e depois retire apenas o vínculo de um deles. Isso permite investigar por que a mesma pessoa poderia perder a leitura sem sair da aplicação.
+
+<a id="engenharia--qual-regra-protege-cada-etapa"></a>
 <a id="critérios-de-aceite-e-provas"></a>
 
-## Engenharia · Qual regra protege cada etapa?
+<a id="4-como-conferir-o-que-foi-provado"></a>
 
-Na [matriz do Flask](recuperacao-pj/README.md#matriz-de-testes), os **12 cenários passaram com sessões simuladas**. Cada linha abaixo leva à regra, ao teste e ao resultado.
+## 4. O que a investigação mostrou e o que eu faria agora
 
-| Etapa | Resultado observado no laboratório |
-|---|---|
-| [Aprovação · A01–A04](04-engenharia-iam-ciam/alcada-na-confirmacao.md) | O servidor voltou a conferir a alçada ao confirmar. Sem alçada, o pedido permaneceu pendente. |
-| [Troca do aparelho · D01](04-engenharia-iam-ciam/troca-de-aparelho.md) | O novo celular passou a ler e o antigo perdeu acesso mesmo com a sessão aberta. |
-| [Leitura por empresa · L01–L04](04-engenharia-iam-ciam/autorizacao-por-empresa.md) | Após a retirada do vínculo, a sessão ainda identificava o operador A e o relatório ficou protegido. |
-| [Retomada e uso único · V01–V03](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) | A verificação que falhou preservou os aparelhos. A aprovação de um pedido não liberou o segundo. |
+**Produto · Conferir a medição antes de mudar a tela.** Dos três pedidos com uma janela completa de 15 minutos, só o REC-B teve leitura registrada no prazo. No REC-A, a verificação falhou. No REC-C, o último evento foi a aprovação. Eu começaria procurando uma leitura autorizada do REC-C no servidor. Se ela ocorreu no prazo e a coleta a perdeu, a contagem muda. A ausência de registro, sozinha, não demonstra abandono.
 
-**Integração observada.** O [login com Keycloak](login-clientes/README.md#resultados-no-navegador) identificou A e permitiu ler o relatório de A. O [diagrama OIDC](04-engenharia-iam-ciam/arquitetura-oidc.md) mostra onde o Flask vincula a identidade ao operador e decide a leitura.
+**Engenharia · Conferir a autorização antes de pedir outro login.** Ao retirar apenas o vínculo com a empresa no Flask local, a mesma sessão continuou identificando o operador. A leitura passou de `200` para `403` e o relatório ficou protegido. Na [prova de retirada do vínculo](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo), confira como o teste distingue essa recusa de um bloqueio do aparelho.
 
+**Como conferir os resultados e seus limites**
+
+| Evidência | O que ela permite concluir | O que continua em aberto |
+|---|---|---|
+| [Telas e 30 percursos automatizados](01-produto-e-experiencia/prototipo/README.md#validacao-tecnica) | Os botões e desfechos seguiram o fluxo previsto nas larguras testadas. | Uma pessoa entende o que fazer sem ajuda? |
+| [Matriz de 12 cenários com sessões simuladas](recuperacao-pj/README.md) | As regras locais produziram as respostas esperadas. É possível repetir cada caso em Python. | A recuperação inteira funciona com o provedor de identidade e o celular conectados à aplicação? |
+| [Login e leitura observados no navegador](login-clientes/README.md#resultados-no-navegador) | O operador A entrou pelo Keycloak e leu o relatório da própria empresa. | Faltam os registros completos de dois operadores no mesmo relatório e o teste de retirada do vínculo nessa integração. |
+
+Os [extratos por etapa](provas/README.md) levam da dúvida do operador à tela, ao teste ou à saída original. Os pedidos do CSV são fictícios e independentes desses testes. Eles ajudam a validar a forma de contar e não medem impacto em clientes reais.
+
+<a id="próximas-verificações"></a>
 <a id="próximos-testes-da-jornada-pj"></a>
 <a id="roteiro-das-provas"></a>
 
-## Próximas verificações
+## 5. Qual evidência falta para escolher a próxima melhoria?
 
-1. **Produto.** Observar a [primeira ação sem dar pistas](01-produto-e-experiencia/prototipo/README.md#teste), registrar a [decisão sobre a sugestão da IA](01-produto-e-experiencia/avaliacao-da-ia.md) e retestar a orientação.
-2. **Dados.** [Comparar dois períodos no Excel e reconciliar os IDs em SQL](02-dados-e-desempenho/README.md#proximas-entregas). Levar o achado e a decisão para a [apresentação de três slides](03-comunicacao-executiva/README.md).
-3. **Engenharia.** Completar as respostas de L02 e L03 e observar L04 na mesma sessão OIDC. [Consultar o roteiro e o alcance dos demais cenários](04-engenharia-iam-ciam/README.md#keycloak).
+Para decidir o que mudar, preciso observar a pessoa usando a tela, repetir a autorização após o login e conferir a medição. As entregas a seguir estão planejadas.
+
+### A autorização funciona com uma sessão iniciada pelo cliente?
+
+- **Prioridade.** No [reteste com Keycloak](login-clientes/README.md#próxima-verificação), registrar as respostas sanitizadas das consultas de B e A ao mesmo relatório da Empresa B (L02 e L03). Em seguida, repetir a leitura de A com vínculo ativo, retirado e restaurado na mesma sessão (L04). Conferir identidade, resposta e motivo no servidor permite decidir se a recusa está ligada à autorização ou se a sessão precisa ser investigada.
+- **Extensões condicionais.** Se a aplicação passar a distinguir os dois aparelhos, [comparar as sessões em D01](04-engenharia-iam-ciam/README.md#dois-celulares) ajudará a verificar se o aparelho antigo ainda tem acesso. Com uma conta própria de representante e rotas de aprovação, [comparar A01 e A02](04-engenharia-iam-ciam/README.md#confirmacao) permitirá testar a retirada de alçada entre abrir e confirmar. Essas extensões vêm depois das entregas de Produto e Dados.
+
+### A orientação ajuda a pessoa a retomar o pedido?
+
+No [teste com participante](01-produto-e-experiencia/prototipo/README.md#teste), registrar a primeira ação, quem a pessoa espera que aprove e em que momento considera que o acesso voltou. Usar a observação para [decidir sobre a sugestão da IA](01-produto-e-experiencia/avaliacao-da-ia.md) e [retestar uma mudança de cada vez](01-produto-e-experiencia/hipotese-e-reteste.md). Isso orienta a próxima versão da tela. Uma observação individual não estima o efeito sobre todos os clientes.
+
+### Uma diferença nas taxas merece uma mudança na jornada?
+
+Imagine que, em um segundo período fictício, a taxa de login aumente e a de recuperação caia. Para saber se vale mexer na tela, eu seguiria os pedidos que formaram esses números.
+
+1. **[Excel · Localizar a diferença](02-dados-e-desempenho/README.md#excel).** Comparar as taxas em aparelhos novos e conhecidos. Se a queda se concentrar nos novos, separar os pedidos já aprovados pelo último evento registrado.
+2. **[SQL · Conferir a contagem no SQLite](02-dados-e-desempenho/README.md#sql).** Verificar os mesmos pedidos nas duas ferramentas. O REC-B, por exemplo, atravessa a meia-noite e tem uma leitura duplicada. Ele deve contar uma vez, na data em que começou. Se os pedidos divergirem, corrigir a conta antes de recomendar uma mudança.
+3. **[PowerPoint · Defender a próxima decisão](03-comunicacao-executiva/README.md).** Nos três slides, relacionar a dificuldade observada, os números conferidos e a regra de autorização. Se a pessoa interpretar a aprovação como acesso recuperado, propor um teste da mensagem que a orienta a voltar ao celular.
+
+**O que pode mudar a recomendação?** Mesmo que Excel e SQL concordem, ambos usam a mesma fonte. Se o servidor mostrar que uma leitura do REC-C ficou fora da coleta, a prioridade passa a ser corrigir a medição. A comparação com dados fictícios permite testar esse raciocínio sem estimar o impacto em clientes reais.
 
 <a id="referências-públicas-e-escolhas-do-laboratório"></a>
 
-**Limites.** O [contexto público e as escolhas do laboratório](01-produto-e-experiencia/README.md#referencias) delimitam o estudo. Protótipo, CSV, simulações e login OIDC são provas independentes. A recuperação integrada de ponta a ponta continua em aberto. A demonstração não inclui a tela completa do representante, expiração ou cancelamento.
+A [origem do cenário PJ](01-produto-e-experiencia/README.md#referencias) distingue referências públicas e escolhas do laboratório. A recuperação integrada de ponta a ponta continua em aberto. A demonstração não inclui a tela completa do representante, expiração ou cancelamento.
 
-[Portfólio](../README.md) · [Índice de evidências](../evidencias/README.md)
+[Voltar à história no portfólio](../README.md#recuperacao-pj) · [Consultar as provas de IAM corporativo](../evidencias/README.md#iam-corporativo)

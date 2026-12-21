@@ -1,8 +1,10 @@
 # IAM-006 — Diagnóstico e recuperação da autenticação de Felipe
 
+Felipe tentou entrar depois de uma intervenção na senha. Qual etapa ainda impede o acesso? Compare os horários dos eventos do Entra e a validação posterior para decidir quando encerrar o incidente.
+
 **A senha passou na validação, mas o Entra interrompeu o login por expiração (`50055`).** Cruzei os detalhes da autenticação e os eventos de entrada de Felipe pelo `Request ID`. Depois da alteração de senha das 20:33:21 UTC de 03/09/2026, os registros confirmam entradas bem-sucedidas. Ticket encerrado em 04/09.
 
-**Etapas** · [Diagnóstico e ações](#1-diagnóstico-e-tratamento--0309-horários-utc) · [Validação](#2-validação-e-fechamento-original--030409) · [ServiceNow](#3-documentação-posterior--1809) · [Limites](#origem-e-limites).
+[Cruzar os eventos da senha e da entrada](#1-diagnóstico-e-tratamento--0309-horários-utc) · [Confirmar a recuperação](#2-validação-e-fechamento-original--030409) · [Rever a documentação no ServiceNow](#3-documentação-posterior--1809) · [Limites dos registros](#origem-e-limites)
 
 <a id="linha-do-tempo"></a>
 

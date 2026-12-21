@@ -1,8 +1,8 @@
 # V01–V03 · Recuperação e uso único
 
-Em V01, a aprovação foi seguida de uma falha de verificação. Em V02, só a leitura no celular novo concluiu a recuperação. V03 mostra por que a aprovação é específica de cada pedido.
+A aprovação já aparece na tela, mas o operador ainda precisa abrir o relatório. Acompanhe os estados do pedido para decidir quando exibir sucesso. Depois confira se uma nova tentativa ou um segundo pedido consegue aproveitar a mesma aprovação.
 
-**[Como interpretar a decisão do servidor](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** · [Código da regra e dos testes](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo) · [Fonte da rodada](../recuperacao-pj/rodada-02.txt#L87-L113)
+**[Interpretar o encerramento e o uso único](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** · [Ver como o servidor confere pedido, operador e aparelho](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo) · [Conferir o trecho original da rodada de 20/12](../recuperacao-pj/rodada-02.txt#L87-L113)
 
 ## Extrato do Flask local · 20/12/2026
 
@@ -12,9 +12,11 @@ Sessões e aparelhos simulados. Cada trecho vem da mesma rodada local, em UTC−
 
 ### Verificação de identidade falha após a aprovação · V01
 
+**Se a verificação falhar, quais aparelhos permanecem com acesso?**
+
 Apesar da aprovação, a verificação falhou. O novo aparelho continuou pendente e o antigo manteve a leitura.
 
-[Ver o teste em Python](../recuperacao-pj/teste_verificacao.py#L93-L116) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L87-L94)
+[V01 em Python · Ver como o teste compara os aparelhos após a falha](../recuperacao-pj/teste_verificacao.py#L93-L116) · [Conferir a saída original de V01](../recuperacao-pj/rodada-02.txt#L87-L94)
 
 ```text
 [V01] python teste_verificacao.py --resultado falha
@@ -31,9 +33,11 @@ PASSOU - decisao de acesso coerente com a verificacao.
 
 ### Operador abre o relatório e tenta reutilizar o pedido · V02
 
+**Qual evento encerra a recuperação e o que acontece quando o pedido é repetido?**
+
 A primeira leitura autorizada no novo celular consome o pedido. O teste repete a verificação e confere a preservação do horário e dos aparelhos.
 
-[Ver o teste em Python](../recuperacao-pj/teste_verificacao.py#L104-L129) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L96-L106)
+[V02 em Python · Conferir a primeira leitura e a proteção contra repetição](../recuperacao-pj/teste_verificacao.py#L104-L129) · [Conferir a saída original de V02](../recuperacao-pj/rodada-02.txt#L96-L106)
 
 ```text
 [V02] python teste_verificacao.py --resultado sucesso --testar-consumo
@@ -53,9 +57,11 @@ PASSOU - pedido consumido, sem nova troca de aparelho.
 
 ### Operador tenta verificar um segundo pedido sem nova aprovação · V03
 
+**A autorização de um pedido vale para outro pedido do mesmo operador?**
+
 A aprovação da REC-001 não libera a REC-002. O teste mantém o resultado da verificação e só muda a aprovação do segundo pedido.
 
-[Ver o teste em Python](../recuperacao-pj/teste_aprovacao_por_pedido.py#L42-L71) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L108-L113)
+[V03 em Python · Comparar a REC-002 antes e depois da própria aprovação](../recuperacao-pj/teste_aprovacao_por_pedido.py#L42-L71) · [Conferir a saída original de V03](../recuperacao-pj/rodada-02.txt#L108-L113)
 
 ```text
 [V03] python teste_aprovacao_por_pedido.py
@@ -66,6 +72,8 @@ REC-002 com aprovacao propria: 200 OK | leitura 200 OK
 PASSOU - cada pedido teve sua propria aprovacao.
 ```
 
-[Reproduzir apenas este grupo](../recuperacao-pj/README.md#como-reproduzir) · Use os identificadores `V01 V02 V03` após `reproduzir.py`.
+**Alcance desta prova.** Os testes comparam requisições em sequência e verificação simulada. A concorrência entre pedidos e um desafio real de autenticação ficam fora da prova.
 
-[Matriz completa](../recuperacao-pj/README.md) · [Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md)
+[Repetir estes cenários no Flask local](../recuperacao-pj/README.md#como-reproduzir) · Use os identificadores `V01 V02 V03` após `reproduzir.py`.
+
+[Comparar as 12 previsões com as respostas](../recuperacao-pj/README.md) · [Investigar outra causa da recusa](../04-engenharia-iam-ciam/README.md) · [Voltar à jornada do operador](../README.md)

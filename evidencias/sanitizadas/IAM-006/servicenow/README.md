@@ -1,5 +1,7 @@
 # IAM-006 no ServiceNow — Incident Management
 
+Como transformar a investigação de uma falha de entrada em um registro que outra pessoa consiga acompanhar? Compare a linha do tempo do incidente com a documentação posterior no ServiceNow.
+
 **Resultado:** INC0010001 em Resolved. Documentação retrospectiva realizada em **18/09/2026** em uma PDI, sobre o incidente de **03–04/09**; nenhuma nova alteração no Entra.
 
 As capturas seguem as etapas registradas, sem comprovar o horário original de criação de cada nota. A causa técnica e os logins constam nas [provas do Entra](../README.md).

@@ -1,8 +1,8 @@
 # A01–A04 · Alçada do representante
 
-A confirmação da REC-001 depende da permissão vigente. Em A02, a alçada mudou entre a abertura e a confirmação. O pedido ficou pendente, sem liberar o aparelho.
+O representante abriu a solicitação. Antes de permitir que o operador avance, é preciso saber se quem confirma ainda pode agir por aquela empresa. Compare a decisão na abertura com a decisão na confirmação e confira a autoria registrada.
 
-**[Como interpretar a decisão do servidor](../04-engenharia-iam-ciam/alcada-na-confirmacao.md)** · [Código da regra e dos testes](../04-engenharia-iam-ciam/alcada-na-confirmacao.md#codigo) · [Fonte da rodada](../recuperacao-pj/rodada-02.txt#L41-L85)
+**[Entender quando revalidar a alçada](../04-engenharia-iam-ciam/alcada-na-confirmacao.md)** · [Localizar a regra de aprovação e seus testes](../04-engenharia-iam-ciam/alcada-na-confirmacao.md#codigo) · [Conferir o trecho original da rodada de 20/12](../recuperacao-pj/rodada-02.txt#L41-L85)
 
 ## Extrato do Flask local · 20/12/2026
 
@@ -12,9 +12,11 @@ Sessões e aparelhos simulados. Cada trecho vem da mesma rodada local, em UTC−
 
 ### Representante confirma o pedido com alçada vigente · A01
 
+**Com a alçada vigente, o que a confirmação libera para o operador?**
+
 A confirmação libera a verificação do operador. Os aparelhos continuam como estavam.
 
-[Ver o teste em Python](../recuperacao-pj/teste_aprovacao.py#L80-L100) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L41-L49)
+[A01 em Python · Conferir o estado do pedido após a confirmação](../recuperacao-pj/teste_aprovacao.py#L80-L100) · [Conferir a saída original de A01](../recuperacao-pj/rodada-02.txt#L41-L49)
 
 ```text
 [A01] python teste_aprovacao.py --caso permitida
@@ -32,9 +34,11 @@ PASSOU - estados dos aparelhos preservados.
 
 ### Representante perde a alçada com o pedido aberto · A02
 
+**Se o representante perder a alçada com a tela aberta, ainda consegue aprovar?**
+
 O teste retira a alçada entre a abertura e a confirmação. A leitura anterior do pedido não basta para aprová-lo.
 
-[Ver o teste em Python](../recuperacao-pj/teste_aprovacao.py#L91-L108) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L51-L60)
+[A02 em Python · Localizar a retirada da alçada antes da confirmação](../recuperacao-pj/teste_aprovacao.py#L91-L108) · [Conferir a saída original de A02](../recuperacao-pj/rodada-02.txt#L51-L60)
 
 ```text
 [A02] python teste_aprovacao.py --caso perda-alcada
@@ -53,9 +57,11 @@ PASSOU - estados dos aparelhos preservados.
 
 ### Representante de outra empresa tenta aprovar o pedido · A03
 
+**Um representante de outra empresa pode conhecer ou confirmar este pedido?**
+
 Sem vínculo com a empresa do pedido, o representante não recebe seus dados nem consegue aprová-lo.
 
-[Ver o teste em Python](../recuperacao-pj/teste_aprovacao.py#L80-L108) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L62-L69)
+[A03 em Python · Conferir a proteção do pedido na abertura e na confirmação](../recuperacao-pj/teste_aprovacao.py#L80-L108) · [Conferir a saída original de A03](../recuperacao-pj/rodada-02.txt#L62-L69)
 
 ```text
 [A03] python teste_aprovacao.py --caso outra-empresa
@@ -72,9 +78,11 @@ PASSOU - estados dos aparelhos preservados.
 
 ### Outro representante assume o pedido pendente · A04
 
+**Se outro representante assumir, a quem o servidor atribui a aprovação?**
+
 Após a primeira recusa, outra sessão confirma a mesma solicitação. O registro identifica o segundo representante como aprovador.
 
-[Ver o teste em Python](../recuperacao-pj/teste_aprovacao.py#L116-L131) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L71-L85)
+[A04 em Python · Conferir o aprovador registrado na segunda sessão](../recuperacao-pj/teste_aprovacao.py#L116-L131) · [Conferir a saída original de A04](../recuperacao-pj/rodada-02.txt#L71-L85)
 
 ```text
 [A04] python teste_aprovacao.py --caso segundo-representante
@@ -94,6 +102,8 @@ Aprovado por: representante-a2
 PASSOU - mesma solicitacao e aparelhos preservados.
 ```
 
-[Reproduzir apenas este grupo](../recuperacao-pj/README.md#como-reproduzir) · Use os identificadores `A01 A02 A03 A04` após `reproduzir.py`.
+**Alcance desta prova.** O clique só deve liberar a próxima etapa com uma decisão válida. Estes casos usam alçada simples e não testam dupla aprovação.
 
-[Matriz completa](../recuperacao-pj/README.md) · [Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md)
+[Repetir estes cenários no Flask local](../recuperacao-pj/README.md#como-reproduzir) · Use os identificadores `A01 A02 A03 A04` após `reproduzir.py`.
+
+[Comparar as 12 previsões com as respostas](../recuperacao-pj/README.md) · [Investigar outra causa da recusa](../04-engenharia-iam-ciam/README.md) · [Voltar à jornada do operador](../README.md)

@@ -1,5 +1,7 @@
 # Quem pode aprovar a recuperação em nome da empresa?
 
+O representante abriu o pedido no computador e a empresa retirou sua permissão antes do clique em aprovar. **O operador deve seguir para a verificação ou aguardar outra pessoa?** A prova compara o que o servidor permite na abertura e na confirmação, incluindo quem fica registrado como aprovador.
+
 **Abrir a solicitação não reserva o direito de aprová-la.** Alçada é a permissão para confirmar uma operação pela empresa. Se ela for retirada com a tela aberta, o operador deve continuar aguardando um representante habilitado.
 
 <a id="codigo"></a>
@@ -91,4 +93,4 @@ conferir(APARELHOS == aparelhos_antes, "A segunda confirmacao alterou um aparelh
 
 **Limite.** Alçada simples em memória. A04 testa a substituição de um representante, sem exigir duas assinaturas.
 
-[Reproduzir A01 a A04](../recuperacao-pj/README.md#como-reproduzir) · [Extrato das quatro decisões](../provas/alcada.md) · [Voltar à matriz](../recuperacao-pj/README.md#aprovação-pelo-representante) · [Engenharia](README.md)
+[Reproduzir A01 a A04](../recuperacao-pj/README.md#como-reproduzir) · [Extrato das quatro decisões](../provas/alcada.md) · [Voltar à matriz](../recuperacao-pj/README.md#aprovação-pelo-representante) · [Investigar outras causas da recusa](README.md)

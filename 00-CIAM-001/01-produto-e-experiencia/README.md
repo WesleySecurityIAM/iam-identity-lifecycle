@@ -1,6 +1,8 @@
 # Em que etapa o operador ficou sem acesso?
 
-O operador trocou de celular e precisa consultar um relatório da empresa. **A primeira pergunta é se a empresa já aprovou este pedido.** A resposta muda tanto a orientação no celular quanto a investigação.
+O operador precisa consultar um relatório depois de trocar de celular. **A empresa já aprovou este pedido?** Essa pergunta define se a orientação deve ajudar a acompanhar a espera ou a retomar uma solicitação já liberada.
+
+O mapa abaixo liga cada tela a uma pessoa e a uma ação. Para Produto, isso ajuda a escolher a instrução certa. Para Engenharia, identifica de quem o servidor precisa verificar a permissão em cada etapa.
 
 - **Já aprovou.** [Seguir o pedido até a verificação e a leitura](../02-dados-e-desempenho/aprovacoes-sem-retomada.md). Um registro de falha e a ausência de um evento pedem ações diferentes.
 - **Ainda está pendente.** [Comparar as duas mensagens de espera](prototipo/README.md#espera). Observar se o operador reconhece quem precisa agir antes de tentar continuar.
@@ -30,4 +32,6 @@ O atendimento do Itaú Empresas descreve a [passagem do celular do operador para
 
 O caso é independente. Alçada simples, verificação simulada, troca dos aparelhos, uso único e leitura do relatório como sinal de retomada são escolhas deste laboratório. O protótipo mostra a visão do operador. A aprovação externa é simulada pelo facilitador.
 
-[Investigar os quatro pedidos](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) · [Abrir o protótipo](prototipo/README.md) · [Voltar a Produto](../../README.md#produto-e-indicadores)
+Para conferir se o sistema reconhece a autoridade de quem aprova, [compare a abertura e a confirmação do pedido no Flask](../04-engenharia-iam-ciam/alcada-na-confirmacao.md).
+
+[Voltar à investigação de Produto](../../README.md#produto-e-indicadores)

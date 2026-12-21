@@ -1,5 +1,7 @@
 # Carla - associação residual simulada
 
+Por que a revisão de desligamento precisa conferir este grupo? Localize o evento que incluiu Carla e compare sua data com a coleta usada para investigar o acesso residual.
+
 Fonte: JSON complementar de 22/09, original privado. Alvo correlacionado por Object ID com EMP0003 no CSV de usuários de 22/09.
 
 | Campo | Valor |

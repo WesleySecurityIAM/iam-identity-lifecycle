@@ -1,5 +1,7 @@
 # Guest - estado Accepted
 
+O convidado já aceitou? Compare o estado atual com o do convite inicial. A permissão para usar um recurso precisa de uma verificação própria.
+
 Transcrição dos campos relevantes da captura recebida em 22/09/2026, preservada em área privada. GUEST-LAB-01 é o mesmo convidado do estado pendente.
 
 | Campo | Valor observado |

@@ -1,12 +1,14 @@
 # Matriz automatizada · Autorização e recuperação PJ
 
+**Quais decisões do servidor precisam continuar corretas se a jornada no celular mudar?** Acompanhe uma aprovação, a troca de aparelho e a primeira leitura. Para Produto, a matriz mostra quando a interface pode orientar o operador a avançar. Para Engenharia, cada ID liga uma condição controlada à resposta e ao estado que o teste confere.
+
 **12 de 12 cenários passaram no Flask local.** A [rodada de 15/12](rodada-01.txt) e o [reteste de 20/12/2026](rodada-02.txt) produziram os mesmos resultados. O executor prepara sessões com identidades e aparelhos fictícios. Não precisa de Keycloak.
 
-[Como reproduzir](#como-reproduzir) · [Leitura e aparelhos](#leitura-e-aparelhos) · [Aprovação](#aprovação-pelo-representante) · [Recuperação](#verificação-retomada-e-uso-único)
+[Conferir quem pode aprovar](#aprovação-pelo-representante) · [Comparar a leitura nos dois aparelhos](#leitura-e-aparelhos) · [Verificar quando o pedido termina](#verificação-retomada-e-uso-único) · [Repetir um cenário em Python](#como-reproduzir)
 
 <a id="decisão-de-produto"></a>
 
-**Da [jornada no protótipo](../01-produto-e-experiencia/prototipo/README.md) à regra no servidor.** Durante a espera, quem pode aprovar? Após a aprovação, quando trocar os aparelhos? Ao abrir o relatório, quem pode ler? A matriz testa essas regras no servidor e amplia a jornada com uma segunda empresa, outro representante e um segundo pedido. Os 12 resultados ficam fora da [taxa de recuperação](../02-dados-e-desempenho/README.md).
+Na [jornada do protótipo](../01-produto-e-experiencia/prototipo/README.md), o operador acompanha um pedido. Os testes também cobrem outra empresa, outro representante e um segundo pedido. Uma recusa esperada pode ser um teste bem-sucedido. Esses resultados ficam fora da [taxa de recuperação dos clientes](../02-dados-e-desempenho/README.md).
 
 <a id="onde-o-flask-decide"></a>
 
@@ -14,7 +16,7 @@ Os testes comparam a resposta com a regra para o ator, a ação e o recurso. Con
 
 ## Matriz de testes
 
-O nome de cada cenário leva ao resultado e ao teste em Python. Cada cenário conta uma vez. O [executor dos 12 cenários](reproduzir.py#L8-L39) roda cada um em um processo separado e interrompe a rodada na primeira divergência.
+Escolha a etapa afetada, compare o esperado com o observado e abra o nome do cenário para conferir a saída original e o teste em Python. O [executor dos 12 cenários](reproduzir.py#L8-L39) roda cada um em um processo separado e interrompe a rodada na primeira divergência.
 
 ### Leitura e aparelhos
 
@@ -97,4 +99,4 @@ A última linha esperada é `12/12 cenarios passaram.` Para executar apenas um c
 
 **Alcance da prova.** Os pedidos começam em memória. A troca planejada foi testada em sequência, sem concorrência ou persistência transacional. A simulação não comprova identidade real, posse criptográfica do aparelho, revogação emergencial, expiração ou cancelamento.
 
-[Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md) · [Portfólio](../../README.md#recuperacao-pj)
+[Investigar outras causas da recusa](../04-engenharia-iam-ciam/README.md) · [Voltar à jornada PJ](../README.md) · [Voltar ao portfólio](../../README.md#recuperacao-pj)

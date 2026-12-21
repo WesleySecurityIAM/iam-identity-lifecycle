@@ -1,5 +1,7 @@
 # Prova 12 — RH e mudança de Gabriela
 
+Para decidir o que retirar e o que conceder, localize a nova função de Gabriela e a data em que ela passou a valer.
+
 **Fonte utilizada:** [RH completo de 28/09/2026 — Mover e coleta inicial](../fontes-rh/rh-2026-09-28-mover.csv). Recorte de EMP0007:
 
 ```csv

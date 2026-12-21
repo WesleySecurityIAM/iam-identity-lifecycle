@@ -1,5 +1,7 @@
 # Reconciliação RH × Entra — 23/09/2026
 
+Qual diferença entre RH e Entra exige uma ação? Confira a vigência do vínculo e compare a situação esperada com o estado observado de cada conta.
+
 **Duas pessoas, três verificações e uma exceção calculada em 23/09:** Carla deveria estar desabilitada; o CSV registra conta habilitada. Gabriela está conforme em habilitação e departamento Suporte. Resultado vinculado ao [IAM-002](../../../00-operacao-itsm/05-fila-tickets.md#iam-002) e ao [IAM-003](../../../00-operacao-itsm/05-fila-tickets.md#iam-003). O IAM-003 foi posteriormente fechado, conforme a [validação final](../IAM-003/08-validacao-final.md). O Mover foi concluído em 28/09, com [nova comparação](../IAM-002/23-comparacao-final.md); os dados abaixo preservam o estado histórico de 23/09.
 
 | Evidência | Conteúdo |

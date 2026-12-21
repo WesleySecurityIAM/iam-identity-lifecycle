@@ -1,5 +1,7 @@
 # REQ-GUEST-001 — Convidado externo de laboratório
 
+Um colaborador externo precisa de acesso temporário. Acompanhe quem ficou responsável pelo convite, o que mudou com o aceite e quais registros permitem encerrar a colaboração.
+
 - Ambiente: Microsoft Entra ID — laboratório fictício
 - Tipo: requisição de colaboração B2B, complementar à fila IAM
 - Abertura: 2026-09-22

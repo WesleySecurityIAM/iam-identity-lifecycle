@@ -1,5 +1,7 @@
 # Conferência final AD — 29/09/2026
 
+Depois dos ajustes, alguém ficou sem a permissão necessária ou manteve uma permissão a mais? Compare as associações esperadas com a coleta final do AD.
+
 Nova comparação após as mudanças: **nenhuma associação ausente ou excedente e nenhuma divergência nas regras cadastrais/operacionais abaixo**. Isso confirma o estado esperado no recorte AD; não representa auditoria de todas as permissões nem uma nova coleta do Entra.
 
 A captura 18 mostra coleta, contagens e estado da tarefa. Os resultados abaixo são da comparação documental posterior dos arquivos.

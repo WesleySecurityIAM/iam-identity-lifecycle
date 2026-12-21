@@ -1,5 +1,7 @@
 # PROC-BG-001 — Acesso administrativo de emergência no Entra
 
+Se o administrador habitual perder o acesso, quem poderá agir? Este procedimento acompanha as operações de contingência no Entra e identifica quais condições de autenticação e custódia ainda exigem validação.
+
 - Data: **24/09/2026**. Responsável e custodiante declarado: Wesley.
 - Estado: **validação administrativa concluída; independência da autenticação e custódia a validar**.
 - Escopo: tenant de laboratório Entra; entrega complementar à v0.3, sem criar um 12º ticket.

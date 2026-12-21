@@ -1,8 +1,10 @@
 # Login corporativo e autorização de leitura · Entra ID e Flask
 
+Isabela e Ana precisam consultar o mesmo relatório financeiro. **Como descobrir se a diferença de acesso vem da entrada no Entra ou de uma regra do aplicativo?** Compare a identidade exibida, a resposta da rota e o log do Flask. O resultado orienta qual equipe deve investigar a dificuldade. Este caso usa contas corporativas, separadas das contas de clientes do laboratório PJ.
+
 **14/12/2026 · Teste concluído e repetido sem roteiro.** O Microsoft Entra ID autenticou as duas contas corporativas fictícias. O Flask entregou o relatório financeiro a Isabela e negou a leitura a Ana. As duas viram as boas-vindas com o próprio nome.
 
-[Resultados e logs](#mesma-leitura-duas-decisões) · [Fluxo OIDC](#login-e-sessão) · [Decisão do Flask](#onde-o-servidor-decidiu) · [Código Python](#como-a-regra-funciona-no-código) · [Sessão, SSO e saída](#como-conferi-o-login-a-sessão-e-a-saída)
+[Compare as duas leituras e seus horários](#mesma-leitura-duas-decisões). Use o [fluxo OIDC](#login-e-sessão) para localizar a sessão, o [diagrama de autorização](#onde-o-servidor-decidiu) para identificar a condição avaliada e o [trecho Python](#como-a-regra-funciona-no-código) para conferir a implementação. O [reteste da saída](#como-conferi-o-login-a-sessão-e-a-saída) delimita o que foi possível concluir sobre as sessões.
 
 ## Mesma leitura, duas decisões
 
@@ -118,4 +120,4 @@ As cinco respostas usaram `text/plain` e `Cache-Control: no-store`. Nas quatro n
 **Referências técnicas** · [Amostra Flask da Microsoft](https://github.com/Azure-Samples/ms-identity-python-webapp) · [Authorization Code e PKCE](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-oauth2-auth-code-flow) · [Sessão no servidor](https://flask-session.readthedocs.io/en/latest/introduction.html) · [Saída OIDC](https://learn.microsoft.com/pt-br/entra/identity-platform/v2-protocols-oidc#send-a-sign-out-request)
 
 
-[Investigação de acesso corporativo](../../evidencias/investigacao-iam.md#leitura) · [Comparar com o vínculo empresarial no CIAM](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) · [Portfólio](../../README.md#entra-flask)
+[Investigação de acesso corporativo](../../evidencias/investigacao-iam.md#leitura) · [Comparar com o vínculo empresarial no CIAM](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) · [Voltar ao portfólio](../../README.md#entra-flask)

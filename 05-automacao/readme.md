@@ -1,5 +1,7 @@
 # Reconciliação de acessos — estado esperado versus estado atual
 
+Como detectar uma permissão que deveria ter sido retirada ou um acesso que deixou de acompanhar a função? Escolha o script pela pergunta e pela fonte de dados. A tabela distingue as comparações que podem ser repetidas com arquivos públicos das consultas que dependem do diretório do laboratório.
+
 ## Scripts e escopos da v0.5
 
 | Script | Finalidade e limite |

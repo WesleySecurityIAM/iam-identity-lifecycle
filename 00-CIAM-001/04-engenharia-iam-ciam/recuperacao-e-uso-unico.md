@@ -1,5 +1,7 @@
 # Quando a recuperação termina e a aprovação deixa de valer?
 
+A empresa liberou a próxima etapa e o operador voltou ao celular. **O que a tela precisa confirmar antes de anunciar sucesso?** A prova acompanha o estado do pedido, os dois aparelhos e a leitura. Depois tenta repetir a operação e usar outro pedido para verificar se cada aprovação vale apenas no contexto correto.
+
 **A aprovação permite verificar a identidade. O laboratório só conta a retomada quando o operador consegue abrir o relatório no celular novo.** Essa distinção evita exibir sucesso enquanto o acesso continua bloqueado.
 
 <a id="codigo"></a>
@@ -121,4 +123,4 @@ conferir(PEDIDOS["REC-002"]["estado"] == "consumido", "A REC-002 deveria ficar c
 
 **Limite.** A sequência em memória não comprova MFA real nem uso único sob requisições simultâneas. V01 não testa uma segunda verificação bem-sucedida após a falha.
 
-[Reproduzir V01 a V03](../recuperacao-pj/README.md#como-reproduzir) · [Extrato dos pedidos](../provas/retomada.md) · [Ver a contagem em Produto](../02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) · [Engenharia](README.md)
+[Reproduzir V01 a V03](../recuperacao-pj/README.md#como-reproduzir) · [Extrato dos pedidos](../provas/retomada.md) · [Ver a contagem em Produto](../02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) · [Investigar outras causas da recusa](README.md)

@@ -1,10 +1,12 @@
 # IAM-010 — Recertificação: inventário, decisões, tratamentos e fechamento
 
+A empresa quer revisar quem ainda precisa das permissões atuais. Para acompanhar uma decisão até seu efeito, escolha uma associação, localize a justificativa e confira a nova coleta após o tratamento.
+
 **Fechado em 29/09/2026.** A revisão começou com os inventários de 28/09. Definiu o esperado por sistema, tratou achados e registrou decisões por associação. A conferência final AD encontrou oito associações conformes, zero ausentes e zero excedentes no recorte avaliado. SoD foi um exercício local separado.
 
-Horários em Brasília (UTC−03:00). A ordem abaixo segue os fatos; os números dos arquivos são identificadores.
+Horários em Brasília (UTC−03:00). A sequência acompanha as decisões tomadas. Os números dos arquivos identificam as provas.
 
-**Etapas:** [Inventário e regra](#inventario-e-regra) · [Tratamentos](#tratamentos-2809) · [Comparação e decisões](#comparacao-e-decisoes-2809) · [Encerramentos](#encerramentos-2909) · [TI](#cobertura-ti) · [SoD](#sod) · [Fechamento](#fechamento).
+[Definir o acesso esperado](#inventario-e-regra) · [Corrigir as divergências](#tratamentos-2809) · [Revisar cada associação](#comparacao-e-decisoes-2809) · [Conferir as retiradas](#encerramentos-2909) · [Incluir TI na revisão](#cobertura-ti) · [Testar o conflito de funções](#sod) · [Conferir os grupos finais](#fechamento)
 
 <a id="inventario-e-regra"></a>
 

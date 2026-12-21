@@ -1,5 +1,7 @@
 # EV-IAM-006-02 — Detalhes da autenticação
 
+Em cada tentativa de Felipe, a senha chegou a ser validada? Compare a resposta dessa etapa com o resultado final da mesma entrada antes de orientar outra redefinição.
+
 - Ticket: IAM-006
 - Identidade: EMP0006 — Felipe Gomes
 - Fonte: detalhes de autenticação dos logs de entrada

@@ -1,5 +1,7 @@
 # IAM-002 — Comparações PowerShell de 28/09/2026
 
+Depois da transferência de Gabriela, como conferir se cadastro, grupos e localização da conta acompanharam a nova função? Escolha a comparação pela dúvida e confira o resultado correspondente.
+
 **Data das fontes e comparações: 28/09/2026.** As rotinas PowerShell locais verificaram cadastro, grupos e localização após o Mover. Os arquivos nesta pasta são recortes de consulta do código histórico; os originais também organizavam arquivos e relatórios. CSVs integrais e resultados preservados permanecem privados.
 
 | Rotina pública | Origem histórica e finalidade | Resultado documentado |

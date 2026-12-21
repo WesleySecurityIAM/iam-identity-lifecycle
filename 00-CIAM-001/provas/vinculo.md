@@ -1,8 +1,8 @@
 # L01–L04 · Vínculo empresarial
 
-O teste começa com cada operador lendo o relatório da própria empresa. Depois compara a leitura entre empresas e a retirada do vínculo com a sessão aberta.
+O operador tenta consultar um relatório. A equipe precisa distinguir uma sessão ausente de uma permissão retirada. Compare primeiro dois operadores no mesmo recurso e depois o mesmo operador antes e depois da mudança de vínculo.
 
-**[Como interpretar a decisão do servidor](../04-engenharia-iam-ciam/autorizacao-por-empresa.md)** · [Código da regra e dos testes](../04-engenharia-iam-ciam/autorizacao-por-empresa.md#codigo) · [Fonte da rodada](../recuperacao-pj/rodada-02.txt#L3-L28)
+**[Entender como a empresa do relatório afeta a leitura](../04-engenharia-iam-ciam/autorizacao-por-empresa.md)** · [Ver como o servidor consulta o vínculo](../04-engenharia-iam-ciam/autorizacao-por-empresa.md#codigo) · [Conferir o trecho original da rodada de 20/12](../recuperacao-pj/rodada-02.txt#L3-L28)
 
 ## Extrato do Flask local · 20/12/2026
 
@@ -12,9 +12,11 @@ Sessões e aparelhos simulados. Cada trecho vem da mesma rodada local, em UTC−
 
 ### Operador A abre o relatório da Empresa A · L01
 
+**Qual leitura serve de referência para testar uma retirada posterior?**
+
 A leitura da própria empresa estabelece a referência de acesso do operador A antes de retirar o vínculo em L04.
 
-[Ver o teste em Python](../recuperacao-pj/primeiro_teste.py#L61-L89) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L3-L7)
+[L01 em Python · Conferir a referência da Empresa A](../recuperacao-pj/primeiro_teste.py#L61-L89) · [Conferir a saída original de L01](../recuperacao-pj/rodada-02.txt#L3-L7)
 
 ```text
 [L01] python primeiro_teste.py --empresa A --operador A
@@ -28,9 +30,11 @@ PASSOU - Operador A leu o relatorio da Empresa A.
 
 ### Operador B abre o relatório da Empresa B · L02
 
+**Como confirmar que o relatório B existe e pode ser consultado por um leitor da empresa?**
+
 O relatório B existe e pode ser lido por alguém vinculado à Empresa B. A próxima comparação mantém o recurso e troca o operador.
 
-[Ver o teste em Python](../recuperacao-pj/primeiro_teste.py#L61-L89) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L9-L13)
+[L02 em Python · Conferir a leitura de referência da Empresa B](../recuperacao-pj/primeiro_teste.py#L61-L89) · [Conferir a saída original de L02](../recuperacao-pj/rodada-02.txt#L9-L13)
 
 ```text
 [L02] python primeiro_teste.py --empresa B --operador B
@@ -44,9 +48,11 @@ PASSOU - Operador B leu o relatorio da Empresa B.
 
 ### Operador A tenta abrir o relatório da Empresa B · L03
 
+**Mantendo o relatório B e trocando o leitor, os dados da empresa continuam protegidos?**
+
 A resposta a A não contém dados de B. O motivo interno atribui a recusa ao vínculo com a empresa do relatório.
 
-[Ver o teste em Python](../recuperacao-pj/primeiro_teste.py#L75-L87) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L15-L19)
+[L03 em Python · Comparar o corpo recebido com a resposta prevista para A](../recuperacao-pj/primeiro_teste.py#L75-L87) · [Conferir a saída original de L03](../recuperacao-pj/rodada-02.txt#L15-L19)
 
 ```text
 [L03] python primeiro_teste.py --empresa B --operador A
@@ -60,9 +66,11 @@ PASSOU - Operador A teve a leitura negada sem receber o relatorio.
 
 ### Operador A perde o vínculo com a empresa durante a sessão · L04
 
+**Se só o vínculo mudar, o que acontece na próxima leitura da mesma sessão?**
+
 Só o vínculo foi inativado. O teste confere a identidade na sessão após a recusa e restaura o cadastro ao final.
 
-[Ver o teste em Python](../recuperacao-pj/primeiro_teste.py#L92-L118) · [Localizar na rodada completa](../recuperacao-pj/rodada-02.txt#L21-L28)
+[L04 em Python · Localizar a alteração, o reteste e a restauração do vínculo](../recuperacao-pj/primeiro_teste.py#L92-L118) · [Conferir a saída original de L04](../recuperacao-pj/rodada-02.txt#L21-L28)
 
 ```text
 [L04] python primeiro_teste.py --retestar-vinculo
@@ -75,6 +83,8 @@ Leitura negada.
 PASSOU - Mesma sessao, vinculo inativo e relatorio protegido.
 ```
 
-[Reproduzir apenas este grupo](../recuperacao-pj/README.md#como-reproduzir) · Use os identificadores `L01 L02 L03 L04` após `reproduzir.py`.
+**Alcance desta prova.** O caso L04 isola a mudança de vínculo com sessão simulada. Para confirmar o comportamento após autenticação pelo provedor, é preciso repetir a retirada no navegador.
 
-[Matriz completa](../recuperacao-pj/README.md) · [Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md)
+[Repetir estes cenários no Flask local](../recuperacao-pj/README.md#como-reproduzir) · Use os identificadores `L01 L02 L03 L04` após `reproduzir.py`.
+
+[Comparar as 12 previsões com as respostas](../recuperacao-pj/README.md) · [Investigar outra causa da recusa](../04-engenharia-iam-ciam/README.md) · [Voltar à jornada do operador](../README.md)

@@ -1,5 +1,7 @@
 # IAM-003 — Auditoria das ações sobre Carla
 
+Quais ações o Entra registrou para encerrar o acesso de Carla? Confira a conta de destino, a ordem das ações e o resultado de cada uma.
+
 Origem: `AuditLogs_2026-09-23.json`, privado, 17 registros. Recorte: cinco eventos de EMP0003 em targetResources, todos result=success em 23/09/2026. Eventos pareados representam três ações.
 
 | UTC — activityDateTime | Brasília (UTC−03:00) | activityDisplayName | Propriedade e resultado |

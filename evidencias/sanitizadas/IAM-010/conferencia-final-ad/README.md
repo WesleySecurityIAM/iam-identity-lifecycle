@@ -1,5 +1,7 @@
 # IAM-010 — conferir os grupos da coleta final
 
+A decisão de recertificação já se refletiu nos grupos do AD? Reproduza a comparação entre a lista esperada e a coleta final para procurar associações ausentes ou excedentes.
+
 **Resultado reproduzido: oito associações conformes, zero ausentes e zero excedentes.** Os dados observados vêm da coleta AD de **29/09/2026, 17:24:44–17:24:48 UTC−03:00**. O recorte foi preparado e reprocessado em **11/11/2026**; não representa uma nova coleta do diretório.
 
 Em **30/11/2026**, uma nova execução local sobre os mesmos CSVs sanitizados confirmou esse resultado e as **35 verificações** previstas. Esta conferência é uma reprodução offline do recorte de setembro.

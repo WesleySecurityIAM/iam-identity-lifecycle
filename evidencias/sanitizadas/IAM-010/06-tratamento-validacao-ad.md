@@ -1,5 +1,7 @@
 # Bruno — concessão e testes de leitura de Suporte em 28/09/2026
 
+Bruno precisa consultar os arquivos de Suporte. Confira se a concessão permite ler o conteúdo e ainda impede criar arquivos na pasta.
+
 Bruno (EMP0002) passou a integrar GG_SUP_TICKET, com leitura permitida e criação negada em SuporteLab, conforme a [regra definida nesta revisão](../../../00-operacao-itsm/REV-2026-09-28-escopo-reconciliacao.md).
 
 ## Evidências

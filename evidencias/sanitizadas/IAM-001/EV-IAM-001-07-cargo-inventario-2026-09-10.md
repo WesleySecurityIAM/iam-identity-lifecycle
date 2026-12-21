@@ -1,5 +1,7 @@
 # EV-IAM-001-07 — Cargo no inventário do Entra
 
+A revisão do cadastro deixou uma dúvida sobre o cargo de Felipe. Confira o campo no inventário e a data à qual essa confirmação se aplica.
+
 Coleta informada pelo operador: **10/09/2026**, exportação de All users no Microsoft Entra admin center. Seleção exata de employeeId=EMP0006: um único registro entre dois exportados.
 
 | Campo do CSV | Valor exportado |

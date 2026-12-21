@@ -1,5 +1,7 @@
 # IAM-011 — Estado da conta na pré-admissão
 
+O cadastro de Ana pode ser preparado antes do primeiro dia sem antecipar o acesso? Confira o estado da conta na véspera da admissão.
+
 Extração mínima do CSV de usuários coletado em 14/09/2026. Uma linha, referente a Ana. O original permanece privado.
 
 | Propriedade | Valor observado |

@@ -1,10 +1,12 @@
 # IAM-009 — Acesso após remoção de grupo
 
+Felipe já tinha uma conexão com o servidor quando saiu do grupo financeiro. A empresa precisa saber quando o arquivo ficou protegido. Compare a leitura na conexão existente, após reconectar e após restaurar o grupo.
+
 **Após a retirada de Felipe do grupo `GG_FIN_READ`, a leitura continuou na conexão SMB aberta.** Quando ele se reconectou, o servidor aceitou a conexão e negou a leitura. Após restaurar o grupo e reconectar, Felipe voltou a abrir o arquivo em 17/09/2026.
 
-O [ticket](../../../00-operacao-itsm/05-fila-tickets.md#iam-009) registra a aprovação simulada do exercício e a restauração prevista. A aprovação de 11:50 é um horário fictício do cenário; os horários abaixo são exibidos junto dos comandos, em UTC−03:00.
+O [registro da solicitação de teste e da restauração prevista](../../../00-operacao-itsm/05-fila-tickets.md#iam-009) inclui uma aprovação simulada às 11:50. Esse horário é fictício. Os horários das provas aparecem junto aos comandos, em UTC−03:00.
 
-**Etapas** · [Antes](#1-estado-e-teste-antes-da-retirada) · [Retirada](#2-retirada-do-grupo-e-leitura-na-conexão-mantida) · [Reconexão](#3-nova-conexão-e-leitura-negada) · [Restauração](#4-restauração-e-validação-final) · [Conclusão](#o-que-a-sequência-permite-concluir) · [Limites](#origem-e-limites).
+[Confirmar a leitura inicial](#1-estado-e-teste-antes-da-retirada) · [Testar a conexão mantida](#2-retirada-do-grupo-e-leitura-na-conexão-mantida) · [Repetir após reconectar](#3-nova-conexão-e-leitura-negada) · [Validar a restauração](#4-restauração-e-validação-final) · [Interpretar a sequência](#o-que-a-sequência-permite-concluir) · [Limites do reteste](#origem-e-limites)
 
 <a id="antes"></a>
 

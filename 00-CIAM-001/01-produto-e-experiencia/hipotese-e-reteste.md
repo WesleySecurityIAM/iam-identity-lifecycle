@@ -1,5 +1,7 @@
 # Quando vale mudar a mensagem de espera?
 
+O pedido está com o representante. Se o operador insistir em avançar, a equipe precisa decidir se vale mudar a orientação no celular. Esta proposta liga o comportamento a observar à regra que a mudança deve preservar. O efeito sobre a compreensão ainda está em aberto.
+
 **Proposta para teste.** Enquanto aguarda a empresa, o operador pode interpretar “Continuar recuperação” como um convite para avançar sozinho. A hipótese é que [“Consultar andamento” e a nova orientação](prototipo/README.md#espera) ajudem a identificar quem aprova, em qual canal e como voltar ao pedido. Ainda falta observar participantes.
 
 ## Proposta para o backlog
@@ -24,4 +26,6 @@ Como operador, quero saber quem pode liberar meu pedido e como retomá-lo no cel
 
 **Acompanhamento proposto.** Comparar a [recuperação no prazo](../02-dados-e-desempenho/README.md) por aparelho em períodos equivalentes. Revisar as aprovadas sem retomada. Se houver aprovação indevida ou bloqueio de acesso legítimo, interromper a mudança, corrigir e retestar.
 
-[Revisar a sugestão da IA](avaliacao-da-ia.md) · [Plano da apresentação](../03-comunicacao-executiva/README.md) · [Voltar à jornada](README.md)
+Antes de escolher o texto, [confira a sugestão da IA contra o comportamento do botão](avaliacao-da-ia.md). Depois da observação, use o [roteiro de três slides](../03-comunicacao-executiva/README.md) para defender a prioridade e explicar o próximo teste.
+
+[Voltar à jornada do operador](README.md)

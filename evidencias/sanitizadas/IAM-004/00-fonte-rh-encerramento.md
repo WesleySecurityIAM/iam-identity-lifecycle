@@ -1,5 +1,7 @@
 # Diego — RH e vigência do encerramento
 
+Quando Diego deveria perder o acesso de terceiro? Identifique a data de encerramento para avaliar as mudanças posteriores no AD e no Entra.
+
 Na fonte fictícia vigente de **29/09/2026**, o registro de EMP0004 é:
 
 ```csv

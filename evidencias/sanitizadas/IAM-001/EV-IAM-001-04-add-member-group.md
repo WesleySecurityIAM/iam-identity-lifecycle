@@ -1,5 +1,7 @@
 # EV-IAM-001-04 — Associação ao grupo de acesso
 
+A conta já existe. Confira agora se a associação registrada para Felipe corresponde ao grupo de leitura previsto para sua função.
+
 Auditoria do Microsoft Entra ID: **EMP0006 — Felipe Gomes** associado a **GG_FIN_READ**, grupo previsto para Analista Financeiro na matriz.
 
 | Campo | Valor |

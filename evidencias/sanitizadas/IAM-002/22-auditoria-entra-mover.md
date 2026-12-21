@@ -1,5 +1,7 @@
 # Auditoria do Mover no Entra — 28/09/2026
 
+Gabriela mudou de Suporte para Financeiro. Siga a mesma conta nos eventos de auditoria para verificar a sequência das mudanças de cadastro e de grupos.
+
 Recorte de três eventos de Gabriela, Object ID `2d5bee1a-e26c-47ef-bea2-a55a2fd8614d`. Resultado `success` em todos. Horário de Brasília = UTC−03:00. IP, dados de sessão/token, user-agent e dados pessoais do executor omitidos; original integral privado.
 
 ## 11:56:12 — Remove member from group

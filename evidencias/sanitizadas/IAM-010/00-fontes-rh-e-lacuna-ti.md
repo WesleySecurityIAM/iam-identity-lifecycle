@@ -1,5 +1,7 @@
 # TI — fundamento da ampliação da matriz em 29/09/2026
 
+A revisão inicial contemplava todas as áreas? Compare as funções registradas no RH com os perfis da matriz para identificar quem ficou sem regra de acesso.
+
 **Achado:** TI já existia no RH, mas não tinha perfil de recursos na matriz inicial de três cargos. A revisão de cobertura do IAM-010 identificou essa lacuna; não houve criação de um novo departamento no RH nem detecção automática pelo comparador de três grupos.
 
 ## O que as fontes mostravam

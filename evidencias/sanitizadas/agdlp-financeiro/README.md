@@ -1,5 +1,7 @@
 # Acesso de leitura a relatórios financeiros por grupos do AD
 
+Um funcionário do Financeiro precisa consultar o relatório sem poder alterá-lo. Acompanhe a sequência de grupos até a permissão na pasta e compare a operação com a de outro funcionário.
+
 Em 14/09/2026, Felipe conseguiu ler um relatório fictício e teve a criação de arquivo negada; Bruno autenticou no servidor e teve a leitura negada. O objetivo foi disponibilizar relatórios ao perfil financeiro com acesso somente de leitura.
 
 ## Configuração e evidências

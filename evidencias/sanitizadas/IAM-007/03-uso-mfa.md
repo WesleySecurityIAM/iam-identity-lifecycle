@@ -1,5 +1,7 @@
 # IAM-007 — Uso de MFA em uma entrada de Felipe
 
+Felipe chegou a usar o segundo fator? Confira o método e o resultado na própria entrada para distinguir o uso efetivo do cadastro do método.
+
 Recorte documental de 07/10/2026 do evento preservado no IAM-006, sem novo login ou coleta.
 
 | Campo | Resultado observado |

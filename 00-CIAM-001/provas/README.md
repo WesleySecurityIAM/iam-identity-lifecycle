@@ -1,15 +1,17 @@
-# Provas do CIAM-001 · Telas e registros de execução
+# Provas do CIAM-001 · Do pedido à primeira leitura
 
-Cada extrato reúne somente os cenários da mesma decisão. Para consultar o motivo e o efeito para o operador, abra a análise ao lado.
+<a id="provas-do-ciam-001--telas-e-registros-de-execução"></a>
 
-| Evidência | O que conferir |
-|---|---|
-| [Tela de espera · duas mensagens](tela-de-espera.md) | [Quem deve agir, em qual canal e como retomar](../01-produto-e-experiencia/prototipo/README.md#espera) |
-| [Leitura entre empresas · L01–L04](vinculo.md) | [Como distinguir perda de vínculo de perda de sessão](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) |
-| [Confirmação pelo representante · A01–A04](alcada.md) | [O efeito de perder a alçada com o pedido aberto](../04-engenharia-iam-ciam/alcada-na-confirmacao.md) |
-| [Troca de celular · D01](aparelhos.md) | [Leitura nos aparelhos novo e antigo após a troca](../04-engenharia-iam-ciam/troca-de-aparelho.md) |
-| [Verificação e conclusão · V01–V03](retomada.md) | [Como testar a conclusão e a reutilização do pedido](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) |
+**Que registro explica a etapa em que o operador parou?** Escolha a pergunta da jornada. A segunda coluna leva à tela ou à saída original dos testes. A terceira explica a decisão no código ou o comportamento a observar com a pessoa.
 
-Os registros do Flask usam sessões simuladas. A tela de espera pertence ao protótipo independente. Para conferir o login pelo provedor, consulte os [resultados de navegador com Keycloak](../login-clientes/README.md#resultados-no-navegador).
+| Dúvida do operador | Evidência que permite investigar | O que a equipe pode decidir |
+|---|---|---|
+| Já pedi. Devo tocar de novo? | [Comparar os textos e botões de espera](tela-de-espera.md) | [Qual orientação testar para deixar claro quem age](../01-produto-e-experiencia/hipotese-e-reteste.md) |
+| Quem pode liberar meu pedido? | [Conferir a abertura, confirmação e autoria em A01–A04](alcada.md) | [Quando revalidar o poder do representante](../04-engenharia-iam-ciam/alcada-na-confirmacao.md) |
+| Troquei de aparelho. O antigo ainda funciona? | [Comparar quatro leituras em duas sessões no D01](aparelhos.md) | [Como conferir a retirada no aparelho anterior](../04-engenharia-iam-ciam/troca-de-aparelho.md) |
+| Entrei. Posso acessar esta empresa? | [Confrontar operador, relatório e vínculo em L01–L04](vinculo.md) | [Quando investigar a permissão em vez de pedir outra entrada](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) |
+| Quando posso considerar o acesso recuperado? | [Seguir a verificação, a leitura e a repetição em V01–V03](retomada.md) | [Como reconhecer a conclusão e evitar que um pedido libere outro](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) |
 
-[CIAM-001](../README.md) · [Portfólio](../../README.md)
+Os registros do Flask usam sessões simuladas. A tela de espera pertence ao protótipo independente. Para conferir o que foi observado com autenticação pelo provedor, [consulte os registros do navegador com Keycloak](../login-clientes/README.md).
+
+[Voltar à história do operador](../README.md) · [Ver outros casos de identidade e acesso](../../README.md#iam-corporativo)

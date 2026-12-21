@@ -1,5 +1,7 @@
 # Felipe — fonte de RH do provisionamento
 
+Qual conta Felipe deve receber ao entrar no Financeiro? Use a matrícula e a função para conferir se a criação e a concessão seguintes atendem à pessoa certa.
+
 **Fonte utilizada:** [RH completo de 29/08/2026 — nove pessoas fictícias](../fontes-rh/rh-2026-08-29.csv). O recorte relevante é:
 
 ```csv

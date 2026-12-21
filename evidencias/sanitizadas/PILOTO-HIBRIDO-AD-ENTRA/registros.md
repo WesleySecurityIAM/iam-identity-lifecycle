@@ -1,5 +1,7 @@
 # Registros sanitizados do piloto híbrido
 
+A mudança feita no diretório de origem chegou à nuvem? Siga os horários das consultas, da interrupção e do novo ciclo para localizar em que ponto a atualização ficou pendente.
+
 Recortes transcritos de consultas PowerShell, logs e telas do laboratório de **04/12/2026**, com nomes substituídos por **conta piloto**, **conta de controle**, **grupo piloto** e **servidor do laboratório**. Os recortes preservam o resultado e a relação entre os objetos. Os horários abaixo estão em **Brasília (UTC−3)**. Valores com precisão de minuto vêm de conferências de tela.
 
 ## Escopo

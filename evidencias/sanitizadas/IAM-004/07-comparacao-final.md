@@ -1,5 +1,7 @@
 # Diego — comparação após encerramento
 
+O encerramento do contrato chegou ao cadastro de Diego? Compare o que o RH passou a exigir com o que o Entra mostrou na nova coleta.
+
 Em 29/09/2026 foi feita nova comparação depois das mudanças, usando o [RH vigente de Diego](00-fonte-rh-encerramento.md) e o CSV Entra exportUsers_2026-9-29.csv recebido às 11:55. Matrícula EMP0004 correlacionada de forma única; mesmo Object ID da conta anterior e dos eventos.
 
 | Regra | Esperado | Observado | Resultado |

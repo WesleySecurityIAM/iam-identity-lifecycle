@@ -1,5 +1,7 @@
 # EV-IAM-007-01 — Método de autenticação atual
 
+Se Felipe precisar de um segundo fator, qual método está disponível para a conta? Confira o estado exibido na data da consulta.
+
 - Identidade: EMP0006 — Felipe Gomes
 - Fonte: Microsoft Entra → Usuários → Métodos de autenticação
 - Data da consulta: 2026-09-08

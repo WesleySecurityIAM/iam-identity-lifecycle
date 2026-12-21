@@ -1,5 +1,7 @@
 # IAM-011 — Entrada negada por conta desabilitada
 
+A restrição da pré-admissão funcionou quando Ana tentou entrar? Confira o motivo da recusa para distinguir conta desabilitada de erro de senha.
+
 | Campo | Resultado observado |
 |---|---|
 | Usuário | Ana Ribeiro (EMP0001, correlacionada com o inventário pelo UPN) |

@@ -1,5 +1,7 @@
 # SoD-001 — regra e método do exercício
 
+Dois direitos aceitáveis separadamente podem dar à mesma pessoa o controle de etapas incompatíveis. Confira como reproduzir o conflito e verificar o efeito da retirada de um direito.
+
 Demonstração local refeita, com data fictícia do cenário de 29/09/2026. [Regra, conflito e duas provas de antes/depois](14-sod-resultado.md).
 
 A regra fictícia Compras-LAB proíbe acumular **FORNECEDOR_MANTER (A)** e **ORCAMENTO_APROVAR (B)** pela mesma pessoa no mesmo escopo. Trata a concentração do cadastro de fornecedores e da aprovação de orçamento; esses direitos, sozinhos, não demonstram capacidade de executar pagamentos.

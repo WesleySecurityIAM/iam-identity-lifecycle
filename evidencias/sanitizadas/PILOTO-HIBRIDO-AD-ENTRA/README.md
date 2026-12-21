@@ -1,5 +1,7 @@
 # Piloto híbrido de identidade — Active Directory → Microsoft Entra ID
 
+Se o cargo mudar no AD, como saber se a informação chegou ao Entra? Acompanhe uma usuária do piloto, uma conta de controle e uma alteração reversível. Depois compare a saúde do agente com o valor efetivamente recebido no destino.
+
 Sincronizei uma usuária fictícia e o grupo do piloto de um Active Directory local para o Microsoft Entra ID com Cloud Sync. Validei o provisionamento, o acesso ao My Apps, a propagação e a reversão do cargo e o comportamento de uma conta fora do escopo.
 
 ```mermaid

@@ -1,5 +1,7 @@
 # O celular antigo ainda consegue ler depois da troca?
 
+O operador já tem o celular novo. O antigo continua com uma sessão aberta. **Como confirmar que a troca devolve o acesso no aparelho certo sem manter uma segunda via de leitura?** O teste repete a mesma consulta nas duas sessões, antes e depois da mudança.
+
 **Em D01, o antigo perdeu a leitura mesmo com a sessão aberta. O novo recebeu o relatório depois da autorização.** Conferir os dois lados evita tratar a troca como concluída enquanto o aparelho anterior ainda pode consultar os dados da empresa.
 
 <a id="codigo"></a>
@@ -55,4 +57,4 @@ print("PASSOU - Mesmo cookie de sessao antes e depois da revogacao.")
 
 **O que falta demonstrar.** D01 altera o cadastro diretamente. [V01 e V02](recuperacao-e-uso-unico.md#verificacao) verificam quando a troca pode acontecer. Os aparelhos são identificadores simulados. O teste não demonstra posse física, vínculo criptográfico com o dispositivo ou encerramento da sessão no provedor.
 
-[Reproduzir D01](../recuperacao-pj/README.md#como-reproduzir) · [Extrato das quatro leituras](../provas/aparelhos.md) · [Voltar à matriz](../recuperacao-pj/README.md#leitura-e-aparelhos) · [Engenharia](README.md)
+[Reproduzir D01](../recuperacao-pj/README.md#como-reproduzir) · [Extrato das quatro leituras](../provas/aparelhos.md) · [Voltar à matriz](../recuperacao-pj/README.md#leitura-e-aparelhos) · [Investigar outras causas da recusa](README.md)

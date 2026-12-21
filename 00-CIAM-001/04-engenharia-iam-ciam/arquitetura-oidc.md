@@ -1,5 +1,7 @@
 # Onde termina o login e começa a autorização?
 
+Se o operador relata que “não consegue entrar”, em qual sistema a equipe deve começar a investigação? Siga as setas do navegador até o relatório para distinguir uma dificuldade no retorno do login de uma recusa de leitura. Os diagramas explicam o desenho do laboratório. As respostas da aplicação ficam na prova de execução.
+
 **O Keycloak confirma a identidade. O Flask decide se aquele operador pode ler aquele relatório agora.** O cliente OIDC é uma aplicação web com backend confidencial. O navegador leva o código de autorização ao Flask. A troca por tokens acontece entre servidores.
 
 **Para Produto.** Separar os dois momentos evita classificar um bloqueio de permissão como falha de login. Cada etapa pede uma orientação e uma investigação diferentes.
@@ -24,4 +26,4 @@ Em `GET /relatorios/<relatorio_id>`, o servidor associa o emissor e o identifica
 
 [OIDC Core · fluxo de código](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps) · [RFC 9700 · PKCE](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1) · [OWASP · autorização por requisição](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request)
 
-[Login observado](../login-clientes/README.md) · [Engenharia](README.md) · [CIAM-001](../README.md) · [Portfólio](../../README.md)
+[Ver a sessão e a leitura após o login](../login-clientes/README.md) · [Investigar outras causas da recusa](README.md) · [Voltar à jornada PJ](../README.md) · [Voltar ao portfólio](../../README.md)

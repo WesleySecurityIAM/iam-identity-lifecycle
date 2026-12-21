@@ -1,5 +1,7 @@
 # Guest — encerramento em 25/09/2026
 
+Ao fim da colaboração, que acesso ainda poderia permanecer? Confira o estado da conta, o registro da revogação e as associações visíveis na consulta final.
+
 **Resultado:** conta desabilitada, ação de revogação auditada e zero associações/atribuições nos contadores de grupos, aplicações e papéis do portal. Objeto mantido para rastreabilidade. REQ-GUEST-001 fechado no escopo do laboratório.
 
 | Prova | Resultado |

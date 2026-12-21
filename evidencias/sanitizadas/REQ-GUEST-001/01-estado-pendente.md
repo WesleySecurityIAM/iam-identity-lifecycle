@@ -1,5 +1,7 @@
 # Guest - estado Pending acceptance
 
+O convite foi emitido. Antes de orientar o convidado a usar o serviço, confira se ainda existe uma etapa de aceite pendente.
+
 Transcrição dos campos relevantes da captura recebida em 22/09/2026, preservada em área privada. O convidado é identificado publicamente por GUEST-LAB-01.
 
 | Campo | Valor observado |

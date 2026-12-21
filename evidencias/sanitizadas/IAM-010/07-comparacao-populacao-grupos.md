@@ -1,5 +1,7 @@
 # População e grupos versus matriz — 28/09/2026
 
+Em quais departamentos o conjunto de membros corresponde ao previsto? Compare cada diretório com a regra vigente naquela data antes de revisar as associações individualmente.
+
 Recorte de 28/09: Financeiro, Suporte e RH. TI foi incluída na [matriz de 29/09](../../../00-operacao-itsm/MAT-2026-09-29-acessos-por-sistema.md) e não está coberta por estes resultados.
 
 ## Resultado

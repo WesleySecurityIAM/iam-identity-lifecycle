@@ -1,5 +1,7 @@
 # IAM-011 — Atualização do cadastro fictício de RH
 
+A atualização posterior do RH altera a interpretação da pré-admissão? Compare as duas versões do cadastro e preserve a data em que cada uma estava disponível.
+
 Em 18/09/2026, a pedido do operador Wesley, foi criada uma nova versão da fonte fictícia de RH de 29/08. A única alteração de conteúdo é o status de EMP0001, Ana Ribeiro: **PRE_ADMISSAO → ATIVO**. A admissão permanece em 15/09/2026.
 
 ## Linha relevante para este ticket

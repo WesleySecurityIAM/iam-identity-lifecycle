@@ -1,5 +1,7 @@
 # Conta de serviço — decisão e retirada de concessões
 
+A rotina financeira terminou. Verifique quais direitos continuavam atribuídos à conta desabilitada e como a equipe conferiu a retirada.
+
 **Resultado:** três associações residuais retiradas em 29/09/2026, conta mantida desabilitada e GG_FIN_READ preservado na DL financeira. Tratamento do achado do IAM-010; não altera o estado histórico entregue no IAM-005.
 
 Na [recertificação de 28/09](08-recertificacao-simulada.md#decisoes-2809), os três vínculos receberam a decisão **investigar retenção**: conta e tarefa já estavam desabilitadas, mas era necessário conferir a finalidade e as dependências antes de decidir se os acessos deveriam permanecer. As consultas e a retirada abaixo ocorreram em 29/09.

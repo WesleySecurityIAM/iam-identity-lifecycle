@@ -1,5 +1,7 @@
 # IAM-010 — Comparação coletiva após os tratamentos de 28/09
 
+As correções para Bruno e Gabriela alteraram outras contas? Compare as duas coletas do AD nos campos cobertos pelo inventário.
+
 Comparação do inventário AD, separada da evidência 06 na revisão documental de 07/10/2026. Sem nova coleta ou teste.
 
 ## Comparação coletiva posterior — Bruno e localização de Gabriela

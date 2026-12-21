@@ -1,5 +1,7 @@
 # EV-IAM-001-03 — Criação da identidade
 
+Antes de investigar a permissão de Felipe, confira se o Entra registrou a criação da conta que receberia o acesso.
+
 Auditoria do Microsoft Entra ID: identidade cloud-only de **EMP0006 — Felipe Gomes** criada com sucesso no tenant do laboratório.
 
 | Campo | Valor |

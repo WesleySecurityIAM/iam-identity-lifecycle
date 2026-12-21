@@ -1,5 +1,7 @@
 # IAM-002 — Gabriela no Entra antes do Mover
 
+A quais grupos Gabriela estava associada antes de mudar de área? Use o cadastro e os grupos de origem como referência para conferir o que deveria mudar.
+
 Recorte documental de **EMP0007 — Gabriela Santos**, preparado em 06/10/2026 a partir das coletas de setembro; sem nova coleta ou reexecução. Object ID nos dois relatórios: `2d5bee1a-e26c-47ef-bea2-a55a2fd8614d`.
 
 ## 09 — Associação em 23/09

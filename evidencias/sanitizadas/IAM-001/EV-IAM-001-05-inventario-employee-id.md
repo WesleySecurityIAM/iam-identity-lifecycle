@@ -1,5 +1,7 @@
 # EV-IAM-001-05 — Employee ID no inventário
 
+Como distinguir Felipe de alguém com nome semelhante? Compare a matrícula do RH com o identificador armazenado na conta do Entra.
+
 Exportação do Microsoft Entra ID de **04/09/2026**:
 
 | Employee ID | Nome | Tipo | UPN sanitizado |

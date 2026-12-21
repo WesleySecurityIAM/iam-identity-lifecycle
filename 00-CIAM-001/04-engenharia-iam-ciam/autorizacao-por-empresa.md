@@ -1,6 +1,8 @@
 # O que muda quando o operador perde o vínculo com a empresa?
 
-**No Flask local, a sessão ainda identificava A, mas o relatório A deixou de abrir.** Se a empresa retirou a permissão, orientar o operador a conferir o vínculo com ela. Um novo login, por si só, não restabelece esse direito.
+O operador está conectado, mas a empresa encerrou seu vínculo. **Pedir outro login ajudaria?** Primeiro comparo o acesso de duas pessoas ao mesmo relatório. Depois mantenho o operador, a sessão, a permissão e o aparelho e altero apenas o vínculo. Assim consigo atribuir a mudança de leitura à condição testada.
+
+**No Flask local, a sessão ainda identificava A, mas o relatório A deixou de abrir.** Nesse caso, eu orientaria o operador a conferir o vínculo com a empresa. Um novo login, por si só, não restabelece esse direito.
 
 <a id="codigo"></a>
 
@@ -90,4 +92,4 @@ return resposta
 
 **Limite.** O teste restaura o vínculo ao sair, sem fazer uma terceira leitura. A consulta a `/sessao` foi verificada [em outra execução com sessão preparada](../login-clientes/README.md#reteste-local). O [L04 após login pelo Keycloak](../login-clientes/README.md#próxima-verificação) segue pendente.
 
-[Reproduzir L01 a L04](../recuperacao-pj/README.md#como-reproduzir) · [Extrato das leituras](../provas/vinculo.md) · [Comparar com a retirada de grupo no SMB](../../evidencias/sanitizadas/IAM-009/README.md#reconexao) · [Engenharia](README.md)
+[Reproduzir L01 a L04](../recuperacao-pj/README.md#como-reproduzir) · [Extrato das leituras](../provas/vinculo.md) · [Comparar com a retirada de grupo no SMB](../../evidencias/sanitizadas/IAM-009/README.md#reconexao) · [Investigar outras causas da recusa](README.md)

@@ -1,5 +1,7 @@
 # Recertificação simulada — 28/09/2026
 
+Para cada vínculo entre conta e grupo, a empresa ainda precisa desse acesso? Siga a justificativa da decisão e veja como os casos deixados para investigação foram resolvidos.
+
 Decisões de 28/09 e conclusão em 29/09. As três decisões iniciais de investigar foram resolvidas pela retirada dos vínculos de serviço.
 
 ## Escopo e decisão

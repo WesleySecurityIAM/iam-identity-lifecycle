@@ -1,5 +1,7 @@
 # Guest - convite, sponsor e aceite
 
+Quem responde pelo convite e quando ele foi aceito? Relacione os eventos ao mesmo convidado antes de avaliar o encerramento da colaboração.
+
 Fonte: AuditLogs_2026-09-22_complemento.json.json, preservada integralmente na área privada com extensão normalizada para .json. Seleção por Object ID do convidado; sponsor correlacionado por ID com o inventário privado, identificado publicamente como ADMIN-LAB-001.
 
 Data: 22/09/2026. Horário abaixo em Brasília (UTC-03:00), convertido de activityDateTime. Todos os eventos selecionados têm result=success.

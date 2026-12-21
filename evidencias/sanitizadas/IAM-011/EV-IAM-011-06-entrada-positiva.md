@@ -1,5 +1,7 @@
 # EV-IAM-011-06 — Entrada após ativação e troca de senha
 
+Ana já consegue entrar e concluir a autenticação multifator? Confira o resultado da entrada após a ativação antes de fechar a solicitação.
+
 - Identidade: Ana Ribeiro — EMP0001, correlacionada com a auditoria pelo identificador da conta.
 - Origem: `InteractiveSignIns_2026-09-14_2026-09-15.json`, Microsoft Entra ID. Original privado preservado.
 - Recorte desta evidência: duas tentativas de 15/09/2026. O bloqueio pré-admissão de 14/09 pertence à evidência 04, preservado no mesmo arquivo bruto.

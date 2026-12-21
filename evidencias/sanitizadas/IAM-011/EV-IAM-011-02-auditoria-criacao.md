@@ -1,5 +1,7 @@
 # IAM-011 — Auditoria de criação
 
+Quando o Entra criou a conta de Ana? Compare o horário da criação com a data de admissão para separar a preparação da conta da sua ativação.
+
 Eventos de Ana no Entra, identificados no original pelo UPN da conta. Aprovações de negócio não são comprovadas por estes eventos.
 
 | Data/hora UTC | Atividade | Resultado |

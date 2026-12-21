@@ -1,10 +1,12 @@
 # IAM-005 — Rotina financeira com conta de serviço
 
+A rotina financeira precisa ler uma origem e gravar o resumo em outro local. Verifique o que a conta de serviço pode fazer em cada pasta e como confirmar que a tarefa parou quando a rotina foi desativada.
+
 **Resultado em 15/09/2026:** `svc_relatorio_fin` leu dados fictícios e gerou um resumo em pasta separada em duas execuções com código 0. O script reportou as negativas esperadas; tarefa e conta foram desabilitadas ao final.
 
 [Ticket: aprovação simulada, execução e manutenção da credencial](../../../00-operacao-itsm/05-fila-tickets.md#iam-005).
 
-**Etapas:** [Antes](#1-estado-anterior--1109) · [Permissões](#2-concessões--1509) · [Execução e testes](#3-execuções-e-testes--1509) · [Desativação](#4-desativação-e-fechamento--1509) · [Limites](#limites-e-preservação).
+[Identificar a conta](#1-estado-anterior--1109) · [Conferir permissões nas pastas](#2-concessões--1509) · [Examinar execuções e recusas](#3-execuções-e-testes--1509) · [Conferir tarefa e conta desativadas](#4-desativação-e-fechamento--1509) · [Limites do teste](#limites-e-preservação)
 
 <a id="estado-anterior"></a>
 

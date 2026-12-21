@@ -1,5 +1,7 @@
 # IAM-003 — Reconciliação posterior e fechamento
 
+Para decidir se o atendimento pode ser encerrado, compare a situação de Carla no RH com o estado da conta. Depois confira as provas complementares de grupos e de entrada.
+
 Comparação da [fonte de RH de Carla](00-fonte-rh-carla.md) com a exportação Entra de **23/09/2026**, mantendo a regra inicial e o Object ID da conta (EMP0003):
 
 | Regra | Antes — CSV 22/09 | Depois — CSV 23/09 | Resultado posterior |

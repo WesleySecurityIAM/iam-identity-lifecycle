@@ -1,33 +1,39 @@
 # Wesley de Sousa Lima · Produtos Digitais e IAM/CIAM
 
-Busco estágio em **Produtos Digitais com foco em identidade e acesso**. Investigo onde o cliente encontra dificuldades e testo as regras que protegem os dados da empresa.
+Busco estágio em **Produtos Digitais com foco em identidade e acesso**. Investigo onde o cliente encontra dificuldades e testo as regras que protegem os dados da empresa. Verifico tanto a **autenticação** (quem entrou) quanto a **autorização** (o que essa pessoa pode fazer, em qual empresa e em qual aparelho).
+
+**As pessoas, as empresas e os dados de negócio são fictícios.** As provas identificam o que observei no laboratório, o que simulei e o que ainda preciso validar.
+
+<a id="ciam-001--recuperação-de-acesso-pj"></a>
 
 <a id="recuperacao-pj"></a>
 <a id="ciam-001--recuperação-de-acesso-pj-após-troca-de-aparelho"></a>
 
-## [CIAM-001 · Recuperação de acesso PJ](00-CIAM-001/README.md)
+## CIAM-001 · Um celular novo e um relatório que não abre
 
-**“Troquei de celular e a empresa já aprovou meu pedido. Por que ainda não consigo abrir o relatório?”**
+> “Troquei de celular. A empresa já aprovou meu pedido. Por que ainda não consigo abrir o relatório?”
 
-No laboratório, considerei o acesso recuperado quando o operador abriu o relatório no celular novo. **Dos quatro pedidos fictícios, três completaram a janela de 15 minutos. A empresa aprovou os três, mas só um registrou a abertura do relatório no prazo.** Em um dos outros dois, a verificação falhou. No último, os registros terminam na aprovação.
+Neste caso de identidade e acesso de clientes (CIAM), o operador de uma conta empresarial solicita a recuperação no celular novo. Um representante da empresa precisa aprová-la no computador. De volta ao celular, como o operador sabe que já pode trabalhar?
 
-**[Produto · Investigar os pedidos](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md)** · **[Engenharia · Conferir os 12 testes no Flask](00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes)** · [IAM corporativo](#iam-corporativo)
+Na [história do pedido, do celular à primeira leitura](00-CIAM-001/README.md), acompanhe o que o cliente vê e o que a aplicação precisa conferir em cada etapa. O objetivo é **ajudar o operador a voltar ao trabalho e garantir que só quem tem autorização possa ler os dados da empresa**.
 
 <p align="center">
-  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#aprovado"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/aprovado.png" width="29%" alt="Pedido aprovado. O operador ainda precisa verificar sua identidade."></a>
-  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#desfechos"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/falha.png" width="29%" alt="Se a verificação falhar, o novo celular continua bloqueado."></a>
-  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#desfechos"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/retomada.png" width="29%" alt="Se o relatório abrir no novo celular, a recuperação termina."></a>
+  <img src="00-CIAM-001/01-produto-e-experiencia/prototipo/aprovado.png" width="29%" alt="Pedido aprovado. O operador ainda precisa verificar sua identidade.">
+  <img src="00-CIAM-001/01-produto-e-experiencia/prototipo/falha.png" width="29%" alt="Se a verificação falhar, o novo celular continua bloqueado.">
+  <img src="00-CIAM-001/01-produto-e-experiencia/prototipo/retomada.png" width="29%" alt="Se o relatório abrir no novo celular, a recuperação termina.">
 </p>
 
-As telas mostram a aprovação e dois desfechos possíveis. O [protótipo](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#desfechos) também simula uma leitura negada depois de a identidade ser verificada. As telas e os eventos do CSV são exercícios independentes.
+*As telas ilustram a aprovação e dois caminhos possíveis. Os eventos fictícios foram criados separadamente.*
+
+Para experimentar a jornada, [baixe o protótipo em ZIP](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip), extraia a pasta e abra `index.html` no navegador. Para acompanhar o que ainda será testado, [veja as próximas entregas](#entregas-pendentes-do-ciam-001).
 
 ### Produto e indicadores
 
-**O que eu investigaria primeiro?** No pedido REC-C, compararia os registros do servidor com os eventos coletados. Uma leitura autorizada no prazo que ficou fora da coleta mudaria a contagem. Na REC-A, procuraria o motivo da falha de verificação.
+**O que aconteceu depois da aprovação?** Segui [quatro pedidos fictícios até o último evento de cada um](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md). Dos três que pude acompanhar por 15 minutos, só um registrou a abertura do relatório. A prova mostra por que os outros dois pedem investigações diferentes.
 
-Para quem **ainda aguarda aprovação**, preparei com apoio de IA uma [proposta de orientação](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md). O próximo teste é observar se o operador identifica quem deve agir e como voltar ao pedido.
+**Como medir a volta ao trabalho?** Nas [regras de contagem de login e recuperação](00-CIAM-001/02-dados-e-desempenho/README.md), explico como separar quem conseguiu entrar de quem conseguiu usar o serviço. Essa distinção ajuda a localizar dificuldades que uma taxa de login pode esconder.
 
-[Comparar as telas de espera](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#espera) · [Conferir os indicadores](00-CIAM-001/02-dados-e-desempenho/README.md) · [Baixar o protótipo interativo (ZIP)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip)
+**E se o pedido ainda estiver em análise?** Preparei [duas versões da tela de espera](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md) para testar se o operador entende quem deve agir. O [roteiro de reteste](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md) descreve que comportamento justificaria rever a orientação. Ainda falta observar uma pessoa usando o protótipo sem ajuda.
 
 <a id="engenharia-ciam"></a>
 <a id="keycloak"></a>
@@ -36,23 +42,36 @@ Para quem **ainda aguarda aprovação**, preparei com apoio de IA uma [proposta 
 
 ### Engenharia IAM/CIAM
 
-**Os 12 testes locais passaram com sessões simuladas no Flask.** Ao retirar apenas o [vínculo com a empresa](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo), a sessão continuou identificando o operador. A leitura passou de `200` para `403` e o servidor preservou o conteúdo protegido.
+O operador pode ter entrado e, mesmo assim, receber uma recusa ao abrir o relatório. Nos [diagramas de autenticação com OpenID Connect (OIDC)](00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md), veja onde o Keycloak confirma a identidade e onde o Flask decide a leitura. Os [registros do navegador](00-CIAM-001/login-clientes/README.md) mostram quais dessas etapas já têm evidência após o login.
 
-| Pergunta técnica | Resultado e prova |
+**Os 12 cenários locais passaram com sessões simuladas.** Consegui reproduzir uma perda de acesso mantendo o operador conectado. Na [matriz de testes do Flask](00-CIAM-001/recuperacao-pj/README.md), compare cada previsão com a resposta do servidor e o estado final do pedido.
+
+| Pergunta que a jornada traz | O que a prova ajuda a decidir |
 |---|---|
-| Quando uma permissão retirada deixa de valer? | [Na aplicação, a próxima leitura foi negada. No arquivo de rede, a leitura persistiu até a reconexão.](evidencias/investigacao-iam.md#retirada) |
-| O representante pode confirmar depois de perder a alçada? | [O servidor recusou a confirmação e manteve o pedido pendente.](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md#codigo) |
-| O que já foi demonstrado com login pelo Keycloak? | [Login e leitura de A confirmados. L02 e L03 têm registros parciais. L04 aguarda reteste no navegador.](00-CIAM-001/login-clientes/README.md#resultados-no-navegador) |
+| [Quem pode aprovar o pedido?](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md) | Veja o que deve acontecer se o representante perder o poder de aprovação com o pedido já aberto. |
+| [Qual celular pode abrir o relatório?](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md) | Acompanhe as duas sessões para verificar tanto a liberação do novo aparelho quanto a retirada do antigo. |
+| [A pessoa ainda pode ler os dados dessa empresa?](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md) | Compare dois operadores no mesmo relatório e depois altere apenas o vínculo para distinguir perda de permissão de perda de sessão. |
+| [Quando o pedido pode ser encerrado?](00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) | Siga a verificação e a primeira leitura para conferir quando a jornada termina e se a aprovação pode ser reutilizada. |
 
-[Reproduzir a matriz](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Arquitetura e fluxo OIDC](00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md) · [Investigar as regras da jornada](00-CIAM-001/04-engenharia-iam-ciam/README.md)
+**Até onde vai a prova?** O protótipo e o servidor foram testados separadamente. O [plano de testes com Keycloak](00-CIAM-001/04-engenharia-iam-ciam/README.md#keycloak) identifica a leitura já demonstrada no navegador, três verificações prioritárias e três extensões que dependem de ajustes na aplicação.
 
 <a id="entregas-pendentes-do-ciam-001"></a>
 
-**Em andamento.** [Próximas verificações de Produto, Dados e Engenharia](00-CIAM-001/README.md#próximos-testes-da-jornada-pj).
+### O que as próximas entregas vão esclarecer
+
+**Se mais pessoas conseguirem entrar, mas menos conseguirem abrir o relatório, por onde começar?** Essa é a próxima pergunta do estudo. A comparação entre períodos ainda será feita com dados fictícios.
+
+| Próxima entrega | Evidência que pretendo reunir | Para que vai servir |
+|---|---|---|
+| [Repetir a leitura após o login pelo Keycloak](00-CIAM-001/login-clientes/README.md#próxima-verificação) | Comparar duas contas no mesmo relatório e acompanhar uma sessão antes e depois da retirada do vínculo. | Distinguir perda de sessão de perda de permissão e orientar o suporte. |
+| [Observar uma pessoa no protótipo](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#teste) | Registrar a primeira ação sem ajuda e o momento em que a pessoa considera o acesso recuperado. | Escolher qual instrução manter ou ajustar e o que testar novamente. |
+| [Excel · Onde a recuperação mudou?](00-CIAM-001/02-dados-e-desempenho/README.md#excel) | Comparar em uma tabela dinâmica as taxas de login e recuperação em dois períodos, por tipo de aparelho. | Localizar em qual grupo investigar os pedidos aprovados que ficaram sem leitura registrada. |
+| [SQL · Quais pedidos explicam a diferença?](00-CIAM-001/02-dados-e-desempenho/README.md#sql) | Recalcular as taxas no SQLite e conferir os pedidos do Excel, inclusive duplicidades e tentativas ainda no prazo. | Corrigir erros de contagem antes de atribuir uma queda à experiência do cliente. |
+| [PowerPoint · O que testar primeiro?](00-CIAM-001/03-comunicacao-executiva/README.md) | Apresentar em três slides a dificuldade observada, os números conferidos e a recomendação. | Propor à liderança uma ação, como medir seu efeito e qual regra de acesso precisa continuar válida. |
 
 ## IAM corporativo
 
-[Roteiro de investigação técnica](evidencias/investigacao-iam.md) · Localizar a falha entre conta, login, sessão e acesso ao recurso.
+O que acontece com uma sessão aberta quando o acesso muda? Essa pergunta também importa para funcionários que mudam de área ou saem da empresa. Em um laboratório separado do caso de clientes, comparo o que mudou no cadastro com o que a pessoa ainda consegue fazer.
 
 <a id="investigacoes-iam"></a>
 <a id="investigações-iam"></a>
@@ -60,8 +79,9 @@ Para quem **ainda aguarda aprovação**, preparei com apoio de IA uma [proposta 
 
 ### Investigações de acesso
 
-- [Interrupção de login no Entra ID](evidencias/sanitizadas/IAM-006/README.md) · Cruzar os eventos de autenticação para localizar a etapa que impediu a entrada e validar a recuperação.
-- [Remoção de grupo com sessão SMB aberta](evidencias/sanitizadas/IAM-009/README.md) · Investigar quando a remoção de uma permissão afeta a leitura de um arquivo.
+No [diagnóstico de uma entrada interrompida](evidencias/sanitizadas/IAM-006/README.md), cruze os horários dos eventos para localizar a etapa em que Felipe parou. Se a pessoa já entrou, a [comparação entre duas contas no Entra ID e Flask](00-CIAM-001/autenticacao-e-autorizacao/README.md) ajuda a investigar a permissão de leitura.
+
+No [teste de remoção de grupo com a conexão de rede aberta](evidencias/sanitizadas/IAM-009/README.md), compare a leitura do mesmo arquivo antes e depois de reconectar. A [comparação entre a pasta de rede (SMB) e a aplicação Flask](evidencias/investigacao-iam.md#retirada) mostra como escolher o reteste em cada sistema.
 
 <a id="ciclo-de-vida"></a>
 <a id="ciclo-de-vida-da-identidade"></a>
@@ -69,11 +89,11 @@ Para quem **ainda aguarda aprovação**, preparei com apoio de IA uma [proposta 
 
 ### Ciclo de vida da identidade (JML)
 
-| Etapa | Objetivo |
+| Momento | O que verificar no recurso |
 |---|---|
-| [Admissão e ativação da conta](evidencias/sanitizadas/IAM-011/README.md) | Evitar acesso antes da data de entrada e validar a ativação com autenticação multifator. |
-| [Mudança de área](evidencias/sanitizadas/IAM-002/README.md#execucao-ad) | Verificar as permissões do novo cargo e a retirada dos acessos anteriores. |
-| [Desligamento](evidencias/sanitizadas/IAM-003/README.md) | Testar se o encerramento do vínculo impede uma nova entrada. |
+| [Admissão de Ana](evidencias/sanitizadas/IAM-011/README.md) | Compare o acesso antes e depois da ativação para avaliar se a conta respeita a data de início. |
+| [Mudança de área de Gabriela](evidencias/sanitizadas/IAM-002/README.md) | Compare a leitura na área anterior com a leitura e a gravação na nova área para avaliar se as permissões acompanham a função. |
+| [Desligamento de Carla](evidencias/sanitizadas/IAM-003/README.md) | Relacione o encerramento do vínculo à tentativa de nova entrada e veja o que é possível concluir sobre sessões já abertas. |
 
 <a id="entra-flask"></a>
 <a id="autenticação-com-microsoft-entra-id-e-autorização-no-flask"></a>
@@ -89,22 +109,19 @@ Para quem **ainda aguarda aprovação**, preparei com apoio de IA uma [proposta 
 
 ### Aplicações, identidade híbrida e governança
 
-| Controle | Objetivo |
-|---|---|
-| [Login corporativo com Entra ID e Flask](00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) | Comparar duas contas na mesma rota para separar autenticação de permissão de leitura. |
-| [Sincronização entre Active Directory e Entra](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md#incidente-e-reteste) | Investigar uma falha de rede e testar se as alterações voltam a chegar ao diretório de destino. |
-| [Recertificação de acessos](evidencias/sanitizadas/IAM-010/08-recertificacao-simulada.md) | Avaliar quais permissões ainda são necessárias e [conferir dependências da conta de serviço](evidencias/sanitizadas/IAM-010/10-servico-remocao-concessoes.md) antes da retirada. |
-| [Automação em PowerShell](05-automacao/readme.md#scripts-e-escopos-da-v05) | Comparar [grupos previstos e observados](evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md) e detectar [conflitos de segregação de funções](evidencias/sanitizadas/IAM-010/14-sod-resultado.md). |
+Como conferir se a mudança chegou ao sistema que vai usá-la? No [piloto de sincronização entre Active Directory (AD) e Entra](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md), acompanhe a alteração de um cargo, uma falha de rede e a verificação no diretório de destino.
 
-[Todos os casos e evidências](evidencias/README.md) · [Histórico dos 11 tickets IAM](00-operacao-itsm/05-fila-tickets.md)
+Na [recertificação de acessos](evidencias/sanitizadas/IAM-010/README.md), siga uma permissão do inventário à decisão e à nova coleta. Os [scripts em PowerShell](05-automacao/readme.md) permitem repetir a comparação dos grupos e investigar combinações de direitos incompatíveis.
+
+Para investigar outro problema, use o [índice de evidências por assunto](evidencias/README.md). Para acompanhar uma solicitação desde a abertura até a validação, consulte o [histórico dos 11 tickets IAM](00-operacao-itsm/05-fila-tickets.md).
 
 <a id="uso-de-ia-generativa"></a>
 
 <details>
-<summary>Escopo do laboratório e colaboração com IA</summary>
+<summary>Escopo das provas e colaboração com IA</summary>
 
-Projeto independente com identidades fictícias, decisões simuladas e extratos sanitizados. O [histórico do laboratório](CHANGELOG.md#v05--2026-09-29) delimita o escopo dos testes no AD e no Entra.
+O [histórico das entregas](CHANGELOG.md) delimita o período e os ambientes das coletas de AD e Entra. Os extratos publicados são sanitizados.
 
-Uso ChatGPT e Codex para estudar, revisar código e documentação e apoiar testes. O Codex implementou a interface do protótipo e os testes de navegação. A [avaliação da sugestão de texto](00-CIAM-001/01-produto-e-experiencia/avaliacao-da-ia.md) distingue o que a interface faz daquilo que ainda exige observação humana.
+Uso ChatGPT e Codex para estudar, revisar código e documentação e apoiar testes. O Codex implementou a interface do protótipo e os testes de navegação. Na [avaliação da sugestão de texto da IA](00-CIAM-001/01-produto-e-experiencia/avaliacao-da-ia.md), compare a promessa do botão com a ação disponível e veja o que ainda requer validação humana.
 
 </details>

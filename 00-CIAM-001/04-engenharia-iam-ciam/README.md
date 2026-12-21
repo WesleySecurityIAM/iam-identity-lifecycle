@@ -1,12 +1,16 @@
 # Engenharia IAM/CIAM · Recuperação de acesso PJ
 
+**O operador não consegue abrir o relatório. Que evidência muda a orientação que ele deve receber?** Investigue se ele entrou, se o pedido foi aprovado por quem podia aprovar e se a permissão vale para aquele aparelho e empresa. Isso ajuda a evitar pedir outro login quando a dúvida é sobre autorização.
+
+Use a [comparação das etapas da jornada](../README.md) para entender o impacto no cliente. Para auditar uma decisão específica, [escolha o extrato pelo que estava sendo testado](../provas/README.md).
+
 <a id="regras-testadas-no-flask-local"></a>
 
 ## 12 cenários automatizados no Flask local
 
-**12/12 passaram.** O cliente de testes prepara sessões e aparelhos fictícios. A [matriz com esperado e observado](../recuperacao-pj/README.md#matriz-de-testes) liga cada regra à resposta e ao estado final. [Executar em Python](../recuperacao-pj/README.md#como-reproduzir) · [Saída integral](../recuperacao-pj/rodada-02.txt)
+O cliente de testes prepara sessões e aparelhos fictícios. A [matriz de testes](../recuperacao-pj/README.md) mostra a regra, o resultado e o estado final de cada pedido. Para verificar a reprodução, [execute os casos em Python](../recuperacao-pj/README.md#como-reproduzir) e compare a saída com o [registro integral do reteste](../recuperacao-pj/rodada-02.txt).
 
-**Exemplo de diagnóstico.** Em [L04](autorizacao-por-empresa.md#vinculo) e [D01](troca-de-aparelho.md), o operador recebeu a mesma mensagem de recusa. No primeiro caso o vínculo mudou. No segundo, o servidor revogou o aparelho antigo. O teste confere o motivo interno e o corpo da resposta. Assim, uma recusa pela razão errada faz o teste falhar.
+**Duas causas para investigar.** Compare a [retirada do vínculo empresarial em L04](autorizacao-por-empresa.md) com a [troca do aparelho autorizado em D01](troca-de-aparelho.md). Em cada prova, confira o motivo interno e o corpo da resposta para identificar qual regra determinou a recusa.
 
 ## Como localizar uma recusa
 
@@ -21,7 +25,7 @@
 
 O protótipo simula a jornada sem conexão com o servidor. Nos testes integrados, o operador entra pelo Keycloak e o Flask avalia a leitura na sessão criada pelo login. As telas ajudam a definir **o que testar**. A resposta do servidor mostra **o que aconteceu**.
 
-[Fluxo OIDC e decisão de leitura](arquitetura-oidc.md) · [Evidências no navegador](../login-clientes/README.md#resultados-no-navegador) · [Roteiro de reteste](../login-clientes/README.md#próxima-verificação)
+Nos [diagramas do fluxo OIDC](arquitetura-oidc.md), localize quem confirma a identidade e quem decide a leitura. Compare com as [evidências do navegador](../login-clientes/README.md) para identificar o que o login já demonstrou. O [roteiro de reteste](../login-clientes/README.md#próxima-verificação) indica o que falta registrar para atribuir uma recusa ao vínculo.
 
 **Como ler a cobertura.** Dos 12 cenários, quatro compõem a verificação prioritária com login OIDC. L01 já tem evidência. Restam três verificações prioritárias (L02 a L04) e até três extensões (D01, A01 e A02). Cinco cenários permanecem na simulação. Cada execução vale apenas para o ambiente em que ocorreu.
 
@@ -77,4 +81,4 @@ O protótipo [simula a liberação externa](../01-produto-e-experiencia/prototip
 - [Operador abre o relatório e tenta reutilizar o pedido · V02](../provas/retomada.md#v02).
 - [Operador tenta verificar um segundo pedido sem nova aprovação · V03](../provas/retomada.md#v03).
 
-[Investigações de IAM corporativo](../../evidencias/investigacao-iam.md) · [CIAM-001](../README.md) · [Portfólio](../../README.md#engenharia-ciam)
+[Investigações de IAM corporativo](../../evidencias/investigacao-iam.md) · [Voltar à jornada PJ](../README.md) · [Voltar ao portfólio](../../README.md#engenharia-ciam)

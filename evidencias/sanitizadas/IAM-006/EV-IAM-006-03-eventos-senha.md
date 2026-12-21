@@ -1,5 +1,7 @@
 # EV-IAM-006-03 — Eventos relacionados à senha
 
+Qual intervenção aconteceu entre as tentativas de Felipe? Ordene as operações de senha para identificar qual delas foi seguida por uma entrada bem-sucedida.
+
 - Ticket: IAM-006
 - Identidade: EMP0006 — Felipe Gomes
 - Fonte: logs de auditoria do Microsoft Entra ID

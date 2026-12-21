@@ -1,8 +1,10 @@
 # IAM-004 — Prazo e encerramento de Diego
 
+O contrato de Diego tem hora para terminar. Compare esse prazo com os registros do AD e do Entra para descobrir em qual sistema ainda seria necessário agir.
+
 Diego (EMP0004): vínculo fictício encerrado em **29/09/2026 às 08:00 UTC−03:00**. Fechado em 29/09 com nova autenticação recusada no AD, bloqueio/revogação no Entra e comparação cadastral conforme. [Ticket e decisão simulada](../../../00-operacao-itsm/05-fila-tickets.md#iam-004).
 
-**Etapas:** [Prazo](#1-prazo-configurado--28092026) · [AD](#2-expiração-e-tentativa-no-ad--29092026) · [Entra](#3-bloqueio-e-revogação-no-entra--29092026) · [Fechamento](#4-conferência-final--29092026) · [Limites](#limites-e-origem).
+[Conferir a data de término](#1-prazo-configurado--28092026) · [Verificar a expiração no AD](#2-expiração-e-tentativa-no-ad--29092026) · [Conferir as ações no Entra](#3-bloqueio-e-revogação-no-entra--29092026) · [Comparar o cadastro final](#4-conferência-final--29092026) · [Limites do encerramento](#limites-e-origem)
 
 <a id="prazo-e-regra"></a>
 

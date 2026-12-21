@@ -1,5 +1,7 @@
 # IAM-003 — Nova entrada bloqueada
 
+Depois do desligamento, Carla ainda consegue iniciar uma sessão? Confira o resultado da tentativa e o motivo registrado pelo Entra. Sessões abertas antes da mudança exigem outra verificação.
+
 Fonte privada: `InteractiveSignIns_2026-09-22_2026-09-23.json`, três registros. Um evento corresponde ao userId de Carla, conferido contra seu perfil.
 
 | Campo | Valor observado |

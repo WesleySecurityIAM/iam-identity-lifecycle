@@ -1,5 +1,7 @@
 # Gabriela — origem do achado e conferência posterior de OU
 
+Mesmo com os grupos ajustados, a conta pode continuar na unidade organizacional anterior. Compare onde o AD localizou Gabriela antes e depois da correção.
+
 **Data dos inventários e da comparação: 28/09/2026.** Recorte documental de EMP0007, sem nova coleta. Horários em UTC−03:00.
 
 ## Origem e decisão

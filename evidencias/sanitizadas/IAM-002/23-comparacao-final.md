@@ -1,5 +1,7 @@
 # Prova 23 — Conferência final do Mover — 28/09/2026
 
+A transferência deixou algum acesso da área antiga? Compare o cadastro e os dois grupos de Gabriela com a função prevista no RH.
+
 **Gabriela (EMP0007) após o Mover de 28/09:** as seis verificações do Entra ficaram conformes. A mesma conta passou a ter o cadastro de Financeiro e a associação prevista. Para conferir, use a tabela de [esperado e observado](#resultado).
 
 Esta comparação usa um CSV do RH e três exportações do Entra (usuários, membros de Financeiro e membros de Suporte). Já a conferência cadastral em PowerShell usa três CSVs ao todo, um de cada sistema de origem (RH, AD e Entra). [Conferências em PowerShell](#powershell).

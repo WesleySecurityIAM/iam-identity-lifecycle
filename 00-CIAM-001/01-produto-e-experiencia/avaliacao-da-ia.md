@@ -1,6 +1,8 @@
 # A sugestão da IA descreve o que o botão faz?
 
-**A sugestão pode ser testada. A decisão de aceitar, ajustar ou descartar o texto segue pendente.** O Codex implementou duas variantes da interface com dados fictícios e apoiou os testes de navegação.
+O operador vê um botão enquanto a decisão ainda depende da empresa. Compare a ação sugerida pelo verbo com o que acontece ao tocar. O risco é a pessoa esperar que o próprio toque aprove a solicitação ou devolva o acesso.
+
+**Estado da avaliação.** O Codex implementou duas versões com dados fictícios e apoiou os testes de navegação. Ainda falta uma decisão humana sobre aceitar, ajustar ou descartar a sugestão.
 
 | Ponto de revisão | Resultado da conferência da interface |
 |---|---|
@@ -12,4 +14,6 @@
 
 **Decisão humana a registrar.** Observar a primeira ação e pedir à pessoa que explique quem aprova e quando o acesso volta. Usar essa evidência para justificar a escolha no [item de backlog](hipotese-e-reteste.md). Se a mesma pessoa testar as duas versões, considerar o efeito da ordem.
 
-[Comparar as telas](prototipo/README.md#espera) · [Aplicar o roteiro de observação](prototipo/README.md#teste) · [Voltar à jornada](README.md)
+[Compare o título, a instrução e o botão nas duas telas](prototipo/README.md#espera). Use o [roteiro de observação](prototipo/README.md#teste) para registrar a primeira ação sem sugerir a resposta.
+
+[Voltar à jornada do operador](README.md)

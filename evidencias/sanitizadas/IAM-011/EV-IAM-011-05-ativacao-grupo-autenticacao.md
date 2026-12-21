@@ -1,5 +1,7 @@
 # EV-IAM-011-05 — Ativação, grupo e cadastro de autenticação
 
+No dia da admissão, quais mudanças prepararam Ana para o primeiro acesso? Siga a ativação da conta, a associação ao grupo e o cadastro de autenticação.
+
 - Identidade: Ana Ribeiro — EMP0001, correlacionada pelo Object ID com o evento de criação.
 - Origem: `AuditLogs_2026-09-15-ana.json`, Microsoft Entra ID. Original privado preservado.
 - Recorte desta evidência: ativação de 15/09/2026. Horários em Brasília (UTC−03:00), sem frações de segundo. A criação de 14/09 está na evidência 02.

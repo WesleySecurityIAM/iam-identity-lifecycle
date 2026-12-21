@@ -1,5 +1,7 @@
 # PROC-BG-001 — Validação administrativa de emergência
 
+Em uma contingência, uma conta alternativa consegue executar a operação administrativa necessária? Confira o acesso de cada conta, as mudanças no grupo de teste e a limpeza final. Observe também o que o teste permite afirmar sobre independência.
+
 **Resultado em 24/09/2026:** duas contas alternativas entraram no portal e administraram o mesmo grupo de teste. bg-lab-01 criou; bg-lab-02 alterou e excluiu. MFA por notificação e por código OATH foi demonstrado em eventos específicos. **Limite:** independência de recuperação e uso de passkey não comprovados.
 
 ## Sequência essencial — pelo horário do evento

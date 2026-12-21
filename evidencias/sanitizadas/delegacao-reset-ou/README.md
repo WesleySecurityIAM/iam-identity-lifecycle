@@ -1,5 +1,7 @@
 # Redefinição de senha delegada por OU
 
+A equipe de suporte deve redefinir senhas apenas no escopo delegado. Compare as operações em duas unidades organizacionais para verificar até onde a delegação se estende.
+
 Validação realizada em 11/09/2026 no laboratório `empresa.lab`, em `DC01.empresa.lab`. Horários exibidos pelo relógio da VM, no contexto de Brasília (UTC−03:00).
 
 ## Objetivo e contexto

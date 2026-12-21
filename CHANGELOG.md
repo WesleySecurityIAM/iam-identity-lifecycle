@@ -1,5 +1,7 @@
 # Entregas do laboratório
 
+Use as datas para identificar qual versão da matriz, quais diretórios e quais limites de coleta sustentam as conclusões dos casos corporativos.
+
 ## v0.5 — 2026-09-29
 
 Base prática de lifecycle/JML e governança de acesso, com decisões simuladas e evidências. Os onze cenários IAM têm resultados documentados; esta versão consolida as entregas abaixo.

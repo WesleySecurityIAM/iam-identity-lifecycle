@@ -1,5 +1,7 @@
 # EV-IAM-006-04 — Validação do acesso posterior
 
+A ação sobre a senha devolveu o acesso? Confira se o Entra registrou uma entrada concluída depois da intervenção antes de encerrar o incidente.
+
 - Ticket: IAM-006
 - Identidade: EMP0006 — Felipe Gomes
 - Fonte: logs de entrada do Microsoft Entra ID

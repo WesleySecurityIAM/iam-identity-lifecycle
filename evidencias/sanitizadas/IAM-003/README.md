@@ -1,8 +1,10 @@
 # IAM-003 — Leaver de Carla
 
+Carla saiu da empresa. Para saber se o desligamento teve efeito, confronte o registro de RH, as ações de administração e uma tentativa posterior de entrada. A conclusão sobre uma nova entrada tem alcance diferente de uma verificação das sessões existentes.
+
 Carla (EMP0003), desligada no RH fictício: **fechado em 23/09/2026** com conta desabilitada, GG_FIN_READ retirado, revogação registrada e nova entrada bloqueada. A regra cadastral passou de EXCECAO para CONFORME. [Ticket](../../../00-operacao-itsm/05-fila-tickets.md#iam-003).
 
-**Etapas:** [Antes](#1-divergência-inicial--23092026) · [Decisão](#2-decisão-simulada--23092026) · [Ações](#3-ações-auditadas--23092026) · [Validação](#4-validar-estado-e-nova-tentativa-de-entrada) · [Comparação final](#5-comparação-posterior-e-fechamento--23092026) · [Limites](#limites-e-origem).
+[Localizar a divergência com o RH](#1-divergência-inicial--23092026) · [Revisar a decisão de bloqueio](#2-decisão-simulada--23092026) · [Conferir as ações no Entra](#3-ações-auditadas--23092026) · [Testar uma nova entrada](#4-validar-estado-e-nova-tentativa-de-entrada) · [Comparar a conta com o RH](#5-comparação-posterior-e-fechamento--23092026) · [Limites do bloqueio observado](#limites-e-origem)
 
 <a id="estado-anterior"></a>
 

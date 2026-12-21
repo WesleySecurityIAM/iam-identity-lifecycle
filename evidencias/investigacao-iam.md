@@ -2,7 +2,7 @@
 
 Começo pela operação que a pessoa tentou realizar. Identifico a conta, o recurso e o horário. Depois comparo a mudança administrativa com a resposta do sistema onde o acesso deveria funcionar.
 
-[Login interrompido](#login) · [Leitura recusada](#leitura) · [Acesso após retirada](#retirada) · [Ciclo de vida](#ciclo) · [Sincronização e controles](#controles)
+Se a pessoa não entrou, [localize a etapa interrompida](#login). Se já entrou, [confira a regra de leitura](#leitura). Quando um direito muda, [verifique o efeito na sessão aberta](#retirada), [compare a permissão com a função atual](#ciclo) e [confirme se a alteração chegou ao destino](#controles).
 
 <a id="login"></a>
 
@@ -21,6 +21,8 @@ A [linha do tempo](sanitizadas/IAM-006/README.md#linha-do-tempo) liga a mudança
 <a id="retirada"></a>
 
 ## A permissão foi retirada. Quando a leitura parou?
+
+Uma empresa precisa saber quando a retirada passou a proteger o recurso. Compare a conexão de arquivo de Felipe com a sessão do operador PJ. O objetivo é escolher o reteste que confirma o efeito para quem ainda estava conectado.
 
 | Teste | Evidência no recurso | Conclusão possível |
 |---|---|---|

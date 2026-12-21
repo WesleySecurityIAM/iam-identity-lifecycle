@@ -1,5 +1,7 @@
 # EV-IAM-007-02 — Registro do Microsoft Authenticator
 
+Em que momento o Entra registrou a configuração do Authenticator de Felipe? Use o evento de auditoria para situar o cadastro na sequência de autenticação.
+
 - Ticket: IAM-007
 - Identidade: EMP0006 — Felipe Gomes
 - Fonte: logs de auditoria do Microsoft Entra ID

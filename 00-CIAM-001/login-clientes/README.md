@@ -1,8 +1,10 @@
 # Login de clientes · Keycloak e autorização por empresa no Flask
 
+**Que parte do acesso foi realmente observada após o login?** Para decidir se o operador precisa entrar de novo ou revisar uma permissão com a empresa, acompanhe duas consultas. A primeira identifica quem está na sessão. A segunda pede o relatório de uma empresa específica. A tabela separa as observações no navegador dos testes com sessão preparada.
+
 **O Operador A entrou pelo Keycloak e leu o relatório da Empresa A.** No relatório da Empresa B, B recebeu `200` e A recebeu `403`. Os registros de navegador dessas duas consultas ainda são parciais.
 
-[Provas no navegador](#resultados-no-navegador) · [Fluxo OIDC](../04-engenharia-iam-ciam/arquitetura-oidc.md) · [Teste das rotas sem login](#reteste-local) · [Pendências](#próxima-verificação)
+Compare [o que o navegador exibiu após o login](#resultados-no-navegador) com [o que as mesmas rotas fizeram em sessões preparadas](#reteste-local). O [roteiro de reteste](#próxima-verificação) identifica as lacunas que ainda impedem concluir a investigação integrada.
 
 **Para Produto.** Se a sessão identifica o operador e a recusa aparece ao abrir o relatório, investigar a autorização daquele recurso antes de pedir um novo login. O indicador de entrada e o de recuperação medem etapas diferentes.
 
@@ -67,6 +69,8 @@ Uma identidade sem associação e um operador sem vínculo podem receber o mesmo
 
 ## Próxima verificação
 
+O objetivo é verificar se a decisão vista no Flask local se repete com a sessão criada pelo login. Isso ajuda o suporte a distinguir quando orientar nova entrada e quando pedir que a empresa confira o vínculo.
+
 A primeira leitura autorizada (L01) serve de referência para o reteste. Três verificações prioritárias continuam abertas. [Ver como os demais casos se dividem entre prioridade e extensões](../04-engenharia-iam-ciam/README.md#keycloak).
 
 - **Antes da entrada.** Registrar o status HTTP de `/sessao` sem uma sessão ativa.
@@ -74,4 +78,4 @@ A primeira leitura autorizada (L01) serve de referência para o reteste. Três v
 - **Retirar o vínculo durante a sessão · L04.** Confirmar A em `/sessao` e ler o Relatório A. Manter sessão, operador, aparelho, permissão e recurso. Inativar apenas o vínculo empresarial e repetir as duas consultas sem novo login. Se a sessão cair ou o motivo da recusa for outro, a comparação é inconclusiva. Restaurar o vínculo e confirmar a leitura ao final.
 - **Evidência.** Registrar horário com fuso, método, rota sem parâmetros, status, corpo sanitizado e motivo. Não publicar credenciais, identificadores de sessão ou URLs de retorno completas.
 
-[Matriz local](../recuperacao-pj/README.md) · [Simulações ligadas às telas do protótipo](../04-engenharia-iam-ciam/README.md#keycloak) · [CIAM-001](../README.md) · [Portfólio](../../README.md#keycloak)
+[Conferir os 12 testes locais](../recuperacao-pj/README.md) · [Simulações ligadas às telas do protótipo](../04-engenharia-iam-ciam/README.md#keycloak) · [Voltar à jornada PJ](../README.md) · [Voltar ao portfólio](../../README.md#keycloak)

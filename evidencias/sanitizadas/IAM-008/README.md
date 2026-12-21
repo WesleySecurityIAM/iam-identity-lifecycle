@@ -1,10 +1,10 @@
 # IAM-008 — Avaliação de permissão individual redundante
 
-**Objetivo:** avaliar uma solicitação simulada de leitura diretamente para Felipe (EMP0006) na pasta financeira. As três consultas de **17/09/2026** verificam se o modelo por grupos já atende à necessidade.
+Felipe pediu uma permissão individual para ler a pasta financeira. Ele já consegue fazer isso pelos grupos da empresa? As três consultas de **17/09/2026** ajudam a decidir se a exceção solicitada para Felipe (EMP0006) acrescentaria algum acesso.
 
 **Resultado:** decisão simulada de 17/09 mantém a leitura por grupo e não aprova a permissão individual redundante. Ticket fechado sem alterar grupos ou ACLs.
 
-**Etapas:** [Referência](#1-referência-funcional-anterior--1409) · [Grupos e ACL](#2-conferir-a-cadeia-que-sustenta-o-acesso--1709) · [Decisão](#3-decisão-e-fechamento--1709) · [Limites](#limites-das-provas).
+[Consultar o teste anterior](#1-referência-funcional-anterior--1409) · [Seguir os grupos até a pasta](#2-conferir-a-cadeia-que-sustenta-o-acesso--1709) · [Avaliar a exceção solicitada](#3-decisão-e-fechamento--1709) · [Limites da consulta](#limites-das-provas)
 
 ## 1. Referência funcional anterior — 14/09
 

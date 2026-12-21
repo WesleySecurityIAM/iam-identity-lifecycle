@@ -1,10 +1,10 @@
 # Fila de tickets do laboratório
 
-**Como acompanhar um caso.** Comece pelo problema, estado anterior e regra. Leia as ações, abra as provas na ordem indicada e termine pela validação e pelo fechamento. As datas orientam a sequência. Complementos posteriores trazem sua própria data.
+**Em que momento o atendimento pode ser encerrado?** Escolha o problema na tabela e siga a solicitação até a operação que a pessoa precisava realizar. Compare a regra aprovada com o que a equipe conseguiu verificar no recurso. Cada caso registra também o que ficou fora do teste.
 
-[Matriz geral fictícia — departamento/cargo → recurso → grupo/permissão](MAT-2026-09-29-acessos-por-sistema.md#catalogo-acessos). A [relação com cada ticket](MAT-2026-09-29-acessos-por-sistema.md#uso-nos-tickets) distingue a regra histórica da consolidação de 29/09. A matriz define o esperado; evidências demonstram o observado.
+Para saber qual acesso cada função exige, consulte a [matriz de cargos, recursos e permissões](MAT-2026-09-29-acessos-por-sistema.md#catalogo-acessos). O [histórico de uso da matriz em cada ticket](MAT-2026-09-29-acessos-por-sistema.md#uso-nos-tickets) distingue a regra aplicada na época da consolidação de 29/09.
 
-**Quando consultar as fontes:** antes da mudança, leia o fundamento e a versão de RH/regra citada no caso; depois, compare a nova coleta com esse esperado. O recorte relevante dá acesso ao [RH fictício completo da versão utilizada](../evidencias/sanitizadas/fontes-rh/README.md). RH informa vínculo e cadastro; matriz e decisão definem acesso. CSV/JSON são formatos, não indicam sozinhos se o conteúdo é regra, inventário ou resultado. Nos casos técnicos de senha/MFA, sessões e conta de serviço, use a política/finalidade pertinente, sem acrescentar RH sem relação com o controle.
+Antes de comparar o cadastro, confira o vínculo na [versão do RH fictício usada naquele dia](../evidencias/sanitizadas/fontes-rh/README.md). Para senha, autenticação multifator (MFA), sessões e contas de serviço, use a política ou a finalidade específica indicada no caso. A data de cada complemento permite separar o fechamento original de verificações posteriores.
 
 | Ticket | Objetivo | Resultado documentado |
 |---|---|---|

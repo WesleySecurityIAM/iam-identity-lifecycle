@@ -1,5 +1,7 @@
 # Fontes do Entra de 22/09 - conferência em 23/09
 
+Quais fontes podem sustentar a comparação entre RH e Entra? Verifique a data de cada coleta e a identidade à qual ela se refere.
+
 Revisão documental para preparar a reconciliação. Não houve nova consulta ao tenant nesta revisão. As datas das fontes foram preservadas.
 
 ## Cadastro confirmado no CSV

@@ -1,10 +1,10 @@
 # IAM-011 — Pré-admissão e ativação de Ana
 
-**Objetivo:** preparar Ana Ribeiro (EMP0001) com entrada bloqueada antes da admissão de **15/09/2026**; depois da confirmação e aprovação simuladas, habilitar a conta, conceder o grupo previsto e validar a entrada.
+Ana Ribeiro (EMP0001) começa no Financeiro em **15/09/2026**. Como deixar a conta pronta sem antecipar o acesso? Compare a tentativa de entrada na véspera com a ativação, a inclusão no grupo e a autenticação após a confirmação e a aprovação simuladas.
 
 **Resultado:** pré-admissão bloqueada em 14/09; ativação, inclusão no grupo, troca de senha e entrada com MFA comprovadas em 15/09. A atualização documental do RH foi anexada em 18/09 e aparece separada abaixo.
 
-**Etapas:** [Fundamento](#1-fundamento--pessoa-data-e-acesso-esperado) · [Preparação](#2-preparação-e-teste-negativo--1409) · [Ativação e testes](#3-ativação-e-testes--1509-por-horário) · [RH complementar](#4-complemento-documental-do-rh--1809) · [Limites](#limites-do-fechamento).
+[Identificar a data de admissão](#1-fundamento--pessoa-data-e-acesso-esperado) · [Verificar o bloqueio inicial](#2-preparação-e-teste-negativo--1409) · [Conferir a ativação e a entrada](#3-ativação-e-testes--1509-por-horário) · [Comparar as versões do RH](#4-complemento-documental-do-rh--1809) · [Limites da ativação testada](#limites-do-fechamento)
 
 ## 1. Fundamento — pessoa, data e acesso esperado
 

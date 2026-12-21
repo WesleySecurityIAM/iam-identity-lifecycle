@@ -1,5 +1,7 @@
 # IAM-005 — Script da rotina financeira
 
+Quais operações a rotina financeira precisa executar? Siga o script da identificação da conta até a geração do resumo e compare as permissões necessárias em cada pasta.
+
 [gerar-resumo.ps1](gerar-resumo.ps1) é a cópia fornecida pelo operador após os testes do laboratório, publicada sem alterar o código. A revisão confirmou sintaxe válida e ausência de credenciais no arquivo; não houve nova execução nesta publicação.
 
 | Etapa | Resultado esperado |

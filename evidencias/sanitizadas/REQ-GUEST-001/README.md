@@ -1,5 +1,7 @@
 # REQ-GUEST-001 — Convite, aceite e encerramento do convidado
 
+Um convidado precisa entrar por tempo limitado. Siga o convite, o aceite e o encerramento para identificar quem responde pelo acesso e quais ações confirmam o fim do vínculo.
+
 **Fechado em 25/09/2026.** O cenário demonstrou o ciclo de uma identidade externa controlada pelo operador: convite e aceite em 22/09, depois bloqueio e revogação auditada no prazo manual. Nenhum grupo, papel administrativo ou aplicação estava previsto para esta requisição.
 
 ## Sequência das provas

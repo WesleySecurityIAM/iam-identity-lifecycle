@@ -1,5 +1,7 @@
 # ADUC indisponível com rede virtual desconectada
 
+O console do diretório parou de abrir. Antes de alterar uma permissão, como verificar se o computador ainda alcança o domínio? Acompanhe a investigação da rede e a conferência do console após a intervenção.
+
 **Data:** 11/09/2026 · **Ambiente:** laboratório fictício · **Resultado:** acesso ao console e aos objetos do AD restabelecido.
 
 O Active Directory Users and Computers (ADUC) não abria o domínio `empresa.lab`. O diagnóstico mostrou a placa `Ethernet0` desconectada na VM e o serviço `VMware NAT Service` parado no notebook. Após a orientação para iniciar esse serviço, o operador informou a recuperação e apresentou o console aberto nas propriedades de Diego Rocha.

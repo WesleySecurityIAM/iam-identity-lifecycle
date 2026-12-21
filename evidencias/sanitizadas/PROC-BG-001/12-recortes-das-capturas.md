@@ -1,5 +1,7 @@
 # Emergência — recortes das capturas de 24/09/2026
 
+O que as telas comprovam sobre as contas de emergência? Compare a etapa de autenticação, o estado geral da entrada e as ações administrativas registradas.
+
 Transcrição dos campos relevantes das oito capturas do laboratório. Os números de prova remetem aos originais preservados em área privada. Os identificadores públicos são aliases. Horários dos eventos em Brasília (UTC−03:00).
 
 <a id="contas"></a>

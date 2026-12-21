@@ -1,5 +1,7 @@
 # SoD-001 — relatórios da demonstração refeita
 
+Ao rever os dois relatórios, procure a combinação de direitos que motivou a decisão e compare o risco antes e depois da mudança simulada.
+
 Data **fictícia do cenário: 29/09/2026**. Estes arquivos foram gerados numa demonstração refeita. As duas imagens são capturas do HTML produzido pelo script; não são prints de revogação em aplicação real.
 
 | Etapa | Captura do relatório | Dados calculados | HTML original |
