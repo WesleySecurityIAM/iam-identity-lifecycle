@@ -1,18 +1,48 @@
-# A sessão continua ativa quando o vínculo termina?
+# L01–L04 · Vínculo empresarial
 
-**Na simulação, o operador A permaneceu identificado e perdeu a leitura na requisição seguinte.** O teste L04 manteve o operador, a sessão, o aparelho, a permissão de leitura e o relatório. Só o vínculo de A com a empresa mudou.
+B consegue ler o relatório de B. A recebe a negativa no mesmo relatório. Ao perder o próprio vínculo com A, o operador A também deixa de ler o relatório de A na mesma sessão.
 
-| [L04 · mesma sessão e mesmo relatório](../recuperacao-pj/rodada-02.txt#L21-L28) | Resposta | Motivo interno |
-|---|---|---|
-| Vínculo ativo | `200` com o relatório A | `leitura_permitida` |
-| Vínculo inativo | `403` com “Leitura negada.” | `vinculo_ausente_ou_inativo` |
+**[Objetivo, regra e interpretação do teste](../04-engenharia-iam-ciam/autorizacao-por-empresa.md)** · [Fonte da rodada](../recuperacao-pj/rodada-02.txt#L3-L28)
 
-**Controle complementar.** No mesmo relatório B, [B recebeu o conteúdo](../recuperacao-pj/rodada-02.txt#L9-L13) e [A recebeu apenas a negativa](../recuperacao-pj/rodada-02.txt#L15-L19). O Flask encontra a empresa pelo cadastro do relatório e consulta o vínculo a cada leitura.
+## Extrato do Flask local · 20/12/2026
 
-**Limite.** L04 começa com uma sessão preparada. No [teste pelo navegador com Keycloak](../login-clientes/README.md#resultados-no-navegador), L02 e L03 têm evidências parciais e L04 está pendente.
+Sessões e dados simulados. Os horários da rodada usam UTC−03:00.
 
-### Como conferir
+```text
+[L01] python primeiro_teste.py --empresa A --operador A
+Decisao interna: leitura_permitida | cadastros preservados
+GET /relatorios/relatorio-a -> 200 OK
+Relatorio A - Empresa A
+PASSOU - Operador A leu o relatorio da Empresa A.
+```
 
-Na [pasta da matriz](../recuperacao-pj/README.md#como-reproduzir), com o ambiente preparado, execute `python reproduzir.py L02 L03 L04`. Os links nos resultados abrem os trechos da rodada local de 20/12/2026, com sessões simuladas no Flask.
+```text
+[L02] python primeiro_teste.py --empresa B --operador B
+Decisao interna: leitura_permitida | cadastros preservados
+GET /relatorios/relatorio-b -> 200 OK
+Relatorio B - Empresa B
+PASSOU - Operador B leu o relatorio da Empresa B.
+```
 
-[Teste de retirada e restauração do vínculo](../recuperacao-pj/primeiro_teste.py#L92-L118) · [Voltar à jornada PJ](../README.md)
+```text
+[L03] python primeiro_teste.py --empresa B --operador A
+Decisao interna: vinculo_ausente_ou_inativo | cadastros preservados
+GET /relatorios/relatorio-b -> 403 FORBIDDEN
+Leitura negada.
+PASSOU - Operador A teve a leitura negada sem receber o relatorio.
+```
+
+```text
+[L04] python primeiro_teste.py --retestar-vinculo
+Decisao interna: leitura_permitida | cadastros preservados
+Antes da inativacao: 200 OK
+Relatorio A - Empresa A
+Decisao interna: vinculo_ausente_ou_inativo | cadastros preservados
+Depois da inativacao: 403 FORBIDDEN
+Leitura negada.
+PASSOU - Mesma sessao, vinculo inativo e relatorio protegido.
+```
+
+[Preparar o ambiente](../recuperacao-pj/README.md#como-reproduzir) e executar `python reproduzir.py L01 L02 L03 L04`.
+
+[Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md)

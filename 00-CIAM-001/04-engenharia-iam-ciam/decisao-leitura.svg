@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 548" width="880" height="548" role="img" aria-labelledby="title desc">
+  <title id="title">Autorização da leitura no servidor</title>
+  <desc id="desc">Para um relatório existente, o Flask exige sessão autenticada, identidade associada, permissão de leitura, vínculo vigente e aparelho autorizado. Sem sessão responde 401. Se faltar uma condição de autorização, responde 403. Só entrega o relatório após todas as verificações.</desc>
+  <rect width="880" height="548" rx="18" fill="#f1f6f5"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="16" y="16" width="848" height="516" rx="14" fill="#fff" stroke="#d5e4df"/>
+    <text x="40" y="54" fill="#153b3e" font-size="23" font-weight="700" text-anchor="start">03   Decisão de leitura no Flask</text>
+    <text x="838" y="54" fill="#456362" font-size="16" font-weight="400" text-anchor="end">Relatório existente</text>
+    <rect x="38" y="79" width="428" height="52" rx="10" fill="#f2f8f6" stroke="#b6d6cb"/>
+    <text x="252" y="112" fill="#153b3e" font-size="19" font-weight="600" text-anchor="middle">Sessão autenticada?</text>
+    <path d="M466 105 L543 105" fill="none" stroke="#934300" stroke-width="2"/>
+    <path d="M553 105 l-13 -7 l0 14 Z" fill="#934300"/>
+    <text x="508" y="95" fill="#934300" font-size="16" font-weight="600" text-anchor="middle">Não</text>
+    <rect x="556" y="79" width="284" height="52" rx="10" fill="#fff3e8" stroke="#f3dac4"/>
+    <text x="698" y="112" fill="#934300" font-size="18" font-weight="600" text-anchor="middle">401  ·  Entrada necessária</text>
+    <path d="M252 131 L252 161" fill="none" stroke="#016850" stroke-width="2"/>
+    <path d="M252 171 l-7 -13 l14 0 Z" fill="#016850"/>
+    <text x="267" y="157" fill="#016850" font-size="16" font-weight="600" text-anchor="start">Sim</text>
+    <rect x="38" y="173" width="428" height="52" rx="10" fill="#f2f8f6" stroke="#b6d6cb"/>
+    <text x="252" y="206" fill="#153b3e" font-size="19" font-weight="600" text-anchor="middle">Operador associado e com leitura?</text>
+    <path d="M466 199 L543 199" fill="none" stroke="#934300" stroke-width="2"/>
+    <path d="M553 199 l-13 -7 l0 14 Z" fill="#934300"/>
+    <text x="508" y="189" fill="#934300" font-size="16" font-weight="600" text-anchor="middle">Não</text>
+    <rect x="556" y="173" width="284" height="52" rx="10" fill="#fff3e8" stroke="#f3dac4"/>
+    <text x="698" y="206" fill="#934300" font-size="18" font-weight="600" text-anchor="middle">403  ·  Sem autorização</text>
+    <path d="M252 225 L252 255" fill="none" stroke="#016850" stroke-width="2"/>
+    <path d="M252 265 l-7 -13 l14 0 Z" fill="#016850"/>
+    <text x="267" y="251" fill="#016850" font-size="16" font-weight="600" text-anchor="start">Sim</text>
+    <rect x="38" y="267" width="428" height="52" rx="10" fill="#f2f8f6" stroke="#b6d6cb"/>
+    <text x="252" y="300" fill="#153b3e" font-size="19" font-weight="600" text-anchor="middle">Vínculo ativo na empresa do relatório?</text>
+    <path d="M466 293 L543 293" fill="none" stroke="#934300" stroke-width="2"/>
+    <path d="M553 293 l-13 -7 l0 14 Z" fill="#934300"/>
+    <text x="508" y="283" fill="#934300" font-size="16" font-weight="600" text-anchor="middle">Não</text>
+    <rect x="556" y="267" width="284" height="52" rx="10" fill="#fff3e8" stroke="#f3dac4"/>
+    <text x="698" y="300" fill="#934300" font-size="18" font-weight="600" text-anchor="middle">403  ·  Sem vínculo ativo</text>
+    <path d="M252 319 L252 349" fill="none" stroke="#016850" stroke-width="2"/>
+    <path d="M252 359 l-7 -13 l14 0 Z" fill="#016850"/>
+    <text x="267" y="345" fill="#016850" font-size="16" font-weight="600" text-anchor="start">Sim</text>
+    <rect x="38" y="361" width="428" height="52" rx="10" fill="#f2f8f6" stroke="#b6d6cb"/>
+    <text x="252" y="394" fill="#153b3e" font-size="19" font-weight="600" text-anchor="middle">Aparelho autorizado para esse vínculo?</text>
+    <path d="M466 387 L543 387" fill="none" stroke="#934300" stroke-width="2"/>
+    <path d="M553 387 l-13 -7 l0 14 Z" fill="#934300"/>
+    <text x="508" y="377" fill="#934300" font-size="16" font-weight="600" text-anchor="middle">Não</text>
+    <rect x="556" y="361" width="284" height="52" rx="10" fill="#fff3e8" stroke="#f3dac4"/>
+    <text x="698" y="394" fill="#934300" font-size="18" font-weight="600" text-anchor="middle">403  ·  Aparelho bloqueado</text>
+    <path d="M252 413 L252 443" fill="none" stroke="#016850" stroke-width="2"/>
+    <path d="M252 453 l-7 -13 l14 0 Z" fill="#016850"/>
+    <text x="267" y="439" fill="#016850" font-size="16" font-weight="600" text-anchor="start">Sim</text>
+    <rect x="38" y="455" width="428" height="53" rx="10" fill="#016850" stroke="#016850"/>
+    <text x="252" y="488" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">200  ·  Relatório entregue</text>
+    <text x="698" y="475" fill="#153b3e" font-size="17" font-weight="600" text-anchor="middle">O motivo fica no servidor.</text>
+    <text x="698" y="498" fill="#153b3e" font-size="17" font-weight="400" text-anchor="middle">O 403 não inclui o relatório.</text>
+  </g>
+</svg>

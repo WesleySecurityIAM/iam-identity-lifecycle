@@ -1,0 +1,13 @@
+event_id,attempt_id,horario_utc,jornada,aparelho_inicio,etapa,resultado,motivo
+EV-001,REC-A,2026-12-15T23:46:00Z,recuperacao,novo,inicio,registrado,troca_de_aparelho
+EV-002,REC-A,2026-12-15T23:48:00Z,recuperacao,novo,aprovacao,aprovado,alcada_vigente
+EV-003,REC-A,2026-12-15T23:50:00Z,recuperacao,novo,verificacao,falha,verificacao_nao_concluida
+EV-004,REC-B,2026-12-15T23:59:00Z,recuperacao,novo,inicio,registrado,troca_de_aparelho
+EV-005,REC-B,2026-12-16T00:01:00Z,recuperacao,novo,aprovacao,aprovado,alcada_vigente
+EV-006,REC-C,2026-12-16T00:02:00Z,recuperacao,novo,inicio,registrado,troca_de_aparelho
+EV-007,REC-B,2026-12-16T00:02:30Z,recuperacao,novo,verificacao,sucesso,identidade_verificada
+EV-008,REC-B,2026-12-16T00:03:00Z,recuperacao,novo,leitura_relatorio,permitida,leitura_no_novo_aparelho
+EV-008,REC-B,2026-12-16T00:03:00Z,recuperacao,novo,leitura_relatorio,permitida,leitura_no_novo_aparelho
+EV-009,REC-C,2026-12-16T00:04:00Z,recuperacao,novo,aprovacao,aprovado,alcada_vigente
+EV-010,REC-D,2026-12-16T00:13:00Z,recuperacao,novo,inicio,registrado,troca_de_aparelho
+EV-011,REC-D,2026-12-16T00:16:00Z,recuperacao,novo,aprovacao,aprovado,alcada_vigente

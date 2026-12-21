@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recuperação de acesso PJ · CIAM-001</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#122f32;background:#f1f4f1;--green:#006b56;--line:#d4dfd9;--muted:#486361}
+body{margin:0;background:radial-gradient(ellipse at 72% 49%,#dbeae2 0,transparent 50%);min-height:100vh}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0;font-weight:600}
+button:hover{filter:brightness(.91)}
+:focus-visible{outline:3px solid #1466be;outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.row,header,nav,.brand,.pill,.primary,.company,.mark,.option,.meta,.bar{display:flex;align-items:center;gap:10px}
+header{padding:15px clamp(20px,5vw,90px);justify-content:space-between;border-bottom:1px solid var(--line);background:#f8faf8}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.4px}
+.brand small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:1px;border-left:1px solid #b1c4bf;padding-left:14px;margin-left:5px}
+.mark{background:#07483e;color:#adf3ce;padding:7px;border-radius:11px}
+.pill{font-size:14px;background:#fff;border:1px solid #cad7d1;padding:10px 15px;border-radius:40px;justify-content:center}
+.pill .icon{width:17px;height:17px}
+main{max-width:1010px;padding:32px 38px;margin:auto;display:grid;grid-template-columns:minmax(320px,405px) minmax(343px,382px);gap:clamp(40px,9vw,125px);align-items:center;justify-content:center;min-height:calc(100vh - 74px)}
+.kicker,.meta{font-size:12px;letter-spacing:1.55px;text-transform:uppercase;font-weight:700;color:var(--green)}
+.kicker{display:flex;align-items:center;gap:9px}
+.kicker:before{content:"";background:#11795e;height:2px;width:23px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,3.65vw,49px);line-height:1.06;letter-spacing:-1.9px;margin:14px 0 16px}
+p{line-height:1.48;color:var(--muted)}
+fieldset{border:none;margin:25px 0 18px;padding:0;min-width:0}
+legend,.label{padding:0;font-weight:650;font-size:14px;margin-bottom:10px;display:block}
+.option{position:relative;background:#fff;border:1px solid var(--line);border-radius:15px;gap:13px;padding:14px;margin:8px 0;cursor:pointer;line-height:1.3}
+.option:has(:checked){box-shadow:inset 0 0 0 1px var(--green);background:#f5fffa;border-color:var(--green)}
+.option:hover{border-color:var(--green)}
+.option input{order:3;margin:0 1px 0 auto;accent-color:var(--green);width:18px;height:18px;flex:none}
+.tile{border-radius:11px;width:38px;height:38px;display:grid;place-items:center;background:#cef1df;color:#00624b;flex:none}
+.option:nth-of-type(2) .tile{background:#fff0d7;color:#8f5000}
+.option:nth-of-type(3) .tile{background:#ebe8fa;color:#5b4d90}
+.option b{font-size:15px;font-weight:650}
+.option small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.bar{justify-content:space-between;gap:6px}
+.bar label{font-size:14px;font-weight:600}
+select{max-width:63%;font-size:14px;background:#fff;border:1px solid #bccdc7;border-radius:10px;padding:9px}
+.note{font-size:13px;margin-top:18px;line-height:1.5}
+.device{width:100%;background:white;border:7px solid #143538;box-shadow:0 20px 42px #153a3821,0 3px 5px #153a381a;border-radius:42px;overflow:hidden}
+.phone{min-height:640px;display:flex;flex-direction:column;padding:23px 24px 20px}
+.company,.meta{justify-content:space-between}
+.company{font-size:15px;font-weight:650}
+.company small{font-weight:500;font-size:12px;color:#45605f}
+.company .icon{color:var(--green)}
+.steps{display:flex;gap:5px;margin:21px 0 9px}
+.steps span{height:4px;border-radius:6px;background:#e4ece9;flex:1}
+.steps .on{background:#00836a}
+.meta{font-size:11px;letter-spacing:1.2px}
+.hero{width:100%;height:157px;margin:14px 0 18px;overflow:hidden;border-radius:19px;background:#e3f5ea;color:#00735d}
+.hero svg{width:100%;height:100%}
+.hero.warn{background:#fff2df;color:#985015}
+.hero.stop{background:#f0edff;color:#554387}
+h2{font-size:27px;line-height:1.14;font-weight:700;letter-spacing:-.85px;margin-bottom:11px;color:#102f31}
+.phone p{font-size:15px;line-height:1.47}
+.box{display:flex;align-items:flex-start;gap:10px;background:#f2f6f5;border-radius:13px;padding:13px;margin:17px 0 10px;font-size:14px;color:#36514f;line-height:1.45}
+.box .icon{margin-top:1px;color:#236557}
+.box b{color:#153c37;display:block;margin-bottom:2px}
+.actions{margin-top:auto;padding-top:12px}
+.primary{padding:15px 14px;justify-content:center;border-radius:14px;font-size:16px;width:100%;background:#006b56;color:white;min-height:51px}
+.primary:hover{background:#005746}
+.secondary{display:block;margin:10px auto 0;color:var(--green);min-height:35px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.baseline{text-align:center;font-size:12px;color:#5b716e;margin-top:13px}
+.alert{color:#714000;font-size:14px;line-height:1.4;margin:8px 0;font-weight:600}
+#event{background:#133e3b;color:#fff;padding:17px 18px;border-radius:15px;margin-top:21px}
+#event p{font-size:14px;color:#deefe8;margin:5px 0 13px}
+#event button{background:#b8f2d5;color:#073e32;min-height:43px;padding:10px}
+.only main{grid-template-columns:minmax(0,382px);padding:15px}
+.only aside,.only .brand small,.only #reset{display:none}
+.only header{background:transparent;border:0}
+.only .brand{font-size:14px;color:#47645d}
+@media(max-height:790px) and (min-width:801px){
+ main{padding-block:16px}.phone{min-height:573px;padding:18px 22px}.hero{height:124px;margin:11px 0 14px}.steps{margin-top:16px}
+ header{padding-block:10px}h1{font-size:39px}fieldset{margin:15px 0}.option{padding:10px 13px}.note{margin-top:12px}
+}
+@media(max-width:800px){
+ main,.only main{grid-template-columns:minmax(0,430px);padding:16px;gap:28px;min-height:0}
+ header{padding:10px 15px}.brand{font-size:15px}.brand small,.pill .icon{display:none}
+ .pill{padding:9px 12px;font-size:13px}nav{gap:6px}
+ .phone{min-height:580px;padding:19px}.device{order:-1;border-width:3px;border-radius:30px}.hero{height:133px}
+ .only .device{border:0;box-shadow:none;border-radius:0}.only main{padding:0;margin:auto}.only{background:white}
+ .only .phone{min-height:calc(100svh - 60px);padding:15px 22px 23px}
+ .only header{padding-bottom:0}.only .brand{font-size:13px}
+ .steps{margin-top:16px}h2{font-size:26px}.box{margin-top:13px}
+ aside{padding:0 3px 20px}.only .hero{height:clamp(104px,18vh,174px)}
+ body.waiting:not(.only) aside{display:contents}
+ body.waiting:not(.only) aside>*:not(#event){display:none}
+ #event{margin-top:0}
+}
+@media(max-width:390px){.brand .mark{display:none}.brand{font-size:14px}.pill{font-size:12px;padding:9px}.phone{padding:16px}.hero{height:115px}h2{font-size:24px}}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5Z"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v3"/></symbol>
+ <symbol id="building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V3h10v18m0-12h4v12M9 7h2m-2 4h2m-2 4h2"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="phoneIcon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+ <symbol id="report" viewBox="0 0 24 24"><path d="M5 22V2h10l4 4v16H5Zm4-5v-3m3 3V8m3 9v-6"/></symbol>
+</defs></svg>
+<header>
+ <div class="brand"><span class="mark"><svg class="icon"><use href="#shield"/></svg></span>Acesso PJ <small>CIAM-001</small></div>
+ <nav aria-label="Demonstração"><button id="mode" class="pill" aria-pressed="false"><svg class="icon"><use href="#expand"/></svg><span>Modo participante</span></button>
+ <button id="reset" class="pill"><svg class="icon"><use href="#refresh"/></svg>Reiniciar</button></nav>
+</header>
+<main>
+ <aside>
+  <div class="kicker">Laboratório de Produto</div>
+  <h1>Recuperação<br>de acesso PJ</h1>
+  <p>Um operador trocou de celular. Acompanhe o pedido até a primeira leitura do relatório da empresa no novo aparelho.</p>
+  <fieldset><legend>Escolha o resultado da simulação</legend>
+   <label class="option"><input type="radio" name="scenario" value="ok" checked><span class="tile"><svg class="icon"><use href="#check"/></svg></span><span><b>Acesso recuperado</b><small>Verificação e leitura permitidas</small></span></label>
+   <label class="option"><input type="radio" name="scenario" value="fail"><span class="tile"><svg class="icon"><use href="#alert"/></svg></span><span><b>Verificação sem sucesso</b><small>O novo aparelho segue bloqueado</small></span></label>
+   <label class="option"><input type="radio" name="scenario" value="denied"><span class="tile"><svg class="icon"><use href="#lock"/></svg></span><span><b>Leitura negada</b><small>Vínculo inativado antes da leitura</small></span></label>
+  </fieldset>
+  <div class="bar"><label for="variant">Tela de espera</label><select id="variant"><option value="new">Texto proposto</option><option value="old">Texto inicial</option></select></div>
+  <div id="event" hidden>
+   <b>Ação do representante</b><p>Na simulação, outra pessoa com alçada na Empresa A aprova o pedido em um computador habilitado.</p>
+   <button id="approve" class="primary">Simular aprovação externa</button>
+  </div>
+  <p class="note">Protótipo independente com dados fictícios. Trocar o resultado reinicia o pedido. Nenhuma conta é acessada.</p>
+ </aside>
+ <section class="device" aria-label="Tela do operador">
+  <div class="phone">
+   <div class="company"><span class="row"><svg class="icon"><use href="#building"/></svg>Empresa A</span><small>Operador A</small></div>
+   <div class="steps" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+   <div class="meta"><span id="step"></span><span id="tag"></span></div>
+   <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 320 164" fill="none">
+     <circle cx="159" cy="82" r="73" fill="white" opacity=".5"/>
+     <g stroke="currentColor" stroke-width="1.4" opacity=".27" stroke-dasharray="4 5"><path d="M52 101h45q10 0 10-10V56h45m52 58h32q11 0 11-11V57h28"/></g>
+     <g fill="currentColor"><circle cx="52" cy="101" r="4"/><circle cx="275" cy="57" r="4"/></g>
+     <g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M71 43h12m-6-6v12m176 69h10m-5-5v10"/></g>
+     <ellipse cx="157" cy="144" rx="66" ry="6" fill="#062d29" opacity=".09"/>
+     <g transform="rotate(-8 145 80)">
+      <rect x="106" y="19" width="78" height="124" rx="15" fill="#143e3b"/>
+      <rect x="111" y="24" width="68" height="114" rx="11" fill="white"/>
+      <rect x="132" y="28" width="26" height="5" rx="2.5" fill="#143e3b"/>
+      <rect x="119" y="45" width="52" height="40" rx="7" fill="currentColor" opacity=".14"/>
+      <svg x="131" y="51" width="28" height="28" class="icon" style="width:28px;height:28px"><use href="#building"/></svg>
+      <path d="M121 97h44m-44 10h30m-14 24h16" stroke="#a1b8b3" stroke-width="4" stroke-linecap="round"/>
+     </g>
+     <circle cx="196" cy="103" r="33" fill="currentColor" stroke="white" stroke-width="5"/>
+     <svg x="177" y="84" width="38" height="38" color="white" class="icon" style="width:38px;height:38px"><use id="symbol" href="#shield"/></svg>
+    </svg>
+   </div>
+   <h2 id="title" tabindex="-1"></h2>
+   <p id="message"></p>
+   <div class="box"><svg class="icon"><use id="hintIcon" href="#phoneIcon"/></svg><div><b id="tip"></b><span id="detail"></span></div></div>
+   <div id="feedback" role="status" class="alert"></div>
+   <div class="actions"><button id="action" class="primary"><span></span><svg class="icon"><use href="#arrow"/></svg></button>
+    <button id="help" class="secondary" aria-expanded="false">Preciso de ajuda</button>
+    <p id="helpText" hidden>Procure o responsável pelos acessos da Empresa A e informe o pedido REC-001. Não envie senhas ou códigos.</p>
+   </div>
+   <div class="baseline">Simulação • Dados fictícios</div>
+  </div>
+ </section>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+// O protótipo representa as decisões do laboratório, sem fazer chamadas ao servidor.
+const screens = {
+ start:[1,'Novo celular','shield','Recupere seu acesso','Solicite a liberação para usar este celular na Empresa A. Você pode começar sem o aparelho antigo.','Este celular','O pedido será enviado a um representante da empresa.','Solicitar recuperação','phoneIcon'],
+ waiting:[2,'REC-001','clock','Aguardando liberação','Um representante da Empresa A com permissão para aprovar precisa liberar seu pedido em um computador habilitado.','O que faço agora?','Consulte o andamento aqui. Após a aprovação, volte a esta tela para verificar sua identidade.','Consultar andamento','clock'],
+ old:[2,'REC-001','clock','Pedido em análise','A liberação está pendente no canal da empresa.','Pedido registrado','Acompanhe sua solicitação por aqui.','Continuar recuperação','clock'],
+ approved:[3,'REC-001','check','Pedido aprovado','A Empresa A liberou a próxima etapa. Agora você precisa confirmar sua identidade neste celular.','O acesso ainda está bloqueado','Você poderá tentar abrir o relatório depois da verificação.','Continuar recuperação','lock'],
+ verify:[4,'REC-001','shield','Verifique sua identidade','Confirme sua identidade para prosseguir com a troca de celular.','Verificação simulada','Esta demonstração não solicita senha, foto ou código.','Simular verificação','shield'],
+ ready:[5,'REC-001','report','Identidade verificada','Abra o Relatório A para confirmar se o acesso da empresa já funciona neste celular.','Troca de aparelho','O celular anterior foi desativado. Sua permissão será conferida ao abrir o relatório.','Abrir Relatório A','phoneIcon'],
+ fail:[4,'REC-001','alert','Verificação sem sucesso','Não foi possível confirmar sua identidade. O acesso neste celular continua bloqueado.','Como prosseguir','Tente verificar novamente. Se o problema continuar, peça ajuda.','Tentar novamente','alert','warn'],
+ denied:[5,'REC-001','lock','Acesso indisponível','Sua identidade foi verificada, mas não foi possível abrir o relatório. A recuperação continua incompleta.','Próximo passo','Peça ao responsável pelos acessos da Empresa A para conferir sua permissão. Informe o pedido REC-001.','Ver orientação de suporte','lock','stop'],
+ done:[5,'Concluído','check','Acesso recuperado','Você abriu o relatório da Empresa A neste celular. Seu pedido de recuperação foi concluído.','Relatório A · Empresa A','Resumo fictício de operações do mês disponível para leitura.','Ver resumo do pedido','report']
+};
+let state='start', approved=false, participant=false;
+function render(next, focus=true) {
+ state=next;
+ const waiting=state==='waiting';
+ const [step,tag,icon,title,message,tip,detail,button,hint,tone='']=screens[waiting && el('variant').value==='old'?'old':state];
+ document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i<step));
+ el('step').textContent='Etapa '+step+' de 5';
+ for(const [id,value] of Object.entries({tag,title,message,tip,detail}))el(id).textContent=value;
+ el('action').firstElementChild.textContent=button;
+ document.querySelector('.hero').className='hero '+tone;
+ el('symbol').setAttribute('href','#'+icon);
+ el('hintIcon').setAttribute('href','#'+hint);
+ el('feedback').textContent='';
+ el('help').hidden=['done','denied'].includes(state);
+ el('help').setAttribute('aria-expanded','false');
+ el('helpText').hidden=true;
+ el('helpText').textContent=state==='start'?'Se precisar de apoio, procure o responsável pelos acessos da sua empresa.':'Procure o responsável pelos acessos da Empresa A e informe o pedido REC-001. Não envie senhas ou códigos.';
+ el('event').hidden=!waiting;
+ document.body.classList.toggle('waiting',waiting);
+ if(waiting){
+   el('approve').hidden=approved;
+   el('event').querySelector('p').textContent=approved?'Aprovação registrada. O operador precisa consultar o pedido no celular.':'Na simulação, outra pessoa com alçada na Empresa A aprova o pedido em um computador habilitado.';
+ }
+ if(focus){el('title').focus({preventScroll:true}); if(innerWidth<=800)window.scrollTo(0,0)}
+}
+function reset(){approved=false;render('start')}
+function approve(){
+ if(state!=='waiting'||approved)return;
+ approved=true;
+ el('approve').hidden=true;
+ el('event').querySelector('p').textContent='Aprovação registrada. O operador precisa consultar o pedido no celular.';
+ if(!participant)el('action').focus();
+}
+el('approve').onclick=approve;
+el('mode').onclick=()=>{
+ participant=!participant;
+ document.body.classList.toggle('only',participant);
+ el('mode').setAttribute('aria-pressed',String(participant));
+ el('mode').querySelector('span').textContent=participant?'Voltar ao painel':'Modo participante';
+ window.scrollTo(0,0);
+};
+el('reset').onclick=reset;
+document.querySelectorAll('input[name=scenario]').forEach(x=>x.onchange=reset);
+el('variant').onchange=()=>{if(state==='waiting')render('waiting',false)};
+document.addEventListener('keydown',e=>{if(e.altKey && e.key.toLowerCase()==='a'){e.preventDefault();approve()}});
+el('help').onclick=()=>{
+ el('helpText').hidden=!el('helpText').hidden;
+ el('help').setAttribute('aria-expanded',String(!el('helpText').hidden));
+ if(!el('helpText').hidden)el('helpText').scrollIntoView({block:'nearest'});
+};
+el('action').onclick=()=>{
+ const scenario=document.querySelector('input[name=scenario]:checked').value;
+ switch(state){
+ case 'start':render('waiting');break;
+ case 'waiting':
+   if(approved)render('approved');
+   else el('feedback').textContent='O pedido ainda aguarda liberação.';
+   break;
+ case 'approved':case 'fail':render('verify');break;
+ case 'verify':render(scenario==='fail'?'fail':'ready');break;
+ case 'ready':render(scenario==='denied'?'denied':'done');break;
+ case 'denied':el('feedback').textContent='Use o canal de suporte da empresa. Nunca envie sua senha ou códigos.';break;
+ case 'done':el('feedback').textContent='REC-001 · Aprovado, verificado e concluído com a leitura do Relatório A.';break;
+ }
+};
+render('start',false);
+</script>
+</body>
+</html>

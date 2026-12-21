@@ -1,21 +1,47 @@
-# Quando a aprovação resulta em acesso?
+# V01–V03 · Recuperação e uso único
 
-**A aprovação foi bem-sucedida nos dois testes. Só V02 terminou com a leitura do relatório no celular novo.**
+Em V01, a aprovação foi seguida de uma falha de verificação. Em V02, só a leitura no celular novo concluiu a recuperação. V03 mostra por que a aprovação é específica de cada pedido.
 
-| Etapa | [V01 · verificação falhou](../recuperacao-pj/rodada-02.txt#L87-L94) | [V02 · verificação passou](../recuperacao-pj/rodada-02.txt#L96-L106) |
-|---|---|---|
-| Aprovação | `200` | `200` |
-| Verificação simulada | `403` | `200` |
-| Leitura no novo aparelho | `403` | `200` |
-| Leitura no antigo | `200` | `403` |
-| Estado final | Aguarda verificação | Pedido consumido |
+**[Objetivo, regra e interpretação do teste](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** · [Fonte da rodada](../recuperacao-pj/rodada-02.txt#L87-L113)
 
-Em V02, após a verificação, o pedido ainda aguardava a leitura. A primeira resposta autorizada para o relatório esperado concluiu a tentativa. Uma nova tentativa de usar o pedido recebeu `409`.
+## Extrato do Flask local · 20/12/2026
 
-**Como medir.** Na análise planejada, uma aprovação sem leitura registrada exige conferir a coleta e o último evento da tentativa. Os dois testes demonstram regras. As [taxas da jornada](../README.md#indicadores-da-jornada) ainda dependem da análise dos dados sintéticos no Excel e no SQL.
+Sessões e dados simulados. Os horários da rodada usam UTC−03:00.
 
-### Como conferir
+```text
+[V01] python teste_verificacao.py --resultado falha
+Aprovacao do representante: 200 OK
+Estado antes da leitura: aprovado_aguardando_verificacao
+Verificacao simulada: 403 FORBIDDEN
+Estado do pedido: aprovado_aguardando_verificacao
+Celular novo: pendente | leitura 403 FORBIDDEN
+Celular antigo: autorizado | leitura 200 OK
+PASSOU - decisao de acesso coerente com a verificacao.
+```
 
-Na [pasta da matriz](../recuperacao-pj/README.md#como-reproduzir), com o ambiente preparado, execute `python reproduzir.py V01 V02`. Os links nos resultados abrem os trechos da rodada local de 20/12/2026, com sessões simuladas no Flask.
+```text
+[V02] python teste_verificacao.py --resultado sucesso --testar-consumo
+Aprovacao do representante: 200 OK
+Estado antes da leitura: aguardando_retomada
+Verificacao simulada: 200 OK
+Estado do pedido: consumido
+Celular novo: autorizado | leitura 200 OK
+Celular antigo: revogado | leitura 403 FORBIDDEN
+Estado depois da leitura: consumido
+PASSOU - decisao de acesso coerente com a verificacao.
+Segunda tentativa na REC-001: 409 CONFLICT
+PASSOU - pedido consumido, sem nova troca de aparelho.
+```
 
-[Regra que registra a retomada](../recuperacao-pj/teste_verificacao.py#L46-L59) · [Voltar à jornada PJ](../README.md)
+```text
+[V03] python teste_aprovacao_por_pedido.py
+Aprovacao da REC-001: 200 OK
+REC-002 sem aprovacao propria: 409 CONFLICT | leitura 403 FORBIDDEN
+Estado da REC-002: pendente
+REC-002 com aprovacao propria: 200 OK | leitura 200 OK
+PASSOU - cada pedido teve sua propria aprovacao.
+```
+
+[Preparar o ambiente](../recuperacao-pj/README.md#como-reproduzir) e executar `python reproduzir.py V01 V02 V03`.
+
+[Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md)

@@ -2,7 +2,9 @@
 
 **O Operador A entrou pelo Keycloak e leu o relatório da Empresa A.** No relatório da Empresa B, B recebeu `200` e A recebeu `403`. Os registros de navegador dessas duas consultas ainda são parciais.
 
-[Provas no navegador](#resultados-no-navegador) · [Arquitetura](#onde-o-acesso-é-decidido) · [Teste das rotas sem login](#reteste-local) · [Pendências](#próxima-verificação)
+[Provas no navegador](#resultados-no-navegador) · [Fluxo OIDC](../04-engenharia-iam-ciam/arquitetura-oidc.md) · [Teste das rotas sem login](#reteste-local) · [Pendências](#próxima-verificação)
+
+**Para Produto.** Se a sessão identifica o operador e a recusa aparece ao abrir o relatório, investigar a autorização daquele recurso antes de pedir um novo login. O indicador de entrada e o de recuperação medem etapas diferentes.
 
 ## Resultados no navegador
 
@@ -30,30 +32,20 @@ Horário local de 16/12/2026. As duas últimas linhas registram o status. A iden
 
 ## Onde o acesso é decidido
 
-```mermaid
-sequenceDiagram
-    participant N as Navegador
-    participant F as Flask
-    participant K as Keycloak
-    participant C as Cadastro simulado
-    N->>F: GET /login
-    F-->>N: 302 para o provedor
-    N->>K: Pedido OIDC com desafio PKCE
-    K-->>N: Redirecionamento após autenticação
-    N->>F: Callback com código e state
-    F->>K: Troca do código com verificador PKCE
-    K-->>F: Tokens
-    F->>F: Valida o ID token e cria a sessão
-    F-->>N: Redireciona para /sessao
-    N->>F: GET do relatório com cookie de sessão
-    F->>C: Consulta operador, empresa, permissão, vínculo e aparelho
-    C-->>F: Condições atuais da leitura
-    F-->>N: 200 com relatório ou 403 sem conteúdo protegido
+[Ver o fluxo OIDC e a decisão de leitura, com setas por etapa](../04-engenharia-iam-ciam/arquitetura-oidc.md)
+
+**Para Engenharia.** Após a validação do ID token pela Authlib, o Flask guarda a identidade na sessão do servidor. A cada leitura, associa `iss` e `sub` a um operador interno. O nome exibido na tela serve para apresentação.
+
+```python
+# Trecho da rota de leitura da aplicação OIDC, com dados de configuração omitidos.
+chave = (identidade.get("iss"), identidade.get("sub"))
+operador = operadores_por_identidade.get(chave)
+if operador is None:
+    app.logger.info("Leitura negada: identidade OIDC sem associação.")
+    return Response("Leitura negada.", status=403, mimetype="text/plain")
 ```
 
-O diagrama representa o fluxo configurado. A troca pelo endpoint de tokens ocorre entre servidores. O navegador recebe o identificador da sessão local. O cadastro é uma estrutura de dados no laboratório, representada à parte para mostrar a decisão.
-
-O Flask associa o par `iss` e `sub` da identidade validada a um operador interno. A empresa vem do cadastro do relatório solicitado. A cada leitura, a aplicação confere o papel de leitor, o vínculo ativo com essa empresa e o aparelho autorizado. Uma identidade sem associação também pode gerar `403`. Por isso, o status sozinho não identifica a causa.
+Uma identidade sem associação e um operador sem vínculo podem receber o mesmo `403`. O motivo fica no servidor. Para o operador associado, a regra consulta a empresa do recurso, a permissão de leitura, o vínculo atual e o aparelho.
 
 ## Reteste local
 
@@ -73,7 +65,7 @@ O Flask associa o par `iss` e `sub` da identidade validada a um operador interno
 
 - **Antes da entrada.** Registrar o status HTTP de `/sessao` sem uma sessão ativa.
 - **L02 e L03.** Usar duas sessões distintas para pedir o mesmo Relatório B. Conferir o conteúdo de B na resposta permitida. Para A, conferir a ausência de conteúdo protegido e identificar a regra no log interno.
-- **L04.** Confirmar A em `/sessao` e ler o Relatório A. Manter sessão, operador, aparelho, permissão e recurso. Inativar apenas o vínculo empresarial e repetir as duas consultas sem novo login. Se a sessão cair ou o motivo da recusa for outro, a comparação é inconclusiva.
+- **L04.** Confirmar A em `/sessao` e ler o Relatório A. Manter sessão, operador, aparelho, permissão e recurso. Inativar apenas o vínculo empresarial e repetir as duas consultas sem novo login. Se a sessão cair ou o motivo da recusa for outro, a comparação é inconclusiva. Restaurar o vínculo e confirmar a leitura ao final.
 - **Evidência.** Registrar horário com fuso, método, rota sem parâmetros, status, corpo sanitizado e motivo. Não publicar credenciais, identificadores de sessão ou URLs de retorno completas.
 
-[Voltar ao portfólio](../../README.md#keycloak)
+[Vínculo e isolamento](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) · [Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md) · [Portfólio](../../README.md#keycloak)

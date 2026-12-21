@@ -1,20 +1,26 @@
-# O celular antigo ainda consegue ler o relatório?
+# D01 · Autorização do aparelho
 
-**Após a troca de autorização, o celular antigo perdeu a leitura mesmo com a sessão aberta.** Em D01, o mesmo operador pediu o mesmo relatório em duas sessões, uma para cada aparelho fictício.
+Depois da troca simulada, o celular antigo recebeu somente a negativa, mesmo com o cookie de sessão preservado. O novo recebeu o relatório.
 
-| [D01 · respostas observadas](../recuperacao-pj/rodada-02.txt#L30-L39) | Antes da troca | Depois da troca |
-|---|---|---|
-| Celular novo | Pendente · `403` | Autorizado · `200` |
-| Celular antigo | Autorizado · `200` | Revogado · `403` |
+**[Objetivo, regra e interpretação do teste](../04-engenharia-iam-ciam/troca-de-aparelho.md)** · [Fonte da rodada](../recuperacao-pj/rodada-02.txt#L30-L39)
 
-O teste alterou o estado dos dois aparelhos no servidor e confirmou que o cookie do celular antigo permaneceu igual. A negativa devolveu “Leitura negada.” e o motivo interno foi `aparelho_sem_autorizacao`.
+## Extrato do Flask local · 20/12/2026
 
-**Limite.** A prova cobre a política de leitura em um cadastro simulado. O teste não verifica posse física do aparelho nem encerramento da sessão no provedor.
+Sessões e dados simulados. Os horários da rodada usam UTC−03:00.
 
-[Ver quando a recuperação efetivamente termina](retomada.md)
+```text
+[D01] python primeiro_teste.py --testar-aparelhos
+Decisao interna: aparelho_sem_autorizacao | cadastros preservados
+Novo pendente: 403 FORBIDDEN | Leitura negada.
+Decisao interna: leitura_permitida | cadastros preservados
+Antigo ainda autorizado: 200 OK | Relatorio A - Empresa A
+Decisao interna: leitura_permitida | cadastros preservados
+Novo autorizado: 200 OK | Relatorio A - Empresa A
+Decisao interna: aparelho_sem_autorizacao | cadastros preservados
+Antigo revogado, mesma sessao: 403 FORBIDDEN | Leitura negada.
+PASSOU - Mesmo cookie de sessao antes e depois da revogacao.
+```
 
-### Como conferir
+[Preparar o ambiente](../recuperacao-pj/README.md#como-reproduzir) e executar `python reproduzir.py D01`.
 
-Na [pasta da matriz](../recuperacao-pj/README.md#como-reproduzir), com o ambiente preparado, execute `python reproduzir.py D01`. Os links nos resultados abrem os trechos da rodada local de 20/12/2026, com sessões simuladas no Flask.
-
-[Teste das duas sessões](../recuperacao-pj/primeiro_teste.py#L128-L157) · [Voltar à jornada PJ](../README.md)
+[Engenharia](../04-engenharia-iam-ciam/README.md) · [CIAM-001](../README.md)

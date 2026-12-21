@@ -1,62 +1,74 @@
-# Wesley de Sousa Lima · IAM e CIAM
+# Wesley de Sousa Lima · Produto digital e IAM/CIAM
 
-Investigo falhas de login e decisões de acesso. No laboratório, comparo o que clientes e colaboradores veem na tela com os registros do servidor.
+Busco um estágio em **Produtos Digitais** e quero crescer em Engenharia de Identidade e Acesso. Neste laboratório, investigo onde o cliente perde o acesso, proponho melhorias na jornada e testo se o servidor protege os dados de cada empresa.
 
-[Produto e indicadores](#produto-e-indicadores) · [Engenharia CIAM](#engenharia-ciam) · [IAM corporativo](#iam-corporativo) · [Índice de evidências](evidencias/README.md)
+[Produto e indicadores](#produto-e-indicadores) · [Engenharia IAM/CIAM](00-CIAM-001/04-engenharia-iam-ciam/README.md) · [IAM corporativo](#iam-corporativo) · [Índice de evidências](evidencias/README.md)
 
 <a id="recuperacao-pj"></a>
 <a id="ciam-001--recuperação-de-acesso-pj-após-troca-de-aparelho"></a>
 
-## [CIAM-001 · Recuperação de acesso PJ após troca de celular](00-CIAM-001/README.md)
+## [CIAM-001 · Recuperação de acesso PJ](00-CIAM-001/README.md) · Em andamento
 
-**O pedido foi aprovado. O operador recuperou o acesso?** Das duas tentativas aprovadas no laboratório, só uma passou pela verificação e terminou com a leitura do relatório no novo celular.
+**O operador trocou de celular e a empresa aprovou o pedido. Ele já consegue abrir o relatório?** Neste caso de gestão de acesso de clientes (CIAM), a aprovação libera a verificação de identidade. Se ela falhar, o novo aparelho continua bloqueado. Só a primeira leitura autorizada confirma a retomada.
+
+O protótipo compara duas mensagens de espera e três desfechos. A proposta é indicar quem deve agir e quando o operador pode avançar.
+
+**[Ver o protótipo e os três desfechos](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md)** · [Baixar o protótipo interativo (ZIP)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip) · [Abrir o caso completo](00-CIAM-001/README.md)
+
+<p align="center">
+  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#espera"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/espera.png" width="27%" alt="Pedido pendente. O operador pode consultar o andamento."></a>
+  &nbsp;
+  <a href="00-CIAM-001/01-produto-e-experiencia/README.md#aprovacao"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/aprovado.png" width="27%" alt="Pedido aprovado. Falta verificar a identidade no celular novo."></a>
+  &nbsp;
+  <a href="00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#desfechos"><img src="00-CIAM-001/01-produto-e-experiencia/prototipo/retomada.png" width="27%" alt="Acesso recuperado após abrir o relatório da empresa."></a>
+</p>
 
 ### Produto e indicadores
 
-| Pergunta | O que a evidência mostra |
+| Assunto | O que a prova mostra |
 |---|---|
-| [Quem deve agir agora?](00-CIAM-001/provas/tela-de-espera.md) | Tela de espera antes e depois da revisão. Falta testar com participante. |
-| [Onde a recuperação parou?](00-CIAM-001/provas/retomada.md) | Duas tentativas, da aprovação à leitura permitida ou negada. |
-| [Como medir login e recuperação?](00-CIAM-001/README.md#indicadores-da-jornada) | Duas taxas definidas. Cálculos em Excel e SQL pendentes. |
+| [Jornada do operador e do representante](00-CIAM-001/01-produto-e-experiencia/README.md) | A jornada alterna entre o celular do operador e o computador do representante. |
+| [Pedidos aprovados sem retomada](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md) | Das três tentativas fictícias com prazo encerrado, duas ficaram sem retomada registrada. Só uma tem falha identificada. |
+| [Indicadores de login e recuperação](00-CIAM-001/02-dados-e-desempenho/README.md) | Login e recuperação têm critérios distintos. Uma negativa de leitura pode ocorrer após um login válido. |
+| [Teste proposto para a tela de espera](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md) | Oferecer “Consultar andamento” durante a espera e observar a primeira ação. O teste com participante está pendente. |
 
 <a id="engenharia-ciam"></a>
 <a id="keycloak"></a>
 <a id="login-de-clientes-com-keycloak-e-autorização-no-flask"></a>
 <a id="engenharia-de-identidade--como-o-acesso-é-decidido"></a>
 
-### Engenharia CIAM · Autenticação e autorização
+### Engenharia IAM/CIAM
 
-**No navegador**, o Keycloak autenticou o operador A e o Flask [entregou o relatório da empresa A](00-CIAM-001/login-clientes/README.md#resultados-no-navegador). [Diagrama OpenID Connect](00-CIAM-001/login-clientes/README.md#onde-o-acesso-é-decidido)
+**[Fluxo OIDC e autorização de leitura](00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md)** · Após o [login com Keycloak no navegador](00-CIAM-001/login-clientes/README.md), o Flask reconheceu a sessão do operador A e entregou o relatório da Empresa A.
 
-**No Flask local**, [12 de 12 cenários passaram](00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes) com sessões, aparelhos e verificação simulados.
+**[12 de 12 cenários passaram no Flask local](00-CIAM-001/recuperacao-pj/README.md#matriz-de-testes)** com sessões simuladas. Ao retirar apenas o [vínculo empresarial](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md), a leitura mudou de `200` para `403` na mesma sessão.
 
-- [Vínculo empresarial](00-CIAM-001/provas/vinculo.md) · Após a retirada do vínculo, a leitura passou de `200` para `403` na mesma sessão.
-- [Alçada do representante](00-CIAM-001/provas/alcada.md) · O Flask recusou a aprovação quando o representante perdeu a permissão.
-- [Gestão de dispositivos](00-CIAM-001/provas/aparelhos.md) · O celular antigo perdeu o acesso mesmo com a sessão aberta.
-
-[Regra de leitura em Python](00-CIAM-001/recuperacao-pj/primeiro_teste.py#L25-L47) · [Reproduzir os testes](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir) · [Saída do reteste](00-CIAM-001/recuperacao-pj/rodada-02.txt)
+[Perda de alçada na aprovação](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md) · [Bloqueio do celular antigo](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md) · [Retomada e uso único do pedido](00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) · [Como repetir os 12 testes](00-CIAM-001/recuperacao-pj/README.md#como-reproduzir)
 
 <a id="entregas-pendentes-do-ciam-001"></a>
 
 <details>
-<summary><strong>CIAM-001 em andamento · Ver entregas pendentes</strong></summary>
+<summary>Próximas entregas do CIAM-001</summary>
 
-- [ ] **Produto** · Observar a primeira ação de um participante no protótipo, avaliar a sugestão de texto da IA, justificar a decisão e retestar.
-- [ ] **Dados** · Comparar dois períodos com dados sintéticos no Excel e no SQLite. Conferir as duas taxas por aparelho e investigar aprovações sem retomada registrada.
-- [ ] **Comunicação** · Apresentar o problema, os achados e a próxima decisão em três slides no PowerPoint.
-- [ ] **Engenharia** · Completar as provas de L02 e L03, executar [L04 na mesma sessão OIDC](00-CIAM-001/login-clientes/README.md#próxima-verificação) e demonstrar uma decisão de acesso sem IA.
+- [Testar a compreensão e decidir sobre o texto sugerido pela IA](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md).
+- [Comparar dois períodos no Excel e reconciliar os resultados em SQL](00-CIAM-001/02-dados-e-desempenho/README.md#proximas-entregas).
+- [Preparar a apresentação executiva de três slides](00-CIAM-001/03-comunicacao-executiva/README.md).
+- [Completar L02 e L03 e testar a perda de vínculo na sessão iniciada pelo Keycloak](00-CIAM-001/login-clientes/README.md#próxima-verificação).
 
 </details>
 
 ## IAM corporativo
 
+Com contas fictícias de colaboradores, acompanho a concessão e a retirada de permissões. Para confirmar o efeito de cada mudança, comparo o cadastro, os registros de entrada e a resposta do recurso.
+
 <a id="investigacoes-iam"></a>
+<a id="investigações-iam"></a>
 <a id="do-provisionamento-à-autorização"></a>
 
-### Investigações IAM
+### Investigações de acesso
 
-- [Senha aceita, login interrompido](evidencias/sanitizadas/IAM-006/README.md) · Correlacionei os eventos pelo `Request ID` e confirmei o login após a troca da senha expirada.
-- [Leitura após remoção de grupo](evidencias/sanitizadas/IAM-009/README.md) · O arquivo continuou acessível na conexão SMB aberta. Após a reconexão, o servidor negou a leitura.
+- [Senha aceita e login interrompido](evidencias/sanitizadas/IAM-006/README.md) · O `Request ID` ligou a interrupção à senha expirada. A nova entrada confirmou a recuperação.
+- [Permissão removida e arquivo ainda acessível](evidencias/sanitizadas/IAM-009/README.md) · A leitura continuou na conexão SMB aberta. O servidor a negou após a reconexão.
 
 <a id="ciclo-de-vida"></a>
 <a id="ciclo-de-vida-da-identidade"></a>
@@ -64,46 +76,36 @@ Investigo falhas de login e decisões de acesso. No laboratório, comparo o que 
 
 ### Ciclo de vida da identidade (JML)
 
-| Etapa | Resultado observado |
-|---|---|
-| [Admissão](evidencias/sanitizadas/IAM-011/README.md) | Conta bloqueada até a ativação. Entrada com MFA confirmada. |
-| [Mudança de área](evidencias/sanitizadas/IAM-002/README.md#execucao-ad) | Gabriela perdeu o acesso em Suporte e recebeu somente leitura no Financeiro. |
-| [Desligamento](evidencias/sanitizadas/IAM-003/README.md) | Após o bloqueio da conta e a remoção do vínculo com o grupo, o Entra recusou uma nova entrada. |
+[Admissão e ativação da conta](evidencias/sanitizadas/IAM-011/README.md) com MFA · [Mudança de área](evidencias/sanitizadas/IAM-002/README.md#execucao-ad) com retirada do acesso anterior · [Desligamento](evidencias/sanitizadas/IAM-003/README.md) com nova entrada recusada.
 
 <a id="entra-flask"></a>
+<a id="autenticação-com-microsoft-entra-id-e-autorização-no-flask"></a>
 <a id="autenticação-corporativa-e-autorização"></a>
-
-### Autenticação com Microsoft Entra ID e autorização no Flask
-
-O Entra ID autenticou as duas contas. Na mesma rota, [o Flask autorizou Isabela (`200`) e negou a leitura a Ana (`403`)](00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões). [Regra de autorização](00-CIAM-001/autenticacao-e-autorizacao/README.md#como-a-regra-funciona-no-código)
-
 <a id="identidade-hibrida"></a>
+<a id="identidade-híbrida"></a>
 <a id="identidade-híbrida-e-aplicações"></a>
-
-### Identidade híbrida
-
-[Sincronizei uma usuária e um grupo do Active Directory com o Entra ID](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md#escopo-e-validação). Após uma falha de rede, [validei a recuperação do Cloud Sync](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md#incidente-e-reteste).
-
 <a id="governança-de-acessos"></a>
+<a id="governança-e-automação"></a>
 <a id="fila-de-tickets"></a>
 <a id="índice-e-escopo"></a>
 <a id="automação-e-evidências"></a>
 
-### Governança e automação
+| Controle | O que foi verificado |
+|---|---|
+| [Login corporativo com Entra ID e Flask](00-CIAM-001/autenticacao-e-autorizacao/README.md#mesma-leitura-duas-decisões) | As duas contas entraram. Só Isabela recebeu o relatório financeiro. |
+| [Sincronização entre AD e Entra](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md#incidente-e-reteste) | O reteste confirmou a sincronização do Active Directory com o Entra após a falha de rede. |
+| [Recertificação de acessos](evidencias/sanitizadas/IAM-010/08-recertificacao-simulada.md) | Das 15 associações revisadas, 12 foram mantidas e [três foram retiradas da conta de serviço](evidencias/sanitizadas/IAM-010/10-servico-remocao-concessoes.md). |
+| [Automação em PowerShell](05-automacao/readme.md#scripts-e-escopos-da-v05) | [Conferência final no AD](evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md) e [segregação de funções](evidencias/sanitizadas/IAM-010/14-sod-resultado.md). |
 
-Na [recertificação simulada](evidencias/sanitizadas/IAM-010/08-recertificacao-simulada.md), mantive 12 associações e retirei três após [verificar as dependências da conta de serviço](evidencias/sanitizadas/IAM-010/10-servico-remocao-concessoes.md).
-
-[Reconciliação no AD](evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md) · [Segregação de funções](evidencias/sanitizadas/IAM-010/14-sod-resultado.md) · [Scripts PowerShell](05-automacao/readme.md#scripts-e-escopos-da-v05)
-
-[Todos os casos e evidências](evidencias/README.md) · [11 tickets IAM](00-operacao-itsm/05-fila-tickets.md)
+[Todos os casos e evidências](evidencias/README.md) · [Histórico dos 11 tickets IAM](00-operacao-itsm/05-fila-tickets.md)
 
 <a id="uso-de-ia-generativa"></a>
 
 <details>
-<summary>Escopo do laboratório e uso de IA</summary>
+<summary>Escopo do laboratório e colaboração com IA</summary>
 
-O laboratório usa identidades fictícias, aprovações simuladas e evidências sanitizadas. As contas do AD e do Entra eram independentes na [versão 0.5](CHANGELOG.md#v05--2026-09-29). O piloto híbrido documenta a sincronização posterior.
+Projeto independente com identidades fictícias, decisões simuladas e extratos sanitizados. Os resultados descrevem o laboratório. Na [versão 0.5](CHANGELOG.md#v05--2026-09-29), AD e Entra eram independentes. O piloto híbrido veio depois.
 
-Uso ChatGPT e Codex para estudar, formular hipóteses, revisar código e documentação e apoiar retestes. Confiro as sugestões com a documentação e os resultados do laboratório.
+Uso ChatGPT e Codex para estudar, revisar código e documentação e apoiar testes. O Codex implementou a interface do protótipo e os testes de navegação. A [avaliação da sugestão de texto](00-CIAM-001/01-produto-e-experiencia/avaliacao-da-ia.md) distingue o que a interface faz daquilo que ainda exige observação humana.
 
 </details>

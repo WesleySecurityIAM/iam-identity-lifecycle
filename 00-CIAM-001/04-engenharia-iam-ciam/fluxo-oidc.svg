@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 715" width="880" height="715" role="img" aria-labelledby="title desc">
+  <title id="title">Login OIDC com Keycloak e Flask</title>
+  <desc id="desc">Primeiro o navegador segue os redirecionamentos. Depois, apenas Flask e Keycloak participam da troca do código por tokens. O Flask valida a identidade antes de criar a sessão autenticada.</desc>
+  <rect width="880" height="715" rx="18" fill="#f1f6f5"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="16" y="16" width="848" height="382" rx="14" fill="#ffffff" stroke="#d5e4df"/>
+    <text x="38" y="53" fill="#153b3e" font-size="23" font-weight="700" text-anchor="start">01   Login pelo navegador</text>
+    <text x="840" y="52" fill="#456362" font-size="16" font-weight="400" text-anchor="end">De cima para baixo</text>
+    <rect x="32" y="73" width="156" height="41" rx="10" fill="#006851" stroke="#006851"/>
+    <text x="110" y="100" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">Flask</text>
+    <path d="M110 115 L110 380" fill="none" stroke="#90aca6" stroke-width="2" stroke-dasharray="5 5"/>
+    <rect x="362" y="73" width="156" height="41" rx="10" fill="#153b3e" stroke="#153b3e"/>
+    <text x="440" y="100" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">Navegador</text>
+    <path d="M440 115 L440 380" fill="none" stroke="#90aca6" stroke-width="2" stroke-dasharray="5 5"/>
+    <rect x="692" y="73" width="156" height="41" rx="10" fill="#493c84" stroke="#493c84"/>
+    <text x="770" y="100" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">Keycloak</text>
+    <path d="M770 115 L770 380" fill="none" stroke="#90aca6" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="275" y="146" fill="#006851" font-size="17" font-weight="600" text-anchor="middle">GET /login</text>
+    <path d="M438 157 L123 157" fill="none" stroke="#006851" stroke-width="2"/>
+    <path d="M113 157 l13 7 l0 -14 Z" fill="#006851"/>
+    <text x="275" y="196" fill="#215780" font-size="17" font-weight="600" text-anchor="middle">302 para o Keycloak</text>
+    <path d="M112 207 L427 207" fill="none" stroke="#215780" stroke-width="2" stroke-dasharray="8 4"/>
+    <path d="M437 207 l-13 -7 l0 14 Z" fill="#215780"/>
+    <text x="605" y="246" fill="#006851" font-size="17" font-weight="600" text-anchor="middle">Pedido OIDC + desafio PKCE</text>
+    <path d="M442 257 L757 257" fill="none" stroke="#006851" stroke-width="2"/>
+    <path d="M767 257 l-13 -7 l0 14 Z" fill="#006851"/>
+    <text x="605" y="296" fill="#215780" font-size="17" font-weight="600" text-anchor="middle">302 após autenticação</text>
+    <path d="M768 307 L453 307" fill="none" stroke="#215780" stroke-width="2" stroke-dasharray="8 4"/>
+    <path d="M443 307 l13 7 l0 -14 Z" fill="#215780"/>
+    <text x="275" y="346" fill="#006851" font-size="17" font-weight="600" text-anchor="middle">Callback com código e state</text>
+    <path d="M438 357 L123 357" fill="none" stroke="#006851" stroke-width="2"/>
+    <path d="M113 357 l13 7 l0 -14 Z" fill="#006851"/>
+    <rect x="16" y="414" width="848" height="284" rx="14" fill="#fff" stroke="#d5e4df"/>
+    <text x="38" y="452" fill="#153b3e" font-size="23" font-weight="700" text-anchor="start">02   Troca do código entre servidores</text>
+    <rect x="32" y="471" width="156" height="41" rx="10" fill="#006851" stroke="#006851"/>
+    <text x="110" y="498" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">Flask</text>
+    <rect x="692" y="471" width="156" height="41" rx="10" fill="#493c84" stroke="#493c84"/>
+    <text x="770" y="498" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">Keycloak</text>
+    <path d="M110 513 L110 625" fill="none" stroke="#90aca6" stroke-width="2" stroke-dasharray="5 5"/>
+    <path d="M770 513 L770 625" fill="none" stroke="#90aca6" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="440" y="545" fill="#006851" font-size="17" font-weight="600" text-anchor="middle">POST ao endpoint de tokens com código e verificador PKCE</text>
+    <path d="M112 556 L757 556" fill="none" stroke="#006851" stroke-width="2"/>
+    <path d="M767 556 l-13 -7 l0 14 Z" fill="#006851"/>
+    <text x="440" y="595" fill="#215780" font-size="17" font-weight="600" text-anchor="middle">Resposta com ID token e access token</text>
+    <path d="M768 606 L123 606" fill="none" stroke="#215780" stroke-width="2" stroke-dasharray="8 4"/>
+    <path d="M113 606 l13 7 l0 -14 Z" fill="#215780"/>
+    <rect x="34" y="639" width="812" height="42" rx="10" fill="#e2f4ec" stroke="#e2f4ec"/>
+    <text x="440" y="666" fill="#153b3e" font-size="19" font-weight="600" text-anchor="middle">O Flask valida o ID token e associa a identidade à sessão local.</text>
+  </g>
+</svg>
