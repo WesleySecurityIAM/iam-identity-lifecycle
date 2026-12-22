@@ -6,8 +6,8 @@ Busco estágio em **Produtos Digitais com foco em identidade e acesso**. Investi
 |---|---|
 | **[Protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** | A jornada no celular, inclusive quando algo falha. |
 | **[O caso completo](00-CIAM-001/README.md)** | Cada momento ligado à tela, à regra do servidor e ao teste. |
-| **[Regras de acesso em Python](00-CIAM-001/recuperacao-pj/README.md)** | 12 cenários que qualquer pessoa pode repetir. |
-| **[IAM corporativo](#iam-corporativo)** | Entrada, mudança de área, desligamento e revisão de acessos com Active Directory e Microsoft Entra ID. |
+| **[Regras de acesso](00-CIAM-001/recuperacao-pj/README.md)** | 12 cenários em Python que qualquer pessoa pode repetir. |
+| **[IAM corporativo](#iam-corporativo)** | Contas de funcionários, da entrada ao desligamento, com Active Directory e Entra ID. |
 
 As pessoas, as empresas e os dados de negócio são fictícios. Cada prova separa o que observei no laboratório, o que simulei e o que falta validar.
 
@@ -94,9 +94,9 @@ Cada linha fecha um risco: aprovação sem alçada, celular antigo ainda lendo, 
 
 | Pergunta da jornada | O que o servidor confere | Resultado no Flask local |
 |---|---|---|
-| **[Quem pode aprovar o pedido?](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md)** | A alçada do representante na hora de confirmar, e não só ao abrir o pedido. | Quem perdeu a alçada recebe `403`, e o pedido continua pendente (A02). |
-| **[Qual celular pode abrir o relatório?](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md)** | O aparelho autorizado, a cada leitura. | Depois da troca, o celular novo lê e o antigo recebe `403` na mesma sessão (D01). |
-| **[A pessoa ainda pode ler os dados dessa empresa?](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md)** | O vínculo atual com a empresa dona do relatório. | Sem o vínculo, a mesma sessão passa de `200` para `403`, sem expor o relatório (L04). |
+| **[Quem pode aprovar o pedido?](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md)** | A alçada do representante na hora de confirmar, e não só ao abrir. | Sem a alçada, responde `403`, e o pedido continua pendente (A02). |
+| **[Qual celular pode abrir o relatório?](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md)** | O aparelho autorizado, a cada leitura. | O celular novo lê, e o antigo recebe `403` na mesma sessão (D01). |
+| **[A pessoa ainda pode ler os dados dessa empresa?](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md)** | O vínculo atual com a empresa dona do relatório. | Sem o vínculo, a mesma sessão passa de `200` para `403` (L04). |
 | **[Quando o pedido pode ser encerrado?](00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** | A verificação e a primeira leitura no celular novo. | Depois da leitura, usar o pedido de novo retorna `409` (V02). |
 
 <a id="keycloak"></a>
@@ -126,7 +126,7 @@ Em um laboratório separado, faço a mesma pergunta para funcionários: **o que 
 **Investigar um problema de acesso**
 
 - **[Por que Felipe não conseguia entrar, se a senha estava certa?](evidencias/sanitizadas/IAM-006/README.md)** A senha era aceita, mas estava expirada (`50055`). Dois logs do Entra, unidos pelo `Request ID`, mostraram onde o login parava.
-- **[A leitura para quando o grupo é removido com a conexão aberta?](evidencias/sanitizadas/IAM-009/README.md)** Não. Ela só foi negada depois de reconectar.
+- **[Tirar o grupo corta a leitura com a conexão aberta?](evidencias/sanitizadas/IAM-009/README.md)** Não. A leitura só foi negada depois de reconectar.
 - **[Por que o console do diretório parou de abrir?](06-troubleshooting/2026-09-11-aduc-rede-nat/README.md)** A máquina virtual do domínio estava sem rede, com o serviço de NAT parado.
 
 <a id="ciclo-de-vida"></a>
@@ -173,9 +173,9 @@ Em um laboratório separado, faço a mesma pergunta para funcionários: **o que 
 
 Uso ChatGPT, Codex e Claude para estudar, programar e revisar. Confiro cada sugestão antes de aceitar.
 
+- **Eu** escolhi o caso, executei o laboratório e o login pelo Keycloak e decido o que entra no portfólio.
 - **Codex** implementou o protótipo, as duas versões da tela de espera e os percursos de navegação, e apoiou a documentação.
 - **Claude** revisou e reescreveu as páginas, levou os testes para o GitHub Actions, desenhou a linha do tempo e corrigiu a tela de aprovação, que mostrava sucesso antes da hora.
-- **Eu** escolhi o caso, executei o laboratório e o login pelo Keycloak e decido o que entra no portfólio.
 
 **[A sugestão da IA descreve o que o botão faz?](00-CIAM-001/01-produto-e-experiencia/avaliacao-da-ia.md)** Comparação entre o que “Consultar andamento” promete e o que o toque faz. A decisão depende do teste com pessoas.
 

@@ -1,6 +1,6 @@
-# A leitura para quando o grupo é removido com a conexão aberta?
+# Tirar o grupo corta a leitura com a conexão aberta?
 
-**Não. Ela só foi negada depois de reconectar.** Felipe saiu do grupo financeiro e continuou lendo o arquivo pela conexão que já estava aberta. Na conexão seguinte, o servidor o reconheceu e negou a leitura.
+**Não. A leitura só foi negada depois de reconectar.** Felipe saiu do grupo financeiro e continuou lendo o arquivo pela conexão que já estava aberta. Na conexão seguinte, o servidor o reconheceu e negou a leitura.
 
 <a id="antes"></a>
 <a id="retirada"></a>
