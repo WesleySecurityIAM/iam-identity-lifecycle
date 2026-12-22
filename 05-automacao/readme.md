@@ -9,7 +9,7 @@
 | As regras de acesso do cliente PJ respondem como previsto? | [12 cenários do CIAM-001](../00-CIAM-001/recuperacao-pj/README.md#como-reproduzir), repetidos a cada push | Python e Flask |
 | A tela segue o fluxo em cinco larguras? | [30 percursos do protótipo](../00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#validacao-tecnica), repetidos a cada mudança | JavaScript e Playwright |
 | Os grupos do AD batem com a regra? | [Conferência final dos grupos](../evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md), com [Compare-FinalAdGroups.ps1](Compare-FinalAdGroups.ps1) | PowerShell |
-| Uma pessoa acumula dois direitos incompatíveis? | [Segregação de funções](SoD-001/README.md) | PowerShell |
+| Uma pessoa acumula dois direitos incompatíveis? | [Segregação de funções](SoD-001/README.md), com [cinco variações](Invoke-SoDLab.ps1), como pessoas e escopos diferentes | PowerShell |
 | Que acessos sobram ou faltam? | [Reconciliação sintética](#reconciliacao), com [Invoke-IamReconciliation.ps1](Invoke-IamReconciliation.ps1) | PowerShell |
 | Os exemplos em PowerShell continuam funcionando? | [Testes dos exemplos públicos](tests/test_public_examples.py) | Python |
 
