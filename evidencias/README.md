@@ -28,7 +28,7 @@ Para partir do sintoma, use o [roteiro de investigação](investigacao-iam.md). 
 | Pergunta | O que a prova compara |
 |---|---|
 | [Por que Felipe não conseguia entrar, se a senha estava certa?](sanitizadas/IAM-006/README.md) · IAM-006 | A etapa da senha com o status da entrada, pelo mesmo `Request ID`. Há [documentação posterior no ServiceNow](sanitizadas/IAM-006/servicenow/README.md). |
-| [A leitura para quando o grupo é removido com a conexão aberta?](sanitizadas/IAM-009/README.md) · IAM-009 | O mesmo arquivo na conexão aberta, depois de reconectar e depois de restaurar o grupo. |
+| [Tirar o grupo corta a leitura com a conexão aberta?](sanitizadas/IAM-009/README.md) · IAM-009 | O mesmo arquivo na conexão aberta, depois de reconectar e depois de restaurar o grupo. |
 | [Cadastrar o MFA é o mesmo que usá-lo?](sanitizadas/IAM-007/README.md) · IAM-007 | O cadastro do método, sua disponibilidade e o uso na autenticação. |
 | [Por que o console do diretório parou de abrir?](../06-troubleshooting/2026-09-11-aduc-rede-nat/README.md) | Console, DNS, conexão, placa de rede e serviços do notebook. |
 
