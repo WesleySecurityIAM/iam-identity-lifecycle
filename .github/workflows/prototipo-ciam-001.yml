@@ -1,5 +1,5 @@
 # Repete os 30 percursos de interface do protótipo do CIAM-001 quando ele muda.
-# No main, publica só o index.html no GitHub Pages, e apenas depois que os 30 percursos passam.
+# No main, publica só a página e a imagem do link no GitHub Pages, e apenas depois que os 30 percursos passam.
 # Não usa segredos nem credenciais. A rede só é usada para instalar o Node.js e o Playwright.
 name: Protótipo CIAM-001 · 30 percursos
 
@@ -49,7 +49,7 @@ jobs:
           test "${ultima}" = "30 percursos, sem erros de script nem requisições externas."
 
   empacotar:
-    name: Pacote do Pages · só o index.html
+    name: Pacote do Pages · página e imagem do link
     needs: percursos
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -59,10 +59,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Separar só o protótipo
+      - name: Separar só o protótipo e a imagem do link
+        working-directory: 00-CIAM-001/01-produto-e-experiencia/prototipo
         run: |
-          mkdir -p site
-          cp 00-CIAM-001/01-produto-e-experiencia/prototipo/index.html site/index.html
+          mkdir -p "$GITHUB_WORKSPACE/site"
+          cp index.html compartilhar.png "$GITHUB_WORKSPACE/site/"
 
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

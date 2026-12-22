@@ -6,7 +6,7 @@ As datas mostram qual versão da regra, quais sistemas e quais limites valem par
 
 | Data | Entrega | Ambiente |
 |---|---|---|
-| 22/12 | Páginas reorganizadas, com a resposta primeiro. [Linha do tempo dos quatro pedidos](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md) desenhada a partir do CSV. | Repositório |
+| 22/12 | Páginas reorganizadas, com a resposta primeiro. [Linha do tempo dos quatro pedidos](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md) desenhada a partir do CSV. O protótipo ganhou o link para o caso, sem mudar as telas. | Repositório e GitHub Pages |
 | 21/12 | [Protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/), com a [tela de aprovação corrigida](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#aprovado). Os 12 cenários e os 30 percursos passaram a rodar no GitHub Actions. | GitHub Pages e Actions |
 | 20/12 | [Reteste dos 12 cenários](00-CIAM-001/recuperacao-pj/rodada-02.txt) e das [rotas do Flask com sessão preparada](00-CIAM-001/login-clientes/README.md#reteste-local). | Flask local |
 | 16/12 | [Login pelo Keycloak e leitura L01](00-CIAM-001/login-clientes/README.md#resultados-no-navegador). L02 e L03 parciais, L04 pendente. | Keycloak, Flask e navegador |
