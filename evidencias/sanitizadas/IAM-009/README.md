@@ -1,59 +1,38 @@
-# IAM-009 — Acesso após remoção de grupo
+# A leitura para quando o grupo é removido com a conexão aberta?
 
-Felipe já tinha uma conexão com o servidor quando saiu do grupo financeiro. A empresa precisa saber quando o arquivo ficou protegido. Compare a leitura na conexão existente, após reconectar e após restaurar o grupo.
-
-**Após a retirada de Felipe do grupo `GG_FIN_READ`, a leitura continuou na conexão SMB aberta.** Quando ele se reconectou, o servidor aceitou a conexão e negou a leitura. Após restaurar o grupo e reconectar, Felipe voltou a abrir o arquivo em 17/09/2026.
-
-O [registro da solicitação de teste e da restauração prevista](../../../00-operacao-itsm/05-fila-tickets.md#iam-009) inclui uma aprovação simulada às 11:50. Esse horário é fictício. Os horários das provas aparecem junto aos comandos, em UTC−03:00.
-
-[Confirmar a leitura inicial](#1-estado-e-teste-antes-da-retirada) · [Testar a conexão mantida](#2-retirada-do-grupo-e-leitura-na-conexão-mantida) · [Repetir após reconectar](#3-nova-conexão-e-leitura-negada) · [Validar a restauração](#4-restauração-e-validação-final) · [Interpretar a sequência](#o-que-a-sequência-permite-concluir) · [Limites do reteste](#origem-e-limites)
+**Não. Ela só foi negada depois de reconectar.** Felipe saiu do grupo financeiro e continuou lendo o arquivo pela conexão que já estava aberta. Na conexão seguinte, o servidor o reconheceu e negou a leitura.
 
 <a id="antes"></a>
-
-**Como conferir a retirada.** Compare a associação no AD com a leitura do mesmo arquivo por Felipe. Se apenas o grupo tivesse sido consultado, a leitura ainda possível às 12h07 passaria despercebida.
-
-## 1. Estado e teste antes da retirada
-
-| Prova | Horário | Resultado |
-|---|---|---|
-| [01 — Grupo e pasta antes do teste](01-grupo-e-compartilhamento-iniciais.png) | 11:51:53 | Felipe no grupo de leitura. Pasta RelatoriosFin e caminho conferidos. |
-| [02 — Conexão e leitura como Felipe](02-conexao-felipe-leitura-permitida.png) | 11:55:20 | `net use` aceito como Felipe. Arquivo lido antes da retirada. |
-
 <a id="retirada"></a>
-
-## 2. Retirada do grupo e leitura na conexão mantida
-
-| Prova | Horário | Resultado |
-|---|---|---|
-| [03 — Felipe ausente do grupo](03-felipe-ausente-do-grupo.png) | 12:06:10 | FelipePresente=False e TotalMembros=0 após a retirada relatada. |
-| [04 — Leitura com a conexão mantida](04-leitura-permitida-apos-remocao.png) | 12:07:07 | Conteúdo ainda lido após remoção; operador informa que manteve a conexão. |
-
 <a id="reconexao"></a>
-
-## 3. Nova conexão e leitura negada
-
-| Prova | Horário | Resultado |
-|---|---|---|
-| [05 — Nova conexão e leitura negada](05-reconexao-leitura-negada.png) | 12:10:22 | Lista `net use` vazia, conexão aceita como Felipe e leitura negada. |
-
 <a id="restauracao"></a>
 
-## 4. Restauração e validação final
+| Horário em 17/09/2026 | Situação de Felipe | Lê o arquivo? | Prova |
+|---|---|---|---|
+| 11:55:20 | No grupo `GG_FIN_READ`, conectado | Sim | [Conexão e leitura](02-conexao-felipe-leitura-permitida.png) |
+| 12:06:10 | Fora do grupo, conexão mantida | Ainda não testado | [Grupo sem Felipe](03-felipe-ausente-do-grupo.png) |
+| 12:07:07 | Fora do grupo, **mesma conexão** | **Sim** | [Leitura após a retirada](04-leitura-permitida-apos-remocao.png) |
+| 12:10:22 | Fora do grupo, **nova conexão** | **Não** | [Reconexão e recusa](05-reconexao-leitura-negada.png) |
+| 12:16:59 | De volta ao grupo, nova conexão | Sim | [Grupo restaurado](06-grupo-restaurado-leitura-permitida.png) |
 
-[06 — Grupo restaurado e leitura permitida](06-grupo-restaurado-leitura-permitida.png) mostra Felipe novamente no grupo às **12:12:19** e, após desconexão/reconexão, leitura permitida às **12:16:59**, encerrando o exercício com a associação original restabelecida.
+**O que isso muda em um desligamento.** Retirar o grupo não garante que o acesso acabou. É preciso encerrar a conexão e testar a leitura. Se eu tivesse conferido só o grupo, a leitura das 12:07 passaria despercebida.
 
-## O que a sequência permite concluir
+**Por que acontece.** A explicação compatível é que a conexão mantém a autorização carregada na entrada. Não inspecionei o token, então ela continua como hipótese. Na aplicação do CIAM-001, a escolha foi outra: o Flask consulta o vínculo [a cada leitura](../../../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo), e a retirada vale na leitura seguinte.
 
-O resultado distingue alteração de associação no diretório de acesso pela conexão existente. A manutenção do contexto de autorização anterior é uma explicação compatível com a sequência, sem inspeção direta de tokens. A conexão SMB aceita na prova 05 não significa autorização para ler o arquivo.
+<a id="o-que-a-sequência-permite-concluir"></a>
+<a id="origem-e-limites"></a>
 
-[Comparar com L04 no Flask](../../../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) · A mesma pergunta sobre uma sessão já aberta foi testada em outra aplicação, com vínculo consultado a cada leitura.
+<details>
+<summary>Origem das capturas e limites</summary>
 
-## Origem e limites
+- Horários em UTC−03:00, exibidos junto aos comandos. O [estado inicial](01-grupo-e-compartilhamento-iniciais.png), às 11:51:53, mostra Felipe no grupo e a pasta RelatoriosFin.
+- O [ticket](../../../00-operacao-itsm/05-fila-tickets.md#iam-009) inclui uma aprovação simulada às 11:50. Esse horário é fictício.
+- Na prova das 12:10:22, `/delete` informa que a conexão não foi encontrada (2250). A lista vazia e a reconexão estão visíveis, e a desconexão anterior não está. A conexão SMB aceita ali não significa autorização para ler.
+- O grupo foi restaurado às 12:12:19. A leitura das 12:16:59 veio depois de desconectar e reconectar.
+- `Get-Date` registra o relógio perto do teste, e não o instante auditado de cada operação. A retirada é sustentada pelo estado posterior e pelo relato, sem evento de auditoria anexado.
+- O operador informou que manteve a conexão às 12:07:07. O token, o protocolo e o inventário completo das sessões não foram coletados, então o resultado não vale para toda aplicação.
+- Capturas sem edição. Senhas foram digitadas de forma oculta. O IP privado do laboratório foi mantido como contexto.
 
-- Capturas sem edição. Ordenação pelos horários dos comandos: o arquivo original de 12:25:23 mostra o teste das 12:10:22 e foi capturado novamente pelo operador para incluir mais contexto; vem antes do arquivo de 12:17:44, que mostra a restauração.
-- Na prova 05, /delete informa que a conexão não foi encontrada (2250), não que acabou de ser excluída. A lista vazia e a reconexão estão visíveis; a desconexão anterior não está.
-- Get-Date registra o relógio próximo ao teste, não o instante auditado de cada operação. A remoção é sustentada pelo estado posterior e relato; não há evento de auditoria anexado.
-- A identificação do token/protocolo e um inventário completo das sessões não foram coletados. Não generalizar o comportamento para toda aplicação ou sessão.
-- Senhas foram solicitadas por entrada oculta; nenhum valor aparece. IP privado do laboratório mantido como contexto. Origens e SHA-256 preservados no manifesto privado.
+</details>
 
-[Roteiro de investigação](../../investigacao-iam.md#retirada) · [Casos IAM](../../README.md#investigações-iam) · [Portfólio](../../../README.md#iam-corporativo)
+**Continue:** [outros problemas de acesso](../../investigacao-iam.md#retirada) · [voltar ao portfólio](../../../README.md#iam-corporativo)

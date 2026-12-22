@@ -1,25 +1,47 @@
-# IAM-010 — Recertificação: inventário, decisões, tratamentos e fechamento
+# Quem ainda precisa de cada permissão?
 
-A empresa quer revisar quem ainda precisa das permissões atuais. Para acompanhar uma decisão até seu efeito, escolha uma associação, localize a justificativa e confira a nova coleta após o tratamento.
+**Das 15 permissões revisadas, 12 foram mantidas e 3, retiradas.** As três eram de uma conta de serviço cuja rotina já tinha terminado. A conferência final no Active Directory encontrou oito permissões certas, nenhuma faltando e nenhuma sobrando. O caso foi fechado em 29/09/2026.
 
-**Fechado em 29/09/2026.** A revisão começou com os inventários de 28/09. Definiu o esperado por sistema, tratou achados e registrou decisões por associação. A conferência final AD encontrou oito associações conformes, zero ausentes e zero excedentes no recorte avaliado. SoD foi um exercício local separado.
+Aqui, “permissão” é a ligação entre uma conta e um grupo, ou entre dois grupos.
 
-Horários em Brasília (UTC−03:00). A sequência acompanha as decisões tomadas. Os números dos arquivos identificam as provas.
+| Etapa | O que foi feito | O que apareceu |
+|---|---|---|
+| **1. Listar** | Comparar o RH (9 pessoas) com as contas do AD (9) e do Entra (12). | Estar na lista não prova que a pessoa precisa do acesso. |
+| **2. Definir o esperado** | Escrever a regra por cargo e por sistema. | Bruno estava sem o acesso de Suporte. Gabriela ainda estava na unidade antiga. |
+| **3. Corrigir e testar** | Ajustar os dois e coletar o AD outra vez. | Bruno lê os chamados e não cria arquivos. |
+| **4. Decidir** | Revisar as 15 permissões, com responsável e justificativa. | 12 para manter e 3 para investigar. |
+| **5. Retirar** | Conferir as dependências da conta de serviço antes de tirar as três. | A rotina estava desligada, e nada mais usava a conta naquele servidor. |
+| **6. Completar** | Criar a regra de TI, que faltava. | Isabela lê os procedimentos e não cria arquivos. |
+| **7. Conferir de novo** | Coletar o AD e comparar com o RH e a regra. | 8 certas, 0 faltando, 0 sobrando. |
 
-[Definir o acesso esperado](#inventario-e-regra) · [Corrigir as divergências](#tratamentos-2809) · [Revisar cada associação](#comparacao-e-decisoes-2809) · [Conferir as retiradas](#encerramentos-2909) · [Incluir TI na revisão](#cobertura-ti) · [Testar o conflito de funções](#sod) · [Conferir os grupos finais](#fechamento)
+**Por que não aprovar tudo de uma vez.** Uma conta desabilitada parece inofensiva, mas as três permissões voltariam a valer se alguém a reativasse. Por isso elas ficaram como “investigar” até a dependência ser conferida.
+
+**Relação com ferramentas de governança.** Produtos como o SailPoint organizam esse ciclo em campanhas: listam os acessos, cobram a decisão de cada responsável e acompanham a retirada. Aqui ele foi feito à mão, com CSV e PowerShell. Não usei a ferramenta.
+
+**Para repetir.** Os [arquivos públicos e o comando em PowerShell](conferencia-final-ad/README.md) refazem a conferência final dos grupos.
+
+**Limites.** As decisões e os responsáveis são simulados. O fechamento cobre as ligações diretas dos grupos do laboratório no AD, sem nova coleta do Entra e sem revalidar todas as pastas, sessões ou privilégios.
+
+## Trilha completa das provas
+
+Horários em Brasília (UTC−03:00). Os números dos arquivos identificam as provas.
 
 <a id="inventario-e-regra"></a>
 
-## 1. Inventariar e definir o esperado — 28/09
+<details>
+<summary>1. Inventário e regra · 28/09</summary>
 
 | Abrir | Por que foi necessário |
 |---|---|
 | [01 — Fontes, população e achados](01-inventario-conferencia-inicial.md) | Levantar o observado: nove pessoas no RH, nove contas AD, doze no Entra e 34 verificações cadastrais. Não demonstra necessidade de acesso. |
 | [Decisão de escopo de 28/09](../../../00-operacao-itsm/REV-2026-09-28-escopo-reconciliacao.md) | Definir acesso de Suporte para Bruno, alinhamento de OU de Gabriela e ausências intencionais por sistema. A regra foi estabelecida nesta revisão. |
 
+</details>
+
 <a id="tratamentos-2809"></a>
 
-## 2. Tratar os achados e testar — 28/09, antes da comparação final do dia
+<details>
+<summary>2. Correções e testes · 28/09</summary>
 
 | Ordem dos tratamentos | Abrir somente o assunto | Provas e propósito |
 |---|---|---|
@@ -27,49 +49,64 @@ Horários em Brasília (UTC−03:00). A sequência acompanha as decisões tomada
 | Bruno — 16:41–16:57 | [06 — Concessão e testes de Suporte](06-tratamento-validacao-ad.md) | 02–05: ausência do grupo → inclusão → conexão/leitura → criação negada. A página contém somente as provas de Bruno. |
 | Nova coleta — 16:59:31 | [06b — Comparação coletiva AD](06b-comparacao-coletiva-ad.md) | Confirma as duas mudanças entre coletas: associação de Bruno e OU de Gabriela. Por ser comparação de população, reúne os dois resultados. |
 
+</details>
+
 <a id="comparacao-e-decisoes-2809"></a>
 
-## 3. Comparar os grupos e registrar decisões — 28/09
+<details>
+<summary>3. Comparação e decisões · 28/09</summary>
 
 | Abrir na ordem | Resultado e alcance |
 |---|---|
 | [07 — População e grupos versus matriz](07-comparacao-populacao-grupos.md) | Usa a coleta posterior aos tratamentos: nove associações departamentais conformes em AD + Entra; seis ausências de contas previstas. TI ainda não fazia parte desse recorte. |
 | [08 — Decisões iniciais por associação](08-recertificacao-simulada.md#decisoes-2809) | Quinze associações: doze manter e três investigar, estas da rotina encerrada. Não é uma lista de quinze pessoas. |
 
+</details>
+
 <a id="encerramentos-2909"></a>
 <a id="4-concluir-os-encaminhamentos-de-encerramento--2909-manhã"></a>
 
-## 4. Encerramentos de Diego e da rotina de serviço — 29/09, 11:08–12:23
+<details>
+<summary>4. Encerramento de Diego e da rotina de serviço · 29/09</summary>
 
 | Assunto e horário | Abrir | O que procurar |
 |---|---|---|
 | Diego — 11:08–11:58 | [IAM-004 — efeito da expiração e encerramento](../IAM-004/README.md#validacao-ad) | Encerramento pelo prazo do terceiro: autenticação AD recusada, bloqueio/revogação Entra e contadores finais. Não foi encerrado por faltar TI na matriz. |
 | Serviço — 12:08–12:14; decisão registrada às 12:23:24 | [10 — Dependências, retirada e registro da decisão](10-servico-remocao-concessoes.md) | 11–13: vínculos presentes → dependências locais → três vínculos ausentes. Conta desabilitada e GG_FIN_READ preservado. O registro posterior explica o motivo e os responsáveis simulados; não comprova aprovação anterior à execução. |
 
+</details>
+
 <a id="cobertura-ti"></a>
 
-## 5. Completar a cobertura de TI e validar Isabela — 29/09
+<details>
+<summary>5. Regra de TI e acesso de Isabela · 29/09</summary>
 
 | Abrir na ordem | Motivo e resultado |
 |---|---|
 | [RH de TI × matriz anterior: origem da lacuna](00-fontes-rh-e-lacuna-ti.md) | Isabela e Diego já constavam em TI no RH; faltava o perfil de recursos na matriz. Explica por que o escopo foi ampliado. |
 | [Perfil de TI na matriz de 29/09](../../../00-operacao-itsm/MAT-2026-09-29-acessos-por-sistema.md#catalogo-acessos) | A linha TI / Analista de Sistemas define leitura de ProcedimentosTI no AD. No Entra, o provisionamento de Isabela ficou para o piloto híbrido. |
 | [TI/Isabela — cadastro, grupos, recurso e testes](ti-isabela/README.md) | 01–06, entre 16:28 e 16:54: identidade → GG/DL → ACL/SMB → leitura → criação negada → identificação complementar da conexão. Somente AD. |
-| [Decisão complementar de TI](08-recertificacao-simulada.md#cobertura-ti-2909) | Manter as duas novas associações, separadas das quinze relações históricas. Entra e sincronização permanecem planejados. |
+| [Decisão complementar de TI](08-recertificacao-simulada.md#cobertura-ti-2909) | Manter as duas novas associações, separadas das quinze relações históricas. A sincronização com o Entra foi testada depois, no [piloto de 04/12](../PILOTO-HIBRIDO-AD-ENTRA/README.md), com outra conta. |
 
 A matriz é uma revisão documental de 29/09 sem horário intradiário comprovado neste índice. Os horários acima descrevem a implementação, sem inventar um instante para a aprovação.
 
+</details>
+
 <a id="sod"></a>
 
-## 6. Avaliar e tratar o conflito SoD — cenário de 29/09
+<details>
+<summary>6. Segregação de funções, em um exercício separado</summary>
 
 [14 — Regra, decisão e antes/depois](14-sod-resultado.md): somente o caso de Gabriela, com duas imagens explicadas: regra → direitos conflitantes → decisão → aprovação preservada. A data de 29/09 é fictícia na demonstração refeita; o [roteiro 09](09-roteiro-sod.md) descreve o método.
 
 Os direitos são fictícios; não representam permissões reais de Gabriela numa aplicação nem concessões feitas por GG_FIN_READ.
 
+</details>
+
 <a id="fechamento"></a>
 
-## 7. Coletar novamente, comparar e encerrar — 29/09
+<details>
+<summary>7. Coleta final e fechamento · 29/09</summary>
 
 1. [18 — Resumo da coleta final AD](18-resumo-coleta-final-ad.png), 17:24:44–17:24:48: dez contas, nove grupos, oito associações e tarefa desabilitada. A captura informa que a comparação seria feita depois.
 2. [17 — Comparação dos arquivos com RH e matriz](17-conferencia-final-ad.md): oito associações conformes, zero ausentes/excedentes, TI presente e vínculos retirados do serviço ausentes.
@@ -78,8 +115,8 @@ Para conferir a parte de grupos sem acessar o cofre: [recorte sanitizado, regra 
 
 A coleta vem antes da comparação, mesmo com os identificadores 18 e 17. Não houve nova coleta Entra neste fechamento. O resultado é limitado aos campos e associações exportados; não revalida todas as ACLs, sessões ou privilégios.
 
-RH fictício completo disponível nas versões de [28/09 — coleta inicial](../fontes-rh/rh-2026-09-28-mover.csv) e [29/09 — fechamento](../fontes-rh/rh-2026-09-29.csv). Inventários brutos AD/Entra e manifestos permanecem privados. Sem sincronização híbrida executada.
+RH fictício completo disponível nas versões de [28/09 — coleta inicial](../fontes-rh/rh-2026-09-28-mover.csv) e [29/09 — fechamento](../fontes-rh/rh-2026-09-29.csv). Inventários brutos AD/Entra e manifestos permanecem privados. Neste fechamento, AD e Entra ainda eram independentes.
 
-[Voltar ao ticket IAM-010](../../../00-operacao-itsm/05-fila-tickets.md#iam-010).
+</details>
 
-[Roteiro de investigação](../../investigacao-iam.md#controles) · [Casos IAM](../../README.md#governança-e-automação) · [Portfólio](../../../README.md#iam-corporativo)
+**Continue:** [ticket IAM-010](../../../00-operacao-itsm/05-fila-tickets.md#iam-010) · [a conta de serviço desta revisão](../IAM-005/README.md) · [a sincronização com o Entra](../PILOTO-HIBRIDO-AD-ENTRA/README.md) · [voltar ao portfólio](../../../README.md#iam-corporativo)

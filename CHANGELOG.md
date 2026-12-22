@@ -1,22 +1,34 @@
-# Entregas do laboratório
+# Quando e em que ambiente cada prova foi coletada?
 
-Use as datas para identificar qual versão da matriz, quais diretórios e quais limites de coleta sustentam as conclusões dos casos corporativos.
+As datas mostram qual versão da regra, quais sistemas e quais limites valem para cada conclusão. O mais recente vem primeiro.
+
+## Dezembro de 2026
+
+| Data | Entrega | Ambiente |
+|---|---|---|
+| 22/12 | Páginas reorganizadas, com a resposta primeiro. [Linha do tempo dos quatro pedidos](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md) desenhada a partir do CSV. | Repositório |
+| 21/12 | [Protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/), com a [tela de aprovação corrigida](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#aprovado). Os 12 cenários e os 30 percursos passaram a rodar no GitHub Actions. | GitHub Pages e Actions |
+| 20/12 | [Reteste dos 12 cenários](00-CIAM-001/recuperacao-pj/rodada-02.txt) e das [rotas do Flask com sessão preparada](00-CIAM-001/login-clientes/README.md#reteste-local). | Flask local |
+| 16/12 | [Login pelo Keycloak e leitura L01](00-CIAM-001/login-clientes/README.md#resultados-no-navegador). L02 e L03 parciais, L04 pendente. | Keycloak, Flask e navegador |
+| 15/12 | [Primeira rodada dos 12 cenários](00-CIAM-001/recuperacao-pj/rodada-01.txt). | Flask local |
+| 14/12 | [Login corporativo e permissão de leitura](00-CIAM-001/autenticacao-e-autorizacao/README.md), com Isabela e Ana. | Entra ID e Flask local |
+| 04/12 | [Piloto de sincronização](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md) de uma conta e um grupo do AD para o Entra. | AD, Cloud Sync e Entra ID |
 
 ## v0.5 — 2026-09-29
 
-Base prática de lifecycle/JML e governança de acesso, com decisões simuladas e evidências. Os onze cenários IAM têm resultados documentados; esta versão consolida as entregas abaixo.
+Ciclo de vida da identidade e governança de acesso, com decisões simuladas. Os 11 cenários IAM têm resultado documentado.
 
 | Entrega | Resultado verificável |
 |---|---|
-| [Joiner, Mover e Leaver](README.md#lifecyclejml--joiner--mover--leaver) | Entrada controlada, retirada do acesso antigo na transferência e encerramento de acesso comprovados nos respectivos casos. |
-| [Terceiro — IAM-004](evidencias/sanitizadas/IAM-004/README.md) | Prazo AD aplicado e autenticação recusada por expiração; bloqueio e revogação no Entra, contadores de concessões zero no resumo do portal e comparação final. |
-| [Recertificação — IAM-010](evidencias/sanitizadas/IAM-010/README.md) | Inventário comparado à matriz, decisões justificadas, acesso de Bruno tratado e três vínculos residuais da conta de serviço removidos. |
-| [Cobertura de TI](evidencias/sanitizadas/IAM-010/ti-isabela/README.md) | Isabela no AD, GG → DL → ACL/SMB, leitura permitida e criação negada com conexão identificada. |
-| [SoD](evidencias/sanitizadas/IAM-010/14-sod-resultado.md) | Cinco cenários fictícios; um conflito antes e zero depois de retirar manutenção de fornecedores e preservar aprovação de orçamento no caso conflitante. |
-| [Conferência final AD](evidencias/sanitizadas/IAM-010/17-conferencia-final-ad.md) | Coleta de 29/09 às 17:24:44–17:24:48: 10 contas, 9 grupos e 8 associações diretas; nenhuma associação ausente/excedente no recorte. |
+| [Entrada, mudança de área e desligamento](README.md#lifecyclejml--joiner--mover--leaver) | Entrada controlada, retirada do acesso antigo na transferência e encerramento comprovados nos respectivos casos. |
+| [Terceiro — IAM-004](evidencias/sanitizadas/IAM-004/README.md) | Prazo no AD aplicado e autenticação recusada por expiração. Bloqueio e revogação no Entra, contadores de concessões zerados no portal e comparação final. |
+| [Revisão de acessos — IAM-010](evidencias/sanitizadas/IAM-010/README.md) | Inventário comparado à regra, decisões justificadas, acesso de Bruno tratado e três vínculos da conta de serviço removidos. |
+| [Cobertura de TI](evidencias/sanitizadas/IAM-010/ti-isabela/README.md) | Isabela no AD, com leitura permitida e criação negada na conexão identificada. |
+| [Segregação de funções](evidencias/sanitizadas/IAM-010/14-sod-resultado.md) | Cinco cenários fictícios. No caso conflitante, um conflito antes e zero depois de retirar a manutenção de fornecedores e preservar a aprovação de orçamento. |
+| [Conferência final AD](evidencias/sanitizadas/IAM-010/17-conferencia-final-ad.md) | Coleta de 29/09, das 17:24:44 às 17:24:48: 10 contas, 9 grupos e 8 associações diretas. Nenhuma faltando ou sobrando no recorte. |
 
-**Automação:** coletor AD de consulta, comparações de inventários e demonstração local de SoD. [Scripts e escopos](05-automacao/readme.md). Fontes integrais privadas; evidências selecionadas e resultados disponíveis no repositório.
+**Automação:** coletor de consulta do AD, comparações de inventários e demonstração local de segregação de funções. [Onde está o código](05-automacao/readme.md). As fontes integrais são privadas.
 
-**Limites:** AD e Entra independentes; não há sincronização híbrida implementada. A conferência final AD não é nova coleta do Entra nem auditoria de toda permissão. SoD não altera um ERP ou implanta controle preventivo. Aprovações são simuladas. O acesso de emergência mantém as limitações de independência/custódia descritas no procedimento.
+**Limites desta versão.** AD e Entra ainda eram independentes, e a sincronização veio no piloto de 04/12. A conferência final não é nova coleta do Entra nem auditoria de toda permissão. As aprovações são simuladas. O acesso de emergência mantém as limitações de independência e custódia descritas no procedimento.
 
-**Próxima fase:** revisar os casos para consolidação da base, introdução a IGA e preflight de identidade híbrida conforme o plano. Aplicações e APIs vêm nas etapas posteriores; não são competências práticas alegadas por esta versão.
+[Voltar ao portfólio](README.md)

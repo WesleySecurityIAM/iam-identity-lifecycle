@@ -1,10 +1,10 @@
-# IAM-001 — Provisionamento de Felipe no Entra
+# A conta criada bate com a matrícula e a função?
 
-Felipe precisa consultar informações do Financeiro. Como confirmar que a identidade criada corresponde à pessoa certa e recebeu o grupo previsto para a função? Acompanhe a matrícula desde o RH até o inventário do Entra.
+**Sim.** A conta de Felipe no Entra tem a mesma matrícula do RH (`EMP0006`) e está no grupo previsto para Analista Financeiro. O grupo ainda não estava ligado a uma aplicação, então este caso não testa o acesso aos dados.
 
-Felipe (EMP0006): identidade cloud-only criada, associada a GG_FIN_READ e matrícula conferida no fechamento de **04/09/2026**. Cargo confirmado em complemento de 10/09. [Ticket e aprovação simulada](../../../00-operacao-itsm/05-fila-tickets.md#iam-001).
+**Por que a matrícula importa.** É ela que liga a conta à pessoa no RH. Sem essa ligação, uma mudança de área ou um desligamento pode não chegar à conta certa.
 
-[Conferir a função de Felipe](#1-rh-e-acesso-esperado--fonte-de-29082026) · [Localizar a conta e o grupo](#2-criação-e-associação--03092026) · [Comparar a matrícula](#3-conferência-e-fechamento--04092026) · [Verificar o cargo depois](#4-complemento-cadastral--10092026) · [Limites da coleta](#limites-e-origem)
+IAM-001 · fechado em **04/09/2026**, com o cargo conferido em 10/09 · [ticket e aprovação simulada](../../../00-operacao-itsm/05-fila-tickets.md#iam-001)
 
 <a id="fundamento"></a>
 
@@ -54,4 +54,4 @@ Felipe (EMP0006): identidade cloud-only criada, associada a GG_FIN_READ e matrí
 - Ausência anterior da conta consta do ticket, sem coleta nesta pasta. MFA e conflito SoD da matriz não foram testados neste provisionamento.
 - Extratos identificam as fontes; logs e exportações integrais permanecem privados.
 
-[Roteiro de investigação](../../investigacao-iam.md#ciclo) · [Casos IAM](../../README.md#ciclo-de-vida-jml) · [Portfólio](../../../README.md#iam-corporativo)
+**Continue:** [As permissões de Gabriela acompanham a nova área?](../IAM-002/README.md) · [outros casos do ciclo de vida](../../README.md#ciclo-de-vida-jml) · [voltar ao portfólio](../../../README.md#iam-corporativo)

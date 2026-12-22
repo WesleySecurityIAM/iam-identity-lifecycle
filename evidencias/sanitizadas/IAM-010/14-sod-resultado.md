@@ -1,6 +1,8 @@
-# SoD-001 — conflito tratado no modelo local
+# Dois direitos juntos criam um conflito?
 
-**Objetivo:** detectar e tratar uma combinação de direitos incompatíveis pela regra fictícia de Compras-LAB. Leia regra → conflito → decisão → resultado. As duas imagens são relatórios de uma **demonstração refeita**, com data fictícia do cenário de **29/09/2026**.
+**Sim, quando a mesma pessoa passa a conferir o próprio trabalho.** No modelo, Gabriela podia manter fornecedores e aprovar orçamento. O script apontou o conflito. Depois da decisão, ela ficou só com a aprovação, e os conflitos passaram de um para zero.
+
+SoD-001 · dados fictícios, com data do cenário de **29/09/2026** · as duas imagens são relatórios de uma **demonstração refeita**
 
 <a id="regra"></a>
 
@@ -65,4 +67,4 @@ $result = if ($conflict) { 'CONFLITO' } else { 'SEM_CONFLITO' }
 
 Cada execução recria os dados. As provas demonstram detecção e tratamento no modelo local, sem revogação em aplicação real. SoD estática: sem ERP, transações financeiras, API de concessão, prevenção implantada ou avaliação de conluio. A decisão é simulada, sem aprovação corporativa externa. `GG_FIN_READ` não concede esses direitos, e **zero conflitos não comprova necessidade de cada acesso**.
 
-[Provas do IAM-010](README.md#sod) · [Investigações](../../investigacao-iam.md#controles)
+**Continue:** [Quem ainda precisa de cada permissão?](README.md) · [outros casos de governança](../../README.md#governança-e-automação) · [voltar ao portfólio](../../../README.md#iam-corporativo)

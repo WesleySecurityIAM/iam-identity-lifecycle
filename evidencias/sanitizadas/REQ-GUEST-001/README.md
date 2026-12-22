@@ -1,8 +1,10 @@
-# REQ-GUEST-001 — Convite, aceite e encerramento do convidado
+# O convidado perde o acesso no encerramento?
 
-Um convidado precisa entrar por tempo limitado. Siga o convite, o aceite e o encerramento para identificar quem responde pelo acesso e quais ações confirmam o fim do vínculo.
+**A conta foi bloqueada, e a revogação das sessões ficou registrada na auditoria.** As duas ações foram manuais, em 25/09. Depois delas, não houve nova tentativa de entrada, então a prova cobre o estado da conta, e não uma recusa.
 
-**Fechado em 25/09/2026.** O cenário demonstrou o ciclo de uma identidade externa controlada pelo operador: convite e aceite em 22/09, depois bloqueio e revogação auditada no prazo manual. Nenhum grupo, papel administrativo ou aplicação estava previsto para esta requisição.
+**O que este caso acompanha.** O convite, o aceite e o encerramento de uma identidade externa, com responsável e prazo definidos. Nenhum grupo, papel administrativo ou aplicação fazia parte do pedido.
+
+REQ-GUEST-001 · Microsoft Entra ID · **22 a 25/09/2026** · [requisição](../../../00-operacao-itsm/REQ-GUEST-001.md)
 
 ## Sequência das provas
 
@@ -19,3 +21,5 @@ Auditoria registra ação, executor e horário. Os recortes textuais preservam o
 O objeto foi preservado. O prazo foi cumprido manualmente, sem expiração automática. A ação de revogação não comprova término imediato de toda sessão de aplicação ou do provedor externo. Não houve novo teste de entrada/aplicação nem CSV final; a conclusão se apoia no perfil individual e na auditoria. Contadores zero cobrem o resumo do portal, não todas as permissões possíveis em outros serviços.
 
 As provas 01, 02 e 04 descrevem o mesmo convidado, identificado no extrato por GUEST-LAB-01. Os hashes das fontes estão documentados. Capturas originais e registros integrais ficam na área privada.
+
+**Continue:** [O acesso de um terceiro termina na data do contrato?](../IAM-004/README.md) · [mapa de evidências](../../README.md#casos-complementares) · [voltar ao portfólio](../../../README.md#iam-corporativo)

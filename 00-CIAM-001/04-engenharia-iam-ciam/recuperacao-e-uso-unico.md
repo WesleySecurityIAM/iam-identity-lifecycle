@@ -1,15 +1,15 @@
-# Quando a recuperação termina e a aprovação deixa de valer?
+# Quando o pedido pode ser encerrado?
 
-A empresa liberou a próxima etapa e o operador voltou ao celular. **O que a tela precisa confirmar antes de anunciar sucesso?** A prova acompanha o estado do pedido, os dois aparelhos e a leitura. Depois tenta repetir a operação e usar outro pedido para verificar se cada aprovação vale apenas no contexto correto.
+**Quando o operador abre o relatório no celular novo, depois de verificar a identidade.** A aprovação só permite a verificação. Depois da primeira leitura, o pedido fica consumido, e tentar usá-lo de novo retorna `409`.
 
-**A aprovação permite verificar a identidade. O laboratório só conta a retomada quando o operador consegue abrir o relatório no celular novo.** Essa distinção evita exibir sucesso enquanto o acesso continua bloqueado.
+**Para o cliente,** isso evita a tela de sucesso enquanto o acesso continua bloqueado. **Para a empresa,** evita que uma aprovação antiga libere outra troca.
 
 <a id="codigo"></a>
 <a id="verificacao"></a>
 
-## V01 e V02 · Mesmo pedido inicial, verificações diferentes
+## V01 e V02 · A verificação falha ou passa
 
-Nas duas execuções locais, o representante aprova a REC-001 antes da verificação. O [servidor consulta um resultado simulado](../recuperacao-pj/teste_verificacao.py#L24-L43) vinculado ao pedido, ao operador e ao aparelho. A previsão é preservar os dois aparelhos em caso de falha e inverter as permissões em caso de sucesso.
+Nas duas execuções locais, o representante aprova a REC-001 antes da verificação. O [servidor consulta um resultado simulado](../recuperacao-pj/teste_verificacao.py#L24-L43), ligado ao pedido, ao operador e ao aparelho. Se a verificação falha, nada muda nos aparelhos. Se passa, a permissão troca de celular.
 
 | Etapa observada | [V01 · Falha](../recuperacao-pj/rodada-02.txt#L87-L94) | [V02 · Sucesso](../recuperacao-pj/rodada-02.txt#L96-L106) |
 |---|---|---|
@@ -68,7 +68,9 @@ return resposta
 
 </details>
 
-## Dois testes de uso indevido
+<a id="dois-testes-de-uso-indevido"></a>
+
+## Uma aprovação serve para um pedido só
 
 - **Repetir o pedido consumido · V02.** O [segundo envio da verificação](../recuperacao-pj/teste_verificacao.py#L121-L129) recebeu `409`. O teste exige que o horário de conclusão e os aparelhos permaneçam iguais.
 - **Usar a aprovação em outro pedido · V03.** A REC-001 já estava aprovada. Para a REC-002, o teste [mantém a sessão e a verificação favorável](../recuperacao-pj/teste_aprovacao_por_pedido.py#L42-L71). Sem aprovação própria, [verificação e leitura retornaram `409` e `403`](../recuperacao-pj/rodada-02.txt#L108-L113). Após aprovar a REC-002, ambas retornaram `200` e a REC-001 permaneceu intacta.
@@ -123,4 +125,4 @@ conferir(PEDIDOS["REC-002"]["estado"] == "consumido", "A REC-002 deveria ficar c
 
 **Limite.** A sequência em memória não comprova MFA real nem uso único sob requisições simultâneas. V01 não testa uma segunda verificação bem-sucedida após a falha.
 
-[Reproduzir V01 a V03](../recuperacao-pj/README.md#como-reproduzir) · [Extrato dos pedidos](../provas/retomada.md) · [Ver a contagem em Produto](../02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) · [Investigar outras causas da recusa](README.md)
+**Continue:** [reproduzir V01 a V03](../recuperacao-pj/README.md#como-reproduzir) · [extrato dos pedidos](../provas/retomada.md) · [como Produto conta a retomada](../02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) · [outras causas de recusa](README.md)

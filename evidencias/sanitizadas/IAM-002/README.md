@@ -1,15 +1,30 @@
-# IAM-002 — Mover de Gabriela
+# As permissões de Gabriela acompanham a nova área?
 
-Gabriela trocou Suporte por Financeiro. Ela precisa trabalhar na nova área sem conservar o acesso anterior. Compare a mudança no cadastro e nos grupos com a leitura nas duas áreas e a tentativa de escrever na nova pasta.
+**Sim. Ela perdeu a leitura de Suporte, ganhou a do Financeiro e continuou sem poder criar arquivos.** Além do cadastro e dos grupos, testei o que ela conseguia fazer em cada pasta. O caso foi fechado em 28/09/2026.
 
-**Fechado em 28/09/2026.** Gabriela (EMP0007) passou de Suporte para Financeiro: leitura antiga negada, leitura financeira permitida e criação negada no AD. Cadastro e grupos conferidos no AD e Entra; seis regras finais conformes. [Ticket](../../../00-operacao-itsm/05-fila-tickets.md#iam-002).
+| Gabriela (EMP0007) | Em Suporte | Depois da mudança | Prova |
+|---|---|---|---|
+| Ler a pasta de Suporte | Permitido | **Negado** | [Antes](06-conexao-gabriela-leitura-permitida.png) e [depois](16-suporte-leitura-negada.png) |
+| Ler a pasta do Financeiro | Não testado | **Permitido** | [Leitura](18-financeiro-leitura-permitida.png) |
+| Criar arquivo na pasta da área | Negado | **Negado** | [Suporte](07-criacao-arquivo-negada.png) e [Financeiro](19-financeiro-criacao-negada.png) |
+| Grupo no AD | `GG_SUP_TICKET` | `GG_FIN_READ` | [Antes](13-gabriela-ad-antes-mover-2026-09-28.png) e [depois](17-ad-cadastro-grupos-finais.png) |
+| Grupo no Entra | `GG_SUP_TICKET` | `GG_FIN_READ` | [Auditoria](22-auditoria-entra-mover.md) e [lista final](21-entra-grupos-finais.png) |
+| Cadastro comparado com o RH | Suporte | Seis verificações conformes | [Comparação final](23-comparacao-final.md) |
 
-[Identificar o acesso inicial](#1-preparação-do-acesso-de-suporte--22092026) · [Conferir o grupo de Suporte](#2-conferências-ainda-em-suporte--23092026) · [Ler a mudança de função](#3-mudança-de-rh-e-estado-anterior--28092026) · [Testar as duas áreas no AD](#4-alteração-e-testes-no-ad--28092026) · [Comparar os grupos no Entra](#5-alteração-e-conferência-no-entra--28092026) · [Conferir a localização da conta](#6-complemento-de-ou-e-retestes--28092026-à-tarde) · [Limites dos testes](#limites-e-origem)
+**Por que testar a pasta antiga.** O risco de quem muda de área é acumular acesso. Se eu conferisse só o grupo novo, a leitura de Suporte poderia continuar sem ninguém notar. A criação negada mostra o **menor privilégio**: ela recebeu leitura, e nada além disso.
+
+**O que quase passou.** De manhã, cargo, departamento e grupos estavam certos, mas a conta continuava na unidade organizacional (OU) de Suporte. A análise do inventário mostrou a diferença. Movi a conta às 16:23 e [repeti os testes](#complemento-ou), com o mesmo resultado.
+
+## Trilha completa das provas
+
+As etapas estão em ordem. Os números são os dos arquivos.
 
 <a id="preparacao-suporte"></a>
 <a id="preparação-histórica--22-e-2309"></a>
+<a id="1-preparação-do-acesso-de-suporte--22092026"></a>
 
-## 1. Preparação do acesso de Suporte — 22/09/2026
+<details>
+<summary>1. Preparação do acesso de Suporte · 22/09</summary>
 
 Cadeia observada: `gabriela.santos → GG_SUP_TICKET → DL_SUP_TICKET_READ → SuporteLab`, recurso fictício. Horários abaixo em UTC−03:00.
 
@@ -23,31 +38,43 @@ Cadeia observada: `gabriela.santos → GG_SUP_TICKET → DL_SUP_TICKET_READ → 
 | [06 — Leitura permitida](06-conexao-gabriela-leitura-permitida.png) | 11:57:15: conexões inicialmente vazias, conexão como Gabriela e arquivo lido. |
 | [07 — Criação negada](07-criacao-arquivo-negada.png) | 11:58:50: New-Item retorna PermissionDenied/UnauthorizedAccessException. |
 
-<a id="conferencias-anteriores"></a>
+</details>
 
-## 2. Conferências ainda em Suporte — 23/09/2026
+<a id="conferencias-anteriores"></a>
+<a id="2-conferências-ainda-em-suporte--23092026"></a>
+
+<details>
+<summary>2. Conferência ainda em Suporte · 23/09</summary>
 
 | Prova | O que demonstra |
 |---|---|
 | [08 — Cadastro e grupos diretos AD](08-gabriela-ad-grupos-diretos-2026-09-23.png) | 11:19:12: EMP0007, Enabled=True, Suporte/Analista de Suporte, ObjectGUID e GG_SUP_TICKET em MemberOf. |
 | [09–11 — Entra e comparações anteriores](09-11-referencias-antes-mover.md) | GG_SUP_TICKET na captura; habilitação e departamento conformes nos CSVs de 22 e 23/09. |
 
-<a id="mudanca-e-estado-anterior"></a>
+</details>
 
-## 3. Mudança de RH e estado anterior — 28/09/2026
+<a id="mudanca-e-estado-anterior"></a>
+<a id="3-mudança-de-rh-e-estado-anterior--28092026"></a>
+
+<details>
+<summary>3. Mudança no RH e estado anterior · 28/09</summary>
 
 | Prova | O que demonstra |
 |---|---|
 | [12 — RH vigente em 28/09: recorte e arquivo completo](12-fonte-rh-mover-2026-09-28.md) | Gabriela: Analista Financeiro, Financeiro, gestor Carlos Lima; EMP0007, admissão e status ATIVO preservados. |
-| [13 — Antes no AD](13-gabriela-ad-antes-mover-2026-09-28.png) | 11:01:02: GUID cc17f00e-178a-47be-91be-dab949512b83, EMP0007, Enabled=True, Suporte/Analista de Suporte. Gabriela em GG_SUP_TICKET; GG_FIN_READ retorna somente Felipe. |
-| [14 — Antes no Entra](14-gabriela-entra-antes-mover-2026-09-28.png) | Relógio 11:08: Object ID 2d5bee1a-e26c-47ef-bea2-a55a2fd8614d, EMP0007, Member, Enabled=Yes, Suporte/Analista de Suporte, sincronização local=No. Não mostra grupos. |
+| [13 — Antes no AD](13-gabriela-ad-antes-mover-2026-09-28.png) | 11:01:02: EMP0007, Enabled=True, Suporte/Analista de Suporte. Gabriela em GG_SUP_TICKET; GG_FIN_READ retorna somente Felipe. |
+| [14 — Antes no Entra](14-gabriela-entra-antes-mover-2026-09-28.png) | Relógio 11:08: EMP0007, Member, Enabled=Yes, Suporte/Analista de Suporte, sincronização local=No. Não mostra grupos. |
 
 Regra: retirar GG_SUP_TICKET e conceder GG_FIN_READ; [fundamento e matriz consolidada de 29/09](../../../00-operacao-itsm/05-fila-tickets.md#iam-002-regra-acesso). Decisão simulada registrada com **horário fictício de 10:53**, sem evento real de aprovação auditada. Reversão prevista no ticket, não executada.
 
+</details>
+
 <a id="execução-e-fechamento--2809"></a>
 <a id="execucao-ad"></a>
+<a id="4-alteração-e-testes-no-ad--28092026"></a>
 
-## 4. Alteração e testes no AD — 28/09/2026
+<details>
+<summary>4. Alteração e testes no AD · 28/09</summary>
 
 **Critério de aceite.** A mudança exige retirar a leitura de Suporte, permitir a leitura financeira e impedir a criação de arquivos. Conferir apenas o novo grupo deixaria o acesso antigo e o excesso de permissão sem teste.
 
@@ -59,9 +86,13 @@ Regra: retirar GG_SUP_TICKET e conceder GG_FIN_READ; [fundamento e matriz consol
 | [18 — Leitura financeira](18-financeiro-leitura-permitida.png) | 11:52:39: net use inicialmente vazio, conexão como Gabriela e conteúdo lido. |
 | [19 — Criação negada](19-financeiro-criacao-negada.png) | 11:54:34: criação no compartilhamento financeiro negada. |
 
-<a id="execucao-entra"></a>
+</details>
 
-## 5. Alteração e conferência no Entra — 28/09/2026
+<a id="execucao-entra"></a>
+<a id="5-alteração-e-conferência-no-entra--28092026"></a>
+
+<details>
+<summary>5. Alteração e conferência no Entra · 28/09</summary>
 
 | Prova | O que demonstra — UTC−03:00 |
 |---|---|
@@ -72,10 +103,14 @@ Regra: retirar GG_SUP_TICKET e conceder GG_FIN_READ; [fundamento e matriz consol
 
 Se a prévia da prova 23 apresentar erro ao abrir, [ler o mesmo arquivo em texto](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/evidencias/sanitizadas/IAM-002/23-comparacao-final.md).
 
+</details>
+
 <a id="complemento-ou"></a>
 <a id="complemento--movimentação-de-ou-em-2809"></a>
+<a id="6-complemento-de-ou-e-retestes--28092026-à-tarde"></a>
 
-## 6. Complemento de OU e retestes — 28/09/2026, à tarde
+<details>
+<summary>6. Correção da OU e novos testes · 28/09, à tarde</summary>
 
 **Origem:** a análise do inventário AD de 15:52:51 encontrou Gabriela em Financeiro, mas ainda em OU Suporte. A decisão de 16:14 definiu alinhar a OU. A comparação cadastral inicial não avaliava OU automaticamente; o achado veio da análise do `DistinguishedName`. [Origem e método da conferência](29-conferencia-ou-ad.md).
 
@@ -88,7 +123,12 @@ Se a prévia da prova 23 apresentar erro ao abrir, [ler o mesmo arquivo em texto
 | [28 — Suporte negado](28-ou-financeiro-suporte-negado.png) | 16:35:30: leitura do chamado negada. |
 | [29 — Comparação posterior da OU](29-conferencia-ou-ad.md) | Coleta de 16:59:31 comparada à de 15:52:51 em PowerShell: DN em OU Financeiro, identidade e demais campos preservados. Recorte documental de Gabriela, referente a 28/09. |
 
-## Limites e origem
+</details>
+
+<a id="limites-e-origem"></a>
+
+<details>
+<summary>Limites e origem</summary>
 
 - AD e Entra independentes. No Entra foram verificados cadastro e grupos, sem teste de aplicação ou de todas as sessões/atribuições. MemberOf não expande grupos aninhados nem inclui o grupo primário.
 - Testes de escrita verificam criação, sem alteração/exclusão. Pela rede, SMB e NTFS atuam juntos; as capturas não isolam a camada da recusa nem auditam todos os arquivos filhos.
@@ -97,4 +137,6 @@ Se a prévia da prova 23 apresentar erro ao abrir, [ler o mesmo arquivo em texto
 - A movimentação de OU é demonstrada pelas consultas antes/depois, sem captura do comando. Não foram verificadas GPOs ou ACLs de delegação. A sequência completa de encerramento de conexões não foi capturada; 28 não repete a identidade da conexão.
 - Originais, nomes de origem e hashes preservados na área privada; imagens sem edição. [RH completo utilizado no Mover](../fontes-rh/rh-2026-09-28-mover.csv), conforme a cópia histórica preservada com o inventário, anterior à revisão do prazo de Diego.
 
-[Roteiro de investigação](../../investigacao-iam.md#ciclo) · [Casos IAM](../../README.md#ciclo-de-vida-jml) · [Portfólio](../../../README.md#iam-corporativo)
+</details>
+
+**Continue:** [ticket IAM-002](../../../00-operacao-itsm/05-fila-tickets.md#iam-002) · [os scripts de comparação](../../../05-automacao/IAM-002/README.md) · [o desligamento de Carla](../IAM-003/README.md) · [voltar ao portfólio](../../../README.md#iam-corporativo)

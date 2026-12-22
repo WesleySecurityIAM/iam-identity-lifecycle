@@ -1,84 +1,64 @@
-# Engenharia IAM/CIAM · Recuperação de acesso PJ
+# Onde procurar quando o acesso é recusado?
 
-**O operador não consegue abrir o relatório. Que evidência muda a orientação que ele deve receber?** Investigue se ele entrou, se o pedido foi aprovado por quem podia aprovar e se a permissão vale para aquele aparelho e empresa. Isso ajuda a evitar pedir outro login quando a dúvida é sobre autorização.
+**Comece por uma pergunta: o servidor já sabe quem é o operador?** Se já sabe, pedir outro login não resolve. A recusa está na permissão, no vínculo com a empresa, no aparelho ou no estado do pedido.
 
-Use a [comparação das etapas da jornada](../README.md) para entender o impacto no cliente. Para auditar uma decisão específica, [escolha o extrato pelo que estava sendo testado](../provas/README.md).
+<a id="como-localizar-uma-recusa"></a>
+
+## Do relato ao registro
+
+| O que o cliente relata | O que confirmar primeiro | Prova relacionada |
+|---|---|---|
+| **“Não consigo entrar.”** | Há identidade na sessão depois do retorno do Keycloak? | [Login e sessão no navegador](../login-clientes/README.md#resultados-no-navegador) |
+| **“Entrei e o relatório não abre.”** | Qual motivo o servidor registrou? Vínculo e aparelho mostram o mesmo `403` ao operador. | [Vínculo retirado · L04](autorizacao-por-empresa.md#vinculo) e [aparelho revogado · D01](troca-de-aparelho.md) |
+| **“O representante não consegue aprovar.”** | Ele ainda tem vínculo e alçada na hora de confirmar? | [Alçada retirada · A02](alcada-na-confirmacao.md) |
+| **“A empresa aprovou e nada mudou.”** | Em que estado estão o pedido e cada aparelho? Se não houver evento, [conferir a coleta](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) antes de culpar uma regra. | [Falha e sucesso na verificação · V01 e V02](recuperacao-e-uso-unico.md#verificacao) |
+
+O motivo fica só no servidor. O operador recebe `Leitura negada.`, sem a regra e sem dados da outra empresa. A [ordem das condições](../recuperacao-pj/primeiro_teste.py#L25-L47) está no código.
 
 <a id="regras-testadas-no-flask-local"></a>
 
-## 12 cenários automatizados no Flask local
+## O que já foi testado em cada ambiente
 
-O cliente de testes prepara sessões e aparelhos fictícios. A [matriz de testes](../recuperacao-pj/README.md) mostra a regra, o resultado e o estado final de cada pedido. Para verificar a reprodução, [execute os casos em Python](../recuperacao-pj/README.md#como-reproduzir) e compare a saída com o [registro integral do reteste](../recuperacao-pj/rodada-02.txt).
+| Ambiente | Situação |
+|---|---|
+| **Flask local**, com sessões simuladas | [12 de 12 cenários](../recuperacao-pj/README.md) passaram. O GitHub Actions repete a cada push. |
+| **Navegador**, com login pelo Keycloak | L01 comprovado, L02 e L03 parciais, L04 pendente. |
+| **Protótipo** | Simula a jornada, sem conexão com o servidor. |
 
-**Duas causas para investigar.** Compare a [retirada do vínculo empresarial em L04](autorizacao-por-empresa.md) com a [troca do aparelho autorizado em D01](troca-de-aparelho.md). Em cada prova, confira o motivo interno e o corpo da resposta para identificar qual regra determinou a recusa.
-
-## Como localizar uma recusa
-
-- **O operador não consegue entrar.** Conferir se há [identidade na sessão após o retorno do Keycloak](../login-clientes/README.md#resultados-no-navegador). A matriz local começa com a sessão preparada.
-- **Entrou e recebeu `403` ao abrir o relatório.** Verificar a [ordem das condições na rota](../recuperacao-pj/primeiro_teste.py#L25-L47). Vínculo e aparelho podem gerar a mesma mensagem. Comparar o motivo interno sem expor o relatório.
-- **A empresa aprovou e o relatório continua fechado.** Localizar o pedido, verificar o [estado dos dois aparelhos e a primeira leitura](recuperacao-e-uso-unico.md#verificacao). Se não há evento, [conferir a coleta](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) antes de atribuir a falha a uma regra.
+Cada resultado vale só para o ambiente em que aconteceu.
 
 <a id="keycloak"></a>
 <a id="autenticação-e-sessão"></a>
 
-## Do protótipo ao teste com Keycloak no navegador
+## Plano de testes com Keycloak
 
-O protótipo simula a jornada sem conexão com o servidor. Nos testes integrados, o operador entra pelo Keycloak e o Flask avalia a leitura na sessão criada pelo login. As telas ajudam a definir **o que testar**. A resposta do servidor mostra **o que aconteceu**.
-
-Nos [diagramas do fluxo OIDC](arquitetura-oidc.md), localize quem confirma a identidade e quem decide a leitura. Compare com as [evidências do navegador](../login-clientes/README.md) para identificar o que o login já demonstrou. O [roteiro de reteste](../login-clientes/README.md#próxima-verificação) indica o que falta registrar para atribuir uma recusa ao vínculo.
-
-**Como ler a cobertura.** Dos 12 cenários, quatro compõem a verificação prioritária com login OIDC. L01 já tem evidência. Restam três verificações prioritárias (L02 a L04) e até três extensões (D01, A01 e A02). Cinco cenários permanecem na simulação. Cada execução vale apenas para o ambiente em que ocorreu.
-
-### Prioridade · O operador tenta abrir o relatório
-
-Na [etapa final do protótipo](../01-produto-e-experiencia/prototipo/README.md#desfechos), o operador tenta abrir o Relatório A. Para testar o isolamento, o laboratório acrescenta uma segunda empresa e outro operador.
+Dos 12 cenários, quatro são prioridade no navegador, três são extensões e cinco ficam na simulação.
 
 <a id="propria-empresa"></a>
-
-**Abrir o relatório da própria empresa**
-
-- **Operador A abre o relatório da Empresa A · L01.** Confirmar a identidade da sessão e conferir o conteúdo da Empresa A. [Leitura confirmada no navegador](../login-clientes/README.md#extrato-sanitizado-do-login-e-de-l01).
-- **Operador B abre o relatório da Empresa B · L02.** Registrar o conteúdo autorizado que servirá de referência para o teste seguinte. O status foi anotado. Falta preservar o corpo da resposta.
-
 <a id="outra-empresa"></a>
-
-**Operador A tenta abrir o relatório da Empresa B · L03**
-
-Manter o recurso de L02 e mudar a conta. Conferir se a resposta omite os dados de B e qual regra impediu a leitura. O status foi anotado. Faltam o corpo sanitizado e o motivo interno. [Comparar as leituras no Flask local](autorizacao-por-empresa.md#codigo).
-
 <a id="perda-de-vinculo"></a>
 
-**Operador A perde o vínculo com a empresa durante a sessão · L04**
+**Prioridade · Leitura por empresa**
 
-Confirmar a leitura de L01, retirar só o vínculo, repetir a leitura e restaurar a condição inicial. Conferir a sessão, a resposta e a decisão do servidor nas três etapas. Um novo login torna a comparação inconclusiva. [Teste local concluído](autorizacao-por-empresa.md#vinculo) e [reteste no navegador pendente](../login-clientes/README.md#próxima-verificação). Esse cenário investiga uma possível causa da tela de leitura negada, sem reproduzir a recuperação inteira.
-
-### Extensões que dependem da integração
+| Teste | O que falta registrar |
+|---|---|
+| **L01** · A abre o relatório da própria empresa | Nada. [Leitura confirmada no navegador](../login-clientes/README.md#extrato-sanitizado-do-login-e-de-l01). |
+| **L02** · B abre o relatório da própria empresa | O corpo da resposta. O status foi anotado. |
+| **L03** · A tenta abrir o relatório da Empresa B | O corpo sanitizado e o motivo interno. O status foi anotado. |
+| **L04** · A perde o vínculo durante a sessão | As leituras com vínculo, sem vínculo e com vínculo restaurado, na mesma sessão. Um novo login torna a comparação inconclusiva. |
 
 <a id="dois-celulares"></a>
-
-**1. Operador troca de celular e testa a leitura nos dois aparelhos · D01**
-
-Após a verificação, a tela informa que o aparelho anterior foi desativado. Tentar abrir o mesmo relatório no novo celular e na sessão antiga. O fluxo OIDC atual associa um aparelho conhecido a cada operador. Para comparar dois aparelhos do mesmo operador, a aplicação precisa distingui-los em sessões independentes. [Simulação local e código de D01](troca-de-aparelho.md).
-
 <a id="confirmacao"></a>
 
-**2. Confirmar a liberação enquanto o operador aguarda no celular · A01 e A02**
+**Extensões · Dependem de ajustes na aplicação**
 
-O protótipo [simula a liberação externa](../01-produto-e-experiencia/prototipo/README.md#espera). Para testar os dois casos no navegador, a aplicação precisa de uma conta de representante e das rotas de aprovação integradas. Usar um pedido novo em cada teste e manter A01 como controle positivo de A02.
-
-- **Representante confirma o pedido com alçada vigente · A01.** Conferir a passagem da espera para a verificação, com o novo aparelho ainda pendente.
-- **Representante perde a alçada com o pedido aberto · A02.** Repetir a confirmação e verificar se o pedido continua pendente, sem aprovador.
-
-[Comparar as duas confirmações no Flask local](alcada-na-confirmacao.md#codigo).
+- **D01.** Hoje o login associa um aparelho conhecido a cada operador. Para comparar os [dois celulares](troca-de-aparelho.md) no navegador, a aplicação precisa distingui-los em sessões independentes.
+- **A01 e A02.** Para testar a [alçada na confirmação](alcada-na-confirmacao.md#codigo), faltam uma conta de representante e as rotas de aprovação integradas ao login. Cada teste usa um pedido novo, e A01 serve de controle para A02.
 
 <a id="apenas-local"></a>
 
-### Cinco cenários mantidos no Flask local
+**Só no Flask local**
 
-- [Representante de outra empresa tenta aprovar o pedido · A03](../provas/alcada.md#a03).
-- [Outro representante assume o pedido pendente · A04](../provas/alcada.md#a04).
-- [Verificação de identidade falha após a aprovação · V01](../provas/retomada.md#v01).
-- [Operador abre o relatório e tenta reutilizar o pedido · V02](../provas/retomada.md#v02).
-- [Operador tenta verificar um segundo pedido sem nova aprovação · V03](../provas/retomada.md#v03).
+[A03 · outra empresa tenta aprovar](../provas/alcada.md#a03) · [A04 · outro representante assume](../provas/alcada.md#a04) · [V01 · a verificação falha](../provas/retomada.md#v01) · [V02 · o pedido é reutilizado](../provas/retomada.md#v02) · [V03 · um segundo pedido sem aprovação](../provas/retomada.md#v03)
 
-[Investigações de IAM corporativo](../../evidencias/investigacao-iam.md) · [Voltar à jornada PJ](../README.md) · [Voltar ao portfólio](../../README.md#engenharia-ciam)
+**Continue:** [login e decisão em diagramas](arquitetura-oidc.md) · [voltar ao portfólio](../../README.md#engenharia-ciam)

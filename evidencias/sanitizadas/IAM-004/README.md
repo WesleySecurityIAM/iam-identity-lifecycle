@@ -1,10 +1,10 @@
-# IAM-004 — Prazo e encerramento de Diego
+# O acesso de um terceiro termina na data do contrato?
 
-O contrato de Diego tem hora para terminar. Compare esse prazo com os registros do AD e do Entra para descobrir em qual sistema ainda seria necessário agir.
+**No AD, sim. No Entra, só depois de uma ação manual.** O contrato de Diego terminou em 29/09 às 08:00. O AD recusou uma nova autenticação por conta expirada. No Entra, o bloqueio foi feito à mão, 3h19 depois, porque os dois diretórios ainda eram independentes.
 
-Diego (EMP0004): vínculo fictício encerrado em **29/09/2026 às 08:00 UTC−03:00**. Fechado em 29/09 com nova autenticação recusada no AD, bloqueio/revogação no Entra e comparação cadastral conforme. [Ticket e decisão simulada](../../../00-operacao-itsm/05-fila-tickets.md#iam-004).
+**O que isso ensina.** Colocar um prazo no AD não encerra o acesso na nuvem. O encerramento precisa cobrir todos os sistemas em que a pessoa tem conta.
 
-[Conferir a data de término](#1-prazo-configurado--28092026) · [Verificar a expiração no AD](#2-expiração-e-tentativa-no-ad--29092026) · [Conferir as ações no Entra](#3-bloqueio-e-revogação-no-entra--29092026) · [Comparar o cadastro final](#4-conferência-final--29092026) · [Limites do encerramento](#limites-e-origem)
+IAM-004 · Diego (`EMP0004`), vínculo fictício · fechado em **29/09/2026** · horários em UTC−03:00 · [ticket e decisão simulada](../../../00-operacao-itsm/05-fila-tickets.md#iam-004)
 
 <a id="prazo-e-regra"></a>
 
@@ -60,4 +60,4 @@ O ticket registra Wesley como responsável pela decisão didática e Fernanda So
 - Employee type não foi alterado nem integrou o controle; User type=Member não define contrato.
 - Capturas, JSON, CSV e hashes de origem preservados em área privada.
 
-[Roteiro de investigação](../../investigacao-iam.md) · [Casos IAM](../../README.md#governança-e-automação) · [Portfólio](../../../README.md#iam-corporativo)
+**Continue:** [O desligamento de Carla impede uma nova entrada?](../IAM-003/README.md) · [outros casos do ciclo de vida](../../README.md#ciclo-de-vida-jml) · [voltar ao portfólio](../../../README.md#iam-corporativo)
