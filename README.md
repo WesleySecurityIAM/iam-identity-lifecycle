@@ -2,7 +2,7 @@
 
 Busco estágio em **Produtos Digitais com foco em identidade e acesso**. Investigo por que um cliente PJ fica sem acesso no celular e junto jornada, dados e regras de acesso para decidir o que mudar sem enfraquecer a segurança.
 
-**Contato:** [LinkedIn](https://www.linkedin.com/in/wesley-de-sousa-lima-895a59270)
+**Experiência:** 1 ano e 10 meses de estágio na IBM, em desenvolvimento mainframe, e certificação AWS Cloud Practitioner.<br>**Contato:** [LinkedIn](https://www.linkedin.com/in/wesley-de-sousa-lima-895a59270)
 
 | Comece por | O que você encontra |
 |---|---|
