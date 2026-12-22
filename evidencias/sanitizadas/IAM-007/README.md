@@ -1,8 +1,10 @@
-# IAM-007 — Cadastro, estado e uso de MFA de Felipe
+# Cadastrar o MFA é o mesmo que usá-lo?
 
-O suporte precisa saber se Felipe tinha um método disponível e se ele foi usado naquela entrada. Compare o cadastro, o estado do método e os detalhes do evento para responder a cada pergunta.
+**Não. São três registros diferentes.** Em 03/09, Felipe cadastrou o Microsoft Authenticator e, cerca de 15 minutos depois, usou o aplicativo para entrar. Em 08/09, a consulta mostrou o método ainda disponível.
 
-**Resultado da verificação em 08/09/2026:** cadastro e uso de MFA de Felipe (EMP0006) localizados em eventos de **03/09**; Authenticator utilizável na consulta de **08/09**. Ticket resolvido sem novo cadastro ou alteração de configuração.
+**Para o suporte,** ver um método cadastrado não garante que ele foi pedido naquela entrada. Quem responde isso é o evento de entrada.
+
+IAM-007 · Felipe (`EMP0006`) · verificado em **08/09/2026**, sem novo cadastro nem mudança de configuração · [ticket](../../../00-operacao-itsm/05-fila-tickets.md#iam-007)
 
 ## Provas em ordem cronológica
 
@@ -12,8 +14,6 @@ O suporte precisa saber se Felipe tinha um método disponível e se ele foi usad
 | 2. Uso — 03/09, 20:34:08 UTC | [03 — Evento de uso](03-uso-mfa.md) | My Signins com êxito, notificação de aplicativo móvel e `MFA completed in Azure AD`. |
 | 3. Estado — consulta em 08/09 | [01 — Método atual](EV-IAM-007-01-metodo-atual.md) | Authenticator utilizável; dispositivo identificado como iPhone 12; notificação como padrão. |
 
-Cadastro, estado consultado e uso são comprovados por registros distintos. Eles não demonstram uma política que exija MFA em todos os acessos. Os limites de identificação do aparelho, do ator e das propriedades constam nas respectivas provas.
+**Limite.** Os registros não mostram uma política que exija MFA em todos os acessos. Os limites de identificação do aparelho, do autor e das propriedades estão em cada prova.
 
-[Ticket IAM-007](../../../00-operacao-itsm/05-fila-tickets.md#iam-007).
-
-[Roteiro de investigação](../../investigacao-iam.md#login) · [Casos IAM](../../README.md#investigações-iam) · [Portfólio](../../../README.md#iam-corporativo)
+**Continue:** [Por que Felipe não conseguia entrar, se a senha estava certa?](../IAM-006/README.md) · [outras investigações](../../README.md#investigações-iam) · [voltar ao portfólio](../../../README.md#iam-corporativo)

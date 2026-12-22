@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 452" width="880" height="452" role="img" aria-labelledby="title desc">
+  <title id="title">Quatro pedidos aprovados e uma leitura registrada no prazo</title>
+  <desc id="desc">Linha do tempo de quatro pedidos fictícios, com prazo de 15 minutos. REC-A foi aprovado e a verificação falhou aos 4 minutos. REC-B foi aprovado, verificado e leu o relatório aos 4 minutos. REC-C foi aprovado aos 2 minutos e não tem novo evento. REC-D foi aprovado aos 3 minutos e ainda tinha 8 minutos de prazo no corte da análise.</desc>
+  <rect width="880" height="452" rx="18" fill="#f1f6f5"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="16" y="16" width="848" height="420" rx="14" fill="#fff" stroke="#d5e4df"/>
+    <text x="40" y="54" fill="#153b3e" font-size="23" font-weight="700">A empresa aprovou os quatro. Um registrou a leitura.</text>
+    <text x="838" y="54" fill="#456362" font-size="16" text-anchor="end">Dados fictícios</text>
+    <path d="M140.0 98 V346" stroke="#e1ebe7" stroke-width="1"/>
+    <path d="M306.7 98 V346" stroke="#e1ebe7" stroke-width="1"/>
+    <path d="M473.3 98 V346" stroke="#e1ebe7" stroke-width="1"/>
+    <path d="M640.0 98 V346" stroke="#456362" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="640.0" y="89" fill="#456362" font-size="15" text-anchor="middle">fim do prazo</text>
+    <text x="40" y="134" fill="#153b3e" font-size="18" font-weight="700">REC-A</text>
+    <path d="M273.3 128 H640.0" stroke="#cfddd8" stroke-width="2"/>
+    <path d="M140.0 128 H273.3" stroke="#456362" stroke-width="2"/>
+    <path d="M140.0 121 V135" stroke="#456362" stroke-width="2"/>
+    <circle cx="206.7" cy="128" r="7" fill="#153b3e" stroke="#fff" stroke-width="2"/>
+    <circle cx="273.3" cy="128" r="10" fill="#934300" stroke="#fff" stroke-width="2"/><path d="M269.8 124.5 l7 7 m0 -7 l-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="640.0" cy="128" r="8" fill="#fff" stroke="#934300" stroke-width="2.5"/>
+    <text x="664" y="127" fill="#153b3e" font-size="17" font-weight="700">Verificação falhou</text>
+    <text x="664" y="147" fill="#456362" font-size="15">Ver o motivo da falha</text>
+    <text x="40" y="194" fill="#153b3e" font-size="18" font-weight="700">REC-B</text>
+    <path d="M140.0 188 H273.3" stroke="#456362" stroke-width="2"/>
+    <path d="M140.0 181 V195" stroke="#456362" stroke-width="2"/>
+    <circle cx="206.7" cy="188" r="7" fill="#153b3e" stroke="#fff" stroke-width="2"/>
+    <path d="M256.7 180 l8 8 l-8 8 l-8 -8 Z" fill="#153b3e" stroke="#fff" stroke-width="2"/>
+    <circle cx="273.3" cy="188" r="10" fill="#006851" stroke="#fff" stroke-width="2"/><path d="M268.8 188.3 l3.2 3.2 l6 -6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="664" y="187" fill="#153b3e" font-size="17" font-weight="700">Leu o relatório</text>
+    <text x="664" y="207" fill="#456362" font-size="15">Recuperado no prazo</text>
+    <text x="40" y="254" fill="#153b3e" font-size="18" font-weight="700">REC-C</text>
+    <path d="M206.7 248 H640.0" stroke="#cfddd8" stroke-width="2"/>
+    <path d="M140.0 248 H206.7" stroke="#456362" stroke-width="2"/>
+    <path d="M140.0 241 V255" stroke="#456362" stroke-width="2"/>
+    <circle cx="206.7" cy="248" r="7" fill="#153b3e" stroke="#fff" stroke-width="2"/>
+    <circle cx="640.0" cy="248" r="8" fill="#fff" stroke="#934300" stroke-width="2.5"/>
+    <text x="664" y="247" fill="#153b3e" font-size="17" font-weight="700">Sem novo evento</text>
+    <text x="664" y="267" fill="#456362" font-size="15">Conferir a coleta</text>
+    <text x="40" y="314" fill="#153b3e" font-size="18" font-weight="700">REC-D</text>
+    <path d="M240.0 308 H373.3" stroke="#456362" stroke-width="2"/>
+    <path d="M373.3 308 H640.0" stroke="#b9cbc5" stroke-width="2" stroke-dasharray="3 5"/>
+    <path d="M373.3 297 V319" stroke="#456362" stroke-width="2"/>
+    <text x="382.3" y="299" fill="#456362" font-size="15">corte da análise</text>
+    <path d="M140.0 308 H240.0" stroke="#456362" stroke-width="2"/>
+    <path d="M140.0 301 V315" stroke="#456362" stroke-width="2"/>
+    <circle cx="240.0" cy="308" r="7" fill="#153b3e" stroke="#fff" stroke-width="2"/>
+    <text x="664" y="307" fill="#153b3e" font-size="17" font-weight="700">Ainda no prazo</text>
+    <text x="664" y="327" fill="#456362" font-size="15">Fora da conta</text>
+    <text x="140.0" y="366" fill="#456362" font-size="15" text-anchor="middle">0</text>
+    <text x="306.7" y="366" fill="#456362" font-size="15" text-anchor="middle">5</text>
+    <text x="473.3" y="366" fill="#456362" font-size="15" text-anchor="middle">10</text>
+    <text x="640.0" y="366" fill="#456362" font-size="15" text-anchor="middle">15</text>
+    <text x="664" y="366" fill="#456362" font-size="15">minutos desde o pedido</text>
+    <path d="M40 384 H840" stroke="#e1ebe7" stroke-width="1"/>
+    <circle cx="48" cy="410" r="7" fill="#153b3e" stroke="#fff" stroke-width="2"/>
+    <text x="65" y="415" fill="#153b3e" font-size="15">Empresa aprovou</text>
+    <path d="M206 402 l8 8 l-8 8 l-8 -8 Z" fill="#153b3e" stroke="#fff" stroke-width="2"/>
+    <text x="223" y="415" fill="#153b3e" font-size="15">Identidade verificada</text>
+    <circle cx="393" cy="410" r="10" fill="#934300" stroke="#fff" stroke-width="2"/><path d="M389.5 406.5 l7 7 m0 -7 l-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="410" y="415" fill="#153b3e" font-size="15">Falhou</text>
+    <circle cx="485" cy="410" r="10" fill="#006851" stroke="#fff" stroke-width="2"/><path d="M480.5 410.3 l3.2 3.2 l6 -6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="502" y="415" fill="#153b3e" font-size="15">Leu o relatório</text>
+    <circle cx="630" cy="410" r="8" fill="#fff" stroke="#934300" stroke-width="2.5"/>
+    <text x="647" y="415" fill="#153b3e" font-size="15">Sem leitura no prazo</text>
+  </g>
+</svg>

@@ -1,21 +1,23 @@
-# Quem pode aprovar a recuperação em nome da empresa?
+# Quem pode aprovar o pedido?
 
-O representante abriu o pedido no computador e a empresa retirou sua permissão antes do clique em aprovar. **O operador deve seguir para a verificação ou aguardar outra pessoa?** A prova compara o que o servidor permite na abertura e na confirmação, incluindo quem fica registrado como aprovador.
+**Só quem tem a alçada no momento de confirmar.** Alçada é a permissão para aprovar uma operação pela empresa. No teste, o representante abriu o pedido com permissão e a perdeu antes do clique. O servidor respondeu `403`, e o pedido continuou pendente.
 
-**Abrir a solicitação não reserva o direito de aprová-la.** Alçada é a permissão para confirmar uma operação pela empresa. Se ela for retirada com a tela aberta, o operador deve continuar aguardando um representante habilitado.
+**Para o cliente,** isso significa que o operador continua aguardando um representante habilitado. Abrir a solicitação não reserva o direito de aprová-la.
 
 <a id="codigo"></a>
 
-## A01 e A02 · A permissão mudou entre a abertura e a confirmação
+## A01 e A02 · A permissão mudou entre abrir e confirmar
 
-No Flask local, os dois testes começam com o mesmo representante, empresa e pedido REC-001. A abertura (`GET`) identifica o operador, o aparelho e o efeito da aprovação. Só em A02 o teste [retira a alçada antes de confirmar](../recuperacao-pj/teste_aprovacao.py#L80-L106).
+Os dois testes rodam no Flask local, com o mesmo representante, empresa e pedido REC-001. A abertura (`GET`) mostra o operador, o aparelho e o efeito da aprovação. Só em A02 o teste [retira a alçada antes de confirmar](../recuperacao-pj/teste_aprovacao.py#L80-L106).
 
 | Registro | Resultado esperado | Resultado observado |
 |---|---|---|
 | [A01 · Alçada mantida](../recuperacao-pj/rodada-02.txt#L41-L49) | Aprovar e aguardar a verificação. | `GET 200` e `POST 200`. Pedido aprovado. |
 | [A02 · Alçada retirada](../recuperacao-pj/rodada-02.txt#L51-L60) | Recusar e manter o pedido pendente. | `GET 200` e `POST 403`. Pedido pendente, sem aprovador. |
 
-**Como identificar a causa.** Em A02, o motivo interno foi `sem_alcada_vigente`. A [rota de confirmação](../recuperacao-pj/teste_aprovacao.py#L19-L51) obtém a empresa do pedido e revalida o vínculo e a alçada para a operação antes de gravar a decisão. Isso aplica a [verificação no momento da execução descrita pela OWASP, seção 2.8](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html). Em ambos os testes o aparelho novo continuou pendente e o antigo autorizado.
+**Por que conferir duas vezes.** Entre abrir e confirmar, a permissão pode mudar. Essa brecha tem nome em segurança: **TOCTOU**, do inglês *time of check to time of use*, quando algo muda entre a conferência e o uso. A [OWASP, na seção 2.8](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#28-system-should-check-each-transaction-execution-and-make-sure-it-has-been-properly-authorized), pede uma conferência final no momento da execução.
+
+**O que o servidor fez.** A [rota de confirmação](../recuperacao-pj/teste_aprovacao.py#L19-L51) obtém a empresa do pedido e confere de novo o vínculo e a alçada antes de gravar a decisão. Em A02, o motivo interno foi `sem_alcada_vigente`. Nos dois testes, o aparelho novo continuou pendente e o antigo, autorizado.
 
 <details>
 <summary>Código de A01 e A02 · alçada vigente na confirmação</summary>
@@ -93,4 +95,4 @@ conferir(APARELHOS == aparelhos_antes, "A segunda confirmacao alterou um aparelh
 
 **Limite.** Alçada simples em memória. A04 testa a substituição de um representante, sem exigir duas assinaturas.
 
-[Reproduzir A01 a A04](../recuperacao-pj/README.md#como-reproduzir) · [Extrato das quatro decisões](../provas/alcada.md) · [Voltar à matriz](../recuperacao-pj/README.md#aprovação-pelo-representante) · [Investigar outras causas da recusa](README.md)
+**Continue:** [reproduzir A01 a A04](../recuperacao-pj/README.md#como-reproduzir) · [extrato das quatro decisões](../provas/alcada.md) · [outras causas de recusa](README.md)

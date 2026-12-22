@@ -1,47 +1,56 @@
-# Reconciliação de acessos — estado esperado versus estado atual
+# Onde está o código e o que dá para repetir?
 
-Como detectar uma permissão que deveria ter sido retirada ou um acesso que deixou de acompanhar a função? Escolha o script pela pergunta e pela fonte de dados. A tabela distingue as comparações que podem ser repetidas com arquivos públicos das consultas que dependem do diretório do laboratório.
+**As regras de acesso estão em Python e Flask. As comparações entre RH, Active Directory e Entra estão em PowerShell.** Nenhum script concede ou retira acesso sozinho. Eles leem, comparam e apontam a diferença.
 
-## Scripts e escopos da v0.5
+## O que roda com os arquivos públicos
 
-| Script | Finalidade e limite |
-|---|---|
-| [Invoke-IamReconciliation.ps1](Invoke-IamReconciliation.ps1) | Exercício sintético com Compare-Object; detalhado abaixo. Não consulta os diretórios. |
-| [IAM-002 — comparações do Mover de 28/09](IAM-002/README.md) | PowerShell para cadastro, associações departamentais e localização de Gabriela. Recortes de consulta com fontes, regras e resultados vinculados; processamento auxiliar do relatório identificado à parte. |
-| [Compare-DepartmentMembership.ps1](Compare-DepartmentMembership.ps1) | Comparação histórica dos CSVs e matriz de 28/09, com três grupos departamentais. Não aplicar à matriz ampliada de TI sem adaptação. |
-| [Compare-FinalAdGroups.ps1](Compare-FinalAdGroups.ps1) | Reprocessa o recorte público dos grupos AD de 29/09: nove grupos e oito associações. Valida entradas e compara esperado/observado. [Arquivos e comando](../evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md). |
-| [SoD-001 — caso principal e relatórios](SoD-001/README.md) | Demonstração refeita: lê regra, direitos e decisão fictícios; gera JSON/HTML de Gabriela antes/depois. A navegação do caso usa somente as duas capturas atuais, identificadas como demonstração refeita. |
-| [Export-IamReviewSnapshot.ps1](Export-IamReviewSnapshot.ps1) | Consulta contas AD, grupos GG/DL, membros diretos e tarefa IAM-005; exporta CSVs, estado da tarefa e manifesto. Executar na VM com módulo AD. Não altera o diretório nem calcula conformidade. [Resultado comparado](../evidencias/sanitizadas/IAM-010/17-conferencia-final-ad.md). |
+| Pergunta | Código | Linguagem |
+|---|---|---|
+| As regras de acesso do cliente PJ respondem como previsto? | [12 cenários do CIAM-001](../00-CIAM-001/recuperacao-pj/README.md#como-reproduzir), repetidos a cada push | Python e Flask |
+| A tela segue o fluxo em cinco larguras? | [30 percursos do protótipo](../00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#validacao-tecnica), repetidos a cada mudança | JavaScript e Playwright |
+| Os grupos do AD batem com a regra? | [Conferência final dos grupos](../evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md), com [Compare-FinalAdGroups.ps1](Compare-FinalAdGroups.ps1) | PowerShell |
+| Uma pessoa acumula dois direitos incompatíveis? | [Segregação de funções](SoD-001/README.md) | PowerShell |
+| Que acessos sobram ou faltam? | [Reconciliação sintética](#reconciliacao), com [Invoke-IamReconciliation.ps1](Invoke-IamReconciliation.ps1) | PowerShell |
+| Os exemplos em PowerShell continuam funcionando? | [Testes dos exemplos públicos](tests/test_public_examples.py) | Python |
 
-As seções seguintes descrevem somente o primeiro exercício sintético. Os inventários integrais do laboratório permanecem privados.
+## O que depende do laboratório
 
-### Reprodução e compatibilidade dos arquivos
+| Pergunta | Código | O que falta para repetir |
+|---|---|---|
+| O cadastro, o grupo e a unidade de Gabriela acompanharam a mudança? | [Comparações do IAM-002](IAM-002/README.md) | Inventários de 28/09, que são privados. |
+| Os grupos por departamento batem com a regra de 28/09? | [Compare-DepartmentMembership.ps1](Compare-DepartmentMembership.ps1) | Os mesmos inventários. Cobre três grupos e é anterior à regra de TI. |
+| Que contas, grupos e membros existem no AD agora? | [Export-IamReviewSnapshot.ps1](Export-IamReviewSnapshot.ps1) | A máquina virtual com o módulo do AD. Só consulta. |
+| A rotina financeira faz só o que precisa? | [Script da conta de serviço](IAM-005/README.md) | A conta e as pastas preparadas na máquina virtual. |
+| Quem pode ler o relatório corporativo? | [Trecho da rota em Flask](../00-CIAM-001/autenticacao-e-autorizacao/README.md#onde-o-servidor-decidiu) | O registro da aplicação no Entra. |
 
-- **Exemplos públicos:** a reconciliação sintética usa o CSV incluído no repositório; o SoD lê as três entradas públicas `regra.json`, `acessos.csv` e `decisao.json`, descritas no [caso SoD-001](SoD-001/README.md). Os resultados esperados estão documentados.
-- **Comparador de 28/09:** exige os arquivos históricos indicados no código. Em `associacoes-ad.csv`, espera `Grupo`, `ObjectGUID` e `ObjectClass`, sendo os dois últimos relativos ao membro.
-- **Coletor de 29/09:** exporta `Grupo`, `GrupoGUID`, `Membro`, `MembroGUID` e `TipoMembro`. Essa saída não é entrada direta do comparador histórico: mudaram o formato e a matriz, que passou a incluir TI. Apenas renomear colunas não atualiza as regras.
-- **Conferência final da v0.5:** a [parte de grupos e membros diretos](../evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md) pode ser reproduzida com recortes sanitizados dos originais e regra separada. As demais verificações cadastrais/operacionais continuam documentadas com fontes integrais privadas. O novo script não usa o formato do comparador histórico de 28/09.
+**Por que nada é corrigido sozinho.** A fonte de dados pode estar errada, incompleta ou desatualizada. Uma correção automática poderia tirar um acesso necessário ou dar um acesso indevido a muita gente de uma vez. A mudança passa por validação da fonte, aprovação do responsável e ticket.
 
-## Objetivo
+**Próxima etapa.** Consultar o Microsoft Graph direto, em vez de ler arquivos exportados.
 
-Comparar associações atuais de contas e grupos com um estado esperado e gerar uma lista de exceções para análise.
+<a id="reconciliacao"></a>
 
-## Dados do laboratório
+## Exemplo completo · Que acessos sobram ou faltam?
 
-Todos os dados são sintéticos. O cenário representa contas e grupos de segurança semelhantes aos encontrados em Windows Active Directory.
+O script compara o estado esperado, definido nele mesmo, com o arquivo [estado-final.csv](estado-final.csv). De cinco associações sintéticas, duas estavam certas e três viraram [exceções para revisar](excecoes.csv).
 
-## Entrada
+| Associação | Situação | Ação |
+|---|---|---|
+| `usr_ana.silva::GG_VPN_USERS` | Presente nos dois estados | Manter |
+| `svc_iam_report::GG_FIN_READ` | Presente nos dois estados | Manter |
+| `usr_ana.silva::GG_SUP_READ` | Somente no estado atual | Revisar possível remoção |
+| `usr_orphan01::GG_SUP_READ` | Somente no estado atual | Revisar possível remoção |
+| `usr_ana.silva::GG_FIN_READ` | Somente no estado esperado | Revisar possível concessão |
 
-`estado-final.csv` contém o estado atual:
+Para repetir, na raiz do repositório:
 
-- `conta`: identificador fictício da conta;
-- `grupos`: grupos associados, separados por `|`.
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\05-automacao\Invoke-IamReconciliation.ps1'
+```
 
-Neste exercício, cada conta ocupa uma linha e tem pelo menos um grupo. Colunas ausentes, campos vazios, contas ou associações duplicadas tornam a entrada inválida. Fonte vazia não é tratada como ausência de acessos.
+A execução correta mostra `Relatorio criado`, confirma que nenhum acesso foi alterado e recria `excecoes.csv` com três registros.
 
-O estado esperado está definido no script para este cenário didático.
-
-## Como a comparação funciona
+<details>
+<summary>Como a comparação funciona, entradas e erros</summary>
 
 O `Import-Csv` transforma cada linha da entrada em um objeto do PowerShell com as propriedades `conta` e `grupos`.
 
@@ -60,66 +69,23 @@ Os indicadores significam:
 
 O script traduz esses indicadores para ações compreensíveis e exporta somente as diferenças que exigem análise.
 
-## Resultado desta execução
+**Entrada.** `estado-final.csv` contém o estado atual:
 
-| Associação | Situação | Ação |
-|---|---|---|
-| `usr_ana.silva::GG_VPN_USERS` | Presente nos dois estados | Manter |
-| `svc_iam_report::GG_FIN_READ` | Presente nos dois estados | Manter |
-| `usr_ana.silva::GG_SUP_READ` | Somente no estado atual | Revisar possível remoção |
-| `usr_orphan01::GG_SUP_READ` | Somente no estado atual | Revisar possível remoção |
-| `usr_ana.silva::GG_FIN_READ` | Somente no estado esperado | Revisar possível concessão |
+- `conta`: identificador fictício da conta;
+- `grupos`: grupos associados, separados por `|`.
 
-Foram avaliadas cinco associações:
+Neste exercício, cada conta ocupa uma linha e tem pelo menos um grupo. Colunas ausentes, campos vazios, contas ou associações duplicadas tornam a entrada inválida. Fonte vazia não é tratada como ausência de acessos.
 
-- duas estavam de acordo com o esperado;
-- duas existiam somente no estado atual;
-- uma existia somente no estado esperado.
-
-O script gerou três exceções. Nenhuma concessão ou revogação foi executada automaticamente.
-
-## Saída
-
-`excecoes.csv` contém somente as três associações que precisam de investigação:
-
-- duas possíveis remoções;
-- uma possível concessão.
-
-## Como reproduzir
-
-Na raiz do repositório, execute:
-
-```powershell
-powershell.exe `
-    -NoProfile `
-    -ExecutionPolicy Bypass `
-    -File '.\05-automacao\Invoke-IamReconciliation.ps1'
-```
-
-O script lê `estado-final.csv` e recria `excecoes.csv`.
+O estado esperado está definido no script para este cenário didático.
 
 Os parâmetros opcionais `-Entrada` e `-Saida` permitem usar outros arquivos sem sobrescrever o exemplo. Entrada e saída devem ser diferentes. Se não houver exceções, a saída mantém apenas o cabeçalho.
 
-## Como saber que funcionou
+Se a entrada estiver ausente, ilegível ou inválida, o script interrompe com erro e código de saída diferente de zero. Um relatório de execução anterior pode continuar na pasta. Não o use como resultado da execução que falhou.
 
-A execução correta:
+</details>
 
-1. apresenta a mensagem `Relatorio criado`;
-2. confirma que nenhum acesso foi alterado;
-3. recria `excecoes.csv` com três registros.
-
-A quantidade pode ser conferida com:
-
-```powershell
-Import-Csv '.\05-automacao\excecoes.csv' |
-    Measure-Object
-```
-
-O resultado esperado para este cenário é `Count: 3`.
-
-Se a entrada estiver ausente, ilegível ou inválida, o script interrompe com erro e código de saída não zero. Não cria um novo relatório nem altera acessos. Um relatório de execução anterior pode continuar na pasta; não o use como resultado da execução que falhou.
-
-### Testes dos exemplos públicos
+<details>
+<summary>Testes dos exemplos públicos</summary>
 
 Verificados em Windows PowerShell 5.1 e PowerShell 7. Os [testes de comportamento](tests/test_public_examples.py) usam Python 3, sem bibliotecas adicionais, e cópias temporárias. Cobrem resultados válidos, colunas/campos inválidos, duplicidades, arquivo ausente e associações faltantes/excedentes.
 
@@ -130,16 +96,18 @@ python '.\05-automacao\tests\test_public_examples.py' --powershell pwsh
 
 Cada comando exige a versão indicada instalada. Se a pasta temporária padrão tiver restrições, use `--temp-root` com uma pasta gravável. Os testes não consultam diretórios nem alteram as evidências.
 
-## Por que nada é corrigido automaticamente
+</details>
 
-A fonte de dados pode estar incorreta, incompleta ou desatualizada. Automatizar a correção poderia remover um acesso necessário ou conceder um acesso indevido em escala.
+<details>
+<summary>Compatibilidade dos arquivos entre os comparadores</summary>
 
-Por isso, o script apenas detecta e reporta diferenças. Toda concessão ou revogação exige validação da fonte, aprovação do responsável e registro em ticket.
+- **Exemplos públicos:** a reconciliação sintética usa o CSV incluído no repositório; o SoD lê as três entradas públicas `regra.json`, `acessos.csv` e `decisao.json`, descritas no [caso SoD-001](SoD-001/README.md). Os resultados esperados estão documentados.
+- **Comparador de 28/09:** exige os arquivos históricos indicados no código. Em `associacoes-ad.csv`, espera `Grupo`, `ObjectGUID` e `ObjectClass`, sendo os dois últimos relativos ao membro.
+- **Coletor de 29/09:** exporta `Grupo`, `GrupoGUID`, `Membro`, `MembroGUID` e `TipoMembro`. Essa saída não é entrada direta do comparador histórico: mudaram o formato e a matriz, que passou a incluir TI. Apenas renomear colunas não atualiza as regras.
+- **Conferência final da v0.5:** a [parte de grupos e membros diretos](../evidencias/sanitizadas/IAM-010/conferencia-final-ad/README.md) pode ser reproduzida com recortes sanitizados dos originais e regra separada. As demais verificações cadastrais/operacionais continuam documentadas com fontes integrais privadas. O novo script não usa o formato do comparador histórico de 28/09.
 
-## Limitações
+</details>
 
-Este é um laboratório introdutório. O estado esperado está definido no script e não existe integração com RH, Active Directory, Microsoft Entra ou plataforma ITSM.
+**Limite.** Este exemplo é sintético, sem integração com RH, AD, Entra ou ferramenta de chamados. As comparações com exportações do laboratório estão nos casos de [Carla](../evidencias/sanitizadas/IAM-003/08-validacao-final.md), [Gabriela](../evidencias/sanitizadas/IAM-002/23-comparacao-final.md) e na [revisão de acessos](../evidencias/sanitizadas/IAM-010/07-comparacao-populacao-grupos.md).
 
-Em outros casos do portfólio, já existem comparações com fonte de RH e exportações reais do laboratório: [Leaver de Carla](../evidencias/sanitizadas/IAM-003/08-validacao-final.md) e [Mover de Gabriela](../evidencias/sanitizadas/IAM-002/23-comparacao-final.md). Elas não são resultados deste script sintético.
-
-A evolução de 28/09 está no [comparador de população e grupos departamentais](Compare-DepartmentMembership.ps1), usado com exportações do laboratório no [IAM-010](../evidencias/sanitizadas/IAM-010/07-comparacao-populacao-grupos.md). Ele possui regras explícitas desta revisão, valida chaves e referências e sinaliza fontes incompletas; não calcula habilitação, expiração ou todos os acessos. É independente do exemplo sintético acima. Consulta direta por Microsoft Graph permanece uma etapa futura.
+**Continue:** [os casos de IAM corporativo](../evidencias/README.md#iam-corporativo) · [voltar ao portfólio](../README.md)

@@ -1,55 +1,55 @@
-# O operador entrou ou recuperou o acesso?
+# Como medir se o operador voltou a trabalhar?
 
-O operador pode entrar e ainda assim não conseguir consultar o relatório da empresa. Se a equipe medir apenas o login, essa dificuldade pode passar despercebida. Aqui defino o que contar em cada etapa e qual evento pedir à Engenharia para confirmar a retomada.
+**Contando a primeira leitura do relatório, e não a aprovação.** Um pedido aprovado ainda pode parar na verificação ou na leitura. Quem acompanha só o login ou só as aprovações não enxerga essa dificuldade.
 
-**Decisão de medição.** Uma recusa ao ler dados de outra empresa pode ser a proteção esperada. Classifico o login pela entrada e a recuperação pela primeira leitura válida no novo aparelho, vinculada ao pedido.
-
-| Indicador | Numerador | Base da taxa |
+| Indicador | O que conta como sucesso | Sobre quais tentativas |
 |---|---|---|
-| Conclusão de login | Login concluído no prazo, mesmo se uma leitura posterior for recusada. | Logins iniciados com janela completa. |
-| Conclusão de recuperação | Após aprovação e verificação, primeira leitura permitida do relatório no novo aparelho dentro do prazo. | Recuperações iniciadas com janela completa, inclusive as que aguardam aprovação. |
+| **Conclusão de login** | Login concluído no prazo, mesmo que uma leitura posterior seja recusada. | Logins iniciados com prazo completo. |
+| **Conclusão de recuperação** | Primeira leitura permitida do relatório no aparelho do pedido, depois da aprovação e da verificação, dentro do prazo. | Recuperações iniciadas com prazo completo, inclusive as que ainda aguardam aprovação. |
 
-**Pedidos aprovados sem retomada.** Entre as recuperações com janela completa, contar os pedidos distintos com aprovação e sem leitura válida no prazo. Separar pelo último evento para saber o que investigar. Uma tentativa sem aprovação ainda entra no denominador da recuperação, mas fica fora desse recorte.
+**Por que duas taxas.** Uma recusa ao ler dados de outra empresa pode ser a proteção funcionando. Por isso o login mede a entrada, e a recuperação mede a volta ao trabalho.
 
-Para reproduzir a contagem, [confira as janelas dos quatro pedidos](aprovacoes-sem-retomada.md#calculo) e [siga os eventos e os horários no CSV](tentativas.csv). A amostra contém só recuperações. Os cenários do Flask ficam fora das duas taxas.
+**Aprovados sem retomada.** Entre as recuperações com prazo completo, são os pedidos aprovados que não têm leitura válida. Separar pelo último evento mostra o que investigar. Um pedido sem aprovação continua na conta da recuperação, mas fica fora desse grupo.
 
-## Como tornar a comparação confiável
+**Exemplo já conferido.** Nos [quatro pedidos fictícios](aprovacoes-sem-retomada.md#calculo), um de três terminou no prazo.
 
-1. Fixar a janela de observação a partir do início. Usar a data de início em UTC para definir o período e o aparelho inicial para separar grupos. Manter eventos posteriores à meia-noite que ainda pertençam à janela.
-2. Remover cópias idênticas pelo `event_id`. Se o mesmo ID tiver conteúdo divergente, investigar antes de fechar o resultado.
-3. Contar cada `attempt_id` uma vez por jornada. Separar janelas em aberto. Com denominador zero, apresentar a taxa como indisponível.
-4. Comparar períodos de mesma duração com a mesma regra de conclusão. Mostrar frações, taxas e variação em pontos percentuais. Conferir a proporção de aparelhos novos e conhecidos antes de interpretar a diferença.
+## Regras para a conta ser confiável
+
+1. **Mesmo prazo para todos.** O prazo começa no início da tentativa. A data de início, em UTC, define o período, mesmo que a leitura aconteça depois da meia-noite.
+2. **Sem duplicados.** Cópias idênticas saem pelo `event_id`. Se o mesmo ID tiver conteúdo diferente, é preciso investigar antes de fechar o número.
+3. **Uma vez por tentativa.** Cada `attempt_id` conta uma vez por jornada. Prazo em aberto fica separado, e taxa sem denominador aparece como indisponível.
+4. **Períodos comparáveis.** Mesma duração e mesma regra, com frações, taxas e diferença em pontos percentuais. Antes de interpretar, conferir se mudou a proporção de aparelhos novos e conhecidos.
 
 <a id="proximas-entregas"></a>
 
 ## Próximas entregas
 
-Hoje, a amostra cobre quatro recuperações em aparelhos novos. Para comparar períodos, pretendo ampliar a base fictícia com logins, recuperações e aparelhos novos e conhecidos. A primeira conferência será repetir a [contagem manual dos quatro pedidos](aprovacoes-sem-retomada.md#calculo).
+Hoje a amostra só tem recuperações em aparelhos novos. Para comparar períodos, vou ampliar a base fictícia com logins e aparelhos conhecidos.
 
 <a id="excel"></a>
 
 ### Excel · Onde investigar uma mudança na recuperação?
 
-Se a taxa de login subir e a de recuperação cair, quero saber se isso ocorre em todos os aparelhos. Vou consolidar uma linha por tentativa e montar uma tabela dinâmica com volumes, frações de conclusão, taxas e variação em pontos percentuais por período e tipo de aparelho.
+Se a taxa de login subir e a de recuperação cair, quero saber se isso ocorre em todos os aparelhos. Vou montar uma linha por tentativa e uma tabela dinâmica por período e tipo de aparelho.
 
-**Decisão de Produto.** Se a diferença estiver em celulares novos, vou separar os pedidos aprovados pelo último evento registrado. Uma concentração de falhas de verificação justificaria investigar essa etapa. Se a diferença aparecer só no total, vou conferir se mudou a proporção de aparelhos novos e conhecidos.
+**Decisão de Produto.** Se a diferença estiver nos celulares novos, separar os pedidos aprovados pelo último evento. Se aparecer só no total, conferir se mudou a proporção de aparelhos.
 
 <a id="sql"></a>
 
 ### SQL · Os mesmos pedidos explicam a taxa nas duas ferramentas?
 
-Vou recalcular os indicadores no SQLite a partir do mesmo CSV. Para cada período e tipo de aparelho, vou comparar com o Excel as listas de `attempt_id` que entraram no denominador, no numerador e no recorte de aprovados sem retomada. Totais iguais podem esconder pedidos diferentes.
+Vou refazer os indicadores no SQLite, a partir do mesmo CSV, e comparar com o Excel as listas de `attempt_id`. Totais iguais podem esconder pedidos diferentes.
 
-| Caso de conferência | Resultado esperado nas duas ferramentas | Erro que a comparação pode revelar |
+| Caso de conferência | Resultado esperado | Erro que ele revela |
 |---|---|---|
-| REC-B começou às 23h59 e a leitura aparece duas vezes. | Uma conclusão no período de início, em 15/12. | Contar a leitura duas vezes ou deslocar o pedido para o dia seguinte. |
-| REC-D ainda tinha oito minutos no corte. | Fica fora da taxa até completar a janela. | Tratar uma tentativa em andamento como falha. |
-| REC-C termina na aprovação. | Entra entre os aprovados sem leitura registrada. | Confundir aprovação com recuperação ou deduzir abandono sem evidência. |
+| **REC-B** começou às 23h59 e tem a leitura repetida. | Uma conclusão, em 15/12. | Contar duas vezes ou mudar o pedido de dia. |
+| **REC-D** ainda tinha oito minutos no corte. | Fora da taxa por enquanto. | Tratar uma tentativa em andamento como falha. |
+| **REC-C** termina na aprovação. | Entre os aprovados sem leitura registrada. | Confundir aprovação com recuperação, ou deduzir abandono sem evidência. |
 
-**Limite para Engenharia.** Mesmo com as contagens iguais, um evento ausente no CSV continuará ausente nos dois cálculos. Para investigar o REC-C seria preciso comparar a coleta com o registro de leitura no servidor, pelo mesmo pedido e intervalo.
+**Limite para Engenharia.** Se um evento faltar no CSV, faltará nos dois cálculos. Para o REC-C, seria preciso comparar a coleta com o registro do servidor.
 
 ### PowerPoint · Que decisão os dados ajudam a defender?
 
-O [roteiro de três slides para a liderança](../03-comunicacao-executiva/README.md) liga a variação das taxas ao que a pessoa fez no protótipo e ao que o servidor permitiu. Se a dificuldade surgir durante a espera, os [critérios de reteste da mensagem](../01-produto-e-experiencia/hipotese-e-reteste.md#decisao) definem qual comportamento observar antes de propor a mudança.
+O [roteiro de três slides](../03-comunicacao-executiva/README.md) liga a variação das taxas ao que a pessoa fez no protótipo e ao que o servidor permitiu.
 
-[Voltar à investigação de Produto](../../README.md#produto-e-indicadores)
+[Voltar ao portfólio](../../README.md#produto-e-indicadores)

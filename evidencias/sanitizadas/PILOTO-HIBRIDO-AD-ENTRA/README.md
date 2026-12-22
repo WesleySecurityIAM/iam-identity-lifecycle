@@ -1,44 +1,48 @@
-# Piloto híbrido de identidade — Active Directory → Microsoft Entra ID
+# A mudança de cargo chegou ao Entra?
 
-Se o cargo mudar no AD, como saber se a informação chegou ao Entra? Acompanhe uma usuária do piloto, uma conta de controle e uma alteração reversível. Depois compare a saúde do agente com o valor efetivamente recebido no destino.
-
-Sincronizei uma usuária fictícia e o grupo do piloto de um Active Directory local para o Microsoft Entra ID com Cloud Sync. Validei o provisionamento, o acesso ao My Apps, a propagação e a reversão do cargo e o comportamento de uma conta fora do escopo.
+**Sim, na ida e na volta.** Mudei o cargo de uma usuária piloto no Active Directory, e o novo valor apareceu no Microsoft Entra ID. Restaurei o cargo original, e ele também voltou. Uma conta fora do grupo do piloto não foi sincronizada. Teste de 04/12/2026, com Entra Cloud Sync.
 
 ```mermaid
-flowchart TD
-    AD["AD DS local · Grupo com uma usuária piloto"] --> AG["Agente do Cloud Sync · Servidor Windows em VMware NAT"]
-    AG --> EN["Microsoft Entra ID · Usuária e grupo sincronizados"]
-    EN --> APP["My Apps · Entrada conferida separadamente"]
+flowchart LR
+    AD["Active Directory<br/>fonte do cargo"] --> AG["Agente do Cloud Sync<br/>servidor Windows"]
+    AG --> EN["Microsoft Entra ID<br/>conta e grupo"]
+    EN --> APP["My Apps<br/>entrada conferida"]
 ```
 
-## Escopo e validação
+<a id="escopo-e-validação"></a>
 
-O piloto usou um grupo de segurança com uma única integrante direta, um sufixo de login do tenant e **Password Hash Sync** habilitado. O AD foi a fonte do cargo. A proteção contra exclusões acidentais ficou habilitada com limite **1**. O controle de escopo foi conferido após o ciclo regular, que aplica o filtro do grupo.
+## O que foi testado
 
-| Teste | Resultado esperado | Resultado observado |
-| --- | --- | --- |
-| Estado inicial e escopo | Restringir a execução ao grupo selecionado | A usuária piloto existia no AD. A busca pelo UPN planejado no Entra não retornou conta. Validei o grupo, sua integrante direta e a configuração antes de habilitar. [Grupo e filtro](registros.md#escopo) |
-| Provisionamento | Criar a usuária e o grupo no Entra pelo ciclo regular | Dois eventos `Create / Success`. Cruzei os IDs de origem e destino e conferi o vínculo da usuária com o grupo no Entra. [Eventos de criação](registros.md#provisionamento) |
-| Entrada | Abrir o My Apps com a conta sincronizada | Sessão aberta e evento `Success`. O evento registrou MFA satisfeito por uma declaração no token e ficou sem detalhe do método primário. [Registro de entrada](registros.md#entrada) |
-| Mudança e reversão | Propagar o cargo de teste e, em seguida, o valor original | Confirmei os dois valores no AD, em eventos `Update` e no perfil do Entra. [Alteração e reversão](registros.md#mudança-de-cargo) |
-| Controle fora do escopo | Preservar o estado da conta já existente no Entra | A conta de controle existia no AD e estava fora do grupo. No Entra, ela ficou com `On-premises sync enabled = No`, enquanto a piloto mostrou `Yes`. [Conta de controle](registros.md#controle) |
-| Recuperação | Voltar a sincronizar uma alteração depois da falha de conectividade | A conexão HTTPS voltou, o agente retornou a `Active` e um `Update` levou o cargo de teste ao Entra. [Falha e recuperação](registros.md#incidente) |
+| Teste | Resultado observado |
+|---|---|
+| **Escopo** | O piloto usou um grupo com uma única integrante. Antes de começar, a conta existia no AD e não existia no Entra. [Grupo e filtro](registros.md#escopo) |
+| **Criação** | Conta e grupo criados no Entra pelo ciclo regular. Os identificadores de origem e destino bateram. [Eventos de criação](registros.md#provisionamento) |
+| **Entrada** | A conta abriu o My Apps, com MFA satisfeito por uma declaração no token. O método usado não aparece no evento. [Registro de entrada](registros.md#entrada) |
+| **Mudança de cargo** | O valor temporário e o original foram conferidos no AD, no evento `Update` e no perfil do Entra. [Alteração e reversão](registros.md#mudança-de-cargo) |
+| **Conta de controle** | Fora do grupo, continuou com `On-premises sync enabled = No`. [Conta de controle](registros.md#controle) |
 
-## Incidente e reteste
+A proteção contra exclusões acidentais ficou ligada, com limite **1**, e a sincronização de senha usou **Password Hash Sync**.
 
-Durante a alteração controlada, o teste sob demanda falhou na importação (`ResourceNotFound`). A consulta direta ao AD encontrou o objeto. Os serviços locais estavam `Running`, enquanto o agente aparecia `Inactive` no Entra. Na VM, a resolução do endereço de login da Microsoft falhou. No notebook, encontrei o serviço de NAT do VMware parado.
+<a id="incidente-e-reteste"></a>
 
-Após iniciar o NAT, retestei a conexão HTTPS com sucesso. O agente ainda aparecia inativo, então reiniciei o serviço de provisionamento na VM. Em seguida, conferi o retorno a `Active`, o evento `Update` e o novo cargo no perfil do Entra. Restaurei o cargo original no AD e confirmei a volta no destino. A causa da parada do NAT ficou indeterminada, e a recuperação foi validada pelo ciclo regular.
+## Quando a sincronização parou
 
-[Registros de conectividade e do agente](registros.md#incidente) · [Cargo antes e depois no destino](registros.md#mudança-de-cargo)
+O cargo mudou no AD às 17:26, e às 18:29 o portal mostrava o agente `Inactive`. Segui o caminho da nuvem até o notebook.
 
-## Habilidades e tecnologias
+| Onde procurei | O que encontrei |
+|---|---|
+| Teste sob demanda no Entra | Falhou na importação (`ResourceNotFound`). |
+| Consulta direta ao AD | O objeto existia. O problema não era o cadastro. |
+| Serviços do agente no servidor | Todos em `Running`, embora o portal mostrasse `Inactive`. |
+| Rede da máquina virtual | Não resolvia o endereço de login da Microsoft. |
+| Notebook | O serviço de NAT do VMware estava parado. |
 
-- **Habilidades demonstradas.** Definir o escopo e os critérios de aceite, cruzar IDs e horários entre sistemas, investigar uma falha por etapas e confirmar a recuperação com um reteste. A matriz registra o esperado, o observado e a evidência de cada decisão.
-- **Tecnologias usadas.** Active Directory Domain Services, Microsoft Entra ID, Entra Cloud Sync com Password Hash Sync, PowerShell, VMware Workstation em NAT e Microsoft Authenticator. A validação usou os logs de provisionamento e entrada do Entra.
+Iniciei o NAT, e a conexão HTTPS voltou. O agente ainda aparecia inativo, então reiniciei o serviço dele. Às 18:50, o portal mostrou `Active` e o cargo chegou ao Entra. [Registros da falha e da recuperação](registros.md#incidente).
 
-## Referências
+**O que levo desse caso.** Serviço em `Running` não significa que a mudança chegou. Só considerei resolvido quando o cargo novo apareceu no destino. A causa da parada do NAT ficou indeterminada.
 
-[Configurar o Cloud Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-configure) · [Diagnosticar o Cloud Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-troubleshoot) · [Interpretar os eventos de MFA](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-reporting#note-about-interpreting-mfa)
+**Tecnologias:** Active Directory Domain Services, Microsoft Entra ID, Entra Cloud Sync, PowerShell, VMware Workstation e Microsoft Authenticator.
 
-[Roteiro de investigação](../../investigacao-iam.md#controles) · [Casos IAM](../../README.md#identidade-híbrida) · [Portfólio](../../../README.md#iam-corporativo)
+**Referências:** [configurar o Cloud Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-configure) · [diagnosticar o Cloud Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-troubleshoot) · [interpretar os eventos de MFA](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-reporting#note-about-interpreting-mfa)
+
+**Continue:** [a revisão de acessos no AD](../IAM-010/README.md) · [voltar ao portfólio](../../../README.md#iam-corporativo)

@@ -1,19 +1,21 @@
 # A sugestão da IA descreve o que o botão faz?
 
-O operador vê um botão enquanto a decisão ainda depende da empresa. Compare a ação sugerida pelo verbo com o que acontece ao tocar. O risco é a pessoa esperar que o próprio toque aprove a solicitação ou devolva o acesso.
+**“Consultar andamento” descreve o que o toque faz. “Continuar recuperação” promete um avanço que depende da empresa.** Essa é a conferência da interface. Aceitar, ajustar ou descartar a sugestão ainda depende de observar pessoas.
 
-**Estado da avaliação.** O Codex implementou duas versões com dados fictícios e apoiou os testes de navegação. Ainda falta uma decisão humana sobre aceitar, ajustar ou descartar a sugestão.
+O Codex implementou as duas versões da tela de espera, com dados fictícios. Cada texto foi comparado com o que o botão faz, porque o risco é a pessoa achar que o próprio toque aprova o pedido.
 
-| Ponto de revisão | Resultado da conferência da interface |
+| O que foi conferido | Resultado |
 |---|---|
-| “Continuar recuperação” durante a espera | O toque consulta o estado e mantém o pedido pendente. O verbo pode dar a entender que o operador controla o avanço. |
-| Sugestão de IA · “Consultar andamento” | O verbo descreve a ação disponível. A orientação adicional identifica o representante e o computador habilitado. |
-| Risco que permanece | Mesmo sabendo consultar, a pessoa pode entender que a aprovação já devolve o acesso. Ainda faltam a verificação e a leitura. |
+| **“Continuar recuperação”** durante a espera | O toque só consulta o estado, e o pedido continua pendente. O verbo pode sugerir que o operador controla o avanço. |
+| **“Consultar andamento”**, sugestão da IA | O verbo combina com a ação. A orientação também diz quem aprova e em qual computador. |
+| **O que a sugestão não resolve** | A pessoa pode entender que a aprovação já devolve o acesso. Ainda faltam a verificação e a leitura. |
 
-**Limite da comparação.** As variantes alteram título, instrução e botão ao mesmo tempo. Uma diferença na compreensão não permitiria atribuir o efeito apenas ao botão. Para isolar o verbo, o reteste teria de manter o restante do texto fixo.
+**Um erro que a revisão encontrou.** Até 20/12, a tela de aprovação usava o mesmo símbolo de sucesso da tela final, antes de o relatório abrir. Ela [mudou em 21/12](prototipo/README.md#aprovado). Uma tela bem acabada também pode dizer a coisa errada.
 
-**Decisão humana a registrar.** Observar a primeira ação e pedir à pessoa que explique quem aprova e quando o acesso volta. Usar essa evidência para justificar a escolha no [item de backlog](hipotese-e-reteste.md). Se a mesma pessoa testar as duas versões, considerar o efeito da ordem.
+## Como vou decidir
 
-[Compare o título, a instrução e o botão nas duas telas](prototipo/README.md#espera). Use o [roteiro de observação](prototipo/README.md#teste) para registrar a primeira ação sem sugerir a resposta.
+Vou observar a primeira ação da pessoa e pedir que ela explique quem aprova e quando o acesso volta. A resposta vai justificar a escolha no [item de backlog](hipotese-e-reteste.md#proposta-para-o-backlog).
 
-[Voltar à jornada do operador](README.md)
+**Limite da comparação.** As duas versões mudam título, instrução e botão ao mesmo tempo. Se uma funcionar melhor, não dá para creditar o resultado só ao botão. Para isolar o verbo, o resto do texto teria de ficar igual. Se a mesma pessoa testar as duas, a ordem também pode influenciar.
+
+**Continue:** [as duas telas lado a lado](prototipo/README.md#espera) · [o roteiro de observação](prototipo/README.md#teste)

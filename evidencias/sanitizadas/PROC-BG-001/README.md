@@ -1,8 +1,10 @@
-# PROC-BG-001 — Validação administrativa de emergência
+# As contas de emergência funcionam quando o acesso normal falha?
 
-Em uma contingência, uma conta alternativa consegue executar a operação administrativa necessária? Confira o acesso de cada conta, as mudanças no grupo de teste e a limpeza final. Observe também o que o teste permite afirmar sobre independência.
+**Elas administram o ambiente, mas a falha real não foi testada.** Duas contas alternativas entraram no portal do Entra e administraram o mesmo grupo de teste. Uma criou o grupo, e a outra alterou e excluiu.
 
-**Resultado em 24/09/2026:** duas contas alternativas entraram no portal e administraram o mesmo grupo de teste. bg-lab-01 criou; bg-lab-02 alterou e excluiu. MFA por notificação e por código OATH foi demonstrado em eventos específicos. **Limite:** independência de recuperação e uso de passkey não comprovados.
+**O que falta para confiar nelas numa emergência.** Os dois métodos de MFA usados podem depender do mesmo celular, e o uso das passkeys cadastradas não foi comprovado. Ainda falta provar que elas funcionam sem o aparelho habitual.
+
+PROC-BG-001 · teste de **24/09/2026** · [procedimento e pendências](../../../00-operacao-itsm/PROC-BG-001-acesso-emergencia.md)
 
 ## Sequência essencial — pelo horário do evento
 
@@ -47,4 +49,4 @@ As oito capturas originais, os JSONs completos e os manifestos ficam na área pr
 
 </details>
 
-[Procedimento, pendências e acionamento](../../../00-operacao-itsm/PROC-BG-001-acesso-emergencia.md).
+**Continue:** [O convidado perde o acesso no encerramento?](../REQ-GUEST-001/README.md) · [mapa de evidências](../../README.md#casos-complementares) · [voltar ao portfólio](../../../README.md#iam-corporativo)

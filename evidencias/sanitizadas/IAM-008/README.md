@@ -1,10 +1,10 @@
-# IAM-008 — Avaliação de permissão individual redundante
+# Precisa de permissão individual ou o grupo já atende?
 
-Felipe pediu uma permissão individual para ler a pasta financeira. Ele já consegue fazer isso pelos grupos da empresa? As três consultas de **17/09/2026** ajudam a decidir se a exceção solicitada para Felipe (EMP0006) acrescentaria algum acesso.
+**O grupo já atende.** Felipe pediu uma permissão individual para ler a pasta financeira, mas já lê pelo grupo da função. A decisão simulada manteve a leitura por grupo, e nada mudou nos grupos nem na pasta.
 
-**Resultado:** decisão simulada de 17/09 mantém a leitura por grupo e não aprova a permissão individual redundante. Ticket fechado sem alterar grupos ou ACLs.
+**Por que recusar algo que não daria acesso novo?** Se Felipe mudasse de área, sair do grupo não tiraria a permissão individual. Ela continuaria valendo até alguém encontrá-la na pasta.
 
-[Consultar o teste anterior](#1-referência-funcional-anterior--1409) · [Seguir os grupos até a pasta](#2-conferir-a-cadeia-que-sustenta-o-acesso--1709) · [Avaliar a exceção solicitada](#3-decisão-e-fechamento--1709) · [Limites da consulta](#limites-das-provas)
+IAM-008 · Felipe (`EMP0006`) · consultas de **17/09/2026** · [ticket](../../../00-operacao-itsm/05-fila-tickets.md#iam-008)
 
 ## 1. Referência funcional anterior — 14/09
 
@@ -32,4 +32,4 @@ A validação **de configuração** sustenta a [decisão simulada do Gestor Fina
 - As consultas não reavaliam todos os caminhos de acesso de Felipe.
 - Capturas originais sem edição, renomeadas por conteúdo. Datas/horários nominais dos arquivos: 17/09 às 10:54:45, 10:56:07 e 10:58:13; as telas não exibem relógio. Origem e hashes preservados no manifesto privado.
 
-[Roteiro de investigação](../../investigacao-iam.md#leitura) · [Casos IAM](../../README.md#governança-e-automação) · [Portfólio](../../../README.md#iam-corporativo)
+**Continue:** [Quem ainda precisa de cada permissão?](../IAM-010/README.md) · [outros casos de governança](../../README.md#governança-e-automação) · [voltar ao portfólio](../../../README.md#iam-corporativo)

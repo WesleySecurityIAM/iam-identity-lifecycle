@@ -1,29 +1,41 @@
-# Onde termina o login e começa a autorização?
+# Quem confirma a identidade e quem decide a leitura?
 
-Se o operador relata que “não consegue entrar”, em qual sistema a equipe deve começar a investigação? Siga as setas do navegador até o relatório para distinguir uma dificuldade no retorno do login de uma recusa de leitura. Os diagramas explicam o desenho do laboratório. As respostas da aplicação ficam na prova de execução.
+**O Keycloak confirma quem é o operador. O Flask decide, a cada leitura, se ele pode ver aquele relatório agora.** A primeira parte é autenticação. A segunda é autorização.
 
-**O Keycloak confirma a identidade. O Flask decide se aquele operador pode ler aquele relatório agora.** O cliente OIDC é uma aplicação web com backend confidencial. O navegador leva o código de autorização ao Flask. A troca por tokens acontece entre servidores.
-
-**Para Produto.** Separar os dois momentos evita classificar um bloqueio de permissão como falha de login. Cada etapa pede uma orientação e uma investigação diferentes.
+**Para Produto,** separar os dois momentos evita tratar uma recusa de permissão como falha de login. Cada um pede uma orientação diferente. Os diagramas mostram o desenho do laboratório, e as respostas reais estão na [prova do navegador](../login-clientes/README.md).
 
 ## 1 e 2 · Da entrada à sessão
 
 ![Na primeira fase, o navegador segue os redirecionamentos entre Flask e Keycloak. Na segunda, o Flask envia o código e o verificador PKCE ao Keycloak, valida o ID token e cria a sessão.](fluxo-oidc.svg)
 
-O retorno chega a `/oidc/callback`. A Authlib correlaciona `state` com o login iniciado. O PKCE associa o código ao verificador cujo desafio `S256` foi enviado no início. A biblioteca processa o ID token com o emissor e o público esperados. Depois, o Flask renova o identificador da sessão e redireciona para `/sessao`.
+O login usa OpenID Connect (OIDC) com código de autorização e PKCE. O navegador só leva o código até o Flask. A troca do código por tokens acontece entre os servidores, porque o cliente é confidencial.
 
-O cookie referencia a sessão no servidor. [O extrato de L01](../login-clientes/README.md#extrato-sanitizado-do-login-e-de-l01) mostra a sessão reconhecida e a leitura permitida. O desenho descreve a configuração do fluxo, sem expor valores de códigos, cookies ou tokens.
+| Proteção | O que ela evita |
+|---|---|
+| `state` | Aceitar o retorno de um login que não começou nesta sessão. |
+| PKCE com `S256` | Usar um código interceptado sem o segredo criado no início do login. |
+| Emissor e público do ID token | Aceitar um token de outro provedor ou feito para outra aplicação. |
+| Novo identificador de sessão após o login | Continuar com uma sessão que já existia antes da entrada. |
+
+O retorno chega a `/oidc/callback`, e a Authlib processa o ID token. O cookie só aponta para a sessão guardada no servidor. [O extrato de L01](../login-clientes/README.md#extrato-sanitizado-do-login-e-de-l01) mostra a sessão reconhecida e a leitura permitida.
 
 ## 3 · Da sessão ao relatório
 
 ![Com sessão válida, o Flask consulta o operador, a permissão de leitura, o vínculo com a empresa do relatório e o estado do aparelho. O primeiro requisito ausente interrompe a leitura.](decisao-leitura.svg)
 
-Em `GET /relatorios/<relatorio_id>`, o servidor associa o emissor e o identificador do usuário (`iss` e `sub`) ao operador. A empresa vem do cadastro do relatório. No laboratório, os vínculos e aparelhos ficam em memória.
+O servidor reconhece o operador pelo emissor e pelo identificador do token (`iss` e `sub`), e não pelo e-mail, que pode mudar. A empresa vem do cadastro do relatório. No laboratório, vínculos e aparelhos ficam em memória.
 
-**Escolha de arquitetura.** Consultar o vínculo a cada leitura permite aplicar a retirada na requisição seguinte, como no [teste de perda de vínculo com sessão ativa · L04](autorizacao-por-empresa.md). Se a fonte fosse remota, a consulta acrescentaria latência e dependência de disponibilidade. Guardar o direito apenas no login poderia manter uma permissão já retirada.
+## Por que consultar a permissão a cada leitura
 
-**Limite.** O relatório é uma rota da aplicação com sessão. Uma API separada que valide access tokens está fora desta prova. A aplicação corporativa com [Entra ID](../autenticacao-e-autorizacao/README.md#login-e-sessão) usa outra população e outro emissor.
+| Opção | Ganho | Custo |
+|---|---|---|
+| **Consultar a cada leitura** (escolhida) | A retirada vale na leitura seguinte, como no [teste L04](autorizacao-por-empresa.md#vinculo). | Se o cadastro estiver em outro sistema, cada leitura demora mais e depende de ele estar disponível. |
+| **Guardar a permissão no login** | Menos consultas. | A pessoa pode continuar lendo depois de perder o direito. |
 
-[OIDC Core · fluxo de código](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps) · [RFC 9700 · PKCE](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1) · [OWASP · autorização por requisição](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request)
+Aqui a primeira opção protege melhor. O relatório é de uma empresa cliente, e uma leitura indevida pesa mais do que uma consulta extra.
 
-[Ver a sessão e a leitura após o login](../login-clientes/README.md) · [Investigar outras causas da recusa](README.md) · [Voltar à jornada PJ](../README.md) · [Voltar ao portfólio](../../README.md)
+**Limite.** O relatório é uma rota da aplicação com sessão. Uma API separada, que valide access tokens, está fora desta prova. A aplicação corporativa com [Entra ID](../autenticacao-e-autorizacao/README.md#login-e-sessão) usa outra população e outro emissor.
+
+**Referências:** [OIDC Core · fluxo de código](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps) · [RFC 9700 · PKCE](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1) · [OWASP · autorização por requisição](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request)
+
+**Continue:** [a sessão e a leitura depois do login](../login-clientes/README.md) · [outras causas de recusa](README.md)

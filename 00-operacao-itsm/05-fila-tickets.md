@@ -1,6 +1,6 @@
 # Fila de tickets do laboratório
 
-**Em que momento o atendimento pode ser encerrado?** Escolha o problema na tabela e siga a solicitação até a operação que a pessoa precisava realizar. Compare a regra aprovada com o que a equipe conseguiu verificar no recurso. Cada caso registra também o que ficou fora do teste.
+**São 11 tickets, e cada um só fecha depois de conferir a operação que a pessoa precisava realizar.** Todos registram o pedido, a decisão simulada, a execução, o teste e o que ficou de fora.
 
 Para saber qual acesso cada função exige, consulte a [matriz de cargos, recursos e permissões](MAT-2026-09-29-acessos-por-sistema.md#catalogo-acessos). O [histórico de uso da matriz em cada ticket](MAT-2026-09-29-acessos-por-sistema.md#uso-nos-tickets) distingue a regra aplicada na época da consolidação de 29/09.
 

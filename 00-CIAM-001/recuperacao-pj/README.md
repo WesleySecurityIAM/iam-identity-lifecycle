@@ -1,28 +1,23 @@
-# Matriz automatizada · Autorização e recuperação PJ
+# As regras respondem como previsto em cada caso?
 
-**Quais decisões do servidor precisam continuar corretas se a jornada no celular mudar?** Acompanhe uma aprovação, a troca de aparelho e a primeira leitura. Para Produto, a matriz mostra quando a interface pode orientar o operador a avançar. Para Engenharia, cada ID liga uma condição controlada à resposta e ao estado que o teste confere.
+**Sim, nos 12 cenários em Python e Flask.** Cada um muda uma condição por vez e compara a previsão com a resposta, o motivo interno e o estado final do pedido. A [rodada de 15/12](rodada-01.txt) e o [reteste de 20/12/2026](rodada-02.txt) deram os mesmos resultados.
 
-**12 de 12 cenários passaram no Flask local.** A [rodada de 15/12](rodada-01.txt) e o [reteste de 20/12/2026](rodada-02.txt) produziram os mesmos resultados. O executor prepara sessões com identidades e aparelhos fictícios. Não precisa de Keycloak. Desde 21/12, o [GitHub Actions](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml) repete a rodada a cada push.
+[![Matriz CIAM-001 · 12 cenários](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml)
 
-[Conferir quem pode aprovar](#aprovação-pelo-representante) · [Comparar a leitura nos dois aparelhos](#leitura-e-aparelhos) · [Verificar quando o pedido termina](#verificação-retomada-e-uso-único) · [Repetir um cenário em Python](#como-reproduzir)
+Desde 21/12, o GitHub Actions repete os 12 a cada push. Se uma mudança quebrar uma regra de acesso, a rodada falha. As sessões, as identidades e os aparelhos são simulados, sem Keycloak.
 
 <a id="decisão-de-produto"></a>
-
-Na [jornada do protótipo](../01-produto-e-experiencia/prototipo/README.md), o operador acompanha um pedido. Os testes também cobrem outra empresa, outro representante e um segundo pedido. Uma recusa esperada pode ser um teste bem-sucedido. Esses resultados ficam fora da [taxa de recuperação dos clientes](../02-dados-e-desempenho/README.md).
-
 <a id="onde-o-flask-decide"></a>
 
-Os testes comparam a resposta com a regra para o ator, a ação e o recurso. Conforme o cenário, conferem o corpo da resposta, o motivo interno e o estado dos cadastros após a ação. [Decisão de leitura no servidor](primeiro_teste.py#L25-L47) · [Fluxo de autorização](../04-engenharia-iam-ciam/decisao-leitura.svg)
+**Uma recusa esperada é um teste que passou.** Por isso esses resultados ficam fora da [taxa de recuperação dos clientes](../02-dados-e-desempenho/README.md).
 
 ## Matriz de testes
 
-Escolha a etapa afetada, compare o esperado com o observado e abra o nome do cenário para conferir a saída original e o teste em Python. O [executor dos 12 cenários](reproduzir.py#L8-L39) roda cada um em um processo separado e interrompe a rodada na primeira divergência.
+O nome de cada cenário leva à saída original e ao teste. O [executor](reproduzir.py#L8-L39) roda cada um em um processo separado e para na primeira divergência.
 
 ### Leitura e aparelhos
 
-[L01 a L04 · Como testar o vínculo por empresa](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) · [D01 · Como comparar as duas sessões](../04-engenharia-iam-ciam/troca-de-aparelho.md)
-
-A ação **Abrir Relatório A** exige autorização de leitura. Os dois operadores estão na lista de leitores, cada um vinculado à própria empresa. As negativas retornam apenas `Leitura negada.`. Nos cenários abaixo, o teste confere o motivo interno e verifica se a consulta preservou os cadastros.
+Os dois operadores podem ler relatórios, cada um vinculado à própria empresa. As negativas retornam apenas `Leitura negada.`, e o teste confere o motivo interno. Explicação da [regra por empresa](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) e da [troca de aparelho](../04-engenharia-iam-ciam/troca-de-aparelho.md).
 
 | Simulação e evidência | Esperado | Observado |
 |---|---|---|
@@ -34,9 +29,7 @@ A ação **Abrir Relatório A** exige autorização de leitura. Os dois operador
 
 ### Aprovação pelo representante
 
-[A01 a A04 · Como testar a alçada na confirmação](../04-engenharia-iam-ciam/alcada-na-confirmacao.md) · [Código da regra](teste_aprovacao.py#L19-L51)
-
-Na [tela de espera](../01-produto-e-experiencia/prototipo/README.md#espera), o operador depende da empresa. O representante atua em sessão própria. A alçada é o poder de aprovar aquela operação pela empresa do pedido. O servidor verifica vínculo e alçada tanto na abertura (`GET`) quanto na confirmação (`POST`). Nos quatro cenários, o novo aparelho permaneceu pendente e o antigo autorizado.
+A alçada é o poder de aprovar aquela operação pela empresa do pedido. O servidor confere vínculo e alçada ao abrir (`GET`) e ao confirmar (`POST`). Nos quatro cenários, o celular novo permaneceu pendente e o antigo, autorizado. Explicação da [alçada na confirmação](../04-engenharia-iam-ciam/alcada-na-confirmacao.md) e [código da regra](teste_aprovacao.py#L19-L51).
 
 | Simulação e evidência | Esperado | Observado |
 |---|---|---|
@@ -47,9 +40,7 @@ Na [tela de espera](../01-produto-e-experiencia/prototipo/README.md#espera), o o
 
 ### Verificação, retomada e uso único
 
-[V01 e V02 · Quando a recuperação termina](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) · [V03 · Como isolar a aprovação por pedido](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#dois-testes-de-uso-indevido)
-
-Depois da [tela de aprovação](../01-produto-e-experiencia/prototipo/README.md#aprovado), o operador deve verificar a identidade. O teste prepara no servidor o resultado da verificação para o pedido, operador e aparelho. A mudança de aparelho ocorre após verificação favorável. O pedido passa a `aguardando_retomada` e só fica `consumido` quando a sessão correspondente recebe o relatório esperado.
+O resultado da verificação é preparado no servidor para aquele pedido, operador e aparelho. A troca só acontece se ela passar. O pedido fica `aguardando_retomada` e só vira `consumido` quando a sessão certa recebe o relatório. Explicação de [quando o pedido termina](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md).
 
 | Simulação e evidência | Esperado | Observado |
 |---|---|---|
@@ -95,8 +86,6 @@ A última linha esperada é `12/12 cenarios passaram.` O [workflow do GitHub Act
 | `V01 V02` | [Verificação e consumo do pedido](teste_verificacao.py#L62-L129) | [Falha, sucesso e repetição](rodada-02.txt#L87-L106) |
 | `V03` | [Dois pedidos do mesmo operador](teste_aprovacao_por_pedido.py#L35-L72) | [Aprovação própria](rodada-02.txt#L108-L113) |
 
-[Arquivos da simulação](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/tree/main/00-CIAM-001/recuperacao-pj) · [Executor completo](reproduzir.py) · [Saída dos 12 cenários](rodada-02.txt)
+**Limite.** Os pedidos ficam em memória, e a troca foi testada em sequência, sem concorrência nem banco de dados. A simulação não comprova identidade real, posse criptográfica do aparelho, revogação emergencial, expiração ou cancelamento.
 
-**Alcance da prova.** Os pedidos começam em memória. A troca planejada foi testada em sequência, sem concorrência ou persistência transacional. A simulação não comprova identidade real, posse criptográfica do aparelho, revogação emergencial, expiração ou cancelamento.
-
-[Investigar outras causas da recusa](../04-engenharia-iam-ciam/README.md) · [Voltar à jornada PJ](../README.md) · [Voltar ao portfólio](../../README.md#recuperacao-pj)
+**Continue:** [onde procurar uma recusa](../04-engenharia-iam-ciam/README.md) · [saída completa dos 12 cenários](rodada-02.txt) · [voltar ao portfólio](../../README.md#engenharia-ciam)
