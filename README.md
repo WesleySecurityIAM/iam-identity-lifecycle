@@ -4,7 +4,7 @@ Tenho interesse em **Produtos Digitais e Engenharia de Identidade e Acesso (IAM)
 
 **Experiência:** 1 ano e 10 meses de estágio na IBM, em desenvolvimento mainframe.<br>**Certificação:** AWS Cloud Practitioner.<br>**Contato:** [LinkedIn](https://www.linkedin.com/in/wesley-de-sousa-lima-895a59270)
 
-**Objetivo deste projeto:** descobrir em que etapa um cliente PJ fica sem acesso no celular novo, medir quantos voltam a trabalhar e escolher o que mudar sem enfraquecer a segurança.
+**Objetivo deste projeto:** devolver o acesso ao cliente PJ que troca de celular, sem enfraquecer a segurança. Descubro em que etapa ele trava, meço quantos voltam a trabalhar e escolho o que mudar.
 
 [![Por que um cliente PJ continua sem acesso, mesmo com o pedido aprovado? O caminho tem quatro etapas: pedido no celular novo, aprovação pela empresa, verificação de identidade e acesso de volta. A dúvida está nas duas últimas: onde ele parou?](00-CIAM-001/onde-o-acesso-para.png)](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)
 
