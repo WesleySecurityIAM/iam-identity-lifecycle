@@ -23,8 +23,6 @@ As pessoas, as empresas e os dados de negócio são fictícios. Cada prova separ
 
 O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. O pedido sai do celular, passa pelo computador de um representante da empresa e volta para o operador. **Aprovado não é recuperado:** a recuperação só termina quando o relatório abre no celular novo.
 
-Os quatro capítulos seguem as atribuições do estágio. Depois vêm as regras de acesso. Cada link é a pergunta que a prova responde.
-
 <a id="produto-e-indicadores"></a>
 <a id="1-evoluir-a-jornada-digital-no-celular"></a>
 
@@ -45,7 +43,7 @@ Os quatro capítulos seguem as atribuições do estágio. Depois vêm as regras 
 
 <a id="2-investigar-problemas-e-oportunidades"></a>
 
-### 2. Apoiar investigações de problemas e oportunidades identificadas pelos clientes
+### 2. investigações de problemas e oportunidades identificadas pelos clientes
 
 **“Aprovado e sem acesso” pode ter três causas.** Para o cliente, as três parecem iguais. Para o time, cada uma pede uma ação diferente.
 
@@ -62,7 +60,7 @@ Os quatro capítulos seguem as atribuições do estágio. Depois vêm as regras 
 
 <a id="3-acompanhar-indicadores-e-desempenho"></a>
 
-### 3. Auxiliar no acompanhamento de indicadores e análises de desempenho
+### 3. acompanhamento de indicadores e análises de desempenho
 
 **Contar aprovações esconde quem não voltou a trabalhar.** Na amostra, a empresa aprovou quatro pedidos. Três completaram o prazo de 15 minutos, e **só um dos três registrou a leitura no celular novo**.
 
@@ -72,7 +70,7 @@ Os quatro capítulos seguem as atribuições do estágio. Depois vêm as regras 
 <a id="4-discovery-e-delivery-com-produto-e-tecnologia"></a>
 <a id="4-participar-de-discovery-e-delivery-o-que-eu-levaria-ao-time-de-produto-e-tecnologia"></a>
 
-### 4. Participar de discovery e delivery com os times de Produto e Tecnologia
+### 4. discovery e delivery com Produto e Tecnologia
 
 **Melhorar a jornada sem abrir a porta.** Cada mudança de texto anda junto com o controle de acesso que não pode regredir. O caso é individual e mostra como eu levaria a decisão ao time.
 
