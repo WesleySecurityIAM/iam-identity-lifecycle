@@ -7,8 +7,8 @@
 <details>
 <summary>Roteiro de três passos para percorrer as telas</summary>
 
-1. Escolha um resultado e a versão da tela de espera. Toque em **Solicitar recuperação** e consulte o pedido enquanto está pendente.
-2. Use **Simular aprovação externa** no painel. Em tela estreita, ele fica abaixo do celular. Consulte o andamento de novo.
+1. No painel, escolha um final ou um texto de espera. A tela aparece no celular na hora.
+2. Para seguir o pedido inteiro, use **Ver desde o começo** e **Solicitar recuperação**. Consulte o andamento, use **Simular aprovação externa** e consulte de novo. Em tela estreita, a aprovação fica logo abaixo do celular.
 3. Selecione **Continuar recuperação** e **Simular verificação**. Se a verificação passar, tente **Abrir Relatório A**.
 
 Para usar sem internet, [baixe o ZIP](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip), extraia e abra `index.html`.
@@ -56,7 +56,7 @@ A terceira tela ilustra uma hipótese. No Flask, a troca de aparelho e a perda d
 
 ## Teste com pessoas · ainda pendente
 
-O teste vai decidir entre manter a orientação ou mudar o trecho que deixa a pessoa em dúvida. No **Modo participante**, mostrar a tela de espera sem explicar os controles e propor a tarefa a uma pessoa por vez.
+O teste vai decidir entre manter a orientação ou mudar o trecho que deixa a pessoa em dúvida. Escolher o texto de espera e usar **Mostrar só o celular**, que esconde o painel. Sem explicar os controles, propor a tarefa a uma pessoa por vez.
 
 > Você trocou de celular e já pediu para voltar a acessar a empresa. Mostre o que faria agora.
 
@@ -74,7 +74,9 @@ Registrar a versão, a ordem e a dificuldade, sem identificar participantes. A o
 
 [![Protótipo CIAM-001 · 30 percursos](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml)
 
-Duas versões, três desfechos e cinco larguras de tela (320, 390, 820, 1366 e 1440 px). O [teste](teste-navegacao.cjs) confere as mensagens, a consulta sem aprovação e que o símbolo de sucesso e a barra completa só aparecem no acesso recuperado. O GitHub Actions repete tudo a cada mudança no protótipo e só publica a página se os 30 passarem.
+Duas versões, três desfechos e cinco larguras de tela (320, 390, 820, 1366 e 1440 px). O [teste](teste-navegacao.cjs) confere que cada escolha do painel muda a tela na hora, as mensagens, a consulta sem aprovação e que o símbolo de sucesso e a barra completa só aparecem no acesso recuperado. O GitHub Actions repete tudo a cada mudança no protótipo e só publica a página se os 30 passarem.
+
+**O que o uso mostrou em 22/12.** Na página publicada, escolher um final ou um texto parecia não fazer nada, porque a mudança só aparecia etapas depois. Os 30 percursos passavam, pois sempre seguiam o caminho completo. A tela agora muda na hora, e o teste confere cada escolha.
 
 **Limite.** Os percursos conferem botões no Edge, em computador. Não provam que uma pessoa entende a tela. A interface não autentica ninguém, não guarda pedidos e não se conecta ao Flask.
 
