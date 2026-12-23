@@ -2,6 +2,12 @@
 
 **A tela separa duas situações que o cliente pode confundir: esperar a empresa e voltar a agir.** O símbolo de sucesso só aparece quando o relatório abre no celular novo.
 
+**Objetivo do protótipo:** ver se a pessoa entende o que fazer em cada etapa, inclusive quando algo falha. Quem vai responder é o [teste com pessoas](#teste).
+
+<p align="center">
+  <a href="https://wesleysecurityiam.github.io/iam-identity-lifecycle/"><img src="compartilhar.png" width="72%" alt="Abrir o protótipo. O cliente entende o que fazer em cada etapa? Ao lado, a primeira tela no celular, com o botão Solicitar recuperação."></a>
+</p>
+
 **[Abrir o protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** · Funciona no computador e no celular, sem instalação nem conta. Marca neutra e dados fictícios.
 
 <details>
