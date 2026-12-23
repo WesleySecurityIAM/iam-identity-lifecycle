@@ -1,6 +1,6 @@
 # Wesley de Sousa Lima · Produtos Digitais e IAM/CIAM
 
-**Investigo por que um cliente PJ continua sem acesso no celular novo, mesmo com o pedido aprovado.** Junto jornada, dados e regras de identidade e acesso para decidir o que mudar sem enfraquecer a segurança.
+Tenho interesse em **Produtos Digitais e Engenharia de Identidade e Acesso (IAM)**. Neste projeto, investigo por que um cliente PJ continua sem acesso no celular novo, mesmo com o pedido aprovado. Junto jornada, dados e regras de acesso para decidir o que mudar sem enfraquecer a segurança.
 
 **Experiência:** 1 ano e 10 meses de estágio na IBM, em desenvolvimento mainframe.<br>**Certificação:** AWS Cloud Practitioner.<br>**Contato:** [LinkedIn](https://www.linkedin.com/in/wesley-de-sousa-lima-895a59270)
 
@@ -26,7 +26,7 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
 <a id="produto-e-indicadores"></a>
 <a id="1-evoluir-a-jornada-digital-no-celular"></a>
 
-### 1. Apoiar a evolução de produtos e jornadas digitais
+### 1. Evolução de produtos e jornadas digitais
 
 **A tela precisa dizer de quem é a vez.** Enquanto a empresa decide, o operador só pode consultar o pedido. Depois da aprovação, a próxima ação volta a ser dele.
 
@@ -43,7 +43,7 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
 
 <a id="2-investigar-problemas-e-oportunidades"></a>
 
-### 2. investigações de problemas e oportunidades identificadas pelos clientes
+### 2. Investigações de problemas e oportunidades identificadas pelos clientes
 
 **“Aprovado e sem acesso” pode ter três causas.** Para o cliente, as três parecem iguais. Para o time, cada uma pede uma ação diferente.
 
@@ -60,7 +60,7 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
 
 <a id="3-acompanhar-indicadores-e-desempenho"></a>
 
-### 3. acompanhamento de indicadores e análises de desempenho
+### 3. Acompanhamento de indicadores e análises de desempenho
 
 **Contar aprovações esconde quem não voltou a trabalhar.** Na amostra, a empresa aprovou quatro pedidos. Três completaram o prazo de 15 minutos, e **só um dos três registrou a leitura no celular novo**.
 
@@ -70,7 +70,7 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
 <a id="4-discovery-e-delivery-com-produto-e-tecnologia"></a>
 <a id="4-participar-de-discovery-e-delivery-o-que-eu-levaria-ao-time-de-produto-e-tecnologia"></a>
 
-### 4. discovery e delivery com Produto e Tecnologia
+### 4. Discovery e delivery com Produto e Tecnologia
 
 **Melhorar a jornada sem abrir a porta.** Cada mudança de texto anda junto com o controle de acesso que não pode regredir. O caso é individual e mostra como eu levaria a decisão ao time.
 
