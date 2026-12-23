@@ -12,9 +12,9 @@ Tenho interesse em **Produtos Digitais e Engenharia de Identidade e Acesso (IAM)
 |---|---|
 | **[Protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** | Ver se a pessoa entende o que fazer em cada etapa, inclusive quando algo falha. |
 | **[Dados da jornada](00-CIAM-001/02-dados-e-desempenho/README.md)** | Medir quantos pedidos terminam e em que etapa os outros param. |
-| **[Regras de acesso](00-CIAM-001/recuperacao-pj/README.md)** | Conferir quem pode aprovar e ler, em 12 cenários de Python e Flask que qualquer pessoa repete. |
+| **[Regras de acesso](00-CIAM-001/recuperacao-pj/README.md)** | Conferir quem pode aprovar e ler, em 12 cenários de Python e Flask. |
 | **[O caso completo](00-CIAM-001/README.md)** | Ligar cada tela à regra do servidor e ao teste que a protege. |
-| **[IAM corporativo](#iam-corporativo)** | Acompanhar contas de funcionários, da entrada ao desligamento, com Active Directory e Entra ID. |
+| **[IAM corporativo](#iam-corporativo)** | Acompanhar contas de funcionários com Active Directory e Entra ID. |
 
 As pessoas, as empresas e os dados de negócio são fictícios. Cada prova separa o que observei no laboratório, o que simulei e o que falta validar.
 
