@@ -1,8 +1,8 @@
 # Wesley de Sousa Lima · Produtos Digitais e IAM/CIAM
 
-Busco estágio em **Produtos Digitais com foco em identidade e acesso**. Investigo por que um cliente PJ fica sem acesso no celular e junto jornada, dados e regras de acesso para decidir o que mudar sem enfraquecer a segurança.
+**Investigo por que um cliente PJ continua sem acesso no celular novo, mesmo com o pedido aprovado.** Junto jornada, dados e regras de identidade e acesso para decidir o que mudar sem enfraquecer a segurança.
 
-**Experiência:** 1 ano e 10 meses de estágio na IBM, em desenvolvimento mainframe, e certificação AWS Cloud Practitioner.<br>**Contato:** [LinkedIn](https://www.linkedin.com/in/wesley-de-sousa-lima-895a59270)
+**Experiência:** 1 ano e 10 meses de estágio na IBM, em desenvolvimento mainframe.<br>**Certificação:** AWS Cloud Practitioner.<br>**Contato:** [LinkedIn](https://www.linkedin.com/in/wesley-de-sousa-lima-895a59270)
 
 | Comece por | O que você encontra |
 |---|---|
