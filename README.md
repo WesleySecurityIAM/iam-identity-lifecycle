@@ -1,15 +1,20 @@
 # Wesley de Sousa Lima · Produtos Digitais e IAM/CIAM
 
-Tenho interesse em **Produtos Digitais e Engenharia de Identidade e Acesso (IAM)**. Neste projeto, investigo por que um cliente PJ continua sem acesso no celular novo, mesmo com o pedido aprovado. Junto jornada, dados e regras de acesso para decidir o que mudar sem enfraquecer a segurança.
+Tenho interesse em **Produtos Digitais e Engenharia de Identidade e Acesso (IAM)**.
 
 **Experiência:** 1 ano e 10 meses de estágio na IBM, em desenvolvimento mainframe.<br>**Certificação:** AWS Cloud Practitioner.<br>**Contato:** [LinkedIn](https://www.linkedin.com/in/wesley-de-sousa-lima-895a59270)
 
-| Comece por | O que você encontra |
+**Objetivo deste projeto:** descobrir em que etapa um cliente PJ fica sem acesso no celular novo, medir quantos voltam a trabalhar e escolher o que mudar sem enfraquecer a segurança.
+
+[![Por que um cliente PJ continua sem acesso, mesmo com o pedido aprovado? O caminho tem quatro etapas: pedido no celular novo, aprovação pela empresa, verificação de identidade e acesso de volta. A dúvida está nas duas últimas: onde ele parou?](00-CIAM-001/onde-o-acesso-para.png)](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)
+
+| Comece por | Objetivo |
 |---|---|
-| **[Protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** | A jornada no celular, inclusive quando algo falha. |
-| **[O caso completo](00-CIAM-001/README.md)** | Cada momento ligado à tela, à regra do servidor e ao teste. |
-| **[Regras de acesso](00-CIAM-001/recuperacao-pj/README.md)** | 12 cenários em Python que qualquer pessoa pode repetir. |
-| **[IAM corporativo](#iam-corporativo)** | Contas de funcionários, da entrada ao desligamento, com Active Directory e Entra ID. |
+| **[Protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** | Ver se a pessoa entende o que fazer em cada etapa, inclusive quando algo falha. |
+| **[Dados da jornada](00-CIAM-001/02-dados-e-desempenho/README.md)** | Medir quantos pedidos terminam e em que etapa os outros param. |
+| **[Regras de acesso](00-CIAM-001/recuperacao-pj/README.md)** | Conferir quem pode aprovar e ler, em 12 cenários de Python e Flask que qualquer pessoa repete. |
+| **[O caso completo](00-CIAM-001/README.md)** | Ligar cada tela à regra do servidor e ao teste que a protege. |
+| **[IAM corporativo](#iam-corporativo)** | Acompanhar contas de funcionários, da entrada ao desligamento, com Active Directory e Entra ID. |
 
 As pessoas, as empresas e os dados de negócio são fictícios. Cada prova separa o que observei no laboratório, o que simulei e o que falta validar.
 
