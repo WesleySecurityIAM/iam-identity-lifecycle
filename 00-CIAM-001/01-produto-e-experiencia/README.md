@@ -32,6 +32,8 @@ O atendimento do Itaú Empresas descreve a [passagem do celular do operador para
 
 **O que volta a funcionar neste caso?** A consulta a um relatório, e não o pagamento. Aqui, nem a consulta abre sem o celular liberado. O BTG segue uma [regra parecida](https://empresas.btgpactual.com/seguranca), e no [Banpará](https://www.banpara.b.br/sic-pa/faq/) dá para consultar sem essa liberação. No Banco do Brasil, o celular liberado por SMS ou pelo computador ainda passa um período com limite reduzido.
 
+No Itaú Empresas, o [acesso básico permite consultas apenas com a senha](https://www.itau.com.br/atendimento-itau/para-empresas/acessos/quais-as-diferencas-do-acesso-basico-e-completo-no-login-itau). O acesso completo exige o iToken e respeita as permissões do perfil do operador. Neste laboratório, escolhi proteger a leitura do relatório para investigar como a autorização do aparelho e o vínculo com a empresa afetam a retomada do acesso.
+
 As páginas dos bancos são públicas e foram consultadas em 22/12/2026.
 
 O caso é independente. Alçada simples, verificação simulada, troca dos aparelhos, uso único e leitura do relatório como sinal de retomada são escolhas deste laboratório. O protótipo mostra a visão do operador, e a aprovação externa é simulada.
