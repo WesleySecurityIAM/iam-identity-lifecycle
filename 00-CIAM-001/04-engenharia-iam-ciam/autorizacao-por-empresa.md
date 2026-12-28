@@ -104,4 +104,4 @@ return resposta
 
 **Limite.** O teste restaura o vínculo ao sair, sem fazer uma terceira leitura. A consulta a `/sessao` foi verificada [em outra execução com sessão preparada](../login-clientes/README.md#reteste-local). O [L04 após login pelo Keycloak](../login-clientes/README.md#próxima-verificação) segue pendente.
 
-**Continue:** [reproduzir L01 a L04](../recuperacao-pj/README.md#como-reproduzir) · [extrato das leituras](../provas/vinculo.md) · [a mesma pergunta com grupo do Active Directory](../../evidencias/sanitizadas/IAM-009/README.md#reconexao) · [outras causas de recusa](README.md)
+**Continue:** [reproduzir L01 a L04](../recuperacao-pj/README.md#como-reproduzir) · [extrato das leituras](../provas/vinculo.md) · [a mesma pergunta com grupo do Active Directory](../../iam-corporativo/evidencias/sanitizadas/IAM-009/README.md#reconexao) · [outras causas de recusa](README.md)

@@ -21,7 +21,7 @@ known_hosts
 # ---- dado bruto: sanitizado sobe, bruto nao ----
 **/bruto/
 *-bruto.*
-evidencias/bruto/
+iam-corporativo/evidencias/bruto/
 
 # ---- area local que nunca vai para o repositorio ----
 _privado/

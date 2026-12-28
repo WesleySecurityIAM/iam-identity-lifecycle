@@ -68,4 +68,4 @@ Uma identidade sem associação e um operador sem vínculo podem receber o mesmo
 - **Retirar o vínculo durante a sessão · L04.** Confirmar A em `/sessao` e ler o Relatório A. Manter sessão, operador, aparelho, permissão e recurso. Inativar apenas o vínculo empresarial e repetir as duas consultas sem novo login. Se a sessão cair ou o motivo da recusa for outro, a comparação é inconclusiva. Restaurar o vínculo e confirmar a leitura ao final.
 - **Evidência.** Registrar horário com fuso, método, rota sem parâmetros, status, corpo sanitizado e motivo. Não publicar credenciais, identificadores de sessão ou URLs de retorno completas.
 
-**Continue:** [os 12 testes locais](../recuperacao-pj/README.md) · [o login corporativo pelo Entra](../autenticacao-e-autorizacao/README.md) · [voltar ao portfólio](../../README.md#keycloak)
+**Continue:** [os 12 testes locais](../recuperacao-pj/README.md) · [o login corporativo pelo Entra](../../iam-corporativo/autenticacao-e-autorizacao/README.md) · [voltar ao portfólio](../../README.md#keycloak)

@@ -122,55 +122,50 @@ Testo cada regra para identificar quais proteções precisam continuar funcionan
 
 ## IAM corporativo · Active Directory e Microsoft Entra ID
 
-Em um laboratório separado, faço a mesma pergunta para funcionários: **o que mudou no cadastro e o que a pessoa ainda consegue fazer?**
+Em um laboratório separado, com contas de funcionários, pergunto **quem pode fazer o quê e a partir de quando**.
 
-<a id="investigacoes-iam"></a>
-<a id="investigações-iam"></a>
-<a id="investigações-de-acesso"></a>
+<a id="governança-de-acessos"></a>
+<a id="governança-e-automação"></a>
+<a id="entra-flask"></a>
+<a id="autenticação-com-microsoft-entra-id-e-autorização-no-flask"></a>
+<a id="autenticação-corporativa-e-autorização"></a>
 
-**Investigar um problema de acesso**
+**Decidir quem pode fazer o quê**
 
-- **[Por que Felipe não conseguia entrar, se a senha estava certa?](evidencias/sanitizadas/IAM-006/README.md)** A senha era aceita, mas estava expirada (`50055`). Dois logs do Entra, unidos pelo `Request ID`, mostraram onde o login parava.
-- **[Tirar o grupo corta a leitura com a conexão aberta?](evidencias/sanitizadas/IAM-009/README.md)** Não. A leitura só foi negada depois de reconectar.
-- **[Por que o console do diretório parou de abrir?](06-troubleshooting/2026-09-11-aduc-rede-nat/README.md)** A máquina virtual do domínio estava sem rede, com o serviço de NAT parado.
+- **[Por que Isabela lê o relatório e Ana não?](iam-corporativo/autenticacao-e-autorizacao/README.md)** As duas entram pelo Entra ID, mas o Flask só entrega o relatório a quem tem permissão.
+- **[Dois direitos juntos criam um conflito?](iam-corporativo/evidencias/sanitizadas/IAM-010/14-sod-resultado.md)** Sim. Em um modelo fictício de Compras, a mesma pessoa mantinha fornecedores e aprovava orçamento. A regra de segregação de funções (SoD) apontou o conflito.
+- **[Precisa de permissão individual ou o grupo já atende?](iam-corporativo/evidencias/sanitizadas/IAM-008/README.md)** O grupo já atende. A permissão extra sobraria depois de uma mudança de área.
+- **[Quem ainda precisa de cada permissão?](iam-corporativo/evidencias/sanitizadas/IAM-010/README.md)** De 15 permissões revisadas, 12 ficaram e 3 saíram, com a retirada confirmada.
+- **[A conta de serviço faz só o que a rotina precisa?](iam-corporativo/evidencias/sanitizadas/IAM-005/README.md)** Sim. Lê a entrada, grava a saída e não altera o próprio script.
 
 <a id="ciclo-de-vida"></a>
 <a id="ciclo-de-vida-da-identidade"></a>
 <a id="ciclo-de-vida-da-identidade-jml"></a>
 <a id="lifecyclejml--joiner--mover--leaver"></a>
-
-**Acompanhar a identidade da entrada ao desligamento (JML)**
-
-- **[A conta de Ana respeita a data de início?](evidencias/sanitizadas/IAM-011/README.md)** Sim. A entrada foi negada na véspera e liberada com MFA no dia da admissão.
-- **[As permissões de Gabriela acompanham a nova área?](evidencias/sanitizadas/IAM-002/README.md)** Sim. Ela perdeu a leitura antiga, ganhou a nova e continuou sem criar arquivos.
-- **[O desligamento de Carla impede uma nova entrada?](evidencias/sanitizadas/IAM-003/README.md)** Sim. A nova tentativa foi negada (`50057`). A prova não cobre sessões já abertas.
-
-<a id="governança-de-acessos"></a>
-<a id="governança-e-automação"></a>
-
-**Manter só o acesso necessário (menor privilégio)**
-
-- **[Quem ainda precisa de cada permissão?](evidencias/sanitizadas/IAM-010/README.md)** De 15 permissões revisadas, 12 ficaram e 3 saíram. A coleta final confirmou a retirada.
-- **[A conta de serviço faz só o que a rotina precisa?](evidencias/sanitizadas/IAM-005/README.md)** Sim. Ela lê a entrada, grava a saída e não consegue alterar o próprio script.
-
-<a id="entra-flask"></a>
-<a id="autenticação-com-microsoft-entra-id-e-autorização-no-flask"></a>
-<a id="autenticação-corporativa-e-autorização"></a>
 <a id="identidade-hibrida"></a>
 <a id="identidade-híbrida"></a>
 <a id="identidade-híbrida-e-aplicações"></a>
 <a id="aplicações-identidade-híbrida-e-governança"></a>
 
-**Conectar aplicações e diretórios**
+**Saber quando a mudança vale, da admissão ao desligamento (JML)**
 
-- **[Por que Isabela lê o relatório e Ana não?](00-CIAM-001/autenticacao-e-autorizacao/README.md)** As duas entram pelo Entra ID, mas o Flask só entrega o relatório a quem tem permissão.
-- **[A mudança de cargo chegou ao Entra?](evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md)** Sim, na ida e na volta, em um piloto de sincronização com o Active Directory.
+- **[Tirar o grupo corta a leitura com a conexão aberta?](iam-corporativo/evidencias/sanitizadas/IAM-009/README.md)** Não, só depois de reconectar. [No CIAM-001 é diferente](iam-corporativo/investigacao-iam.md#retirada): o servidor confere o vínculo a cada leitura.
+- **O acesso acompanha o cadastro?** [Ana só entrou no dia da admissão](iam-corporativo/evidencias/sanitizadas/IAM-011/README.md) e [Gabriela trocou de permissões ao mudar de área](iam-corporativo/evidencias/sanitizadas/IAM-002/README.md). [O novo cargo no AD chegou ao Entra](iam-corporativo/evidencias/sanitizadas/PILOTO-HIBRIDO-AD-ENTRA/README.md). [A conta de Carla seguia ativa após o desligamento](iam-corporativo/evidencias/sanitizadas/IAM-003/README.md), até a comparação com o RH.
+
+<a id="investigacoes-iam"></a>
+<a id="investigações-iam"></a>
+<a id="investigações-de-acesso"></a>
+
+**Descobrir o que aconteceu no login**
+
+- **[Por que Felipe não conseguia entrar, se a senha estava certa?](iam-corporativo/evidencias/sanitizadas/IAM-006/README.md)** A senha era aceita, mas estava expirada (`50055`). Dois logs, unidos pelo `Request ID`, mostraram onde o login parava.
+- **[Cadastrar o MFA é o mesmo que usá-lo?](iam-corporativo/evidencias/sanitizadas/IAM-007/README.md)** Não. São registros diferentes, e só o evento de entrada mostra o uso.
 
 <a id="fila-de-tickets"></a>
 <a id="índice-e-escopo"></a>
 <a id="automação-e-evidências"></a>
 
-**Para ir mais fundo:** [mapa de evidências](evidencias/README.md) · [os 11 tickets](00-operacao-itsm/05-fila-tickets.md) · [código e automação](05-automacao/readme.md) · [datas e ambientes](CHANGELOG.md)
+**Para ir mais fundo:** [todos os casos](iam-corporativo/README.md) · [os 11 tickets](iam-corporativo/operacao-itsm/fila-de-tickets.md) · [código e automação](iam-corporativo/automacao/README.md) · [datas e ambientes](CHANGELOG.md)
 
 <a id="uso-de-ia-generativa"></a>
 

@@ -12,6 +12,8 @@
 | Entrei. Posso acessar esta empresa? | [Confrontar operador, relatório e vínculo em L01–L04](vinculo.md) | [Quando investigar a permissão em vez de pedir outra entrada](../04-engenharia-iam-ciam/autorizacao-por-empresa.md) |
 | Quando posso considerar o acesso recuperado? | [Seguir a verificação, a leitura e a repetição em V01–V03](retomada.md) | [Como reconhecer a conclusão e evitar que um pedido libere outro](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md) |
 
+**Do teste ao código:** [abertura e confirmação da aprovação](../recuperacao-pj/teste_aprovacao.py#L19-L51) · [comparação de duas sessões](../recuperacao-pj/primeiro_teste.py#L128-L157) · [consulta ao vínculo atual](../recuperacao-pj/primeiro_teste.py#L25-L47) · [primeira leitura](../recuperacao-pj/teste_verificacao.py#L46-L59) · [pedidos independentes](../recuperacao-pj/teste_aprovacao_por_pedido.py#L42-L71)
+
 Os registros do Flask usam sessões simuladas. A tela de espera pertence ao protótipo independente. Para conferir o que foi observado com autenticação pelo provedor, [consulte os registros do navegador com Keycloak](../login-clientes/README.md).
 
 [Voltar à história do operador](../README.md) · [Ver outros casos de identidade e acesso](../../README.md#iam-corporativo)

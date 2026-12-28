@@ -34,7 +34,7 @@ O servidor reconhece o operador pelo emissor e pelo identificador do token (`iss
 
 Aqui a primeira opção protege melhor. O relatório é de uma empresa cliente, e uma leitura indevida pesa mais do que uma consulta extra.
 
-**Limite.** O relatório é uma rota da aplicação com sessão. Uma API separada, que valide access tokens, está fora desta prova. A aplicação corporativa com [Entra ID](../autenticacao-e-autorizacao/README.md#login-e-sessão) usa outra população e outro emissor.
+**Limite.** O relatório é uma rota da aplicação com sessão. Uma API separada, que valide access tokens, está fora desta prova. A aplicação corporativa com [Entra ID](../../iam-corporativo/autenticacao-e-autorizacao/README.md#login-e-sessão) usa outra população e outro emissor.
 
 **Referências:** [OIDC Core · fluxo de código](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps) · [RFC 9700 · PKCE](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1) · [OWASP · autorização por requisição](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request)
 

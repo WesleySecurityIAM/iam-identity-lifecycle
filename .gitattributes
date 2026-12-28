@@ -5,17 +5,17 @@
 *.md text eol=lf
 *.csv text eol=crlf
 # Preservar os bytes das fontes históricas para conferir SHA-256 no GitHub.
-evidencias/sanitizadas/fontes-rh/*.csv -text whitespace=cr-at-eol
+iam-corporativo/evidencias/sanitizadas/fontes-rh/*.csv -text whitespace=cr-at-eol
 *.ps1 text eol=crlf
 
 # Arquivos da demonstracao SoD com hashes reproduziveis em outros checkouts.
-05-automacao/SoD-001/* text eol=lf
-evidencias/sanitizadas/IAM-010/sod-demonstracao/*.json text eol=lf
-evidencias/sanitizadas/IAM-010/sod-demonstracao/*.html text eol=lf
+iam-corporativo/automacao/SoD-001/* text eol=lf
+iam-corporativo/evidencias/sanitizadas/IAM-010/sod-demonstracao/*.json text eol=lf
+iam-corporativo/evidencias/sanitizadas/IAM-010/sod-demonstracao/*.html text eol=lf
 
 # Recorte publico: manter hashes iguais apos clonar em Windows ou Linux.
-evidencias/sanitizadas/IAM-010/conferencia-final-ad/*.csv text eol=lf
-evidencias/sanitizadas/IAM-010/conferencia-final-ad/*.json text eol=lf
+iam-corporativo/evidencias/sanitizadas/IAM-010/conferencia-final-ad/*.csv text eol=lf
+iam-corporativo/evidencias/sanitizadas/IAM-010/conferencia-final-ad/*.json text eol=lf
 
 *.png binary
 *.jpg binary
