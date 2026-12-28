@@ -1,4 +1,4 @@
-# Como medir se o operador voltou a trabalhar?
+# Como medir se o acesso voltou?
 
 **Contando a primeira leitura do relatório, e não a aprovação.** Um pedido aprovado ainda pode parar na verificação ou na leitura. Quem acompanha só o login ou só as aprovações não enxerga essa dificuldade.
 
@@ -7,7 +7,7 @@
 | **Conclusão de login** | Login concluído no prazo, mesmo que uma leitura posterior seja recusada. | Logins iniciados com prazo completo. |
 | **Conclusão de recuperação** | Primeira leitura permitida do relatório no aparelho do pedido, depois da aprovação e da verificação, dentro do prazo. | Recuperações iniciadas com prazo completo, inclusive as que ainda aguardam aprovação. |
 
-**Por que duas taxas.** Uma recusa ao ler dados de outra empresa pode ser a proteção funcionando. Por isso o login mede a entrada, e a recuperação mede a volta ao trabalho.
+**Por que duas taxas.** Uma recusa ao ler dados de outra empresa pode ser a proteção funcionando. Por isso o login mede a entrada, e a recuperação mede a volta do acesso.
 
 **Aprovados sem retomada.** Entre as recuperações com prazo completo, são os pedidos aprovados que não têm leitura válida. Separar pelo último evento mostra o que investigar. Um pedido sem aprovação continua na conta da recuperação, mas fica fora desse grupo.
 

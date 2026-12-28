@@ -28,12 +28,14 @@ As pessoas, as empresas e os dados de negócio são fictícios. Cada prova separ
 
 O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. O pedido sai do celular, passa pelo computador de um representante da empresa e volta para o operador. **Aprovado não é recuperado:** a recuperação só termina quando o relatório abre no celular novo.
 
+Nos quatro capítulos, mostro o que a tela diz, onde o pedido parou, quantos terminam no prazo e qual mudança eu testaria.
+
 <a id="produto-e-indicadores"></a>
 <a id="1-evoluir-a-jornada-digital-no-celular"></a>
 
 ### 1. Evolução de produtos e jornadas digitais
 
-**A tela precisa dizer de quem é a vez.** Enquanto a empresa decide, o operador só pode consultar o pedido. Depois da aprovação, a próxima ação volta a ser dele.
+**A tela precisa dizer de quem é a vez.** Enquanto a empresa decide, o operador só consulta o pedido, porque quem libera é um representante dela. Depois da aprovação, a vez volta para o operador. Se isso não estiver claro, ele pode insistir sem precisar ou parar achando que já acabou.
 
 <p align="center">
   <img src="00-CIAM-001/01-produto-e-experiencia/prototipo/aprovado.png" width="29%" align="top" alt="Falta um passo: confirme sua identidade. A empresa aprovou e o acesso continua bloqueado.">
@@ -41,7 +43,7 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
   <img src="00-CIAM-001/01-produto-e-experiencia/prototipo/retomada.png" width="29%" align="top" alt="Se o relatório abrir no novo celular, a recuperação termina.">
 </p>
 
-*A empresa aprovou, mas falta confirmar a identidade. Se a verificação falha, o celular continua bloqueado. O símbolo de sucesso só aparece quando o relatório abre.*
+*Depois da aprovação, falta confirmar a identidade. As outras duas telas são finais diferentes: se a verificação falha, o celular continua bloqueado. O símbolo de sucesso só aparece quando o relatório abre.*
 
 - **[Quem age em cada etapa da recuperação?](00-CIAM-001/01-produto-e-experiencia/README.md)** Mapa da jornada entre o celular do operador e o computador do representante.
 - **[O que a tela diz em cada momento da recuperação?](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md)** As telas, o motivo de cada texto e os 30 percursos automatizados da navegação.
@@ -50,26 +52,33 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
 
 ### 2. Investigações de problemas e oportunidades identificadas pelos clientes
 
-**“Aprovado e sem acesso” pode ter três causas.** Para o cliente, as três parecem iguais. Para o time, cada uma pede uma ação diferente.
+**“Aprovado e sem acesso” pode esconder situações diferentes.** Descobrir onde o pedido parou evita mudar a tela quando falta um registro, ou pedir outro login quando falta permissão.
 
-| O que pode ter acontecido | O que eu conferiria primeiro |
-|---|---|
-| **A verificação falhou,** como no REC-A. | O motivo da falha e se a tela orienta a tentar de novo. |
-| **Um registro se perdeu,** hipótese para o REC-C. | O servidor contra a coleta, pelo mesmo pedido, antes de mexer na tela. |
-| **A leitura foi recusada,** como no [teste do vínculo](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo). | O motivo registrado no servidor. Um novo login não devolve a permissão. |
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="00-CIAM-001/02-dados-e-desempenho/onde-cada-pedido-parou-celular.svg">
+    <img src="00-CIAM-001/02-dados-e-desempenho/onde-cada-pedido-parou.svg" alt="Quatro pedidos fictícios, todos aprovados pela empresa, com prazo de 15 minutos. Três já tinham o prazo encerrado, e só um deles registrou o acesso de volta. REC-A parou na verificação, que falhou aos 4 minutos. REC-B teve o acesso de volta aos 4 minutos. REC-C não tem registro depois da aprovação, e não dá para saber se a pessoa parou ou se faltou um registro. REC-D ainda estava no prazo, com 8 minutos restantes.">
+  </picture>
+</p>
 
-![Linha do tempo dos quatro pedidos, com prazo de 15 minutos. REC-A foi aprovado e a verificação falhou aos 4 minutos. REC-B foi aprovado, verificado e leu o relatório aos 4 minutos. REC-C não tem evento depois da aprovação. REC-D ainda tinha 8 minutos no corte da análise.](00-CIAM-001/02-dados-e-desempenho/linha-do-tempo.svg)
+| O que o registro mostra | O que eu conferiria com a Engenharia | O que Produto pode melhorar |
+|---|---|---|
+| **A verificação falhou,** como no REC-A. | O motivo da falha. | A orientação para tentar de novo. |
+| **Nada depois da aprovação,** como no REC-C. | Se um registro se perdeu entre o servidor e a coleta. | O aviso de que falta um passo, se a pessoa parou ali. |
+| **A leitura foi recusada,** em [outro teste](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo), fora da imagem. | Qual regra recusou e se ela acertou. | O próximo passo na tela, sem revelar a regra. |
 
-- **[Até onde chegou cada pedido aprovado?](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md)** Os quatro pedidos do gráfico, evento por evento.
+- **[Até onde chegou cada pedido aprovado?](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md)** Os quatro pedidos, evento por evento, e por qual eu começaria.
 - **[Onde procurar quando o acesso é recusado?](00-CIAM-001/04-engenharia-iam-ciam/README.md)** Do relato do cliente ao motivo registrado no servidor.
 
 <a id="3-acompanhar-indicadores-e-desempenho"></a>
 
 ### 3. Acompanhamento de indicadores e análises de desempenho
 
-**Contar aprovações esconde quem não voltou a trabalhar.** Na amostra, a empresa aprovou quatro pedidos. Três completaram o prazo de 15 minutos, e **só um dos três registrou a leitura no celular novo**.
+**Contar aprovações não mostra quantos pedidos terminaram com o acesso recuperado.** Por isso são duas taxas. A de login mede a proporção de tentativas concluídas no prazo. A de recuperação mede a proporção de pedidos que chegaram, também no prazo, à primeira leitura permitida do relatório no aparelho do pedido. Eu compararia as duas antes e depois de mudar a tela.
 
-- **[Como medir se o operador voltou a trabalhar?](00-CIAM-001/02-dados-e-desempenho/README.md)** Definição das taxas de login e de recuperação, com prazo, sem eventos repetidos e com uma contagem por tentativa.
+A amostra fictícia só tem recuperações. A empresa aprovou os quatro pedidos, três completaram o prazo de 15 minutos, e **só um dos três registrou a leitura no celular novo**. O quarto ainda estava no prazo.
+
+- **[Como medir se o acesso voltou?](00-CIAM-001/02-dados-e-desempenho/README.md)** O que conta como sucesso em cada taxa, sem eventos repetidos e com uma contagem por tentativa.
 - **[Quantos pedidos terminaram no prazo?](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo)** Contagem manual, que confere o cálculo e não mede o efeito das telas.
 
 <a id="4-discovery-e-delivery-com-produto-e-tecnologia"></a>
@@ -77,11 +86,11 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
 
 ### 4. Discovery e delivery com Produto e Tecnologia
 
-**Melhorar a jornada sem abrir a porta.** Cada mudança de texto anda junto com o controle de acesso que não pode regredir. O caso é individual e mostra como eu levaria a decisão ao time.
+**A tela pode ficar mais clara sem liberar o que a regra bloqueia.** Durante a espera, “Continuar recuperação” pode parecer um convite para avançar sozinho, mas quem aprova é a empresa. A proposta, sugerida pela IA, usa “Consultar andamento” e diz quem aprova e onde. O caso é individual e mostra como eu levaria a decisão ao time.
 
-- **[Qual mensagem de espera deixa claro quem aprova?](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#espera)** Duas versões da tela. A proposta, sugerida pela IA, troca “Continuar recuperação” por “Consultar andamento”. Falta observar pessoas usando as duas.
-- **[O que precisa funcionar para a mudança entrar?](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md)** História de usuário com critérios de aceite para a tela e para o servidor.
-- **[Como saber se a mudança ajudou?](00-CIAM-001/README.md#acompanhar-melhoria)** Três sinais juntos: a pessoa entendeu, o acesso voltou no prazo e nenhuma regra de acesso regrediu.
+- **Discovery · [Qual mensagem de espera deixa claro quem aprova?](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#espera)** As duas versões da tela, lado a lado. Falta observar pessoas usando cada uma.
+- **Delivery · [O que precisa funcionar para a mudança entrar?](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md)** História de usuário com critérios de aceite para a tela e para o servidor.
+- **Resultado · [Como saber se a mudança ajudou?](00-CIAM-001/README.md#acompanhar-melhoria)** Três sinais juntos: a pessoa entendeu, o acesso voltou no prazo e nenhuma regra de acesso regrediu.
 
 **Nos primeiros 30 dias com dados reais,** eu conferiria a medição antes de mudar a tela. Cada pedido tem aprovação, verificação e primeira leitura registradas? Depois ouviria o suporte e escolheria uma hipótese para testar.
 
@@ -174,7 +183,7 @@ Em um laboratório separado, com contas de funcionários, pergunto **quem pode f
 Uso IA generativa para estudar, programar e revisar. Confiro cada sugestão antes de aceitar.
 
 - **Eu** escolhi o caso, executei o laboratório e o login pelo Keycloak e decido o que entra no portfólio.
-- **A IA** implementou o protótipo, as duas versões da tela de espera e os percursos de navegação, desenhou a linha do tempo, levou os testes para o GitHub Actions e ajudou a escrever e revisar a documentação.
+- **A IA** implementou o protótipo, as duas versões da tela de espera e os percursos de navegação, desenhou o quadro dos quatro pedidos, levou os testes para o GitHub Actions e ajudou a escrever e revisar a documentação.
 
 **[A sugestão da IA descreve o que o botão faz?](00-CIAM-001/01-produto-e-experiencia/avaliacao-da-ia.md)** Comparação entre o que “Consultar andamento” promete e o que o toque faz. A decisão depende do teste com pessoas.
 

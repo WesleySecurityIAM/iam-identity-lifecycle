@@ -2,7 +2,12 @@
 
 **A empresa aprovou quatro pedidos. Dos três que completaram o prazo, só um tem a leitura do relatório registrada.** Os outros dois parecem iguais para o cliente, “aprovado e sem acesso”, mas pedem investigações diferentes.
 
-![Linha do tempo dos quatro pedidos, com prazo de 15 minutos. REC-A foi aprovado e a verificação falhou aos 4 minutos. REC-B foi aprovado, verificado e leu o relatório aos 4 minutos. REC-C não tem evento depois da aprovação. REC-D ainda tinha 8 minutos no corte da análise.](linha-do-tempo.svg)
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="onde-cada-pedido-parou-celular.svg">
+    <img src="onde-cada-pedido-parou.svg" alt="Quatro pedidos fictícios, todos aprovados pela empresa, com prazo de 15 minutos. Três já tinham o prazo encerrado, e só um deles registrou o acesso de volta. REC-A parou na verificação, que falhou aos 4 minutos. REC-B teve o acesso de volta aos 4 minutos. REC-C não tem registro depois da aprovação, e não dá para saber se a pessoa parou ou se faltou um registro. REC-D ainda estava no prazo, com 8 minutos restantes.">
+  </picture>
+</p>
 
 *Dados fictícios, desenhados a partir do [CSV de eventos](tentativas.csv). O prazo é de 15 minutos a partir do pedido, e o corte da análise é 16/12/2026 às 00h20 UTC.*
 

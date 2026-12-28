@@ -2,16 +2,16 @@
 
 > “A empresa já aprovou meu pedido. Por que ainda não consigo abrir o relatório?”
 
-**O mesmo relato pode ter três causas, e cada uma pede uma ação diferente.** Antes de mudar a tela ou pedir outro login, eu descobriria qual delas aconteceu.
+**O mesmo relato pode esconder situações diferentes, e cada uma pede uma ação.** Antes de mudar a tela ou pedir outro login, eu descobriria qual delas aconteceu.
 
 <a id="dispositivos-pj"></a>
 <a id="2-a-empresa-aprova-e-o-operador-volta-ao-celular"></a>
 <a id="3-o-relatório-ainda-não-abriu"></a>
 
-| O que pode ter acontecido | Onde aparece no laboratório | O que eu faria |
+| O que o registro mostra | Onde aparece no laboratório | O que eu faria |
 |---|---|---|
 | **A verificação falhou.** | [REC-A](02-dados-e-desempenho/aprovacoes-sem-retomada.md), no registro de eventos. | Ver o motivo com a equipe de identidade e conferir se a orientação para tentar de novo está clara. |
-| **O registro se perdeu.** | [REC-C](02-dados-e-desempenho/aprovacoes-sem-retomada.md), em que a aprovação é o último evento. | Comparar o servidor com a coleta, pelo mesmo pedido, antes de mexer na tela. |
+| **Nada depois da aprovação.** | [REC-C](02-dados-e-desempenho/aprovacoes-sem-retomada.md), em que a aprovação é o último evento. | Comparar o servidor com a coleta, pelo mesmo pedido, antes de mexer na tela. |
 | **A leitura foi recusada.** | [Vínculo retirado](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) e [aparelho antigo](04-engenharia-iam-ciam/troca-de-aparelho.md), no Flask local. | Olhar o motivo registrado no servidor. Um novo login não devolve a permissão. |
 
 As telas, os eventos e os testes de acesso são exercícios separados, com pessoas, empresas e dados fictícios. Um não comprova o outro, e nenhum deles identifica a causa do REC-C.

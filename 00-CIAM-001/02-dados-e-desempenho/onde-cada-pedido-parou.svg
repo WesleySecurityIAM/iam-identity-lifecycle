@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 476" width="760" height="476" role="img" aria-labelledby="title desc">
+  <title id="title">Onde cada um dos quatro pedidos aprovados parou</title>
+  <desc id="desc">Quatro pedidos fictícios, todos aprovados pela empresa, com prazo de 15 minutos. Três já tinham o prazo encerrado, e só um deles registrou o acesso de volta. REC-A parou na verificação, que falhou aos 4 minutos. REC-B teve o acesso de volta aos 4 minutos. REC-C não tem registro depois da aprovação, e não dá para saber se a pessoa parou ou se faltou um registro. REC-D ainda estava no prazo, com 8 minutos restantes.</desc>
+  <defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8f6"/><stop offset="1" stop-color="#e1eee7"/></linearGradient></defs>
+  <rect x="1" y="1" width="758" height="474" rx="18" fill="url(#fundo)" stroke="#cfdcd6" stroke-width="1.5"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="32" y="48" fill="#153b3e" font-size="23" font-weight="700">Quatro pedidos aprovados, três com prazo encerrado.</text>
+    <text x="32" y="79" fill="#153b3e" font-size="23" font-weight="700">Só um dos três registrou o acesso de volta.</text>
+    <text x="112" y="118" fill="#153b3e" font-size="16" font-weight="700">Aprovação</text><text x="112" y="137" fill="#456362" font-size="14">pela empresa</text>
+    <text x="240" y="118" fill="#153b3e" font-size="16" font-weight="700">Verificação</text><text x="240" y="137" fill="#456362" font-size="14">de identidade</text>
+    <text x="384" y="118" fill="#153b3e" font-size="16" font-weight="700">Acesso</text><text x="384" y="137" fill="#456362" font-size="14">de volta</text>
+    <text x="532" y="118" fill="#153b3e" font-size="16" font-weight="700">Onde parou</text><text x="532" y="137" fill="#456362" font-size="14">e o que falta saber</text>
+    <rect x="20" y="150" width="720" height="64" rx="12" fill="#fff" stroke="#e0a48f" stroke-width="1.5"/>
+    <text x="38" y="188" fill="#153b3e" font-size="17" font-weight="700">REC-A</text>
+    <rect x="112" y="168" width="28" height="28" rx="8" fill="#cdf0de"/><path d="M119.5 182.5 l4.5 4.5 l8.5 -9.5" fill="none" stroke="#005a46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="148" y="176" fill="#153b3e" font-size="16" font-weight="400">Aprovado</text><text x="148" y="194" fill="#456362" font-size="14">aos 2 min</text>
+    <rect x="240" y="168" width="28" height="28" rx="8" fill="#f8d8cc"/><path d="M249 177 l10 10 m0 -10 l-10 10" stroke="#8f2d10" stroke-width="2.6" stroke-linecap="round"/><text x="276" y="176" fill="#153b3e" font-size="16" font-weight="400">Falhou</text><text x="276" y="194" fill="#456362" font-size="14">aos 4 min</text>
+    <rect x="384" y="168" width="28" height="28" rx="8" fill="#fff" stroke="#c3d2cc" stroke-width="1.5"/><path d="M393 182 h10" stroke="#6d827d" stroke-width="2.4" stroke-linecap="round"/><text x="420" y="188" fill="#153b3e" font-size="16" font-weight="400">Não chegou</text>
+    <text x="532" y="178" fill="#153b3e" font-size="17" font-weight="700">Na verificação</text><text x="532" y="198" fill="#456362" font-size="15">Por que ela falhou?</text>
+    <rect x="20" y="222" width="720" height="64" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.5"/>
+    <text x="38" y="260" fill="#153b3e" font-size="17" font-weight="700">REC-B</text>
+    <rect x="112" y="240" width="28" height="28" rx="8" fill="#cdf0de"/><path d="M119.5 254.5 l4.5 4.5 l8.5 -9.5" fill="none" stroke="#005a46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="148" y="248" fill="#153b3e" font-size="16" font-weight="400">Aprovado</text><text x="148" y="266" fill="#456362" font-size="14">aos 2 min</text>
+    <rect x="240" y="240" width="28" height="28" rx="8" fill="#cdf0de"/><path d="M247.5 254.5 l4.5 4.5 l8.5 -9.5" fill="none" stroke="#005a46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="276" y="248" fill="#153b3e" font-size="16" font-weight="400">Verificada</text><text x="276" y="266" fill="#456362" font-size="14">aos 3,5 min</text>
+    <rect x="384" y="240" width="28" height="28" rx="8" fill="#cdf0de"/><path d="M391.5 254.5 l4.5 4.5 l8.5 -9.5" fill="none" stroke="#005a46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="420" y="248" fill="#153b3e" font-size="16" font-weight="400">Voltou</text><text x="420" y="266" fill="#456362" font-size="14">aos 4 min</text>
+    <text x="532" y="250" fill="#153b3e" font-size="17" font-weight="700">Acesso recuperado</text><text x="532" y="270" fill="#456362" font-size="15">Em 4 dos 15 minutos</text>
+    <rect x="20" y="294" width="720" height="64" rx="12" fill="#fff" stroke="#d9a45b" stroke-width="1.5"/>
+    <text x="38" y="332" fill="#153b3e" font-size="17" font-weight="700">REC-C</text>
+    <rect x="112" y="312" width="28" height="28" rx="8" fill="#cdf0de"/><path d="M119.5 326.5 l4.5 4.5 l8.5 -9.5" fill="none" stroke="#005a46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="148" y="320" fill="#153b3e" font-size="16" font-weight="400">Aprovado</text><text x="148" y="338" fill="#456362" font-size="14">aos 2 min</text>
+    <rect x="240" y="312" width="28" height="28" rx="8" fill="#ffeccb" stroke="#c98a34" stroke-width="1.5" stroke-dasharray="4 3"/><text x="254" y="332.5" fill="#8a4b00" font-size="18" font-weight="700" text-anchor="middle">?</text><text x="276" y="332" fill="#153b3e" font-size="16" font-weight="400">Sem registro</text>
+    <rect x="384" y="312" width="28" height="28" rx="8" fill="#ffeccb" stroke="#c98a34" stroke-width="1.5" stroke-dasharray="4 3"/><text x="398" y="332.5" fill="#8a4b00" font-size="18" font-weight="700" text-anchor="middle">?</text><text x="420" y="332" fill="#153b3e" font-size="16" font-weight="400">Sem registro</text>
+    <text x="532" y="322" fill="#153b3e" font-size="17" font-weight="700">Não dá para saber</text><text x="532" y="342" fill="#456362" font-size="15">Parou ou faltou registro?</text>
+    <rect x="20" y="366" width="720" height="64" rx="12" fill="#fff" stroke="#c9d8d2" stroke-width="1.5"/>
+    <text x="38" y="404" fill="#153b3e" font-size="17" font-weight="700">REC-D</text>
+    <rect x="112" y="384" width="28" height="28" rx="8" fill="#cdf0de"/><path d="M119.5 398.5 l4.5 4.5 l8.5 -9.5" fill="none" stroke="#005a46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="148" y="392" fill="#153b3e" font-size="16" font-weight="400">Aprovado</text><text x="148" y="410" fill="#456362" font-size="14">aos 3 min</text>
+    <rect x="240" y="384" width="28" height="28" rx="8" fill="#e3ebe8"/><circle cx="254" cy="398" r="7.5" fill="none" stroke="#456362" stroke-width="2"/><path d="M254 393.5 v4.8 l3 2" fill="none" stroke="#456362" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="276" y="404" fill="#153b3e" font-size="16" font-weight="400">Aguardando</text>
+    <rect x="384" y="384" width="28" height="28" rx="8" fill="#e3ebe8"/><circle cx="398" cy="398" r="7.5" fill="none" stroke="#456362" stroke-width="2"/><path d="M398 393.5 v4.8 l3 2" fill="none" stroke="#456362" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="420" y="404" fill="#153b3e" font-size="16" font-weight="400">Aguardando</text>
+    <text x="532" y="394" fill="#153b3e" font-size="17" font-weight="700">Ainda no prazo</text><text x="532" y="414" fill="#456362" font-size="15">Faltavam 8 minutos</text>
+    <text x="32" y="458" fill="#456362" font-size="14">Dados fictícios. Os minutos contam desde o pedido, e o prazo é de 15.</text>
+  </g>
+</svg>
