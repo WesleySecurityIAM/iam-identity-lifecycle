@@ -171,11 +171,10 @@ Em um laboratório separado, com contas de funcionários, pergunto **quem pode f
 
 ## Como uso IA generativa
 
-Uso ChatGPT, Codex e Claude para estudar, programar e revisar. Confiro cada sugestão antes de aceitar.
+Uso IA generativa para estudar, programar e revisar. Confiro cada sugestão antes de aceitar.
 
 - **Eu** escolhi o caso, executei o laboratório e o login pelo Keycloak e decido o que entra no portfólio.
-- **Codex** implementou o protótipo, as duas versões da tela de espera e os percursos de navegação, e apoiou a documentação.
-- **Claude** revisou e reescreveu as páginas, levou os testes para o GitHub Actions, desenhou a linha do tempo e corrigiu a tela de aprovação, que mostrava sucesso antes da hora.
+- **A IA** implementou o protótipo, as duas versões da tela de espera e os percursos de navegação, desenhou a linha do tempo, levou os testes para o GitHub Actions e ajudou a escrever e revisar a documentação.
 
 **[A sugestão da IA descreve o que o botão faz?](00-CIAM-001/01-produto-e-experiencia/avaliacao-da-ia.md)** Comparação entre o que “Consultar andamento” promete e o que o toque faz. A decisão depende do teste com pessoas.
 

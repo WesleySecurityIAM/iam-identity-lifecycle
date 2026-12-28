@@ -86,7 +86,7 @@ def relatorio(*, context):
 
 ## E se um dos dois identificadores mudar?
 
-Com apoio do Codex, testei a mesma rota com o cliente de testes do Flask, mudando um campo por vez.
+Com apoio de IA, testei a mesma rota com o cliente de testes do Flask, mudando um campo por vez.
 
 | Diretório | Conta | Condição testada | Esperado | Observado |
 |---|---|---|---|---|
