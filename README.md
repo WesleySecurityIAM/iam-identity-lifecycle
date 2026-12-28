@@ -1,6 +1,6 @@
 # Wesley de Sousa Lima · Produtos Digitais e IAM/CIAM
 
-Tenho interesse em **Produtos Digitais e Engenharia de Identidade e Acesso (IAM)**.
+Tenho interesse em **Produtos Digitais com foco em identidade e acesso (IAM/CIAM)**. O tema que mais quero aprofundar é **autorização**, ou seja, quem pode fazer o quê, em nome de qual empresa e em quais condições.
 
 **Experiência:** 1 ano e 10 meses de estágio na IBM, em desenvolvimento mainframe.<br>**Certificação:** AWS Cloud Practitioner.<br>**Contato:** [LinkedIn](https://www.linkedin.com/in/wesley-de-sousa-lima-895a59270)
 
@@ -95,7 +95,7 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
 
 **Autenticação não é autorização.** O Keycloak confirma quem é o operador. O servidor, em Python e Flask, decide a cada leitura se ele ainda pode ver os dados daquela empresa. A regra junta a permissão de leitura, como no RBAC, com o vínculo e o aparelho, como no ABAC.
 
-Cada linha fecha um risco: aprovação sem alçada, celular antigo ainda lendo, relatório de outra empresa e aprovação reaproveitada.
+Testo cada regra para identificar quais proteções precisam continuar funcionando após uma mudança na jornada. Entre elas estão impedir aprovações sem alçada, bloquear a leitura pelo celular antigo, proteger os dados de outras empresas e recusar uma aprovação reaproveitada.
 
 | Pergunta da jornada | O que o servidor confere | Resultado no Flask local |
 |---|---|---|
