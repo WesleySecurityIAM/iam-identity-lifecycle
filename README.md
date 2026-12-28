@@ -64,10 +64,12 @@ Nos quatro capítulos, mostro o que a tela diz, onde o pedido parou, quantos ter
 | O que o registro mostra | O que eu conferiria com a Engenharia | O que Produto pode melhorar |
 |---|---|---|
 | **A verificação falhou,** como no REC-A. | O motivo da falha. | A orientação para tentar de novo. |
-| **Nada depois da aprovação,** como no REC-C. | Se um registro se perdeu entre o servidor e a coleta. | O aviso de que falta um passo, se a pessoa parou ali. |
+| **Nada depois da aprovação,** como no REC-C. | Se um registro se perdeu entre o servidor e a coleta dos dados. | O aviso de que falta um passo, se a pessoa parou ali. |
 | **A leitura foi recusada,** em [outro teste](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo), fora da imagem. | Qual regra recusou e se ela acertou. | O próximo passo na tela, sem revelar a regra. |
 
-- **[Até onde chegou cada pedido aprovado?](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md)** Os quatro pedidos, evento por evento, e por qual eu começaria.
+**Eu começaria pelo REC-C.** No REC-A, já sei em que etapa o pedido parou. No REC-C, nem isso. Se a pessoa abriu o relatório e os registros se perderam, o erro está na medição, e não na tela.
+
+- **[Até onde chegou cada pedido aprovado?](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md)** Os quatro pedidos, evento por evento.
 - **[Onde procurar quando o acesso é recusado?](00-CIAM-001/04-engenharia-iam-ciam/README.md)** Do relato do cliente ao motivo registrado no servidor.
 
 <a id="3-acompanhar-indicadores-e-desempenho"></a>

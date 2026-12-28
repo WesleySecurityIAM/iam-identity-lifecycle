@@ -33,7 +33,7 @@ Esta tabela liga a tela à regra e ao teste. É por ela que uma mudança de text
 
 <a id="indicadores-da-jornada"></a>
 
-## Acompanhar indicadores · Quantos voltaram a trabalhar
+## Acompanhar indicadores · Quantos recuperaram o acesso
 
 Defini [duas taxas](02-dados-e-desempenho/README.md). O login mede a entrada. A recuperação mede a primeira leitura no prazo, depois da aprovação e da verificação.
 
