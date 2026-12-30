@@ -1,5 +1,7 @@
 # Quando o pedido pode ser encerrado?
 
+[Base técnica](../../README.md#autorizacao-e-dispositivos) · **Segurança da recuperação**
+
 **Quando o operador abre o relatório no celular novo, depois de verificar a identidade.** A aprovação só permite a verificação. Depois da primeira leitura, o pedido fica consumido, e tentar usá-lo de novo retorna `409`.
 
 **Para o cliente,** isso evita a tela de sucesso enquanto o acesso continua bloqueado. **Para a empresa,** evita que uma aprovação antiga libere outra troca.
@@ -9,9 +11,9 @@
 
 ## V01 e V02 · A verificação falha ou passa
 
-Nas duas execuções locais, o representante aprova a REC-001 antes da verificação. O [servidor consulta um resultado simulado](../recuperacao-pj/teste_verificacao.py#L24-L43), ligado ao pedido, ao operador e ao aparelho. Se a verificação falha, nada muda nos aparelhos. Se passa, a permissão troca de celular.
+Nas duas execuções locais, o representante aprova a REC-001 antes da verificação. O [servidor consulta um resultado simulado](testes-de-acesso/teste_verificacao.py#L24-L43), ligado ao pedido, ao operador e ao aparelho. Se a verificação falha, nada muda nos aparelhos. Se passa, a permissão troca de celular.
 
-| Etapa observada | [V01 · Falha](../recuperacao-pj/rodada-02.txt#L87-L94) | [V02 · Sucesso](../recuperacao-pj/rodada-02.txt#L96-L106) |
+| Etapa observada | [V01 · Falha](testes-de-acesso/rodada-02.txt#L87-L94) | [V02 · Sucesso](testes-de-acesso/rodada-02.txt#L96-L106) |
 |---|---|---|
 | Aprovação | `200` | `200` |
 | Verificação | `403` | `200` |
@@ -20,12 +22,12 @@ Nas duas execuções locais, o representante aprova a REC-001 antes da verifica�
 | Celular antigo | Autorizado · `200` | Revogado · `403` |
 | Pedido ao final | Aguarda verificação | Consumido |
 
-**Por que outro `200` não basta?** Depois da resposta, o [Flask registra a retomada](../recuperacao-pj/teste_verificacao.py#L46-L59) apenas para um `GET` de leitura bem-sucedido com o pedido em espera na sessão e correspondência de operador, aparelho e relatório.
+**Por que outro `200` não basta?** Depois da resposta, o [Flask registra a retomada](testes-de-acesso/teste_verificacao.py#L46-L59) apenas para um `GET` de leitura bem-sucedido com o pedido em espera na sessão e correspondência de operador, aparelho e relatório.
 
 <details>
 <summary>Código de V01 e V02 · resultado da verificação e primeira leitura</summary>
 
-[Como o teste simula o resultado e confere a preservação dos aparelhos na falha](../recuperacao-pj/teste_verificacao.py#L93-L102)
+[Como o teste simula o resultado e confere a preservação dos aparelhos na falha](testes-de-acesso/teste_verificacao.py#L93-L102)
 
 ```python
 sucesso = resultado == "sucesso"
@@ -40,7 +42,7 @@ if not sucesso:
     conferir(APARELHOS == anteriores, "Uma verificacao sem sucesso alterou os aparelhos.")
 ```
 
-[Como a rota altera os aparelhos após a verificação favorável](../recuperacao-pj/teste_verificacao.py#L39-L43)
+[Como a rota altera os aparelhos após a verificação favorável](testes-de-acesso/teste_verificacao.py#L39-L43)
 
 ```python
 # Transicao logica em memoria no teste. A persistencia transacional fica fora deste recorte.
@@ -50,7 +52,7 @@ session["recuperacao_id"] = pedido_id
 return jsonify(pedido=pedido_id, estado=pedido["estado"])
 ```
 
-[Critérios para concluir o pedido após a leitura](../recuperacao-pj/teste_verificacao.py#L49-L59)
+[Critérios para concluir o pedido após a leitura](testes-de-acesso/teste_verificacao.py#L49-L59)
 
 ```python
 if request.method != "GET" or request.endpoint != "ler_relatorio" or resposta.status_code != 200:
@@ -72,13 +74,13 @@ return resposta
 
 ## Uma aprovação serve para um pedido só
 
-- **Repetir o pedido consumido · V02.** O [segundo envio da verificação](../recuperacao-pj/teste_verificacao.py#L121-L129) recebeu `409`. O teste exige que o horário de conclusão e os aparelhos permaneçam iguais.
-- **Usar a aprovação em outro pedido · V03.** A REC-001 já estava aprovada. Para a REC-002, o teste [mantém a sessão e a verificação favorável](../recuperacao-pj/teste_aprovacao_por_pedido.py#L42-L71). Sem aprovação própria, [verificação e leitura retornaram `409` e `403`](../recuperacao-pj/rodada-02.txt#L108-L113). Após aprovar a REC-002, ambas retornaram `200` e a REC-001 permaneceu intacta.
+- **Repetir o pedido consumido · V02.** O [segundo envio da verificação](testes-de-acesso/teste_verificacao.py#L121-L129) recebeu `409`. O teste exige que o horário de conclusão e os aparelhos permaneçam iguais.
+- **Usar a aprovação em outro pedido · V03.** A REC-001 já estava aprovada. Para a REC-002, o teste [mantém a sessão e a verificação favorável](testes-de-acesso/teste_aprovacao_por_pedido.py#L42-L71). Sem aprovação própria, [verificação e leitura retornaram `409` e `403`](testes-de-acesso/rodada-02.txt#L108-L113). Após aprovar a REC-002, ambas retornaram `200` e a REC-001 permaneceu intacta.
 
 <details>
 <summary>Código de V02 e V03 · repetição e independência dos pedidos</summary>
 
-[Por que o teste exige mais do que o status 409](../recuperacao-pj/teste_verificacao.py#L121-L129)
+[Por que o teste exige mais do que o status 409](testes-de-acesso/teste_verificacao.py#L121-L129)
 
 ```python
 if testar_consumo:
@@ -92,7 +94,7 @@ if testar_consumo:
     print("PASSOU - pedido consumido, sem nova troca de aparelho.")
 ```
 
-[Verificação da REC-002 sem aprovação própria](../recuperacao-pj/teste_aprovacao_por_pedido.py#L49-L56)
+[Verificação da REC-002 sem aprovação própria](testes-de-acesso/teste_aprovacao_por_pedido.py#L49-L56)
 
 ```python
 primeira = cliente_rec002.post("/recuperacoes/REC-002/verificacao")
@@ -105,7 +107,7 @@ conferir(APARELHOS == estados_antes and all(PEDIDOS[k] == v for k, v in pedidos_
          "O teste recusado alterou os pedidos ou os aparelhos.")
 ```
 
-[Reteste após aprovar a REC-002 e conferência da REC-001](../recuperacao-pj/teste_aprovacao_por_pedido.py#L60-L70)
+[Reteste após aprovar a REC-002 e conferência da REC-001](testes-de-acesso/teste_aprovacao_por_pedido.py#L60-L70)
 
 ```python
 aprovacao_dois = representante.post("/recuperacoes/REC-002/aprovacao")
@@ -125,4 +127,4 @@ conferir(PEDIDOS["REC-002"]["estado"] == "consumido", "A REC-002 deveria ficar c
 
 **Limite.** A sequência em memória não comprova MFA real nem uso único sob requisições simultâneas. V01 não testa uma segunda verificação bem-sucedida após a falha.
 
-**Continue:** [reproduzir V01 a V03](../recuperacao-pj/README.md#como-reproduzir) · [extrato dos pedidos](../provas/retomada.md) · [como Produto conta a retomada](../02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) · [outras causas de recusa](README.md)
+**Continue:** [reproduzir V01 a V03](testes-de-acesso/README.md#como-reproduzir) · [extrato dos pedidos](registros-dos-testes/retomada.md) · [como Produto conta a retomada](../02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) · [outras causas de recusa](README.md)

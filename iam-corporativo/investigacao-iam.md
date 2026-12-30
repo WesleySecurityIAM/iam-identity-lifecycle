@@ -27,7 +27,7 @@ Uma empresa precisa saber quando a retirada passou a proteger o recurso. Compare
 | Teste | Evidência no recurso | Conclusão possível |
 |---|---|---|
 | [IAM-009 · Arquivo via SMB](evidencias/sanitizadas/IAM-009/README.md#antes) | Após a retirada do grupo, [a conexão mantida ainda permitia ler](evidencias/sanitizadas/IAM-009/README.md#retirada). [Na reconexão](evidencias/sanitizadas/IAM-009/README.md#reconexao), a leitura falhou. | A mudança no diretório e o bloqueio observado ocorreram em momentos diferentes. O token não foi inspecionado. |
-| [L04 · Relatório no Flask local](../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) | A leitura passou de `200` a `403` na mesma sessão simulada. | A [rota consulta o vínculo atual](../00-CIAM-001/recuperacao-pj/primeiro_teste.py#L35-L39) a cada leitura. |
+| [L04 · Relatório no Flask local](../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) | A leitura passou de `200` a `403` na mesma sessão simulada. | A [rota consulta o vínculo atual](../00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/primeiro_teste.py#L35-L39) a cada leitura. |
 
 Os testes usam sistemas e identidades diferentes. O que se compara é **como verificar a retirada no recurso**. No SMB, a [leitura foi repetida após restaurar o grupo](evidencias/sanitizadas/IAM-009/README.md#restauracao). Em L04, o teste restaura o cadastro sem repetir a leitura.
 

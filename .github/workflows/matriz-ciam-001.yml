@@ -18,7 +18,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: 00-CIAM-001/recuperacao-pj
+        working-directory: 00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

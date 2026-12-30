@@ -1,5 +1,7 @@
 # Como medir se o acesso voltou?
 
+[Capítulo 3](../../README.md#3-acompanhar-indicadores-e-desempenho) · **Indicadores e análise de dados** · `Planejado` Relatos, Excel e SQL
+
 **Contando a primeira leitura do relatório, e não a aprovação.** Um pedido aprovado ainda pode parar na verificação ou na leitura. Quem acompanha só o login ou só as aprovações não enxerga essa dificuldade.
 
 | Indicador | O que conta como sucesso | Sobre quais tentativas |
@@ -26,11 +28,19 @@
 
 Hoje a amostra só tem recuperações em aparelhos novos. Para comparar períodos, vou ampliar a base fictícia com logins e aparelhos conhecidos.
 
+<a id="relatos"></a>
+
+### Relatos · Em que etapa os clientes PJ dizem que pararam?
+
+`Planejado` Vou ler relatos públicos de clientes PJ, marcar em que etapa cada pessoa ficou parada e contar no Excel. O resultado ajuda a escolher qual tela testar primeiro.
+
+**Limite.** Quem reclama em público é só uma parte dos clientes. A contagem não compara bancos nem mostra com que frequência o problema acontece.
+
 <a id="excel"></a>
 
 ### Excel · Onde investigar uma mudança na recuperação?
 
-Se a taxa de login subir e a de recuperação cair, quero saber se isso ocorre em todos os aparelhos. Vou montar uma linha por tentativa e uma tabela dinâmica por período e tipo de aparelho.
+`Planejado` Se a taxa de login subir e a de recuperação cair, quero saber se isso ocorre em todos os aparelhos. Vou montar uma linha por tentativa e uma tabela dinâmica por período e tipo de aparelho.
 
 **Decisão de Produto.** Se a diferença estiver nos celulares novos, separar os pedidos aprovados pelo último evento. Se aparecer só no total, conferir se mudou a proporção de aparelhos.
 
@@ -38,7 +48,7 @@ Se a taxa de login subir e a de recuperação cair, quero saber se isso ocorre e
 
 ### SQL · Os mesmos pedidos explicam a taxa nas duas ferramentas?
 
-Vou refazer os indicadores no SQLite, a partir do mesmo CSV, e comparar com o Excel as listas de `attempt_id`. Totais iguais podem esconder pedidos diferentes.
+`Planejado` Vou refazer os indicadores no SQLite, a partir do mesmo CSV, e comparar com o Excel as listas de `attempt_id`. Totais iguais podem esconder pedidos diferentes.
 
 | Caso de conferência | Resultado esperado | Erro que ele revela |
 |---|---|---|
@@ -50,6 +60,6 @@ Vou refazer os indicadores no SQLite, a partir do mesmo CSV, e comparar com o Ex
 
 ### PowerPoint · Que decisão os dados ajudam a defender?
 
-O [roteiro de três slides](../03-comunicacao-executiva/README.md) liga a variação das taxas ao que a pessoa fez no protótipo e ao que o servidor permitiu.
+`Planejado` Três slides vão ligar a variação das taxas ao que a pessoa fez no protótipo e ao que o servidor permitiu. O [roteiro](../03-comunicacao-executiva/README.md) já está escrito.
 
 [Voltar ao portfólio](../../README.md#produto-e-indicadores)

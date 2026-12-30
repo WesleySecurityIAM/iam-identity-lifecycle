@@ -1,8 +1,10 @@
 # Quem confirma a identidade e quem decide a leitura?
 
+[Base técnica](../../README.md#autenticacao) · **Autenticação**
+
 **O Keycloak confirma quem é o operador. O Flask decide, a cada leitura, se ele pode ver aquele relatório agora.** A primeira parte é autenticação. A segunda é autorização.
 
-**Para Produto,** separar os dois momentos evita tratar uma recusa de permissão como falha de login. Cada um pede uma orientação diferente. Os diagramas mostram o desenho do laboratório, e as respostas reais estão na [prova do navegador](../login-clientes/README.md).
+**Para Produto,** separar os dois momentos evita tratar uma recusa de permissão como falha de login. Cada um pede uma orientação diferente. Os diagramas mostram o desenho do laboratório, e as respostas reais estão na [prova do navegador](login-keycloak/README.md).
 
 ## 1 e 2 · Da entrada à sessão
 
@@ -17,7 +19,7 @@ O login usa OpenID Connect (OIDC) com código de autorização e PKCE. O navegad
 | Emissor e público do ID token | Aceitar um token de outro provedor ou feito para outra aplicação. |
 | Novo identificador de sessão após o login | Continuar com uma sessão que já existia antes da entrada. |
 
-O retorno chega a `/oidc/callback`, e a Authlib processa o ID token. O cookie só aponta para a sessão guardada no servidor. [O extrato de L01](../login-clientes/README.md#extrato-sanitizado-do-login-e-de-l01) mostra a sessão reconhecida e a leitura permitida.
+O retorno chega a `/oidc/callback`, e a Authlib processa o ID token. O cookie só aponta para a sessão guardada no servidor. [O extrato de L01](login-keycloak/README.md#extrato-sanitizado-do-login-e-de-l01) mostra a sessão reconhecida e a leitura permitida.
 
 ## 3 · Da sessão ao relatório
 
@@ -38,4 +40,4 @@ Aqui a primeira opção protege melhor. O relatório é de uma empresa cliente, 
 
 **Referências:** [OIDC Core · fluxo de código](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps) · [RFC 9700 · PKCE](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1) · [OWASP · autorização por requisição](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request)
 
-**Continue:** [a sessão e a leitura depois do login](../login-clientes/README.md) · [outras causas de recusa](README.md)
+**Continue:** [a sessão e a leitura depois do login](login-keycloak/README.md) · [outras causas de recusa](README.md)

@@ -1,5 +1,7 @@
 # Até onde chegou cada pedido aprovado?
 
+[Capítulo 2](../../README.md#2-investigar-problemas-e-oportunidades) · **Investigação de problemas** · `Planejado` Relatos de clientes
+
 **A empresa aprovou quatro pedidos. Dos três que completaram o prazo, só um tem a leitura do relatório registrada.** Os outros dois parecem iguais para o cliente, “aprovado e sem acesso”, mas pedem investigações diferentes.
 
 <p>

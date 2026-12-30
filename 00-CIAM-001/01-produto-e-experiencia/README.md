@@ -1,5 +1,7 @@
 # Quem age em cada etapa da recuperação?
 
+[Capítulo 1](../../README.md#produto-e-indicadores) · **Jornada digital no celular**
+
 **O pedido passa por duas pessoas e dois canais.** O operador pede no celular novo. Um representante da empresa libera no computador. Depois, o operador volta ao celular para concluir. Se a tela não mostrar de quem é a vez, ele pode insistir sem precisar ou parar achando que já acabou.
 
 <a id="aprovacao"></a>

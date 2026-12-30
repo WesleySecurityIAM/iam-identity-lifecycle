@@ -2,19 +2,16 @@
 
 > “A empresa já aprovou meu pedido. Por que ainda não consigo abrir o relatório?”
 
-**O mesmo relato pode esconder situações diferentes, e cada uma pede uma ação.** Antes de mudar a tela ou pedir outro login, eu descobriria qual delas aconteceu.
+**Este laboratório segue um operador que trocou de celular, do pedido até o relatório da empresa abrir de novo.** No caminho, um representante da empresa aprova, o operador confirma a identidade, e o servidor decide se aquele celular pode ler. Cada pasta responde a uma parte da história.
 
-<a id="dispositivos-pj"></a>
-<a id="2-a-empresa-aprova-e-o-operador-volta-ao-celular"></a>
-<a id="3-o-relatório-ainda-não-abriu"></a>
+| Pasta e pergunta | O que pratico |
+|---|---|
+| **[Produto e experiência](01-produto-e-experiencia/README.md)**<br>A pessoa sabe o que fazer em cada etapa? | Jornada digital, hipótese e critérios de aceite<br>`Planejado` Teste com pessoas |
+| **[Dados e desempenho](02-dados-e-desempenho/README.md)**<br>Onde o pedido parou, e quantos terminam no prazo? | Investigação e indicadores<br>`Planejado` Relatos de clientes, Excel e SQL |
+| **[Comunicação executiva](03-comunicacao-executiva/README.md)**<br>O que mudar primeiro? | Recomendação para a liderança<br>`Planejado` PowerPoint |
+| **[Engenharia IAM/CIAM](04-engenharia-iam-ciam/README.md)**<br>Quem está entrando, o que pode ler e em qual celular? | Autenticação, autorização e gestão de dispositivos, com [login pelo Keycloak](04-engenharia-iam-ciam/login-keycloak/README.md) e [12 cenários simulados](04-engenharia-iam-ciam/testes-de-acesso/README.md) |
 
-| O que o registro mostra | Onde aparece no laboratório | O que eu faria |
-|---|---|---|
-| **A verificação falhou.** | [REC-A](02-dados-e-desempenho/aprovacoes-sem-retomada.md), no registro de eventos. | Ver o motivo com a equipe de identidade e conferir se a orientação para tentar de novo está clara. |
-| **Nada depois da aprovação.** | [REC-C](02-dados-e-desempenho/aprovacoes-sem-retomada.md), em que a aprovação é o último evento. | Comparar o servidor com a coleta, pelo mesmo pedido, antes de mexer na tela. |
-| **A leitura foi recusada.** | [Vínculo retirado](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) e [aparelho antigo](04-engenharia-iam-ciam/troca-de-aparelho.md), no Flask local. | Olhar o motivo registrado no servidor. Um novo login não devolve a permissão. |
-
-As telas, os eventos e os testes de acesso são exercícios separados, com pessoas, empresas e dados fictícios. Um não comprova o outro, e nenhum deles identifica a causa do REC-C.
+As telas, os eventos e os testes de acesso são exercícios separados, com pessoas, empresas e dados fictícios. Um não comprova o outro. `Planejado` marca o que ainda não entreguei.
 
 <a id="produto--qual-problema-investigar-primeiro"></a>
 <a id="problema-e-hipótese"></a>
@@ -30,6 +27,22 @@ Esta tabela liga a tela à regra e ao teste. É por ela que uma mudança de text
 | **Aprovado** | Operador | [Que falta confirmar a identidade](01-produto-e-experiencia/prototipo/README.md#aprovado) | [A verificação daquele pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) | V01 e V03 |
 | **Leitura** | Operador | [Um de três desfechos](01-produto-e-experiencia/prototipo/README.md#desfechos) | [O vínculo com a empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md) e [o aparelho](04-engenharia-iam-ciam/troca-de-aparelho.md) | L01 a L04 e D01 |
 | **Recuperado** | Ninguém | Que o relatório abriu no celular novo | [Que o pedido não vale outra vez](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo) | V02 |
+
+## Investigar · Onde o pedido parou
+
+**O mesmo relato pode esconder situações diferentes, e cada uma pede uma ação.** Antes de mudar a tela ou pedir outro login, eu descobriria qual delas aconteceu.
+
+<a id="dispositivos-pj"></a>
+<a id="2-a-empresa-aprova-e-o-operador-volta-ao-celular"></a>
+<a id="3-o-relatório-ainda-não-abriu"></a>
+
+| O que o registro mostra | Onde aparece no laboratório | O que eu faria |
+|---|---|---|
+| **A verificação falhou.** | [REC-A](02-dados-e-desempenho/aprovacoes-sem-retomada.md), no registro de eventos. | Ver o motivo com a equipe de identidade e conferir se a orientação para tentar de novo está clara. |
+| **Nada depois da aprovação.** | [REC-C](02-dados-e-desempenho/aprovacoes-sem-retomada.md), em que a aprovação é o último evento. | Comparar o servidor com a coleta, pelo mesmo pedido, antes de mexer na tela. |
+| **A leitura foi recusada.** | [Vínculo retirado](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) e [aparelho antigo](04-engenharia-iam-ciam/troca-de-aparelho.md), no Flask local. | Olhar o motivo registrado no servidor. Um novo login não devolve a permissão. |
+
+Nenhum teste deste laboratório identifica a causa do REC-C.
 
 <a id="indicadores-da-jornada"></a>
 
@@ -77,10 +90,10 @@ Uma diferença entre dois períodos fictícios exercita essa decisão. Ela não 
 | Evidência | O que ela permite concluir | O que continua em aberto |
 |---|---|---|
 | [Telas e 30 percursos automatizados](01-produto-e-experiencia/prototipo/README.md#validacao-tecnica) | Os botões e desfechos seguem o fluxo previsto nas larguras testadas. | Uma pessoa entende o que fazer sem ajuda? |
-| [12 cenários em Python, com sessões simuladas](recuperacao-pj/README.md) | As regras locais deram as respostas esperadas, e qualquer pessoa pode repetir. | A recuperação inteira funciona com o provedor de identidade e o celular conectados? |
-| [Login e leitura no navegador](login-clientes/README.md#resultados-no-navegador) | O operador A entrou pelo Keycloak e leu o relatório da própria empresa. | Faltam os registros completos de dois operadores no mesmo relatório e a retirada do vínculo. |
+| [12 cenários em Python, com sessões e celulares simulados](04-engenharia-iam-ciam/testes-de-acesso/README.md) | As regras locais deram as respostas esperadas, e qualquer pessoa pode repetir. | A recuperação inteira funciona com o provedor de identidade e o celular conectados? |
+| [Login e leitura no navegador](04-engenharia-iam-ciam/login-keycloak/README.md#resultados-no-navegador) | O operador A entrou pelo Keycloak e leu o relatório da própria empresa. | Faltam os registros completos de dois operadores no mesmo relatório e a retirada do vínculo. |
 
-Para conferir a saída original de um teste, use os [extratos por etapa](provas/README.md).
+Para conferir a saída original de um teste, use os [extratos por etapa](04-engenharia-iam-ciam/registros-dos-testes/README.md).
 
 <a id="próximas-verificações"></a>
 <a id="roteiro-das-provas"></a>
@@ -88,7 +101,7 @@ Para conferir a saída original de um teste, use os [extratos por etapa](provas/
 
 ### Próxima verificação de Engenharia
 
-No [reteste com Keycloak](login-clientes/README.md#próxima-verificação), registrar as respostas de B e de A ao mesmo relatório da Empresa B (L02 e L03). Depois, repetir a leitura de A com o vínculo ativo, retirado e restaurado na mesma sessão (L04). O [plano de testes](04-engenharia-iam-ciam/README.md#keycloak) separa essa prioridade das extensões que dependem de ajustes na aplicação.
+No [reteste com Keycloak](04-engenharia-iam-ciam/login-keycloak/README.md#próxima-verificação), registrar as respostas de B e de A ao mesmo relatório da Empresa B (L02 e L03). Depois, repetir a leitura de A com o vínculo ativo, retirado e restaurado na mesma sessão (L04). O [plano de testes](04-engenharia-iam-ciam/README.md#keycloak) separa essa prioridade das extensões que dependem de ajustes na aplicação.
 
 <a id="referências-públicas-e-escolhas-do-laboratório"></a>
 

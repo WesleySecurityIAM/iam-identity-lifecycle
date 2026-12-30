@@ -1,5 +1,7 @@
 # A sugestão da IA descreve o que o botão faz?
 
+[Capítulo 4](../../README.md#4-discovery-e-delivery-com-produto-e-tecnologia) · **Uso de IA generativa**
+
 **“Consultar andamento” descreve o que o toque faz. “Continuar recuperação” promete um avanço que depende da empresa.** Essa é a conferência da interface. Aceitar, ajustar ou descartar a sugestão ainda depende de observar pessoas.
 
 A IA implementou as duas versões da tela de espera, com dados fictícios. Cada texto foi comparado com o que o botão faz, porque o risco é a pessoa achar que o próprio toque aprova o pedido.

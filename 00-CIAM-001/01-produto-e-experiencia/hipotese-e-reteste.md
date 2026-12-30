@@ -1,5 +1,7 @@
 # O que precisa funcionar para a mudança entrar?
 
+[Capítulo 4](../../README.md#4-discovery-e-delivery-com-produto-e-tecnologia) · **Discovery e delivery**
+
 **Três coisas: a pessoa entende quem aprova, a consulta não libera nada e o sucesso só aparece com o relatório aberto.** As duas últimas já passaram em testes separados, no protótipo e no servidor. A primeira depende de observar pessoas.
 
 **Hipótese.** Enquanto espera a empresa, o operador pode ler “Continuar recuperação” como um convite para avançar sozinho. [“Consultar andamento” e a nova orientação](prototipo/README.md#espera) devem ajudar a identificar quem aprova, em qual canal e como voltar ao pedido.

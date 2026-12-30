@@ -2,7 +2,7 @@
 
 A aprovação já aparece na tela, mas o operador ainda precisa abrir o relatório. Acompanhe os estados do pedido para decidir quando exibir sucesso. Depois confira se uma nova tentativa ou um segundo pedido consegue aproveitar a mesma aprovação.
 
-**[Interpretar o encerramento e o uso único](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** · [Ver como o servidor confere pedido, operador e aparelho](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo) · [Conferir o trecho original da rodada de 20/12](../recuperacao-pj/rodada-02.txt#L87-L113)
+**[Interpretar o encerramento e o uso único](../recuperacao-e-uso-unico.md)** · [Ver como o servidor confere pedido, operador e aparelho](../recuperacao-e-uso-unico.md#codigo) · [Conferir o trecho original da rodada de 20/12](../testes-de-acesso/rodada-02.txt#L87-L113)
 
 ## Extrato do Flask local · 20/12/2026
 
@@ -16,7 +16,7 @@ Sessões e aparelhos simulados. Cada trecho vem da mesma rodada local, em UTC−
 
 Apesar da aprovação, a verificação falhou. O novo aparelho continuou pendente e o antigo manteve a leitura.
 
-[V01 em Python · Ver como o teste compara os aparelhos após a falha](../recuperacao-pj/teste_verificacao.py#L93-L116) · [Conferir a saída original de V01](../recuperacao-pj/rodada-02.txt#L87-L94)
+[V01 em Python · Ver como o teste compara os aparelhos após a falha](../testes-de-acesso/teste_verificacao.py#L93-L116) · [Conferir a saída original de V01](../testes-de-acesso/rodada-02.txt#L87-L94)
 
 ```text
 [V01] python teste_verificacao.py --resultado falha
@@ -37,7 +37,7 @@ PASSOU - decisao de acesso coerente com a verificacao.
 
 A primeira leitura autorizada no novo celular consome o pedido. O teste repete a verificação e confere a preservação do horário e dos aparelhos.
 
-[V02 em Python · Conferir a primeira leitura e a proteção contra repetição](../recuperacao-pj/teste_verificacao.py#L104-L129) · [Conferir a saída original de V02](../recuperacao-pj/rodada-02.txt#L96-L106)
+[V02 em Python · Conferir a primeira leitura e a proteção contra repetição](../testes-de-acesso/teste_verificacao.py#L104-L129) · [Conferir a saída original de V02](../testes-de-acesso/rodada-02.txt#L96-L106)
 
 ```text
 [V02] python teste_verificacao.py --resultado sucesso --testar-consumo
@@ -63,7 +63,7 @@ PASSOU - pedido consumido, sem nova troca de aparelho.
 
 A aprovação da REC-001 não libera a REC-002. O teste mantém o resultado da verificação e só muda a aprovação do segundo pedido.
 
-[V03 em Python · Comparar a REC-002 antes e depois da própria aprovação](../recuperacao-pj/teste_aprovacao_por_pedido.py#L42-L71) · [Conferir a saída original de V03](../recuperacao-pj/rodada-02.txt#L108-L113)
+[V03 em Python · Comparar a REC-002 antes e depois da própria aprovação](../testes-de-acesso/teste_aprovacao_por_pedido.py#L42-L71) · [Conferir a saída original de V03](../testes-de-acesso/rodada-02.txt#L108-L113)
 
 ```text
 [V03] python teste_aprovacao_por_pedido.py
@@ -76,6 +76,6 @@ PASSOU - cada pedido teve sua propria aprovacao.
 
 **Alcance desta prova.** Os testes comparam requisições em sequência e verificação simulada. A concorrência entre pedidos e um desafio real de autenticação ficam fora da prova.
 
-[Repetir estes cenários no Flask local](../recuperacao-pj/README.md#como-reproduzir) · Use os identificadores `V01 V02 V03` após `reproduzir.py`.
+[Repetir estes cenários no Flask local](../testes-de-acesso/README.md#como-reproduzir) · Use os identificadores `V01 V02 V03` após `reproduzir.py`.
 
-[Comparar as 12 previsões com as respostas](../recuperacao-pj/README.md) · [Investigar outra causa da recusa](../04-engenharia-iam-ciam/README.md) · [Voltar à jornada do operador](../README.md)
+[Comparar as 12 previsões com as respostas](../testes-de-acesso/README.md) · [Investigar outra causa da recusa](../README.md) · [Voltar à jornada do operador](../../README.md)

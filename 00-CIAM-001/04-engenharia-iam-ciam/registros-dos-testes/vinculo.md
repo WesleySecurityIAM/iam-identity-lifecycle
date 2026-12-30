@@ -2,7 +2,7 @@
 
 O operador tenta consultar um relatório. A equipe precisa distinguir uma sessão ausente de uma permissão retirada. Compare primeiro dois operadores no mesmo recurso e depois o mesmo operador antes e depois da mudança de vínculo.
 
-**[Entender como a empresa do relatório afeta a leitura](../04-engenharia-iam-ciam/autorizacao-por-empresa.md)** · [Ver como o servidor consulta o vínculo](../04-engenharia-iam-ciam/autorizacao-por-empresa.md#codigo) · [Conferir o trecho original da rodada de 20/12](../recuperacao-pj/rodada-02.txt#L3-L28)
+**[Entender como a empresa do relatório afeta a leitura](../autorizacao-por-empresa.md)** · [Ver como o servidor consulta o vínculo](../autorizacao-por-empresa.md#codigo) · [Conferir o trecho original da rodada de 20/12](../testes-de-acesso/rodada-02.txt#L3-L28)
 
 ## Extrato do Flask local · 20/12/2026
 
@@ -16,7 +16,7 @@ Sessões e aparelhos simulados. Cada trecho vem da mesma rodada local, em UTC−
 
 A leitura da própria empresa estabelece a referência de acesso do operador A antes de retirar o vínculo em L04.
 
-[L01 em Python · Conferir a referência da Empresa A](../recuperacao-pj/primeiro_teste.py#L61-L89) · [Conferir a saída original de L01](../recuperacao-pj/rodada-02.txt#L3-L7)
+[L01 em Python · Conferir a referência da Empresa A](../testes-de-acesso/primeiro_teste.py#L61-L89) · [Conferir a saída original de L01](../testes-de-acesso/rodada-02.txt#L3-L7)
 
 ```text
 [L01] python primeiro_teste.py --empresa A --operador A
@@ -34,7 +34,7 @@ PASSOU - Operador A leu o relatorio da Empresa A.
 
 O relatório B existe e pode ser lido por alguém vinculado à Empresa B. A próxima comparação mantém o recurso e troca o operador.
 
-[L02 em Python · Conferir a leitura de referência da Empresa B](../recuperacao-pj/primeiro_teste.py#L61-L89) · [Conferir a saída original de L02](../recuperacao-pj/rodada-02.txt#L9-L13)
+[L02 em Python · Conferir a leitura de referência da Empresa B](../testes-de-acesso/primeiro_teste.py#L61-L89) · [Conferir a saída original de L02](../testes-de-acesso/rodada-02.txt#L9-L13)
 
 ```text
 [L02] python primeiro_teste.py --empresa B --operador B
@@ -52,7 +52,7 @@ PASSOU - Operador B leu o relatorio da Empresa B.
 
 A resposta a A não contém dados de B. O motivo interno atribui a recusa ao vínculo com a empresa do relatório.
 
-[L03 em Python · Comparar o corpo recebido com a resposta prevista para A](../recuperacao-pj/primeiro_teste.py#L75-L87) · [Conferir a saída original de L03](../recuperacao-pj/rodada-02.txt#L15-L19)
+[L03 em Python · Comparar o corpo recebido com a resposta prevista para A](../testes-de-acesso/primeiro_teste.py#L75-L87) · [Conferir a saída original de L03](../testes-de-acesso/rodada-02.txt#L15-L19)
 
 ```text
 [L03] python primeiro_teste.py --empresa B --operador A
@@ -70,7 +70,7 @@ PASSOU - Operador A teve a leitura negada sem receber o relatorio.
 
 Só o vínculo foi inativado. O teste confere a identidade na sessão após a recusa e restaura o cadastro ao final.
 
-[L04 em Python · Localizar a alteração, o reteste e a restauração do vínculo](../recuperacao-pj/primeiro_teste.py#L92-L118) · [Conferir a saída original de L04](../recuperacao-pj/rodada-02.txt#L21-L28)
+[L04 em Python · Localizar a alteração, o reteste e a restauração do vínculo](../testes-de-acesso/primeiro_teste.py#L92-L118) · [Conferir a saída original de L04](../testes-de-acesso/rodada-02.txt#L21-L28)
 
 ```text
 [L04] python primeiro_teste.py --retestar-vinculo
@@ -85,6 +85,6 @@ PASSOU - Mesma sessao, vinculo inativo e relatorio protegido.
 
 **Alcance desta prova.** O caso L04 isola a mudança de vínculo com sessão simulada. Para confirmar o comportamento após autenticação pelo provedor, é preciso repetir a retirada no navegador.
 
-[Repetir estes cenários no Flask local](../recuperacao-pj/README.md#como-reproduzir) · Use os identificadores `L01 L02 L03 L04` após `reproduzir.py`.
+[Repetir estes cenários no Flask local](../testes-de-acesso/README.md#como-reproduzir) · Use os identificadores `L01 L02 L03 L04` após `reproduzir.py`.
 
-[Comparar as 12 previsões com as respostas](../recuperacao-pj/README.md) · [Investigar outra causa da recusa](../04-engenharia-iam-ciam/README.md) · [Voltar à jornada do operador](../README.md)
+[Comparar as 12 previsões com as respostas](../testes-de-acesso/README.md) · [Investigar outra causa da recusa](../README.md) · [Voltar à jornada do operador](../../README.md)

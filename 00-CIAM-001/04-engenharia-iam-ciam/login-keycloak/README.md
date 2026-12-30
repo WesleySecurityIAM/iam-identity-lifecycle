@@ -1,5 +1,7 @@
 # O que o login pelo Keycloak já comprovou no navegador?
 
+[Base técnica](../../../README.md#autenticacao) · **Autenticação** · `Planejado` L02, L03 e L04
+
 **O operador A entrou e leu o relatório da própria empresa (L01).** No relatório da Empresa B, B recebeu `200` e A recebeu `403`, mas esses registros ainda são parciais (L02 e L03). A retirada do vínculo com a sessão aberta (L04) ainda falta.
 
 **Para Produto,** se a sessão já identifica o operador e a recusa aparece só ao abrir o relatório, o caminho é investigar a permissão antes de pedir outro login.
@@ -32,7 +34,7 @@ Horário local de 16/12/2026. As duas últimas linhas registram o status. A iden
 
 ## Onde o acesso é decidido
 
-Depois que a Authlib valida o ID token, o Flask guarda a identidade na sessão do servidor. A cada leitura, associa `iss` e `sub` a um operador interno. O nome exibido na tela é só apresentação. O caminho completo está nos [diagramas do login e da decisão](../04-engenharia-iam-ciam/arquitetura-oidc.md).
+Depois que a Authlib valida o ID token, o Flask guarda a identidade na sessão do servidor. A cada leitura, associa `iss` e `sub` a um operador interno. O nome exibido na tela é só apresentação. O caminho completo está nos [diagramas do login e da decisão](../arquitetura-oidc.md).
 
 ```python
 # Trecho da rota de leitura da aplicação OIDC, com dados de configuração omitidos.
@@ -43,7 +45,7 @@ if operador is None:
     return Response("Leitura negada.", status=403, mimetype="text/plain")
 ```
 
-Uma identidade sem associação e um operador sem vínculo podem receber o mesmo `403`. O motivo fica no servidor. Para o operador associado, a regra consulta a [empresa do relatório, a permissão, o vínculo e o aparelho](../04-engenharia-iam-ciam/autorizacao-por-empresa.md).
+Uma identidade sem associação e um operador sem vínculo podem receber o mesmo `403`. O motivo fica no servidor. Para o operador associado, a regra consulta a [empresa do relatório, a permissão, o vínculo e o aparelho](../autorizacao-por-empresa.md).
 
 ## Reteste local
 
@@ -61,11 +63,11 @@ Uma identidade sem associação e um operador sem vínculo podem receber o mesmo
 
 ## Próxima verificação
 
-**A decisão vista no Flask local se repete com a sessão criada pelo login?** A resposta ajuda o suporte a distinguir quando orientar nova entrada e quando pedir que a empresa confira o vínculo. L01 serve de referência, e o [plano de testes](../04-engenharia-iam-ciam/README.md#keycloak) mostra as prioridades e as extensões.
+**A decisão vista no Flask local se repete com a sessão criada pelo login?** A resposta ajuda o suporte a distinguir quando orientar nova entrada e quando pedir que a empresa confira o vínculo. L01 serve de referência, e o [plano de testes](../README.md#keycloak) mostra as prioridades e as extensões.
 
 - **Antes da entrada.** Registrar o status HTTP de `/sessao` sem uma sessão ativa.
 - **Comparar dois operadores no mesmo Relatório B · L02 e L03.** Usar duas sessões distintas para pedir o mesmo Relatório B. Conferir o conteúdo de B na resposta permitida. Para A, conferir a ausência de conteúdo protegido e identificar a regra no log interno.
 - **Retirar o vínculo durante a sessão · L04.** Confirmar A em `/sessao` e ler o Relatório A. Manter sessão, operador, aparelho, permissão e recurso. Inativar apenas o vínculo empresarial e repetir as duas consultas sem novo login. Se a sessão cair ou o motivo da recusa for outro, a comparação é inconclusiva. Restaurar o vínculo e confirmar a leitura ao final.
 - **Evidência.** Registrar horário com fuso, método, rota sem parâmetros, status, corpo sanitizado e motivo. Não publicar credenciais, identificadores de sessão ou URLs de retorno completas.
 
-**Continue:** [os 12 testes locais](../recuperacao-pj/README.md) · [o login corporativo pelo Entra](../../iam-corporativo/autenticacao-e-autorizacao/README.md) · [voltar ao portfólio](../../README.md#keycloak)
+**Continue:** [os 12 testes locais](../testes-de-acesso/README.md) · [o login corporativo pelo Entra](../../../iam-corporativo/autenticacao-e-autorizacao/README.md) · [voltar ao portfólio](../../../README.md#keycloak)

@@ -1,5 +1,7 @@
 # A pessoa ainda pode ler os dados dessa empresa?
 
+[Base técnica](../../README.md#autorizacao-e-dispositivos) · **Autorização**
+
 **Só enquanto o vínculo estiver ativo, mesmo que a sessão continue aberta.** No Flask local, retirei apenas o vínculo do operador A. A sessão ainda o identificava, mas a mesma leitura passou de `200` para `403`, sem expor o relatório.
 
 **Para o cliente,** a orientação é conferir o vínculo com a empresa. Um novo login, por si só, não devolve esse direito.
@@ -12,13 +14,13 @@
 | Ela tem vínculo ativo com a empresa **dona deste relatório**? | Vínculo entre operador e empresa | Atributo da relação, como no **ABAC** |
 | Este aparelho está autorizado para ela nessa empresa? | Estado do aparelho | Atributo do aparelho, como no **ABAC** |
 
-É uma [regra escrita em Python](../recuperacao-pj/primeiro_teste.py#L25-L47), sem motor de políticas. Ela ilustra o raciocínio dos dois modelos, sem implementar nenhum por completo.
+É uma [regra escrita em Python](testes-de-acesso/primeiro_teste.py#L25-L47), sem motor de políticas. Ela ilustra o raciocínio dos dois modelos, sem implementar nenhum por completo.
 
 <a id="codigo"></a>
 
 ## L01 a L03 · Trocar o número do relatório não abre outra empresa
 
-[A leu o relatório A](../recuperacao-pj/rodada-02.txt#L3-L7) e [B leu o relatório B](../recuperacao-pj/rodada-02.txt#L9-L13). Quando A pediu o relatório B, [recebeu `403` sem o conteúdo](../recuperacao-pj/rodada-02.txt#L15-L19). Os dois estavam na lista de leitores, cada um com seu aparelho.
+[A leu o relatório A](testes-de-acesso/rodada-02.txt#L3-L7) e [B leu o relatório B](testes-de-acesso/rodada-02.txt#L9-L13). Quando A pediu o relatório B, [recebeu `403` sem o conteúdo](testes-de-acesso/rodada-02.txt#L15-L19). Os dois estavam na lista de leitores, cada um com seu aparelho.
 
 **Por que isso importa.** O servidor descobre a empresa pelo próprio relatório, e não pelo que o navegador informa. É a **autorização por objeto**. A falta dela é o [primeiro risco da lista da OWASP para APIs](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/), conhecido como BOLA.
 
@@ -27,7 +29,7 @@ A comparação entre dois operadores, sozinha, não isola o vínculo. Para isso 
 <details>
 <summary>Código de L01 a L03 · vínculo da empresa e proteção do conteúdo</summary>
 
-[Como o servidor avalia o vínculo e responde sem expor o motivo](../recuperacao-pj/primeiro_teste.py#L35-L39)
+[Como o servidor avalia o vínculo e responde sem expor o motivo](testes-de-acesso/primeiro_teste.py#L35-L39)
 
 ```python
 vinculo_ativo = VINCULOS.get((operador, relatorio["empresa"]), False)
@@ -37,7 +39,7 @@ if operador not in LEITORES or not vinculo_ativo:
     return Response("Leitura negada.", status=403, mimetype="text/plain")
 ```
 
-[Como o teste confere a leitura de A, a de B e a tentativa entre empresas](../recuperacao-pj/primeiro_teste.py#L77-L84)
+[Como o teste confere a leitura de A, a de B e a tentativa entre empresas](testes-de-acesso/primeiro_teste.py#L77-L84)
 
 ```python
 caminho = f"/relatorios/{relatorio_id}"
@@ -56,21 +58,21 @@ if resposta.status_code != status_esperado or conteudo != corpo_esperado:
 
 ## L04 · A mesma pessoa, na mesma sessão, sem o vínculo
 
-O [teste em Python](../recuperacao-pj/primeiro_teste.py#L92-L118) mantém operador, sessão, aparelho, permissão e relatório. Só o vínculo de A com a Empresa A muda. O Flask consulta o cadastro a [cada requisição, como orienta a OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request).
+O [teste em Python](testes-de-acesso/primeiro_teste.py#L92-L118) mantém operador, sessão, aparelho, permissão e relatório. Só o vínculo de A com a Empresa A muda. O Flask consulta o cadastro a [cada requisição, como orienta a OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request).
 
-| Vínculo e expectativa | [Resposta observada](../recuperacao-pj/rodada-02.txt#L21-L28) |
+| Vínculo e expectativa | [Resposta observada](testes-de-acesso/rodada-02.txt#L21-L28) |
 |---|---|
 | Ativo · permitir | `200` com `Relatorio A - Empresa A` |
 | Inativo · negar | `403` com `Leitura negada.` |
 
 O motivo interno mudou de `leitura_permitida` para `vinculo_ausente_ou_inativo`.
 
-**Como descartar outra causa.** O teste confirma A na sessão, o corpo exato da resposta e os [cadastros preservados a cada leitura](../recuperacao-pj/primeiro_teste.py#L50-L58). Um `403` por [aparelho revogado](troca-de-aparelho.md) falharia nessa comparação.
+**Como descartar outra causa.** O teste confirma A na sessão, o corpo exato da resposta e os [cadastros preservados a cada leitura](testes-de-acesso/primeiro_teste.py#L50-L58). Um `403` por [aparelho revogado](troca-de-aparelho.md) falharia nessa comparação.
 
 <details>
 <summary>Código de L04 · retirar o vínculo e conferir a identidade na mesma sessão</summary>
 
-[Mudança controlada, nova leitura e restauração do cadastro](../recuperacao-pj/primeiro_teste.py#L106-L118)
+[Mudança controlada, nova leitura e restauração do cadastro](testes-de-acesso/primeiro_teste.py#L106-L118)
 
 ```python
 vinculo_original = VINCULOS[chave_vinculo]
@@ -88,7 +90,7 @@ finally:
     VINCULOS[chave_vinculo] = vinculo_original
 ```
 
-[Como o teste detecta um motivo diferente ou uma alteração de cadastro](../recuperacao-pj/primeiro_teste.py#L52-L58)
+[Como o teste detecta um motivo diferente ou uma alteração de cadastro](testes-de-acesso/primeiro_teste.py#L52-L58)
 
 ```python
 cadastros = (LEITORES, VINCULOS, APARELHOS, RELATORIOS)
@@ -102,6 +104,6 @@ return resposta
 
 </details>
 
-**Limite.** O teste restaura o vínculo ao sair, sem fazer uma terceira leitura. A consulta a `/sessao` foi verificada [em outra execução com sessão preparada](../login-clientes/README.md#reteste-local). O [L04 após login pelo Keycloak](../login-clientes/README.md#próxima-verificação) segue pendente.
+**Limite.** O teste restaura o vínculo ao sair, sem fazer uma terceira leitura. A consulta a `/sessao` foi verificada [em outra execução com sessão preparada](login-keycloak/README.md#reteste-local). O [L04 após login pelo Keycloak](login-keycloak/README.md#próxima-verificação) segue pendente.
 
-**Continue:** [reproduzir L01 a L04](../recuperacao-pj/README.md#como-reproduzir) · [extrato das leituras](../provas/vinculo.md) · [a mesma pergunta com grupo do Active Directory](../../iam-corporativo/evidencias/sanitizadas/IAM-009/README.md#reconexao) · [outras causas de recusa](README.md)
+**Continue:** [reproduzir L01 a L04](testes-de-acesso/README.md#como-reproduzir) · [extrato das leituras](registros-dos-testes/vinculo.md) · [a mesma pergunta com grupo do Active Directory](../../iam-corporativo/evidencias/sanitizadas/IAM-009/README.md#reconexao) · [outras causas de recusa](README.md)

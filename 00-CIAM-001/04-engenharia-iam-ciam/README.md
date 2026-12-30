@@ -1,5 +1,7 @@
 # Onde procurar quando o acesso é recusado?
 
+[Base técnica](../../README.md#engenharia-ciam) · **Autenticação, autorização e gestão de dispositivos**
+
 **Comece por uma pergunta: o servidor já sabe quem é o operador?** Se já sabe, pedir outro login não resolve. A recusa está na permissão, no vínculo com a empresa, no aparelho ou no estado do pedido.
 
 <a id="como-localizar-uma-recusa"></a>
@@ -8,12 +10,12 @@
 
 | O que o cliente relata | O que confirmar primeiro | Prova relacionada |
 |---|---|---|
-| **“Não consigo entrar.”** | Há identidade na sessão depois do retorno do Keycloak? | [Login e sessão no navegador](../login-clientes/README.md#resultados-no-navegador) |
+| **“Não consigo entrar.”** | Há identidade na sessão depois do retorno do Keycloak? | [Login e sessão no navegador](login-keycloak/README.md#resultados-no-navegador) |
 | **“Entrei e o relatório não abre.”** | Qual motivo o servidor registrou? Vínculo e aparelho mostram o mesmo `403` ao operador. | [Vínculo retirado · L04](autorizacao-por-empresa.md#vinculo) e [aparelho revogado · D01](troca-de-aparelho.md) |
 | **“O representante não consegue aprovar.”** | Ele ainda tem vínculo e alçada na hora de confirmar? | [Alçada retirada · A02](alcada-na-confirmacao.md) |
 | **“A empresa aprovou e nada mudou.”** | Em que estado estão o pedido e cada aparelho? Se não houver evento, [conferir a coleta](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) antes de culpar uma regra. | [Falha e sucesso na verificação · V01 e V02](recuperacao-e-uso-unico.md#verificacao) |
 
-O motivo fica só no servidor. O operador recebe `Leitura negada.`, sem a regra e sem dados da outra empresa. A [ordem das condições](../recuperacao-pj/primeiro_teste.py#L25-L47) está no código.
+O motivo fica só no servidor. O operador recebe `Leitura negada.`, sem a regra e sem dados da outra empresa. A [ordem das condições](testes-de-acesso/primeiro_teste.py#L25-L47) está no código.
 
 <a id="regras-testadas-no-flask-local"></a>
 
@@ -21,7 +23,7 @@ O motivo fica só no servidor. O operador recebe `Leitura negada.`, sem a regra 
 
 | Ambiente | Situação |
 |---|---|
-| **Flask local**, com sessões simuladas | [12 de 12 cenários](../recuperacao-pj/README.md) passaram. O GitHub Actions repete a cada push. |
+| **Flask local**, com sessões e celulares simulados | [12 de 12 cenários](testes-de-acesso/README.md) passaram. O GitHub Actions repete a cada push. |
 | **Navegador**, com login pelo Keycloak | L01 comprovado, L02 e L03 parciais, L04 pendente. |
 | **Protótipo** | Simula a jornada, sem conexão com o servidor. |
 
@@ -42,7 +44,7 @@ Dos 12 cenários, quatro são prioridade no navegador, três são extensões e c
 
 | Teste | O que falta registrar |
 |---|---|
-| **L01** · A abre o relatório da própria empresa | Nada. [Leitura confirmada no navegador](../login-clientes/README.md#extrato-sanitizado-do-login-e-de-l01). |
+| **L01** · A abre o relatório da própria empresa | Nada. [Leitura confirmada no navegador](login-keycloak/README.md#extrato-sanitizado-do-login-e-de-l01). |
 | **L02** · B abre o relatório da própria empresa | O corpo da resposta. O status foi anotado. |
 | **L03** · A tenta abrir o relatório da Empresa B | O corpo sanitizado e o motivo interno. O status foi anotado. |
 | **L04** · A perde o vínculo durante a sessão | As leituras com vínculo, sem vínculo e com vínculo restaurado, na mesma sessão. Um novo login torna a comparação inconclusiva. |
@@ -59,6 +61,6 @@ Dos 12 cenários, quatro são prioridade no navegador, três são extensões e c
 
 **Só no Flask local**
 
-[A03 · outra empresa tenta aprovar](../provas/alcada.md#a03) · [A04 · outro representante assume](../provas/alcada.md#a04) · [V01 · a verificação falha](../provas/retomada.md#v01) · [V02 · o pedido é reutilizado](../provas/retomada.md#v02) · [V03 · um segundo pedido sem aprovação](../provas/retomada.md#v03)
+[A03 · outra empresa tenta aprovar](registros-dos-testes/alcada.md#a03) · [A04 · outro representante assume](registros-dos-testes/alcada.md#a04) · [V01 · a verificação falha](registros-dos-testes/retomada.md#v01) · [V02 · o pedido é reutilizado](registros-dos-testes/retomada.md#v02) · [V03 · um segundo pedido sem aprovação](registros-dos-testes/retomada.md#v03)
 
 **Continue:** [login e decisão em diagramas](arquitetura-oidc.md) · [voltar ao portfólio](../../README.md#engenharia-ciam)

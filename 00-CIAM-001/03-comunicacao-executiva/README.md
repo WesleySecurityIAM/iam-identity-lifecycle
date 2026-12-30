@@ -1,8 +1,10 @@
 # Qual mudança eu recomendaria primeiro à liderança?
 
+[Capítulo 4](../../README.md#4-discovery-e-delivery-com-produto-e-tecnologia) · **Apresentação para a liderança** · `Planejado` PowerPoint
+
 **Hoje, conferir a medição antes de mudar a tela.** Na [amostra de quatro pedidos fictícios](../02-dados-e-desempenho/aprovacoes-sem-retomada.md), o REC-A tem uma falha de verificação e o REC-C termina na aprovação. Eu procuraria primeiro uma leitura do REC-C no servidor. Se a coleta perdeu esse evento, muda a conta que justificaria a mudança.
 
-Os três slides em PowerPoint ainda não existem. Faltam o [teste com pessoas](../01-produto-e-experiencia/prototipo/README.md#teste) e a comparação de dois períodos fictícios. Este é o roteiro.
+`Planejado` Três slides no PowerPoint, depois do [teste com pessoas](../01-produto-e-experiencia/prototipo/README.md#teste) e da comparação de dois períodos fictícios. Este é o roteiro.
 
 | Slide | O que mostrar | Decisão que ele apoia |
 |---|---|---|

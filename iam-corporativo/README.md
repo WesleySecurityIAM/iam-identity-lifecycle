@@ -1,5 +1,7 @@
 # IAM corporativo · Quem pode fazer o quê, e a partir de quando?
 
+Laboratório de apoio · **Contas de funcionários** · O caso principal, de clientes, é o [CIAM-001](../00-CIAM-001/README.md).
+
 <a id="iam-corporativo"></a>
 <a id="tickets-iam"></a>
 
@@ -79,4 +81,4 @@ Para partir do sintoma, use o [roteiro de investigação](investigacao-iam.md). 
 
 **O que é público e o que não é.** Os casos de convidado e emergência usam apelidos e recortes de texto. Capturas originais desses casos, credenciais, tokens e exportações integrais ficam privados.
 
-**Continue:** [as provas do caso dos clientes PJ](../00-CIAM-001/provas/README.md) · [voltar ao portfólio](../README.md#iam-corporativo)
+**Continue:** [as provas do caso dos clientes PJ](../00-CIAM-001/04-engenharia-iam-ciam/registros-dos-testes/README.md) · [voltar ao portfólio](../README.md#iam-corporativo)

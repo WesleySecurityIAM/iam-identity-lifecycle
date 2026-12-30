@@ -1,5 +1,7 @@
 # O que a tela diz em cada momento da recuperação?
 
+[Capítulo 1](../../../README.md#produto-e-indicadores) · **Jornada digital no celular** · `Planejado` Teste com pessoas
+
 **A tela separa duas situações que o cliente pode confundir: esperar a empresa e voltar a agir.** O símbolo de sucesso só aparece quando o relatório abre no celular novo.
 
 **Objetivo do protótipo:** ver se a pessoa entende o que fazer em cada etapa, inclusive quando algo falha. Quem vai responder é o [teste com pessoas](#teste).
@@ -60,9 +62,9 @@ A terceira tela ilustra uma hipótese. No Flask, a troca de aparelho e a perda d
 
 <a id="teste"></a>
 
-## Teste com pessoas · ainda pendente
+## Teste com pessoas
 
-O teste vai decidir entre manter a orientação ou mudar o trecho que deixa a pessoa em dúvida. Escolher o texto de espera e usar **Mostrar só o celular**, que esconde o painel. Sem explicar os controles, propor a tarefa a uma pessoa por vez.
+`Planejado` O teste vai decidir entre manter a orientação ou mudar o trecho que deixa a pessoa em dúvida. Escolher o texto de espera e usar **Mostrar só o celular**, que esconde o painel. Sem explicar os controles, propor a tarefa a uma pessoa por vez.
 
 > Você trocou de celular e já pediu para voltar a acessar a empresa. Mostre o que faria agora.
 

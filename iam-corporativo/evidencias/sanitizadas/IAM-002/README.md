@@ -101,7 +101,7 @@ Regra: retirar GG_SUP_TICKET e conceder GG_FIN_READ; [fundamento e matriz consol
 | [21 — Grupos finais](21-entra-grupos-finais.png) | Relógio 12:01: GG_FIN_READ na lista sem filtro. |
 | [23 — Conferência final](23-comparacao-final.md) | RH/regra × cadastro e membros Entra: seis verificações conformes. Explica fontes, método, resultado e limites; identifica separadamente as comparações PowerShell de cadastro/grupos. |
 
-Se a prévia da prova 23 apresentar erro ao abrir, [ler o mesmo arquivo em texto](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/evidencias/sanitizadas/IAM-002/23-comparacao-final.md).
+Se a prévia da prova 23 apresentar erro ao abrir, [ler o mesmo arquivo em texto](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/iam-corporativo/evidencias/sanitizadas/IAM-002/23-comparacao-final.md).
 
 </details>
 
