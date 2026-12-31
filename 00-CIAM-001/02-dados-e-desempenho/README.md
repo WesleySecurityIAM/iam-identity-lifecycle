@@ -62,4 +62,4 @@ Hoje a amostra só tem recuperações em aparelhos novos. Para comparar período
 
 `Planejado` Três slides vão ligar a variação das taxas ao que a pessoa fez no protótipo e ao que o servidor permitiu. O [roteiro](../03-comunicacao-executiva/README.md) já está escrito.
 
-**Continue:** [o que precisa funcionar para a mudança entrar?](../01-produto-e-experiencia/hipotese-e-reteste.md) · [voltar ao portfólio](../../README.md#3-acompanhar-indicadores-e-desempenho)
+**Continue:** [o que precisa funcionar para a mudança ir ao ar?](../01-produto-e-experiencia/hipotese-e-reteste.md) · [voltar ao portfólio](../../README.md#3-acompanhar-indicadores-e-desempenho)

@@ -93,21 +93,24 @@ A amostra fictícia só tem recuperações. A empresa aprovou os quatro pedidos,
 
 ### 4. Discovery e delivery com Produto e Tecnologia
 
-**Primeiro, eu conferiria a medição. Depois, testaria uma tela por vez.** Os pedidos que pararam já estavam aprovados, e em um deles nem dá para saber o que houve depois. Nos primeiros 30 dias com dados reais, eu veria se cada pedido tem aprovação, verificação e primeira leitura registradas, ouviria o suporte e só então escolheria o que mudar.
+**Primeiro, eu conferiria se cada pedido fica registrado até o fim. Depois, testaria uma mudança por vez, para saber qual delas ajudou.** No pedido REC-C, nada aparece depois da aprovação, e sem esse registro não dá para culpar a tela. Nos primeiros 30 dias com dados reais, eu também ouviria o suporte, porque o registro mostra onde o cliente parou, mas não o que ele entendeu.
 
-Duas mudanças já estão prontas, e a terceira é uma proposta. Nenhuma libera o que a regra bloqueia, e falta testar as três com pessoas.
+São três mudanças, todas nas mensagens, uma para cada momento em que o cliente pode ficar sem saber o que fazer.
 
-| O que muda na tela | Valor esperado para o cliente | Situação |
-|---|---|---|
-| **Depois da aprovação,** “Falta um passo” no lugar do símbolo de sucesso. | Não parar ali, achando que já acabou. | Pronta no protótipo |
-| **Quando a leitura é recusada,** quem procurar e a referência da recusa. | Saber a quem pedir ajuda e o que informar. | Pronta no login do laboratório |
-| **Durante a espera,** “Consultar andamento” no lugar de “Continuar recuperação”. | Saber que a vez é da empresa. | Proposta, sugerida pela IA |
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="00-CIAM-001/01-produto-e-experiencia/tres-momentos-celular.svg">
+    <img src="00-CIAM-001/01-produto-e-experiencia/tres-momentos.svg" alt="Três momentos do pedido, com a tela de antes e a de depois. Primeiro, esperando a empresa, o cliente precisa saber que quem aprova é a empresa. Antes, a tela dizia Pedido em análise, com o botão Continuar recuperação. A proposta diz que um representante da Empresa A precisa liberar o pedido em um computador habilitado, com o botão Consultar andamento. Segundo, depois da aprovação, o cliente precisa saber que falta confirmar a identidade. Antes, a tela dizia Pedido aprovado, com o símbolo de sucesso. Agora diz: Falta um passo: confirme sua identidade. Terceiro, quando a leitura é recusada, o cliente precisa saber quem procurar e o que informar. Antes, a tela dizia só: Leitura negada. Agora diz que ele não tem acesso ao relatório no momento, que deve falar com a pessoa responsável pelos acessos da empresa e qual referência informar ao atendimento.">
+  </picture>
+</p>
+
+**Duas já estão prontas:** [a tela depois da aprovação](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#aprovado), no protótipo, e a mensagem de recusa, no login do laboratório. A da espera ainda é uma proposta, sugerida pela IA. Nenhuma libera o que a regra bloqueia, e falta testar as três com pessoas.
 
 O caso é individual, e é assim que eu levaria a proposta ao time:
 
 - **Discovery · [Qual mensagem de espera deixa claro quem aprova?](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#espera)** As duas versões da tela, lado a lado.
 - `Planejado` **Discovery · [O que a pessoa faz primeiro, sem ajuda?](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#teste)** Teste das duas versões com pessoas.
-- **Delivery · [O que precisa funcionar para a mudança entrar?](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md)** História de usuário com critérios de aceite para a tela e para o servidor.
+- **Delivery · [O que precisa funcionar para a mudança ir ao ar?](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md)** História de usuário com critérios de aceite para a tela e para o servidor.
 - **Resultado · [Como saber se a mudança ajudou?](00-CIAM-001/README.md#acompanhar-melhoria)** Três sinais juntos: a pessoa entendeu, o acesso voltou no prazo e nenhuma regra de acesso regrediu.
 - `Planejado` **Apresentação · [Qual mudança eu recomendaria primeiro à liderança?](00-CIAM-001/03-comunicacao-executiva/README.md)** Três slides no PowerPoint: jornada, evidência e decisão.
 

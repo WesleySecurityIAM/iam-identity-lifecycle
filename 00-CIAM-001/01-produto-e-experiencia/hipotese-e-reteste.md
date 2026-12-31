@@ -1,4 +1,6 @@
-# O que precisa funcionar para a mudança entrar?
+# O que precisa funcionar para a mudança ir ao ar?
+
+<a id="o-que-precisa-funcionar-para-a-mudança-entrar"></a>
 
 [Capítulo 4](../../README.md#4-discovery-e-delivery-com-produto-e-tecnologia) · **Discovery e delivery**
 
