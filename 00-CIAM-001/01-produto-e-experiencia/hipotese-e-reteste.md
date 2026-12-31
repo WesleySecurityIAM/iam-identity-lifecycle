@@ -14,7 +14,7 @@
 |---|---|---|
 | A pessoa reconhece o responsável, o canal e a ação disponível. | [Observar a primeira ação sem dar pistas](prototipo/README.md#teste) e pedir que explique a espera, sem depender da cor da tela. | Pendente |
 | Consultar mantém o pedido pendente. Só o representante habilitado aprova. | No protótipo, consultar antes da liberação. No Flask, comparar a [confirmação com e sem alçada](../04-engenharia-iam-ciam/alcada-na-confirmacao.md). | Passou nos dois, separadamente |
-| O sucesso só aparece depois da leitura permitida no celular novo. | Percorrer os [três desfechos](prototipo/README.md#desfechos) e conferir os [estados do pedido em V01 e V02](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao). | Passou nos dois, separadamente |
+| O sucesso só aparece depois da leitura permitida no celular novo. | Percorrer os [três desfechos](prototipo/README.md#desfechos) e conferir os [estados do pedido quando a verificação falha e quando passa](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao). | Passou nos dois, separadamente |
 
 **Fora deste item.** Tela completa do representante, expiração e cancelamento do pedido.
 
@@ -30,4 +30,4 @@
 
 **Depois da mudança.** Comparar a [recuperação no prazo](../02-dados-e-desempenho/README.md) por aparelho, em períodos equivalentes, e revisar os pedidos aprovados sem retomada. A taxa também muda por demora na aprovação, falha de verificação ou perda de eventos. Se houver aprovação indevida ou bloqueio de acesso legítimo, interromper, corrigir e testar de novo.
 
-**Continue:** [a conferência da sugestão da IA](avaliacao-da-ia.md) · [os três slides para a liderança](../03-comunicacao-executiva/README.md)
+**Continue:** [qual mudança eu recomendaria primeiro à liderança?](../03-comunicacao-executiva/README.md) · [a conferência da sugestão da IA](avaliacao-da-ia.md)

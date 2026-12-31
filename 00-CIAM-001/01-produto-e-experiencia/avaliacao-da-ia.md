@@ -20,4 +20,4 @@ Vou observar a primeira ação da pessoa e pedir que ela explique quem aprova e 
 
 **Limite da comparação.** As duas versões mudam título, instrução e botão ao mesmo tempo. Se uma funcionar melhor, não dá para creditar o resultado só ao botão. Para isolar o verbo, o resto do texto teria de ficar igual. Se a mesma pessoa testar as duas, a ordem também pode influenciar.
 
-**Continue:** [as duas telas lado a lado](prototipo/README.md#espera) · [o roteiro de observação](prototipo/README.md#teste)
+**Continue:** [o que a pessoa faz primeiro, sem ajuda?](prototipo/README.md#teste) · [as duas telas lado a lado](prototipo/README.md#espera)

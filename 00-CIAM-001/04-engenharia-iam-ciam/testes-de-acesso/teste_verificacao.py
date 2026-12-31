@@ -110,7 +110,7 @@ def testar_verificacao(resultado, testar_consumo=False):
         conferir(negada.status_code == 403 and negada.get_data(as_text=True) == "Leitura negada.",
                  "O aparelho bloqueado deveria receber apenas a negativa.")
 
-        # A verificacao libera a retomada. Na V02, a leitura no celular novo consome o pedido.
+        # A verificacao libera a retomada. Se ela passou, a leitura no celular novo consome o pedido.
         print(f"Celular novo: {APARELHOS[(operador, empresa, novo)]} | leitura {novo_leitura.status}")
         print(f"Celular antigo: {APARELHOS[(operador, empresa, antigo)]} | leitura {antigo_leitura.status}")
         estado_final = "consumido" if sucesso else estado_esperado

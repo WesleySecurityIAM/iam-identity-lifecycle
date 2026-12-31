@@ -17,7 +17,7 @@
 
 ## Regras para a conta ser confiável
 
-1. **Mesmo prazo para todos.** O prazo começa no início da tentativa. A data de início, em UTC, define o período, mesmo que a leitura aconteça depois da meia-noite.
+1. **Mesmo prazo para todos.** São 15 minutos, contados do início da tentativa. É uma escolha do laboratório, e não uma regra de banco. A data de início, em UTC, define o período, mesmo que a leitura aconteça depois da meia-noite.
 2. **Sem duplicados.** Cópias idênticas saem pelo `event_id`. Se o mesmo ID tiver conteúdo diferente, é preciso investigar antes de fechar o número.
 3. **Uma vez por tentativa.** Cada `attempt_id` conta uma vez por jornada. Prazo em aberto fica separado, e taxa sem denominador aparece como indisponível.
 4. **Períodos comparáveis.** Mesma duração e mesma regra, com frações, taxas e diferença em pontos percentuais. Antes de interpretar, conferir se mudou a proporção de aparelhos novos e conhecidos.
@@ -62,4 +62,4 @@ Hoje a amostra só tem recuperações em aparelhos novos. Para comparar período
 
 `Planejado` Três slides vão ligar a variação das taxas ao que a pessoa fez no protótipo e ao que o servidor permitiu. O [roteiro](../03-comunicacao-executiva/README.md) já está escrito.
 
-[Voltar ao portfólio](../../README.md#produto-e-indicadores)
+**Continue:** [o que precisa funcionar para a mudança entrar?](../01-produto-e-experiencia/hipotese-e-reteste.md) · [voltar ao portfólio](../../README.md#3-acompanhar-indicadores-e-desempenho)

@@ -38,6 +38,6 @@ No Itaú Empresas, o [acesso básico permite consultas apenas com a senha](https
 
 As páginas dos bancos são públicas e foram consultadas em 22/12/2026.
 
-O caso é independente. Alçada simples, verificação simulada, troca dos aparelhos, uso único e leitura do relatório como sinal de retomada são escolhas deste laboratório. O protótipo mostra a visão do operador, e a aprovação externa é simulada.
+O caso é independente. Alçada simples, verificação simulada, troca dos aparelhos, prazo de 15 minutos, uso único e leitura do relatório como sinal de retomada são escolhas deste laboratório. O protótipo mostra a visão do operador, e a aprovação externa é simulada.
 
 **Continue:** [as telas de cada momento](prototipo/README.md) · [voltar ao portfólio](../../README.md#produto-e-indicadores)

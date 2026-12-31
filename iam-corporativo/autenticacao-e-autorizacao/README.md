@@ -4,6 +4,8 @@
 
 Teste de 14/12/2026, com contas corporativas fictícias, repetido sem roteiro e com o mesmo resultado. É um caso de funcionários, separado das contas de clientes do CIAM-001.
 
+**Prefere começar pela técnica?** A regra e o código estão em [Onde o servidor decidiu?](#onde-o-servidor-decidiu)
+
 ## Mesma leitura, duas decisões
 
 A aplicação, a rota `GET /relatorio` e a regra ficaram iguais. Só a conta mudou, em sessões distintas. As duas viram as boas-vindas com o próprio nome.

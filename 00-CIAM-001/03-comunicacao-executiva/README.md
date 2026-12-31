@@ -22,4 +22,4 @@ Se a pessoa souber que precisa aguardar, mas achar que a aprovação já devolve
 
 **Limite.** Uma observação ajuda a formular o próximo teste, e taxas sintéticas exercitam a análise. Nenhuma das duas estima o efeito em clientes reais.
 
-[Voltar ao caso completo](../README.md#próximos-testes-da-jornada-pj)
+**Continue:** [o que o login pelo Keycloak já comprovou no navegador?](../04-engenharia-iam-ciam/login-keycloak/README.md) · [voltar ao caso completo](../README.md#próximos-testes-da-jornada-pj)

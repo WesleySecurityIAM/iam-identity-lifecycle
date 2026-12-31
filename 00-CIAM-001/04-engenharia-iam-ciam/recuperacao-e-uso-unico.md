@@ -6,14 +6,18 @@
 
 **Para o cliente,** isso evita a tela de sucesso enquanto o acesso continua bloqueado. **Para a empresa,** evita que uma aprovação antiga libere outra troca.
 
+**Prefere começar pela técnica?** Veja no código: [Qual regra encerra o pedido?](testes-de-acesso/teste_verificacao.py#L46-L59)
+
 <a id="codigo"></a>
 <a id="verificacao"></a>
 
-## V01 e V02 · A verificação falha ou passa
+<a id="v01-e-v02--a-verificação-falha-ou-passa"></a>
+
+## A verificação falha ou passa
 
 Nas duas execuções locais, o representante aprova a REC-001 antes da verificação. O [servidor consulta um resultado simulado](testes-de-acesso/teste_verificacao.py#L24-L43), ligado ao pedido, ao operador e ao aparelho. Se a verificação falha, nada muda nos aparelhos. Se passa, a permissão troca de celular.
 
-| Etapa observada | [V01 · Falha](testes-de-acesso/rodada-02.txt#L87-L94) | [V02 · Sucesso](testes-de-acesso/rodada-02.txt#L96-L106) |
+| Etapa observada | [Verificação que falha](testes-de-acesso/rodada-03.txt#L87-L94) | [Verificação que passa](testes-de-acesso/rodada-03.txt#L96-L105) |
 |---|---|---|
 | Aprovação | `200` | `200` |
 | Verificação | `403` | `200` |
@@ -22,10 +26,10 @@ Nas duas execuções locais, o representante aprova a REC-001 antes da verifica�
 | Celular antigo | Autorizado · `200` | Revogado · `403` |
 | Pedido ao final | Aguarda verificação | Consumido |
 
-**Por que outro `200` não basta?** Depois da resposta, o [Flask registra a retomada](testes-de-acesso/teste_verificacao.py#L46-L59) apenas para um `GET` de leitura bem-sucedido com o pedido em espera na sessão e correspondência de operador, aparelho e relatório.
+**Por que outro `200` não basta?** Depois da resposta, o Flask registra a retomada apenas para um `GET` de leitura bem-sucedido com o pedido em espera na sessão e correspondência de operador, aparelho e relatório.
 
 <details>
-<summary>Código de V01 e V02 · resultado da verificação e primeira leitura</summary>
+<summary>Código dos dois testes · resultado da verificação e primeira leitura</summary>
 
 [Como o teste simula o resultado e confere a preservação dos aparelhos na falha](testes-de-acesso/teste_verificacao.py#L93-L102)
 
@@ -74,11 +78,11 @@ return resposta
 
 ## Uma aprovação serve para um pedido só
 
-- **Repetir o pedido consumido · V02.** O [segundo envio da verificação](testes-de-acesso/teste_verificacao.py#L121-L129) recebeu `409`. O teste exige que o horário de conclusão e os aparelhos permaneçam iguais.
-- **Usar a aprovação em outro pedido · V03.** A REC-001 já estava aprovada. Para a REC-002, o teste [mantém a sessão e a verificação favorável](testes-de-acesso/teste_aprovacao_por_pedido.py#L42-L71). Sem aprovação própria, [verificação e leitura retornaram `409` e `403`](testes-de-acesso/rodada-02.txt#L108-L113). Após aprovar a REC-002, ambas retornaram `200` e a REC-001 permaneceu intacta.
+- **O mesmo pedido é usado de novo.** O [segundo envio da verificação](testes-de-acesso/teste_verificacao.py#L121-L129) recebeu `409`. O teste exige que o horário de conclusão e os aparelhos permaneçam iguais.
+- **Um segundo pedido tenta usar a aprovação do primeiro.** A REC-001 já estava aprovada. Para a REC-002, o teste [mantém a sessão e a verificação favorável](testes-de-acesso/teste_aprovacao_por_pedido.py#L42-L71). Sem aprovação própria, [verificação e leitura retornaram `409` e `403`](testes-de-acesso/rodada-03.txt#L107-L112). Após aprovar a REC-002, ambas retornaram `200` e a REC-001 permaneceu intacta.
 
 <details>
-<summary>Código de V02 e V03 · repetição e independência dos pedidos</summary>
+<summary>Código destes dois testes · repetição e independência dos pedidos</summary>
 
 [Por que o teste exige mais do que o status 409](testes-de-acesso/teste_verificacao.py#L121-L129)
 
@@ -125,6 +129,6 @@ conferir(PEDIDOS["REC-002"]["estado"] == "consumido", "A REC-002 deveria ficar c
 
 </details>
 
-**Limite.** A sequência em memória não comprova MFA real nem uso único sob requisições simultâneas. V01 não testa uma segunda verificação bem-sucedida após a falha.
+**Limite.** A sequência em memória não comprova MFA real nem uso único sob requisições simultâneas. O teste da falha não inclui uma segunda verificação bem-sucedida.
 
-**Continue:** [reproduzir V01 a V03](testes-de-acesso/README.md#como-reproduzir) · [extrato dos pedidos](registros-dos-testes/retomada.md) · [como Produto conta a retomada](../02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) · [outras causas de recusa](README.md)
+**Continue:** [como Produto conta a retomada](../02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) · [reproduzir os três testes](testes-de-acesso/README.md#como-reproduzir) · [extrato dos pedidos](registros-dos-testes/retomada.md) · [outras causas de recusa](README.md)

@@ -1,4 +1,6 @@
-# IAM corporativo · Quem pode fazer o quê, e a partir de quando?
+# IAM corporativo · Quem consegue entrar, o que pode fazer e até quando?
+
+<a id="iam-corporativo--quem-pode-fazer-o-quê-e-a-partir-de-quando"></a>
 
 Laboratório de apoio · **Contas de funcionários** · O caso principal, de clientes, é o [CIAM-001](../00-CIAM-001/README.md).
 
@@ -7,7 +9,19 @@ Laboratório de apoio · **Contas de funcionários** · O caso principal, de cli
 
 Em um laboratório com Active Directory e Microsoft Entra ID, acompanho contas de funcionários da admissão ao desligamento. Cada linha leva da pergunta à prova. As pessoas e os dados de negócio são fictícios, e cada página informa a data, o ambiente e o limite do que foi testado.
 
-[Quem pode fazer o quê](#governança-e-automação) · [Quando a mudança vale](#ciclo-de-vida-jml) · [Login e outras falhas](#investigações-iam) · [Emergência e convidados](#casos-complementares) · [Fundamentos](#fundamentos)
+[Login e outras falhas](#investigações-iam) · [Quem pode fazer o quê](#governança-e-automação) · [Quando a mudança vale](#ciclo-de-vida-jml) · [Emergência e convidados](#casos-complementares) · [Fundamentos](#fundamentos)
+
+<a id="investigações-iam"></a>
+
+## Descobrir o que aconteceu no login e em outras falhas
+
+| Pergunta | O que a prova compara |
+|---|---|
+| [Por que Felipe não conseguia entrar, se a senha estava certa?](evidencias/sanitizadas/IAM-006/README.md) · IAM-006 | A etapa da senha com o status da entrada, pelo mesmo `Request ID`. Há [documentação posterior no ServiceNow](evidencias/sanitizadas/IAM-006/servicenow/README.md). |
+| [Cadastrar o MFA é o mesmo que usá-lo?](evidencias/sanitizadas/IAM-007/README.md) · IAM-007 | O cadastro do método, sua disponibilidade e o uso na autenticação. |
+| [Por que o console do diretório parou de abrir?](troubleshooting/2026-09-11-aduc-rede-nat/README.md) | Console, DNS, conexão, placa de rede e serviços do notebook. |
+
+Para partir do sintoma, use o [roteiro de investigação](investigacao-iam.md).
 
 <a id="governança-e-automação"></a>
 <a id="autenticação-corporativa"></a>
@@ -39,17 +53,7 @@ Em um laboratório com Active Directory e Microsoft Entra ID, acompanho contas d
 
 **E no caso dos clientes?** A retirada passa a valer em outro momento. [A comparação entre o arquivo de rede e o relatório do cliente PJ](investigacao-iam.md#retirada) mostra o que testar em cada um.
 
-<a id="investigações-iam"></a>
-
-## Descobrir o que aconteceu no login e em outras falhas
-
-| Pergunta | O que a prova compara |
-|---|---|
-| [Por que Felipe não conseguia entrar, se a senha estava certa?](evidencias/sanitizadas/IAM-006/README.md) · IAM-006 | A etapa da senha com o status da entrada, pelo mesmo `Request ID`. Há [documentação posterior no ServiceNow](evidencias/sanitizadas/IAM-006/servicenow/README.md). |
-| [Cadastrar o MFA é o mesmo que usá-lo?](evidencias/sanitizadas/IAM-007/README.md) · IAM-007 | O cadastro do método, sua disponibilidade e o uso na autenticação. |
-| [Por que o console do diretório parou de abrir?](troubleshooting/2026-09-11-aduc-rede-nat/README.md) | Console, DNS, conexão, placa de rede e serviços do notebook. |
-
-Para partir do sintoma, use o [roteiro de investigação](investigacao-iam.md). A [fila dos 11 tickets](operacao-itsm/fila-de-tickets.md) guarda o pedido, a decisão e o procedimento de cada caso. O [mapa do código](automacao/README.md) mostra o que dá para repetir com os arquivos públicos.
+A [fila dos 11 tickets](operacao-itsm/fila-de-tickets.md) guarda o pedido, a decisão e o procedimento de cada caso. O [mapa do código](automacao/README.md) mostra o que dá para repetir com os arquivos públicos.
 
 <a id="casos-complementares"></a>
 

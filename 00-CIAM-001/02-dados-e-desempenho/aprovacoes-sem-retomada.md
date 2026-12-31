@@ -11,7 +11,7 @@
   </picture>
 </p>
 
-*Dados fictícios, desenhados a partir do [CSV de eventos](tentativas.csv). O prazo é de 15 minutos a partir do pedido, e o corte da análise é 16/12/2026 às 00h20 UTC.*
+*Dados fictícios, desenhados a partir do [CSV de eventos](tentativas.csv). O prazo de 15 minutos, contado do início do pedido, é uma escolha do laboratório para comparar os pedidos. O corte da análise é 16/12/2026 às 00h20 UTC.*
 
 ## O mesmo relato, duas investigações
 
@@ -37,6 +37,6 @@
 
 **Duas armadilhas desta base.** O CSV tem 12 linhas e 11 eventos únicos, porque a leitura `EV-008` aparece duas vezes. E o REC-B começou em 15/12 e terminou em 16/12. Ele conta uma vez, no dia em que começou.
 
-**O que a amostra não prova.** Quatro pedidos conferem a regra de contagem. Eles não medem o efeito da mensagem de espera. O CSV também é independente do Flask, onde o [cenário V01](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) testa uma falha como a do REC-A.
+**O que a amostra não prova.** Quatro pedidos conferem a regra de contagem. Eles não medem o efeito da mensagem de espera. O CSV também é independente do Flask, onde [outro teste](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) simula uma verificação que falha, como a do REC-A.
 
 **Continue:** [como a recuperação é medida](README.md) · [a hipótese para quem ainda espera](../01-produto-e-experiencia/hipotese-e-reteste.md)

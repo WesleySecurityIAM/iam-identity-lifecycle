@@ -6,23 +6,27 @@
 
 **Para o cliente,** isso significa que o operador continua aguardando um representante habilitado. Abrir a solicitação não reserva o direito de aprová-la.
 
+**Prefere começar pela técnica?** Veja no código: [Qual regra decide quem pode aprovar?](testes-de-acesso/teste_aprovacao.py#L19-L51)
+
 <a id="codigo"></a>
 
-## A01 e A02 · A permissão mudou entre abrir e confirmar
+<a id="a01-e-a02--a-permissão-mudou-entre-abrir-e-confirmar"></a>
 
-Os dois testes rodam no Flask local, com o mesmo representante, empresa e pedido REC-001. A abertura (`GET`) mostra o operador, o aparelho e o efeito da aprovação. Só em A02 o teste [retira a alçada antes de confirmar](testes-de-acesso/teste_aprovacao.py#L80-L106).
+## A permissão mudou entre abrir e confirmar
+
+Os dois testes rodam no Flask local, com o mesmo representante, empresa e pedido REC-001. A abertura (`GET`) mostra o operador, o aparelho e o efeito da aprovação. Só no segundo, o teste [retira a alçada antes de confirmar](testes-de-acesso/teste_aprovacao.py#L80-L106).
 
 | Registro | Resultado esperado | Resultado observado |
 |---|---|---|
-| [A01 · Alçada mantida](testes-de-acesso/rodada-02.txt#L41-L49) | Aprovar e aguardar a verificação. | `GET 200` e `POST 200`. Pedido aprovado. |
-| [A02 · Alçada retirada](testes-de-acesso/rodada-02.txt#L51-L60) | Recusar e manter o pedido pendente. | `GET 200` e `POST 403`. Pedido pendente, sem aprovador. |
+| [Representante com alçada aprova o pedido](testes-de-acesso/rodada-03.txt#L3-L11) | Aprovar e aguardar a verificação. | `GET 200` e `POST 200`. Pedido aprovado. |
+| [Representante perde a alçada antes de confirmar](testes-de-acesso/rodada-03.txt#L13-L22) | Recusar e manter o pedido pendente. | `GET 200` e `POST 403`. Pedido pendente, sem aprovador. |
 
 **Por que conferir duas vezes.** Entre abrir e confirmar, a permissão pode mudar. Essa brecha tem nome em segurança: **TOCTOU**, do inglês *time of check to time of use*, quando algo muda entre a conferência e o uso. A [OWASP, na seção 2.8](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#28-system-should-check-each-transaction-execution-and-make-sure-it-has-been-properly-authorized), pede uma conferência final no momento da execução.
 
-**O que o servidor fez.** A [rota de confirmação](testes-de-acesso/teste_aprovacao.py#L19-L51) obtém a empresa do pedido e confere de novo o vínculo e a alçada antes de gravar a decisão. Em A02, o motivo interno foi `sem_alcada_vigente`. Nos dois testes, o aparelho novo continuou pendente e o antigo, autorizado.
+**O que o servidor fez.** A rota de confirmação obtém a empresa do pedido e confere de novo o vínculo e a alçada antes de gravar a decisão. Com a alçada retirada, o motivo interno foi `sem_alcada_vigente`. Nos dois testes, o aparelho novo continuou pendente e o antigo, autorizado.
 
 <details>
-<summary>Código de A01 e A02 · alçada vigente na confirmação</summary>
+<summary>Código dos dois testes · alçada vigente na confirmação</summary>
 
 [Regra aplicada na abertura e novamente na confirmação](testes-de-acesso/teste_aprovacao.py#L27-L32)
 
@@ -54,11 +58,11 @@ try:
 
 ## Outra empresa e troca de representante
 
-- [A03 · Representante de B tenta aprovar por A](testes-de-acesso/rodada-02.txt#L62-L69). A abertura e a confirmação retornaram `403`. O motivo foi `sem_vinculo_na_empresa`. O teste confere que a abertura oculta os dados do pedido.
-- [A04 · Outro representante assume](testes-de-acesso/rodada-02.txt#L71-L85). Após a recusa, outra sessão confirmou a mesma solicitação. O [teste de autoria](testes-de-acesso/teste_aprovacao.py#L116-L131) exige `representante-a2` como aprovador e preserva os aparelhos.
+- **[Representante de outra empresa tenta aprovar](testes-de-acesso/rodada-03.txt#L24-L31).** A abertura e a confirmação retornaram `403`. O motivo foi `sem_vinculo_na_empresa`. O teste confere que a abertura oculta os dados do pedido.
+- **[Outro representante assume o pedido](testes-de-acesso/rodada-03.txt#L33-L47).** Após a recusa, outra sessão confirmou a mesma solicitação. O [teste de autoria](testes-de-acesso/teste_aprovacao.py#L116-L131) exige `representante-a2` como aprovador e preserva os aparelhos.
 
 <details>
-<summary>Código de A03 e A04 · recusa sem dados e autoria da aprovação</summary>
+<summary>Código destes dois testes · recusa sem dados e autoria da aprovação</summary>
 
 [Como o teste protege a abertura contra outra empresa](testes-de-acesso/teste_aprovacao.py#L82-L84)
 
@@ -95,6 +99,6 @@ conferir(APARELHOS == aparelhos_antes, "A segunda confirmacao alterou um aparelh
 
 </details>
 
-**Limite.** Alçada simples em memória. A04 testa a substituição de um representante, sem exigir duas assinaturas.
+**Limite.** Alçada simples em memória. O último teste troca o representante, sem exigir duas assinaturas.
 
-**Continue:** [reproduzir A01 a A04](testes-de-acesso/README.md#como-reproduzir) · [extrato das quatro decisões](registros-dos-testes/alcada.md) · [outras causas de recusa](README.md)
+**Continue:** [qual celular pode abrir o relatório?](troca-de-aparelho.md) · [reproduzir os quatro testes](testes-de-acesso/README.md#como-reproduzir) · [extrato das quatro decisões](registros-dos-testes/alcada.md)

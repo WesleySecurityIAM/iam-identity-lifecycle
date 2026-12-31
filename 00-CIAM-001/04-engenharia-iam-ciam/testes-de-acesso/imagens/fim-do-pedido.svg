@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 257" width="760" height="257" role="img" aria-labelledby="title desc">
+<title id="title">O pedido só termina quando o relatório abre</title>
+<desc id="desc">Quatro etapas do pedido. A empresa aprova, e a aprovação vale só para aquele pedido. A identidade é verificada e, se falhar, nada muda nos celulares. O relatório abre, e só aqui o acesso foi recuperado, no celular novo. O pedido termina, e usar o mesmo pedido de novo é recusado.</desc>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8f6"/><stop offset="1" stop-color="#e1eee7"/></linearGradient></defs>
+<rect x="1" y="1" width="758" height="255" rx="18" fill="url(#fundo)" stroke="#cfdcd6" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="22" y="40" fill="#153b3e" font-size="20" font-weight="700">O pedido só termina quando o relatório abre</text>
+<rect x="22" y="68" width="159.5" height="167" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.5"/>
+<rect x="38" y="82" width="26" height="26" rx="7.428571428571429" fill="#cdf0de" stroke="none" stroke-width="0"/>
+<path transform="translate(38 82) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#005a46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="130" fill="#153b3e" font-size="16" font-weight="700">A empresa</text>
+<text x="38" y="151" fill="#153b3e" font-size="16" font-weight="700">aprova</text>
+<text x="38" y="174" fill="#456362" font-size="14">A aprovação vale só</text>
+<text x="38" y="193" fill="#456362" font-size="14">para aquele pedido.</text>
+<path transform="translate(187.5 151.5)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="207.5" y="68" width="159.5" height="167" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.5"/>
+<rect x="223.5" y="82" width="26" height="26" rx="7.428571428571429" fill="#cdf0de" stroke="none" stroke-width="0"/>
+<path transform="translate(223.5 82) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#005a46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="223.5" y="130" fill="#153b3e" font-size="16" font-weight="700">A identidade é</text>
+<text x="223.5" y="151" fill="#153b3e" font-size="16" font-weight="700">verificada</text>
+<text x="223.5" y="174" fill="#456362" font-size="14">Se falhar, nada</text>
+<text x="223.5" y="193" fill="#456362" font-size="14">muda nos celulares.</text>
+<path transform="translate(373 151.5)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="393" y="68" width="159.5" height="167" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.5"/>
+<rect x="409" y="82" width="26" height="26" rx="7.428571428571429" fill="#cdf0de" stroke="none" stroke-width="0"/>
+<path transform="translate(409 82) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#005a46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="409" y="130" fill="#153b3e" font-size="16" font-weight="700">O relatório abre</text>
+<text x="409" y="153" fill="#456362" font-size="14">Só aqui o acesso foi</text>
+<text x="409" y="172" fill="#456362" font-size="14">recuperado, no</text>
+<text x="409" y="191" fill="#456362" font-size="14">celular novo.</text>
+<path transform="translate(558.5 151.5)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="578.5" y="68" width="159.5" height="167" rx="12" fill="#fff" stroke="#1d5c57" stroke-width="1.5"/>
+<rect x="594.5" y="82" width="26" height="26" rx="7.428571428571429" fill="#1d5c57" stroke="none" stroke-width="0"/>
+<path transform="translate(594.5 82) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="594.5" y="130" fill="#153b3e" font-size="16" font-weight="700">O pedido</text>
+<text x="594.5" y="151" fill="#153b3e" font-size="16" font-weight="700">termina</text>
+<text x="594.5" y="174" fill="#456362" font-size="14">Usar o mesmo</text>
+<text x="594.5" y="193" fill="#456362" font-size="14">pedido de novo é</text>
+<text x="594.5" y="212" fill="#456362" font-size="14">recusado.</text>
+</g>
+</svg>

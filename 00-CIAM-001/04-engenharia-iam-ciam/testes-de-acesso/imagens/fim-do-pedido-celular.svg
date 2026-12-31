@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 468" width="360" height="468" role="img" aria-labelledby="title desc">
+<title id="title">O pedido só termina quando o relatório abre</title>
+<desc id="desc">Quatro etapas do pedido. A empresa aprova, e a aprovação vale só para aquele pedido. A identidade é verificada e, se falhar, nada muda nos celulares. O relatório abre, e só aqui o acesso foi recuperado, no celular novo. O pedido termina, e usar o mesmo pedido de novo é recusado.</desc>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8f6"/><stop offset="1" stop-color="#e1eee7"/></linearGradient></defs>
+<rect x="1" y="1" width="358" height="466" rx="18" fill="url(#fundo)" stroke="#cfdcd6" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="14" y="34" fill="#153b3e" font-size="18" font-weight="700">O pedido só termina quando o</text>
+<text x="14" y="57.04" fill="#153b3e" font-size="18" font-weight="700">relatório abre</text>
+<rect x="14" y="84.08" width="332" height="65" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.5"/>
+<rect x="28" y="103.58" width="26" height="26" rx="7.428571428571429" fill="#cdf0de" stroke="none" stroke-width="0"/>
+<path transform="translate(28 103.58) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#005a46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="112.08" fill="#153b3e" font-size="15.5" font-weight="700">A empresa aprova</text>
+<text x="68" y="132.08" fill="#456362" font-size="14">A aprovação vale só para aquele pedido.</text>
+<path transform="translate(180 154.08)" d="M0 0v13m-5-5l5 5 5-5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="173.08" width="332" height="65" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.5"/>
+<rect x="28" y="192.58" width="26" height="26" rx="7.428571428571429" fill="#cdf0de" stroke="none" stroke-width="0"/>
+<path transform="translate(28 192.58) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#005a46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="201.08" fill="#153b3e" font-size="15.5" font-weight="700">A identidade é verificada</text>
+<text x="68" y="221.08" fill="#456362" font-size="14">Se falhar, nada muda nos celulares.</text>
+<path transform="translate(180 243.08)" d="M0 0v13m-5-5l5 5 5-5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="262.08" width="332" height="84" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.5"/>
+<rect x="28" y="291.08" width="26" height="26" rx="7.428571428571429" fill="#cdf0de" stroke="none" stroke-width="0"/>
+<path transform="translate(28 291.08) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#005a46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="290.08" fill="#153b3e" font-size="15.5" font-weight="700">O relatório abre</text>
+<text x="68" y="310.08" fill="#456362" font-size="14">Só aqui o acesso foi recuperado, no</text>
+<text x="68" y="329.08" fill="#456362" font-size="14">celular novo.</text>
+<path transform="translate(180 351.08)" d="M0 0v13m-5-5l5 5 5-5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="370.08" width="332" height="84" rx="12" fill="#fff" stroke="#1d5c57" stroke-width="1.5"/>
+<rect x="28" y="399.08" width="26" height="26" rx="7.428571428571429" fill="#1d5c57" stroke="none" stroke-width="0"/>
+<path transform="translate(28 399.08) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="398.08" fill="#153b3e" font-size="15.5" font-weight="700">O pedido termina</text>
+<text x="68" y="418.08" fill="#456362" font-size="14">Usar o mesmo pedido de novo é</text>
+<text x="68" y="437.08" fill="#456362" font-size="14">recusado.</text>
+</g>
+</svg>

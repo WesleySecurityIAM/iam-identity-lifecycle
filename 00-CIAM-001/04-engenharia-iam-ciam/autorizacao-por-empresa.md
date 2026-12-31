@@ -6,28 +6,22 @@
 
 **Para o cliente,** a orientação é conferir o vínculo com a empresa. Um novo login, por si só, não devolve esse direito.
 
-## O que o servidor confere a cada leitura
-
-| Pergunta | Dado consultado | Ideia de controle de acesso |
-|---|---|---|
-| A pessoa pode ler relatórios? | Lista de leitores | Permissão por papel, como no **RBAC** |
-| Ela tem vínculo ativo com a empresa **dona deste relatório**? | Vínculo entre operador e empresa | Atributo da relação, como no **ABAC** |
-| Este aparelho está autorizado para ela nessa empresa? | Estado do aparelho | Atributo do aparelho, como no **ABAC** |
-
-É uma [regra escrita em Python](testes-de-acesso/primeiro_teste.py#L25-L47), sem motor de políticas. Ela ilustra o raciocínio dos dois modelos, sem implementar nenhum por completo.
+**Prefere começar pela técnica?** A regra e o código estão em [O que o servidor confere a cada leitura?](#o-que-o-servidor-confere-a-cada-leitura)
 
 <a id="codigo"></a>
 
-## L01 a L03 · Trocar o número do relatório não abre outra empresa
+<a id="l01-a-l03--trocar-o-número-do-relatório-não-abre-outra-empresa"></a>
 
-[A leu o relatório A](testes-de-acesso/rodada-02.txt#L3-L7) e [B leu o relatório B](testes-de-acesso/rodada-02.txt#L9-L13). Quando A pediu o relatório B, [recebeu `403` sem o conteúdo](testes-de-acesso/rodada-02.txt#L15-L19). Os dois estavam na lista de leitores, cada um com seu aparelho.
+## Trocar o número do relatório não abre outra empresa
+
+[O operador A leu o relatório da Empresa A](testes-de-acesso/rodada-03.txt#L60-L64) e [o operador B leu o da Empresa B](testes-de-acesso/rodada-03.txt#L66-L70). Quando o operador A pediu o relatório da Empresa B, [recebeu `403` sem o conteúdo](testes-de-acesso/rodada-03.txt#L72-L76). Os dois estavam na lista de leitores, cada um com seu aparelho.
 
 **Por que isso importa.** O servidor descobre a empresa pelo próprio relatório, e não pelo que o navegador informa. É a **autorização por objeto**. A falta dela é o [primeiro risco da lista da OWASP para APIs](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/), conhecido como BOLA.
 
-A comparação entre dois operadores, sozinha, não isola o vínculo. Para isso existe o L04.
+A comparação entre dois operadores, sozinha, não isola o vínculo. Para isso existe o próximo teste.
 
 <details>
-<summary>Código de L01 a L03 · vínculo da empresa e proteção do conteúdo</summary>
+<summary>Código das três leituras · vínculo da empresa e proteção do conteúdo</summary>
 
 [Como o servidor avalia o vínculo e responde sem expor o motivo](testes-de-acesso/primeiro_teste.py#L35-L39)
 
@@ -39,7 +33,7 @@ if operador not in LEITORES or not vinculo_ativo:
     return Response("Leitura negada.", status=403, mimetype="text/plain")
 ```
 
-[Como o teste confere a leitura de A, a de B e a tentativa entre empresas](testes-de-acesso/primeiro_teste.py#L77-L84)
+[Como o teste confere a leitura do operador A, a do operador B e a tentativa entre empresas](testes-de-acesso/primeiro_teste.py#L77-L84)
 
 ```python
 caminho = f"/relatorios/{relatorio_id}"
@@ -56,21 +50,23 @@ if resposta.status_code != status_esperado or conteudo != corpo_esperado:
 
 <a id="vinculo"></a>
 
-## L04 · A mesma pessoa, na mesma sessão, sem o vínculo
+<a id="l04--a-mesma-pessoa-na-mesma-sessão-sem-o-vínculo"></a>
 
-O [teste em Python](testes-de-acesso/primeiro_teste.py#L92-L118) mantém operador, sessão, aparelho, permissão e relatório. Só o vínculo de A com a Empresa A muda. O Flask consulta o cadastro a [cada requisição, como orienta a OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request).
+## A mesma pessoa, na mesma sessão, sem o vínculo
 
-| Vínculo e expectativa | [Resposta observada](testes-de-acesso/rodada-02.txt#L21-L28) |
+O [teste em Python](testes-de-acesso/primeiro_teste.py#L92-L118) mantém operador, sessão, aparelho, permissão e relatório. Só o vínculo do operador A com a Empresa A muda. O Flask consulta o cadastro a [cada requisição, como orienta a OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request).
+
+| Vínculo e expectativa | [Resposta observada](testes-de-acesso/rodada-03.txt#L78-L85) |
 |---|---|
 | Ativo · permitir | `200` com `Relatorio A - Empresa A` |
 | Inativo · negar | `403` com `Leitura negada.` |
 
 O motivo interno mudou de `leitura_permitida` para `vinculo_ausente_ou_inativo`.
 
-**Como descartar outra causa.** O teste confirma A na sessão, o corpo exato da resposta e os [cadastros preservados a cada leitura](testes-de-acesso/primeiro_teste.py#L50-L58). Um `403` por [aparelho revogado](troca-de-aparelho.md) falharia nessa comparação.
+**Como descartar outra causa.** O teste confirma o operador A na sessão, o corpo exato da resposta e os [cadastros preservados a cada leitura](testes-de-acesso/primeiro_teste.py#L50-L58). Um `403` por [aparelho revogado](troca-de-aparelho.md) falharia nessa comparação.
 
 <details>
-<summary>Código de L04 · retirar o vínculo e conferir a identidade na mesma sessão</summary>
+<summary>Código do teste · retirar o vínculo e conferir a identidade na mesma sessão</summary>
 
 [Mudança controlada, nova leitura e restauração do cadastro](testes-de-acesso/primeiro_teste.py#L106-L118)
 
@@ -104,6 +100,16 @@ return resposta
 
 </details>
 
-**Limite.** O teste restaura o vínculo ao sair, sem fazer uma terceira leitura. A consulta a `/sessao` foi verificada [em outra execução com sessão preparada](login-keycloak/README.md#reteste-local). O [L04 após login pelo Keycloak](login-keycloak/README.md#próxima-verificação) segue pendente.
+**Limite.** Este teste devolve o vínculo ao sair, sem fazer uma terceira leitura. No [teste com login pelo Keycloak](login-keycloak/README.md#vinculo-retirado), o vínculo foi devolvido e o relatório abriu de novo.
 
-**Continue:** [reproduzir L01 a L04](testes-de-acesso/README.md#como-reproduzir) · [extrato das leituras](registros-dos-testes/vinculo.md) · [a mesma pergunta com grupo do Active Directory](../../iam-corporativo/evidencias/sanitizadas/IAM-009/README.md#reconexao) · [outras causas de recusa](README.md)
+## O que o servidor confere a cada leitura
+
+| Pergunta | Dado consultado | Ideia de controle de acesso |
+|---|---|---|
+| A pessoa pode ler relatórios? | Lista de leitores | Permissão por papel, como no **RBAC** |
+| Ela tem vínculo ativo com a empresa **dona deste relatório**? | Vínculo entre operador e empresa | Atributo da relação, como no **ABAC** |
+| Este aparelho está autorizado para ela nessa empresa? | Estado do aparelho | Atributo do aparelho, como no **ABAC** |
+
+É uma [regra escrita em Python](testes-de-acesso/primeiro_teste.py#L25-L47), sem motor de políticas. Ela ilustra o raciocínio dos dois modelos, sem implementar nenhum por completo.
+
+**Continue:** [quando o pedido pode ser encerrado?](recuperacao-e-uso-unico.md) · [reproduzir os quatro testes](testes-de-acesso/README.md#como-reproduzir) · [extrato das leituras](registros-dos-testes/vinculo.md) · [a mesma pergunta com grupo do Active Directory](../../iam-corporativo/evidencias/sanitizadas/IAM-009/README.md#reconexao)

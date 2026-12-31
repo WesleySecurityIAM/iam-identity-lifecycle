@@ -4,6 +4,8 @@
 
 SoD-001 · dados fictícios, com data do cenário de **29/09/2026** · as duas imagens são relatórios de uma **demonstração refeita**
 
+**Prefere começar pela técnica?** O código está em [Como o script acha o conflito?](#4-como-o-script-compara-e-quais-são-os-limites)
+
 <a id="regra"></a>
 
 ## 1. Regra e motivo da separação

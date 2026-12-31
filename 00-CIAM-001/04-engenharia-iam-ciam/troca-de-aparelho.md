@@ -6,13 +6,17 @@
 
 **Por que testar os dois.** Se a equipe olhar só o celular novo, a troca parece concluída enquanto o antigo ainda pode consultar os dados da empresa.
 
+**Prefere começar pela técnica?** Veja no código: [Qual regra decide se o celular pode abrir o relatório?](testes-de-acesso/primeiro_teste.py#L41-L47)
+
 <a id="codigo"></a>
 
-## D01 · Mesmo operador em duas sessões
+<a id="d01--mesmo-operador-em-duas-sessões"></a>
+
+## O mesmo operador em duas sessões
 
 Dois clientes de teste do Flask representam celulares diferentes do operador A. A empresa, o relatório, a permissão e o vínculo permanecem iguais. O [teste altera os dois estados no cadastro](testes-de-acesso/primeiro_teste.py#L128-L156) e repete a mesma leitura em cada sessão.
 
-| Aparelho e expectativa | [Antes da troca](testes-de-acesso/rodada-02.txt#L30-L34) | [Depois da troca](testes-de-acesso/rodada-02.txt#L35-L39) |
+| Aparelho e expectativa | [Antes da troca](testes-de-acesso/rodada-03.txt#L49-L53) | [Depois da troca](testes-de-acesso/rodada-03.txt#L54-L58) |
 |---|---|---|
 | Novo · ler só quando autorizado | Pendente · `403` | Autorizado · `200` |
 | Antigo · perder a leitura | Autorizado · `200` | Revogado · `403` |
@@ -20,7 +24,7 @@ Dois clientes de teste do Flask representam celulares diferentes do operador A. 
 **Por que a recusa indica o aparelho?** O servidor [consulta o estado pela combinação de operador, empresa e aparelho](testes-de-acesso/primeiro_teste.py#L35-L47). As duas negativas tiveram o motivo interno `aparelho_sem_autorizacao`. O [teste compara o corpo exato](testes-de-acesso/primeiro_teste.py#L159-L166) com `Leitura negada.` e verifica que o cookie antigo permaneceu igual. Uma sessão ausente daria `401` nessa rota.
 
 <details>
-<summary>Código de D01 · regra do aparelho e reteste com o cookie antigo</summary>
+<summary>Código do teste · regra do aparelho e reteste com o cookie antigo</summary>
 
 [Onde o Flask consulta o estado do aparelho](testes-de-acesso/primeiro_teste.py#L41-L47)
 
@@ -57,6 +61,6 @@ print("PASSOU - Mesmo cookie de sessao antes e depois da revogacao.")
 
 </details>
 
-**O que falta demonstrar.** D01 altera o cadastro diretamente. [V01 e V02](recuperacao-e-uso-unico.md#verificacao) verificam quando a troca pode acontecer. Os aparelhos são identificadores simulados. O teste não demonstra posse física, vínculo criptográfico com o dispositivo ou encerramento da sessão no provedor.
+**O que falta demonstrar.** Este teste altera o cadastro diretamente. [Outros dois](recuperacao-e-uso-unico.md#verificacao) verificam quando a troca pode acontecer. Os aparelhos são identificadores simulados. O teste não demonstra posse física, vínculo criptográfico com o dispositivo ou encerramento da sessão no provedor.
 
-**Continue:** [reproduzir D01](testes-de-acesso/README.md#como-reproduzir) · [extrato das quatro leituras](registros-dos-testes/aparelhos.md) · [outras causas de recusa](README.md)
+**Continue:** [a pessoa ainda pode ler os dados dessa empresa?](autorizacao-por-empresa.md) · [reproduzir este teste](testes-de-acesso/README.md#como-reproduzir) · [extrato das quatro leituras](registros-dos-testes/aparelhos.md)

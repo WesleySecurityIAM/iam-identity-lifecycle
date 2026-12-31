@@ -16,10 +16,11 @@ O login usa OpenID Connect (OIDC) com código de autorização e PKCE. O navegad
 |---|---|
 | `state` | Aceitar o retorno de um login que não começou nesta sessão. |
 | PKCE com `S256` | Usar um código interceptado sem o segredo criado no início do login. |
-| Emissor e público do ID token | Aceitar um token de outro provedor ou feito para outra aplicação. |
+| `nonce` no ID token | Aceitar um ID token criado para outro login. |
+| Assinatura, emissor, público e prazo do ID token | Aceitar um token alterado, de outro provedor, feito para outra aplicação ou vencido. |
 | Novo identificador de sessão após o login | Continuar com uma sessão que já existia antes da entrada. |
 
-O retorno chega a `/oidc/callback`, e a Authlib processa o ID token. O cookie só aponta para a sessão guardada no servidor. [O extrato de L01](login-keycloak/README.md#extrato-sanitizado-do-login-e-de-l01) mostra a sessão reconhecida e a leitura permitida.
+O retorno chega a `/oidc/callback`, e a Authlib confere o ID token. O cookie só aponta para a sessão guardada no servidor. [O registro do operador A](login-keycloak/README.md#propria-empresa) mostra a sessão criada e a leitura permitida.
 
 ## 3 · Da sessão ao relatório
 
@@ -31,7 +32,7 @@ O servidor reconhece o operador pelo emissor e pelo identificador do token (`iss
 
 | Opção | Ganho | Custo |
 |---|---|---|
-| **Consultar a cada leitura** (escolhida) | A retirada vale na leitura seguinte, como no [teste L04](autorizacao-por-empresa.md#vinculo). | Se o cadastro estiver em outro sistema, cada leitura demora mais e depende de ele estar disponível. |
+| **Consultar a cada leitura** (escolhida) | A retirada vale na leitura seguinte, como no [teste do vínculo retirado](autorizacao-por-empresa.md#vinculo). | Se o cadastro estiver em outro sistema, cada leitura demora mais e depende de ele estar disponível. |
 | **Guardar a permissão no login** | Menos consultas. | A pessoa pode continuar lendo depois de perder o direito. |
 
 Aqui a primeira opção protege melhor. O relatório é de uma empresa cliente, e uma leitura indevida pesa mais do que uma consulta extra.
@@ -40,4 +41,4 @@ Aqui a primeira opção protege melhor. O relatório é de uma empresa cliente, 
 
 **Referências:** [OIDC Core · fluxo de código](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowSteps) · [RFC 9700 · PKCE](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1) · [OWASP · autorização por requisição](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request)
 
-**Continue:** [a sessão e a leitura depois do login](login-keycloak/README.md) · [outras causas de recusa](README.md)
+**Continue:** [quem pode aprovar o pedido?](alcada-na-confirmacao.md) · [outras causas de recusa](README.md)

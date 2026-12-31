@@ -6,6 +6,8 @@
 
 **Objetivo do protótipo:** ver se a pessoa entende o que fazer em cada etapa, inclusive quando algo falha. Quem vai responder é o [teste com pessoas](#teste).
 
+**Prefere começar pela técnica?** Vá para [O que os 30 percursos automatizados conferem?](#o-que-os-30-percursos-automatizados-conferem)
+
 <p align="center">
   <a href="https://wesleysecurityiam.github.io/iam-identity-lifecycle/"><img src="compartilhar.png" width="72%" alt="Abrir o protótipo. O cliente entende o que fazer em cada etapa? Ao lado, a primeira tela no celular, com o botão Solicitar recuperação."></a>
 </p>
@@ -102,4 +104,4 @@ A execução de referência usou Node.js 24.24.0, a mesma versão fixada no [wor
 
 </details>
 
-**Continue:** [quem age em cada etapa](../README.md) · [voltar ao portfólio](../../../README.md#produto-e-indicadores)
+**Continue:** [até onde chegou cada pedido aprovado?](../../02-dados-e-desempenho/aprovacoes-sem-retomada.md) · [voltar ao portfólio](../../../README.md#produto-e-indicadores)

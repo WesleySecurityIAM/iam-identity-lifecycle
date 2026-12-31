@@ -13,8 +13,8 @@ Tenho interesse em **Produtos Digitais com foco em identidade e acesso (IAM/CIAM
 | **[1. A pessoa sabe o que fazer em cada etapa?](#produto-e-indicadores)** | Jornada digital no celular | [Protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/) |
 | **[2. Em que etapa o pedido parou?](#2-investigar-problemas-e-oportunidades)** | Investigação de problemas | Quatro pedidos, evento por evento<br>`Planejado` Relatos de clientes |
 | **[3. Quantos pedidos terminam com o acesso recuperado no prazo?](#3-acompanhar-indicadores-e-desempenho)** | Indicadores | Contagem manual de quatro pedidos<br>`Planejado` Excel e SQL |
-| **[4. O que mudar primeiro?](#4-discovery-e-delivery-com-produto-e-tecnologia)** | Discovery e delivery | Duas telas e critérios de aceite<br>`Planejado` Teste com pessoas e PowerPoint |
-| Base técnica: [quem está entrando?](#autenticacao) | Autenticação | Login pelo Keycloak<br>`Planejado` Mais testes no navegador |
+| **[4. O que mudar primeiro?](#4-discovery-e-delivery-com-produto-e-tecnologia)** | Discovery e delivery | Três mudanças na tela e critérios de aceite<br>`Planejado` Teste com pessoas e PowerPoint |
+| Base técnica: [quem está entrando?](#autenticacao) | Autenticação | Login pelo Keycloak, em sete testes no navegador |
 | Base técnica: [o que essa pessoa pode ler, e em qual celular?](#autorizacao-e-dispositivos) | Autorização e gestão de dispositivos | 12 cenários simulados em Python e Flask |
 
 As pessoas, as empresas e os dados de negócio são fictícios. Cada prova separa o que observei no laboratório, o que simulei e o que falta validar. `Planejado` marca o que ainda não entreguei.
@@ -72,15 +72,16 @@ O operador de uma conta empresarial precisa voltar a trabalhar no celular novo. 
 
 - **[Até onde chegou cada pedido aprovado?](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md)** Os quatro pedidos, evento por evento.
 - **[Onde procurar quando o acesso é recusado?](00-CIAM-001/04-engenharia-iam-ciam/README.md)** Do relato do cliente ao motivo registrado no servidor.
+- **[Como achar a recusa quando o cliente pede ajuda?](00-CIAM-001/04-engenharia-iam-ciam/login-keycloak/README.md#duas-melhorias)** Pela referência, que aparece na tela e no registro do servidor.
 - `Planejado` **[Em que etapa os clientes PJ dizem que pararam?](00-CIAM-001/02-dados-e-desempenho/README.md#relatos)** Relatos públicos contados no Excel, sem nomes e sem comparar bancos.
 
 <a id="3-acompanhar-indicadores-e-desempenho"></a>
 
 ### 3. Acompanhamento de indicadores e análises de desempenho
 
-**Contar aprovações não mostra quantos pedidos terminaram com o acesso recuperado.** Por isso são duas taxas. A de login mede a proporção de tentativas concluídas no prazo. A de recuperação mede a proporção de pedidos que chegaram, também no prazo, à primeira leitura permitida do relatório no aparelho do pedido. Eu compararia as duas antes e depois de mudar a tela.
+**Contar aprovações não mostra quantos pedidos terminaram com o acesso recuperado.** Por isso são duas taxas. A de login mede a proporção de tentativas concluídas no prazo. A de recuperação mede a proporção de pedidos que chegaram, também no prazo, à primeira leitura permitida do relatório no aparelho do pedido. O prazo é de 15 minutos a partir do início, uma escolha do laboratório para contar todos do mesmo jeito. Eu compararia as duas antes e depois de mudar a tela.
 
-A amostra fictícia só tem recuperações. A empresa aprovou os quatro pedidos, três completaram o prazo de 15 minutos, e **só um dos três registrou a leitura no celular novo**. O quarto ainda estava no prazo.
+A amostra fictícia só tem recuperações. A empresa aprovou os quatro pedidos, três completaram o prazo, e **só um dos três registrou a leitura no celular novo**. O quarto ainda estava no prazo.
 
 - **[Como medir se o acesso voltou?](00-CIAM-001/02-dados-e-desempenho/README.md)** O que conta como sucesso em cada taxa, sem eventos repetidos e com uma contagem por tentativa.
 - **[Quantos pedidos terminaram no prazo?](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo)** Contagem manual, que confere o cálculo e não mede o efeito das telas.
@@ -92,15 +93,23 @@ A amostra fictícia só tem recuperações. A empresa aprovou os quatro pedidos,
 
 ### 4. Discovery e delivery com Produto e Tecnologia
 
-**A tela pode ficar mais clara sem liberar o que a regra bloqueia.** Durante a espera, “Continuar recuperação” pode parecer um convite para avançar sozinho, mas quem aprova é a empresa. A proposta, sugerida pela IA, usa “Consultar andamento” e diz quem aprova e onde. O caso é individual e mostra como eu levaria a decisão ao time.
+**Primeiro, eu conferiria a medição. Depois, testaria uma tela por vez.** Os pedidos que pararam já estavam aprovados, e em um deles nem dá para saber o que houve depois. Nos primeiros 30 dias com dados reais, eu veria se cada pedido tem aprovação, verificação e primeira leitura registradas, ouviria o suporte e só então escolheria o que mudar.
+
+Duas mudanças já estão prontas, e a terceira é uma proposta. Nenhuma libera o que a regra bloqueia, e falta testar as três com pessoas.
+
+| O que muda na tela | Valor esperado para o cliente | Situação |
+|---|---|---|
+| **Depois da aprovação,** “Falta um passo” no lugar do símbolo de sucesso. | Não parar ali, achando que já acabou. | Pronta no protótipo |
+| **Quando a leitura é recusada,** quem procurar e a referência da recusa. | Saber a quem pedir ajuda e o que informar. | Pronta no login do laboratório |
+| **Durante a espera,** “Consultar andamento” no lugar de “Continuar recuperação”. | Saber que a vez é da empresa. | Proposta, sugerida pela IA |
+
+O caso é individual, e é assim que eu levaria a proposta ao time:
 
 - **Discovery · [Qual mensagem de espera deixa claro quem aprova?](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#espera)** As duas versões da tela, lado a lado.
 - `Planejado` **Discovery · [O que a pessoa faz primeiro, sem ajuda?](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#teste)** Teste das duas versões com pessoas.
 - **Delivery · [O que precisa funcionar para a mudança entrar?](00-CIAM-001/01-produto-e-experiencia/hipotese-e-reteste.md)** História de usuário com critérios de aceite para a tela e para o servidor.
 - **Resultado · [Como saber se a mudança ajudou?](00-CIAM-001/README.md#acompanhar-melhoria)** Três sinais juntos: a pessoa entendeu, o acesso voltou no prazo e nenhuma regra de acesso regrediu.
 - `Planejado` **Apresentação · [Qual mudança eu recomendaria primeiro à liderança?](00-CIAM-001/03-comunicacao-executiva/README.md)** Três slides no PowerPoint: jornada, evidência e decisão.
-
-**Nos primeiros 30 dias com dados reais,** eu conferiria a medição antes de mudar a tela. Cada pedido tem aprovação, verificação e primeira leitura registradas? Depois ouviria o suporte e escolheria uma hipótese para testar.
 
 <a id="engenharia-ciam"></a>
 <a id="login-de-clientes-com-keycloak-e-autorização-no-flask"></a>
@@ -117,9 +126,8 @@ A amostra fictícia só tem recuperações. A empresa aprovou os quatro pedidos,
 
 **Autenticação não é autorização.** O Keycloak confirma quem é o operador, e isso ainda não libera o relatório. Depois do login, o servidor guarda essa identidade em uma sessão e decide cada leitura.
 
+- **[O que o login pelo Keycloak já comprovou no navegador?](00-CIAM-001/04-engenharia-iam-ciam/login-keycloak/README.md)** Em sete testes, da senha errada ao acesso que volta: quem tentou, onde parou e o que leu na tela.
 - **[Quem confirma a identidade e quem decide a leitura?](00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md)** O login com OpenID Connect (OIDC) e PKCE, e por que consultar a permissão a cada leitura.
-- **[O que o login pelo Keycloak já comprovou no navegador?](00-CIAM-001/04-engenharia-iam-ciam/login-keycloak/README.md)** O operador A entrou e leu o relatório da própria empresa (L01).
-- `Planejado` **[Cada operador lê só o que é da empresa dele?](00-CIAM-001/04-engenharia-iam-ciam/login-keycloak/README.md#próxima-verificação)** Completar as leituras entre empresas (L02 e L03) e retirar o vínculo com a sessão aberta (L04).
 
 <a id="autorizacao-e-dispositivos"></a>
 
@@ -129,10 +137,10 @@ A amostra fictícia só tem recuperações. A empresa aprovou os quatro pedidos,
 
 | Pergunta da jornada | O que o servidor confere | Resultado no Flask local |
 |---|---|---|
-| **[Quem pode aprovar o pedido?](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md)** | A alçada do representante na hora de confirmar, e não só ao abrir. | Sem a alçada, responde `403`, e o pedido continua pendente (A02). |
-| **[Qual celular pode abrir o relatório?](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md)** | O aparelho autorizado, a cada leitura. | O celular novo lê, e o antigo recebe `403` na mesma sessão (D01). |
-| **[A pessoa ainda pode ler os dados dessa empresa?](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md)** | O vínculo atual com a empresa dona do relatório. | Sem o vínculo, a mesma sessão passa de `200` para `403` (L04). |
-| **[Quando o pedido pode ser encerrado?](00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** | A verificação e a primeira leitura no celular novo. | Depois da leitura, usar o pedido de novo retorna `409` (V02). |
+| **[Quem pode aprovar o pedido?](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md)** | A alçada do representante na hora de confirmar, e não só ao abrir. | Sem a alçada, responde `403`, e o pedido continua pendente. |
+| **[Qual celular pode abrir o relatório?](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md)** | O aparelho autorizado, a cada leitura. | O celular novo lê, e o antigo recebe `403` na mesma sessão. |
+| **[A pessoa ainda pode ler os dados dessa empresa?](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md)** | O vínculo atual com a empresa dona do relatório. | Sem o vínculo, a mesma sessão passa de `200` para `403`. |
+| **[Quando o pedido pode ser encerrado?](00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** | A verificação e a primeira leitura no celular novo. | Depois da leitura, usar o pedido de novo retorna `409`. |
 
 - **[As regras respondem como previsto em cada caso?](00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/README.md)** Sim, nos 12 cenários, com sessões e celulares simulados. Cada um muda uma condição e compara a previsão com a resposta do servidor.
 

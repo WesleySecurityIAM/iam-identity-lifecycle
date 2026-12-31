@@ -23,10 +23,10 @@ Esta tabela liga a tela à regra e ao teste. É por ela que uma mudança de text
 
 | Momento | De quem é a vez | O que a tela diz | O que o servidor confere | Testes |
 |---|---|---|---|---|
-| **Espera** | Representante | [Quem aprova e onde](01-produto-e-experiencia/prototipo/README.md#espera) | [A alçada na hora de confirmar](04-engenharia-iam-ciam/alcada-na-confirmacao.md) | A01 a A04 |
-| **Aprovado** | Operador | [Que falta confirmar a identidade](01-produto-e-experiencia/prototipo/README.md#aprovado) | [A verificação daquele pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) | V01 e V03 |
-| **Leitura** | Operador | [Um de três desfechos](01-produto-e-experiencia/prototipo/README.md#desfechos) | [O vínculo com a empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md) e [o aparelho](04-engenharia-iam-ciam/troca-de-aparelho.md) | L01 a L04 e D01 |
-| **Recuperado** | Ninguém | Que o relatório abriu no celular novo | [Que o pedido não vale outra vez](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo) | V02 |
+| **Espera** | Representante | [Quem aprova e onde](01-produto-e-experiencia/prototipo/README.md#espera) | [A alçada na hora de confirmar](04-engenharia-iam-ciam/alcada-na-confirmacao.md) | [4 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#quem-aprova) |
+| **Aprovado** | Operador | [Que falta confirmar a identidade](01-produto-e-experiencia/prototipo/README.md#aprovado) | [A verificação daquele pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) | [2 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido) |
+| **Leitura** | Operador | [Um de três desfechos](01-produto-e-experiencia/prototipo/README.md#desfechos) | [O vínculo com a empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md) e [o aparelho](04-engenharia-iam-ciam/troca-de-aparelho.md) | [5 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#qual-celular) |
+| **Recuperado** | Ninguém | Que o relatório abriu no celular novo | [Que o pedido não vale outra vez](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo) | [1 teste](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido) |
 
 ## Investigar · Onde o pedido parou
 
@@ -90,8 +90,8 @@ Uma diferença entre dois períodos fictícios exercita essa decisão. Ela não 
 | Evidência | O que ela permite concluir | O que continua em aberto |
 |---|---|---|
 | [Telas e 30 percursos automatizados](01-produto-e-experiencia/prototipo/README.md#validacao-tecnica) | Os botões e desfechos seguem o fluxo previsto nas larguras testadas. | Uma pessoa entende o que fazer sem ajuda? |
+| [Sete testes com login no navegador](04-engenharia-iam-ciam/login-keycloak/README.md#resultados-no-navegador) | O operador A e o operador B abriram o relatório da própria empresa, e o servidor recusou quem não tinha vínculo. | As mensagens de recusa ficam claras para outras pessoas? |
 | [12 cenários em Python, com sessões e celulares simulados](04-engenharia-iam-ciam/testes-de-acesso/README.md) | As regras locais deram as respostas esperadas, e qualquer pessoa pode repetir. | A recuperação inteira funciona com o provedor de identidade e o celular conectados? |
-| [Login e leitura no navegador](04-engenharia-iam-ciam/login-keycloak/README.md#resultados-no-navegador) | O operador A entrou pelo Keycloak e leu o relatório da própria empresa. | Faltam os registros completos de dois operadores no mesmo relatório e a retirada do vínculo. |
 
 Para conferir a saída original de um teste, use os [extratos por etapa](04-engenharia-iam-ciam/registros-dos-testes/README.md).
 
@@ -101,7 +101,7 @@ Para conferir a saída original de um teste, use os [extratos por etapa](04-enge
 
 ### Próxima verificação de Engenharia
 
-No [reteste com Keycloak](04-engenharia-iam-ciam/login-keycloak/README.md#próxima-verificação), registrar as respostas de B e de A ao mesmo relatório da Empresa B (L02 e L03). Depois, repetir a leitura de A com o vínculo ativo, retirado e restaurado na mesma sessão (L04). O [plano de testes](04-engenharia-iam-ciam/README.md#keycloak) separa essa prioridade das extensões que dependem de ajustes na aplicação.
+A leitura por empresa já foi testada com o login pelo Keycloak. Seria a vez de levar para esse login o que hoje só existe na simulação: os [dois celulares do mesmo operador](04-engenharia-iam-ciam/README.md#dois-celulares) e a [aprovação do representante](04-engenharia-iam-ciam/README.md#confirmacao). Os dois dependem de ajustes na aplicação.
 
 <a id="referências-públicas-e-escolhas-do-laboratório"></a>
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 406" width="360" height="406" role="img" aria-labelledby="title desc">
+<title id="title">Operador B lê enquanto o operador A está sem vínculo</title>
+<desc id="desc">Duas situações ao mesmo tempo. O operador A está com o vínculo retirado, e o relatório da Empresa A não abre para ele. O operador B continua com o vínculo ativo, e o relatório da Empresa B abre.</desc>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8f6"/><stop offset="1" stop-color="#e1eee7"/></linearGradient></defs>
+<rect x="1" y="1" width="358" height="404" rx="18" fill="url(#fundo)" stroke="#cfdcd6" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="14" y="34" fill="#153b3e" font-size="18" font-weight="700">Operador B lê enquanto o operador A</text>
+<text x="14" y="57.04" fill="#153b3e" font-size="18" font-weight="700">está sem vínculo</text>
+<rect x="14" y="66.08" width="128.907" height="26" rx="13.0" fill="#cdf0de" stroke="none" stroke-width="0"/>
+<text x="25" y="83.08" fill="#005a46" font-size="13" font-weight="700">Operador B abriu</text>
+<text x="16" y="114.08" fill="#456362" font-size="13.5" font-weight="700">Ao mesmo tempo</text>
+<rect x="14" y="124.08" width="332" height="128" rx="12" fill="#fff" stroke="#e0a48f" stroke-width="1.5"/>
+<circle cx="46" cy="158.08" r="20" fill="#1d5c57"/>
+<text x="46" y="165.28" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">A</text>
+<text x="78" y="155.08" fill="#153b3e" font-size="15.5" font-weight="700">Operador A</text>
+<text x="78" y="174.08" fill="#456362" font-size="14">da Empresa A</text>
+<path d="M28 190.08h304" stroke="#e3ece8" stroke-width="1.5"/>
+<rect x="33" y="207.08" width="26" height="26" rx="7.428571428571429" fill="#f8d8cc" stroke="none" stroke-width="0"/>
+<path transform="translate(33 207.08) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#8f2d10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="216.08" fill="#153b3e" font-size="15" font-weight="700">Vínculo: retirado</text>
+<text x="78" y="236.08" fill="#8f2d10" font-size="14.5" font-weight="700">O relatório não abre</text>
+<g transform="translate(296 202.08) scale(0.863636)"><path d="M3 0h20l11 11v30a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="#eef6f1" stroke="#1d5c57" stroke-width="1.6"/><path d="M23 0v11h11" fill="none" stroke="#1d5c57" stroke-width="1.6"/><text x="17" y="32" fill="#1d5c57" font-size="18" font-weight="700" text-anchor="middle">A</text></g>
+<rect x="14" y="264.08" width="332" height="128" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.5"/>
+<circle cx="46" cy="298.08" r="20" fill="#1d5c57"/>
+<text x="46" y="305.28" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">B</text>
+<text x="78" y="295.08" fill="#153b3e" font-size="15.5" font-weight="700">Operador B</text>
+<text x="78" y="314.08" fill="#456362" font-size="14">da Empresa B</text>
+<path d="M28 330.08h304" stroke="#e3ece8" stroke-width="1.5"/>
+<rect x="33" y="347.08" width="26" height="26" rx="7.428571428571429" fill="#cdf0de" stroke="none" stroke-width="0"/>
+<path transform="translate(33 347.08) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#005a46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="356.08" fill="#153b3e" font-size="15" font-weight="700">Vínculo: ativo</text>
+<text x="78" y="376.08" fill="#005a46" font-size="14.5" font-weight="700">O relatório abre</text>
+<g transform="translate(296 342.08) scale(0.863636)"><path d="M3 0h20l11 11v30a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="#eef6f1" stroke="#1d5c57" stroke-width="1.6"/><path d="M23 0v11h11" fill="none" stroke="#1d5c57" stroke-width="1.6"/><text x="17" y="32" fill="#1d5c57" font-size="18" font-weight="700" text-anchor="middle">B</text></g>
+</g>
+</svg>
