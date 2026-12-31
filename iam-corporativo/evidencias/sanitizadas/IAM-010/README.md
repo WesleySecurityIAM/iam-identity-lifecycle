@@ -10,7 +10,7 @@ Aqui, “permissão” é a ligação entre uma conta e um grupo, ou entre dois 
 | **2. Definir o esperado** | Escrever a regra por cargo e por sistema. | Bruno estava sem o acesso de Suporte. Gabriela ainda estava na unidade antiga. |
 | **3. Corrigir e testar** | Ajustar os dois e coletar o AD outra vez. | Bruno lê os chamados e não cria arquivos. |
 | **4. Decidir** | Revisar as 15 permissões, com responsável e justificativa. | 12 para manter e 3 para investigar. |
-| **5. Retirar** | Conferir as dependências da conta de serviço antes de tirar as três. | A rotina estava desligada, e nada mais usava a conta naquele servidor. |
+| **5. Retirar** | Conferir o que ainda usava a conta de serviço antes de tirar as três. | A rotina estava desligada, e nada mais usava a conta naquele servidor. |
 | **6. Completar** | Criar a regra de TI, que faltava. | Isabela lê os procedimentos e não cria arquivos. |
 | **7. Conferir de novo** | Coletar o AD e comparar com o RH e a regra. | 8 certas, 0 faltando, 0 sobrando. |
 
@@ -20,7 +20,7 @@ Aqui, “permissão” é a ligação entre uma conta e um grupo, ou entre dois 
 
 **Para repetir.** Os [arquivos públicos e o comando em PowerShell](conferencia-final-ad/README.md) refazem a conferência final dos grupos.
 
-**Limites.** As decisões e os responsáveis são simulados. O fechamento cobre as ligações diretas dos grupos do laboratório no AD, sem nova coleta do Entra e sem revalidar todas as pastas, sessões ou privilégios.
+**Limites.** As decisões e os responsáveis são simulados. O fechamento cobre as ligações diretas dos grupos do laboratório no AD. Não houve nova coleta do Entra nem revalidação de todas as pastas, sessões ou privilégios.
 
 ## Trilha completa das provas
 

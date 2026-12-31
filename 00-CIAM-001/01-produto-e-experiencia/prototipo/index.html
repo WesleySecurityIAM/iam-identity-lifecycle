@@ -16,26 +16,30 @@
 <meta property="og:image:alt" content="Pergunta O cliente entende o que fazer em cada etapa, ao lado da primeira tela do protótipo no celular.">
 <style>
 *{box-sizing:border-box}
-:root{font-family:"Segoe UI",Arial,sans-serif;color:#122f32;background:#f1f4f1;--green:#006b56;--line:#d4dfd9;--muted:#486361}
-body{margin:0;background:radial-gradient(ellipse at 72% 49%,#dbeae2 0,transparent 50%);min-height:100vh}
+/* Azul para agir, laranja para orientar, verde só quando o acesso volta e vermelho quando é recusado. */
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#14233f;background:#f6f8fc;--blue:#1e5bb8;--deep:#17458f;--guide:#d95f0a;--good:#0b7a4b;--warn:#c2570c;--stop:#b3261e;--line:#d3dded;--muted:#4a5b76}
+body{margin:0;min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;font-weight:600}
-button:hover{filter:brightness(.91)}
-a{color:var(--green);font-weight:600}
-:focus-visible{outline:3px solid #1466be;outline-offset:3px}
+a{color:var(--blue);font-weight:600}
+/* Mostra onde o teclado está: azul nas partes claras, branco nas azuis. */
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header :focus-visible,.bar :focus-visible,#event :focus-visible{outline-color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}
 svg{display:block}
-.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.row,header,nav,.brand,.pill,.primary,.company,.mark,.meta{display:flex;align-items:center;gap:10px}
-header{padding:15px clamp(20px,5vw,90px);justify-content:space-between;border-bottom:1px solid var(--line);background:#f8faf8}
-.brand{font-size:18px;font-weight:700;letter-spacing:-.4px}
-.brand small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:1px;border-left:1px solid #b1c4bf;padding-left:14px;margin-left:5px}
-.mark{background:#07483e;color:#adf3ce;padding:7px;border-radius:11px}
-.pill{font-size:14px;background:#fff;border:1px solid #cad7d1;padding:10px 15px;border-radius:40px;justify-content:center}
+.icon{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+header,nav,.brand,.pill,.primary,.mark{display:flex;align-items:center;gap:10px}
+header{padding:13px clamp(20px,5vw,90px);justify-content:space-between;background:var(--deep);color:#fff}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.brand small{font-size:12.5px;font-weight:600;color:#dbe6f7;letter-spacing:0;border-left:1px solid #ffffff66;padding-left:11px;margin-left:2px}
+.mark{background:#fff;color:var(--deep);padding:6px;border-radius:10px}
+.pill{white-space:nowrap;font-size:14px;border:1.5px solid #ffffff8c;padding:9px 14px;border-radius:10px;justify-content:center}
 .pill .icon{width:17px;height:17px}
-main{max-width:1010px;padding:max(32px,calc((100vh - 786px)/2)) 38px 32px;margin:auto;display:grid;grid-template-columns:minmax(320px,405px) minmax(343px,382px);gap:clamp(40px,9vw,125px);align-items:start;justify-content:center}
-.kicker,.meta{font-size:12px;letter-spacing:1.55px;text-transform:uppercase;font-weight:700;color:var(--green)}
-.kicker{display:flex;align-items:center;gap:9px}
-.kicker:before{content:"";background:#11795e;height:2px;width:23px}
+a.pill{color:inherit;text-decoration:none}
+.pill:hover{background:#ffffff24}
+main{max-width:1010px;padding:max(30px,calc((100vh - 780px)/2)) 38px 32px;margin:auto;display:grid;grid-template-columns:minmax(320px,405px) minmax(343px,382px);gap:clamp(40px,9vw,125px);align-items:start;justify-content:center}
+.kicker{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:1.55px;text-transform:uppercase;font-weight:700;color:var(--blue)}
+.kicker:before{content:"";background:#f07f1b;height:3px;width:23px;border-radius:3px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(28px,2.5vw,33px);line-height:1.12;letter-spacing:-1.2px;margin:12px 0}
 aside{padding-top:12px}
@@ -44,78 +48,121 @@ fieldset{border:none;margin:24px 0 0;padding:0;min-width:0}
 legend{padding:0;font-weight:650;font-size:14px;margin-bottom:10px}
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .choices.two{grid-template-columns:1fr 1fr}
-.choice{--tone:#00624b;--soft:#cef1df;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;line-height:1.25;text-align:left;min-height:46px;display:flex;flex-direction:column;align-items:flex-start}
-.choice:nth-child(2){--tone:#8f5000;--soft:#fff0d7}
-.choice:nth-child(3){--tone:#5b4d90;--soft:#ebe8fa}
-.two .choice{--tone:#00624b;align-items:center;justify-content:center}
-.choice:hover{filter:none;border-color:var(--tone)}
+.choice{--tone:var(--good);background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 12px;font-size:14px;line-height:1.25;text-align:left;min-height:46px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.choice .icon{width:25px;height:25px;color:var(--tone)}
+.choice:nth-child(2){--tone:var(--warn)}
+.choice:nth-child(3){--tone:var(--stop)}
+.two .choice{--tone:var(--blue);align-items:center;justify-content:center}
+.choice:hover{border-color:var(--tone)}
 .choice[aria-pressed=true]{border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone)}
-.tile{border-radius:11px;width:34px;height:34px;display:grid;place-items:center;background:var(--soft);color:var(--tone);margin-bottom:9px}
 .hint{font-size:13px;margin-top:9px;min-height:39px}
-.hint button,.note button{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.hint button,.note button{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .note{font-size:13px;margin-top:18px;line-height:1.5}
 .note+.note{margin-top:7px}
-a.pill{color:inherit;text-decoration:none}
-a.pill:hover{border-color:var(--green)}
-.device{width:100%;background:white;border:7px solid #143538;box-shadow:0 20px 42px #153a3821,0 3px 5px #153a381a;border-radius:42px;overflow:hidden}
-.phone{min-height:698px;display:flex;flex-direction:column;padding:23px 24px 20px}
-.company,.meta{justify-content:space-between}
-.company{font-size:15px;font-weight:650}
-.company small{font-weight:500;font-size:12px;color:#45605f}
-.company .icon{color:var(--green)}
-.steps{display:flex;gap:5px;margin:21px 0 9px}
-.steps span{height:4px;border-radius:6px;background:#e4ece9;flex:1}
-.steps .on{background:#00836a}.steps .now{background:#a5d8c8}.steps .warn{background:#985015}.steps .stop{background:#554387}
-.meta{font-size:11px;letter-spacing:1.2px}
-.hero{width:100%;height:157px;margin:14px 0 18px;overflow:hidden;border-radius:19px;background:#e3f5ea;color:#00735d}
-.hero svg{width:100%;height:100%}
-.hero.warn{background:#fff2df;color:#985015}
-.hero.stop{background:#f0edff;color:#554387}
-h2{font-size:27px;line-height:1.14;font-weight:700;letter-spacing:-.85px;margin-bottom:11px;color:#102f31}
-.phone p{font-size:15px;line-height:1.47}
-.box{display:flex;align-items:flex-start;gap:10px;background:#f2f6f5;border-radius:13px;padding:13px;margin:17px 0 10px;font-size:14px;color:#36514f;line-height:1.45}
-.box .icon{margin-top:1px;color:#236557}
-.box b{color:#153c37;display:block;margin-bottom:2px}
+.device{width:100%;background:var(--deep);border:7px solid #14233f;box-shadow:0 20px 42px #14233f26,0 3px 5px #14233f1a;border-radius:42px;overflow:hidden}
+.phone{min-height:690px;display:flex;flex-direction:column;background:var(--deep)}
+/* Alto da tela: a marca, a pessoa e o que está acontecendo. */
+.bar{padding:20px 22px 22px;color:#fff}
+.top{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;letter-spacing:-.2px}
+.top .mark{padding:5px;border-radius:9px}.top .mark .icon{width:19px;height:19px}
+.top small{margin-left:auto;font-size:12.5px;font-weight:600;color:#dbe6f7;letter-spacing:0}
+.who{display:flex;align-items:center;gap:11px;margin-top:16px}
+.who b{display:block;font-size:15.5px;line-height:1.25}
+.who small{display:block;font-size:13px;color:#dbe6f7}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #ffffff8c}
+.avatar .icon{width:20px;height:20px}
+h2{font-size:26px;line-height:1.16;font-weight:700;letter-spacing:-.7px;margin:17px 0 8px}
+.bar p{font-size:15px;line-height:1.46;color:#e6eefb}
+/* Parte clara: onde o pedido está, o que fazer agora e um botão principal. */
+.sheet{flex:1;display:flex;flex-direction:column;background:#eaf0f8;border-radius:24px 24px 0 0;padding:16px 16px 14px}
+.box{background:#fff;border-radius:16px;padding:14px;font-size:14px;line-height:1.45;color:#3a4a63}
+.track{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:13px 11px;margin-bottom:10px}
+.hero{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #cbd5e4;color:var(--guide)}
+.hero.warn,.hero.stop,.good .hero{border-color:transparent;color:#fff}
+.hero.warn{background:var(--warn)}.hero.stop{background:var(--stop)}.good .hero{background:var(--good)}
+#step{font-size:14.5px;font-weight:650;color:#14233f}
+#tag{font-size:12.5px;font-weight:650;color:var(--deep);background:#e5eefb;border-radius:20px;padding:5px 11px;white-space:nowrap}
+.good #tag{background:#d8f3e3;color:#0a5c3a}
+/* Etapas com nome: azul no que passou, laranja na atual, cinza no que falta. */
+.steps{grid-column:1/-1;display:flex;justify-content:space-between;counter-reset:step;padding-bottom:20px;background:linear-gradient(#cdd8e8,#cdd8e8) center 13px/calc(100% - 28px) 2px no-repeat}
+.steps span{position:relative;counter-increment:step;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#fff;border:2px solid #c6d2e3;color:#5a6a83}
+.steps span:before{content:counter(step)}
+.steps i{position:absolute;top:31px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12.5px;font-weight:600;line-height:1.2;color:var(--muted);white-space:nowrap}
+.steps span:first-child i{left:-2px;transform:none}.steps span:last-child i{left:auto;right:-2px;transform:none}
+.steps [data-now] i,.steps .now i,.steps .warn i,.steps .stop i,.good .steps i{color:#14233f;font-weight:700}
+.steps .on{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps [data-now],.steps .now{background:#fff6ec;border-color:#f07f1b;color:#a34700;box-shadow:0 0 0 3px #f07f1b2b}
+.steps .warn{background:var(--warn);border-color:var(--warn);color:#fff;box-shadow:0 0 0 3px #c2570c2b}.steps .warn:before{content:"!"}
+.steps .stop{background:var(--stop);border-color:var(--stop);color:#fff;box-shadow:0 0 0 3px #b3261e24}.steps .stop:before{content:"\00d7";font-size:18px;line-height:1}
+.good .steps{background-image:linear-gradient(#a6d9c0,#a6d9c0)}
+.good .steps span{background:var(--good);border-color:var(--good)}
+.good .steps span:before{content:"";width:6px;height:11px;margin-top:-3px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.tip{display:flex;align-items:flex-start;gap:12px}
+.tip .icon{width:24px;height:24px;color:var(--guide)}
+.tip b{color:#14233f;font-size:15px;display:block;margin-bottom:2px}
+.tip>div{flex:1;min-width:0}
+.report{margin:10px 0 0}
+.report div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #dbe3ef}
+.report div:last-child{padding-bottom:0}
+.report dt{color:#3a4a63}.report dd{margin:0;font-weight:700;color:#14233f;font-variant-numeric:tabular-nums}
+.id{white-space:nowrap}
+.alert{background:#fff0dd;color:#8a3d00;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:14px;line-height:1.4;font-weight:600}
+.alert:empty{display:none}
+.alert.good{background:#d8f3e3;color:#0a5c3a}
+/* Lista com divisória e sinal verde, só no que foi concluído. */
+.summary{list-style:none;margin:8px 0 0;padding:0 14px;font-size:14px;color:#14233f;background:#fff;border-radius:16px}
+.summary li{display:flex;align-items:center;gap:11px;padding:9px 0;font-weight:600}
+.summary li+li{border-top:1px solid #dbe3ef}
+.summary .icon{width:21px;height:21px;padding:4.5px;border-radius:50%;background:var(--good);color:#fff;stroke-width:3.4}
 .actions{margin-top:auto;padding-top:12px}
-.primary{padding:15px 14px;justify-content:center;border-radius:14px;font-size:16px;width:100%;background:#006b56;color:white;min-height:51px}
-.primary:hover{background:#005746}
-.secondary{display:block;margin:10px auto 0;color:var(--green);min-height:35px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.baseline{text-align:center;font-size:12px;color:#5b716e;margin-top:13px}
-.alert{color:#714000;font-size:14px;line-height:1.4;margin:8px 0;font-weight:600}
-#event{display:flex;align-items:center;gap:14px;background:#133e3b;color:#fff;padding:12px 14px;border-radius:15px;margin-top:8px}
+.primary{border:2px solid transparent;padding:13px 12px;justify-content:center;border-radius:12px;font-size:16px;width:100%;background:var(--blue);color:#fff;min-height:51px}
+.primary:hover{background:var(--deep)}
+.primary .icon{width:20px;height:20px}
+/* A ajuda abre no próprio cartão. */
+.help{margin-top:10px;padding:0}
+.help button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:11px 14px;font-size:14.5px;color:#14233f;text-align:left;border-radius:16px}
+.help .icon:first-child{color:var(--guide)}
+.help .icon:last-child{width:19px;height:19px;margin-left:auto;color:#5a6a83}
+.help [aria-expanded=true] .icon:last-child{transform:rotate(180deg)}
+.help p{font-size:14px;padding:0 14px 14px 48px}
+.baseline{text-align:center;font-size:12px;color:#51617b;margin-top:12px}
+#event{display:flex;align-items:center;gap:14px;background:var(--deep);color:#fff;padding:12px 14px;border-radius:15px;margin-top:8px}
 #event b{font-size:14px}
-#event p{font-size:13px;line-height:1.4;color:#deefe8;margin-top:2px}
-#event button{background:#b8f2d5;color:#073e32;font-size:14px;line-height:1.25;width:154px;min-height:46px;padding:8px 12px;flex:none}
+#event p{font-size:13px;line-height:1.4;color:#dbe6f7;margin-top:2px}
+#event button{background:#ffd8b0;color:#4a2300;font-size:14px;line-height:1.25;width:154px;min-height:46px;padding:6px 10px;flex:none}
 .only main{grid-template-columns:minmax(0,382px)}
-.only aside,.only .brand small,.only #reset,.only #case{display:none}
-.only header{background:transparent;border:0}
-.only .brand{font-size:14px;color:#47645d}
+.only aside,.only #reset,.only #case{display:none}
 @media(max-height:790px) and (min-width:801px){
- main{padding-block:16px}.phone{min-height:646px;padding:18px 22px}.hero{height:124px;margin:11px 0 14px}.steps{margin-top:16px}
- header{padding-block:10px}fieldset{margin-top:14px}.choice{padding:10px 12px}.note{margin-top:10px}
+ main{padding-block:15px}.phone{min-height:665px}.bar{padding:16px 20px 18px}.who{margin-top:13px}h2{margin-top:13px}
+ header{padding-block:9px}fieldset{margin-top:14px}.choice{padding:10px 12px;gap:9px}.note{margin-top:10px}
 }
-@media(max-height:740px) and (min-width:801px){.phone{min-height:614px}.hero{height:92px}}
+@media(max-height:740px) and (min-width:801px){.phone{min-height:606px}.avatar{width:36px;height:36px}.box{padding:12px 14px}.bar{padding:12px 20px 14px}.who,h2{margin-top:9px}.track{gap:9px 11px}}
 @media(max-width:800px){
  main,.only main{grid-template-columns:minmax(0,430px);padding:16px;gap:28px}
- header{padding:10px 15px}.brand{font-size:15px}.brand small,.pill .icon{display:none}
- .pill{padding:9px 12px;font-size:13px}nav{gap:6px}
- .phone{min-height:580px;padding:19px}.device{order:-1;border-width:3px;border-radius:30px}.hero{height:133px}
- .only .device{border:0;box-shadow:none;border-radius:0}.only main{padding:0;margin:auto}.only{background:white}
- .only .phone{min-height:calc(100svh - 60px);padding:15px 22px 23px}
- .only header{padding-bottom:0}.only .brand{font-size:13px}
- .steps{margin-top:16px}h2{font-size:26px}.box{margin-top:13px}
- aside{padding:0 3px 20px;display:flex;flex-direction:column}.only .hero{height:clamp(104px,18vh,174px)}
+ header{padding:9px 15px}.brand{font-size:15px;gap:8px}.brand small,.pill .icon{display:none}
+ .brand .mark{padding:5px;border-radius:9px}.brand .mark .icon{width:19px;height:19px}
+ .pill{padding:8px 11px;font-size:13px}nav{gap:6px}
+ .phone{min-height:580px}.device{order:-1;border-width:3px;border-radius:30px}
+ /* Só o celular: o alto da página vira o alto do aplicativo. */
+ .only .brand small{display:block}.only .top{display:none}.only header{padding:12px 18px 0;background:var(--deep)}
+ .only .device{border:0;box-shadow:none;border-radius:0}.only main{padding:0;margin:auto}.only{background:#eaf0f8}
+ .only .phone{min-height:calc(100svh - 49px)}.only .bar{padding:16px 18px 20px}.only .who{margin-top:0}
+ aside{padding:0 3px 20px;display:flex;flex-direction:column}
  #event{order:-1;margin:0 0 26px}
 }
-@media(max-width:390px){.brand .mark{display:none}.brand{font-size:14px}.pill{font-size:12px;padding:9px}.phone{padding:16px}.hero{height:115px}h2{font-size:24px}
+@media(max-width:390px){nav{gap:5px}.pill{font-size:12px;padding:8px 9px}h2{font-size:24px}
  #event{flex-direction:column;align-items:stretch;gap:10px}#event button{width:auto}}
+@media(max-width:340px){.brand{font-size:14px}.brand .mark{display:none}.only .brand small{display:block}.only .bar{padding:12px 15px 15px}.sheet{padding:12px 12px 12px}.box{padding:10px 12px}.help{padding:0}.report div{padding:6px 0}.track{gap:9px 10px}.steps i{font-size:11.5px}.hero{width:38px;height:38px}h2{font-size:22px;margin:12px 0 6px}.bar p{font-size:14.5px}}
 @media(hover:none){.keys{display:none}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.swap>*{animation:swap .3s ease-out}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.swap h2,.swap .bar p,.swap .sheet>*{animation:swap .3s ease-out}}
 @keyframes swap{from{opacity:.2;transform:translateY(8px)}}
 </style>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
+ <symbol id="brand" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5Z"/><path stroke="#e06a0c" stroke-width="2.5" d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.2.9-1.2 1.8m0 3v.1"/></symbol>
+ <symbol id="open" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5Z"/><path d="m8 12 3 3 5-6"/></symbol>
  <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></symbol>
  <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
@@ -126,10 +173,11 @@ h2{font-size:27px;line-height:1.14;font-weight:700;letter-spacing:-.85px;margin-
  <symbol id="building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V3h10v18m0-12h4v12M9 7h2m-2 4h2m-2 4h2"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
  <symbol id="phoneIcon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+ <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21q0-7.5 8-7.5t8 7.5"/></symbol>
  <symbol id="report" viewBox="0 0 24 24"><path d="M5 22V2h10l4 4v16H5Zm4-5v-3m3 3V8m3 9v-6"/></symbol>
 </defs></svg>
 <header>
- <div class="brand"><span class="mark"><svg class="icon"><use href="#shield"/></svg></span>Acesso PJ <small>CIAM-001</small></div>
+ <div class="brand"><span class="mark"><svg class="icon"><use href="#brand"/></svg></span>CIAM-001 <small>Simulação</small></div>
  <nav aria-label="Demonstração"><a id="case" class="pill" href="https://github.com/WesleySecurityIAM/iam-identity-lifecycle/blob/main/00-CIAM-001/README.md"><svg class="icon"><use href="#report"/></svg>Ver o caso completo</a>
  <button id="reset" class="pill"><svg class="icon"><use href="#refresh"/></svg>Reiniciar</button>
  <button id="back" class="pill" hidden><svg class="icon"><use href="#expand"/></svg>Voltar ao painel</button></nav>
@@ -141,9 +189,9 @@ h2{font-size:27px;line-height:1.14;font-weight:700;letter-spacing:-.85px;margin-
   <p>Um operador trocou de celular e quer voltar a abrir o relatório da empresa. Siga o pedido pelos botões do celular ou escolha uma tela.</p>
   <fieldset><legend>Como o pedido pode terminar</legend>
    <div class="choices">
-    <button type="button" class="choice" data-scenario="ok" aria-pressed="false"><span class="tile"><svg class="icon"><use href="#check"/></svg></span>Acesso recuperado</button>
-    <button type="button" class="choice" data-scenario="fail" aria-pressed="false"><span class="tile"><svg class="icon"><use href="#alert"/></svg></span>Verificação sem sucesso</button>
-    <button type="button" class="choice" data-scenario="denied" aria-pressed="false"><span class="tile"><svg class="icon"><use href="#lock"/></svg></span>Leitura negada</button>
+    <button type="button" class="choice" data-scenario="ok" aria-pressed="false"><svg class="icon"><use href="#check"/></svg>Acesso recuperado</button>
+    <button type="button" class="choice" data-scenario="fail" aria-pressed="false"><svg class="icon"><use href="#alert"/></svg>Verificação sem sucesso</button>
+    <button type="button" class="choice" data-scenario="denied" aria-pressed="false"><svg class="icon"><use href="#lock"/></svg>Leitura negada</button>
    </div>
    <p class="hint"><span id="endingNote" role="status"></span> <button type="button" id="replay" hidden>Ver desde o começo</button></p>
   </fieldset>
@@ -163,37 +211,25 @@ h2{font-size:27px;line-height:1.14;font-weight:700;letter-spacing:-.85px;margin-
  </aside>
  <section class="device" aria-label="Tela do operador">
   <div class="phone">
-   <div class="company"><span class="row"><svg class="icon"><use href="#building"/></svg>Empresa A</span><small>Operador A</small></div>
-   <div class="steps" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-   <div class="meta"><span id="step"></span><span id="tag"></span></div>
-   <div class="hero" aria-hidden="true">
-    <svg viewBox="0 0 320 164" fill="none">
-     <circle cx="159" cy="82" r="73" fill="white" opacity=".5"/>
-     <g stroke="currentColor" stroke-width="1.4" opacity=".27" stroke-dasharray="4 5"><path d="M52 101h45q10 0 10-10V56h45m52 58h32q11 0 11-11V57h28"/></g>
-     <g fill="currentColor"><circle cx="52" cy="101" r="4"/><circle cx="275" cy="57" r="4"/></g>
-     <g stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M71 43h12m-6-6v12m176 69h10m-5-5v10"/></g>
-     <ellipse cx="157" cy="144" rx="66" ry="6" fill="#062d29" opacity=".09"/>
-     <g transform="rotate(-8 145 80)">
-      <rect x="106" y="19" width="78" height="124" rx="15" fill="#143e3b"/>
-      <rect x="111" y="24" width="68" height="114" rx="11" fill="white"/>
-      <rect x="132" y="28" width="26" height="5" rx="2.5" fill="#143e3b"/>
-      <rect x="119" y="45" width="52" height="40" rx="7" fill="currentColor" opacity=".14"/>
-      <svg x="131" y="51" width="28" height="28" class="icon" style="width:28px;height:28px"><use href="#building"/></svg>
-      <path d="M121 97h44m-44 10h30m-14 24h16" stroke="#a1b8b3" stroke-width="4" stroke-linecap="round"/>
-     </g>
-     <circle cx="196" cy="103" r="33" fill="currentColor" stroke="white" stroke-width="5"/>
-     <svg x="177" y="84" width="38" height="38" color="white" class="icon" style="width:38px;height:38px"><use id="symbol" href="#shield"/></svg>
-    </svg>
+   <div class="bar">
+    <div class="top"><span class="mark"><svg class="icon"><use href="#brand"/></svg></span>CIAM-001<small>Simulação</small></div>
+    <div class="who"><span class="avatar" aria-hidden="true"><svg class="icon"><use href="#building"/></svg></span><div><b>Empresa A</b><small>Operador A</small></div></div>
+    <h2 id="title" tabindex="-1"></h2>
+    <p id="message"></p>
    </div>
-   <h2 id="title" tabindex="-1"></h2>
-   <p id="message"></p>
-   <div class="box"><svg class="icon"><use id="hintIcon" href="#phoneIcon"/></svg><div><b id="tip"></b><span id="detail"></span></div></div>
+   <div class="sheet">
+   <div class="box track"><div class="hero" aria-hidden="true"><svg class="icon"><use id="symbol" href="#shield"/></svg></div><span id="step"><span></span><span class="sr"></span></span><span id="tag"></span>
+    <div class="steps" aria-hidden="true"><span><i>Pedido</i></span><span><i>Aprovação</i></span><span><i>Verificação</i></span><span><i>Acesso</i></span></div></div>
+   <div class="box tip"><svg class="icon"><use id="hintIcon" href="#phoneIcon"/></svg><div><b id="tip"></b><span id="detail"></span>
+    <dl id="lines" class="report" hidden><div><dt>Operações no mês</dt><dd>48</dd></div><div><dt>Concluídas</dt><dd>45</dd></div><div><dt>Em análise</dt><dd>3</dd></div></dl></div></div>
    <div id="feedback" role="status" class="alert"></div>
+   <ul id="summary" class="summary" hidden><li><svg class="icon"><use href="#check"/></svg>Aprovado pela empresa</li><li><svg class="icon"><use href="#check"/></svg>Identidade verificada</li><li><svg class="icon"><use href="#check"/></svg>Relatório aberto neste celular</li></ul>
    <div class="actions"><button id="action" class="primary"><span></span><svg class="icon"><use href="#arrow"/></svg></button>
-    <button id="help" class="secondary" aria-expanded="false">Preciso de ajuda</button>
-    <p id="helpText" hidden>Procure o responsável pelos acessos da Empresa A e informe o pedido REC-001. Não envie senhas ou códigos.</p>
+    <div id="helpCard" class="box help"><button id="help" aria-expanded="false" aria-controls="helpText"><svg class="icon"><use href="#question"/></svg>Preciso de ajuda<svg class="icon"><use href="#open"/></svg></button>
+     <p id="helpText" hidden></p></div>
    </div>
    <div class="baseline">Simulação • Dados fictícios</div>
+   </div>
   </div>
  </section>
 </main>
@@ -203,14 +239,14 @@ const el = id => document.getElementById(id);
 // O protótipo representa as decisões do laboratório, sem fazer chamadas ao servidor.
 const screens = {
  start:[1,'Novo celular','shield','Recupere seu acesso','Solicite a liberação para usar este celular na Empresa A. Você pode começar sem o aparelho antigo.','Este celular','O pedido será enviado a um representante da empresa.','Solicitar recuperação','phoneIcon'],
- waiting:[2,'REC-001','clock','Aguardando liberação','Um representante da Empresa A com permissão para aprovar precisa liberar seu pedido em um computador habilitado.','O que faço agora?','Consulte o andamento aqui. Após a aprovação, volte a esta tela para verificar sua identidade.','Consultar andamento','clock'],
- old:[2,'REC-001','clock','Pedido em análise','A liberação está pendente no canal da empresa.','Pedido registrado','Acompanhe sua solicitação por aqui.','Continuar recuperação','clock'],
+ waiting:[2,'REC-001','clock','Aguardando liberação','Um representante da Empresa A com permissão para aprovar precisa liberar seu pedido em um computador habilitado.','O que faço agora?','Consulte o andamento aqui. Após a aprovação, volte a esta tela para verificar sua identidade.','Consultar andamento','phoneIcon'],
+ old:[2,'REC-001','clock','Pedido em análise','A liberação está pendente no canal da empresa.','Pedido registrado','Acompanhe sua solicitação por aqui.','Continuar recuperação','phoneIcon'],
  approved:[3,'REC-001','arrow','Falta um passo: confirme sua identidade','A Empresa A aprovou seu pedido. Agora a próxima ação é sua, neste celular.','O acesso ainda está bloqueado','Você poderá tentar abrir o relatório depois da verificação.','Continuar recuperação','lock'],
- verify:[4,'REC-001','shield','Verifique sua identidade','Confirme sua identidade para prosseguir com a troca de celular.','Verificação simulada','Esta demonstração não solicita senha, foto ou código.','Simular verificação','shield'],
- ready:[5,'REC-001','report','Identidade verificada','Abra o Relatório A para confirmar se o acesso da empresa já funciona neste celular.','Troca de aparelho','O celular anterior foi desativado. Sua permissão será conferida ao abrir o relatório.','Abrir Relatório A','phoneIcon','now'],
- fail:[4,'REC-001','alert','Verificação sem sucesso','Não foi possível confirmar sua identidade. O acesso neste celular continua bloqueado.','Como prosseguir','Tente verificar novamente. Se o problema continuar, peça ajuda.','Tentar novamente','alert','warn'],
- denied:[5,'REC-001','lock','Acesso indisponível','Sua identidade foi verificada, mas não foi possível abrir o relatório. A recuperação continua incompleta.','Próximo passo','Peça ao responsável pelos acessos da Empresa A para conferir sua permissão. Informe o pedido REC-001.','Ver orientação de suporte','lock','stop'],
- done:[5,'Concluído','check','Acesso recuperado','Você abriu o relatório da Empresa A neste celular. Seu pedido de recuperação foi concluído.','Relatório A · Empresa A','Resumo fictício de operações do mês disponível para leitura.','Ver resumo do pedido','report']
+ verify:[3,'REC-001','shield','Verifique sua identidade','Confirme sua identidade para prosseguir com a troca de celular.','Verificação simulada','Esta demonstração não solicita senha, foto ou código.','Simular verificação','lock'],
+ ready:[4,'REC-001','report','Identidade verificada','Abra o Relatório A para confirmar se o acesso da empresa já funciona neste celular.','Troca de aparelho','O celular anterior foi desativado. Sua permissão será conferida ao abrir o relatório.','Abrir Relatório A','phoneIcon','now'],
+ fail:[3,'REC-001','alert','Verificação sem sucesso','Não foi possível confirmar sua identidade. O acesso neste celular continua bloqueado.','Como prosseguir','Tente verificar novamente. Se o problema continuar, peça ajuda.','Tentar novamente','refresh','warn'],
+ denied:[4,'REC-001','lock','Acesso indisponível','Sua identidade foi verificada, mas não foi possível abrir o relatório. A recuperação continua incompleta.','Próximo passo','Fale com a pessoa responsável pelos acessos da Empresa A e informe o pedido REC-001.','Ainda preciso de ajuda','person','stop'],
+ done:[4,'Concluído','check','Acesso recuperado','Você abriu o relatório da Empresa A neste celular. Seu pedido foi concluído.','Relatório A · Empresa A','Dezembro, com dados fictícios.','Ver resumo do pedido','report']
 };
 // Cada final do painel leva a uma tela. As frases dizem o que reparar nela.
 const endings={ok:'done',fail:'fail',denied:'denied'};
@@ -227,6 +263,8 @@ const eventTexts={
 };
 let state='start', approved=false, participant=false, scenario='', variant='';
 const say=(id,text)=>{if(el(id).textContent!==text)el(id).textContent=text};
+// O número do pedido fica inteiro na mesma linha, porque a pessoa vai precisar informá-lo.
+const write=(id,text)=>el(id).replaceChildren(...text.split(/(REC-001)/).map(part=>{if(part!=='REC-001')return part;const number=document.createElement('span');number.className='id';number.textContent=part;return number}));
 function render(next, focus=true) {
  state=next;
  const waiting=state==='waiting', ended=Object.values(endings).includes(state);
@@ -234,16 +272,24 @@ function render(next, focus=true) {
  if(waiting&&!variant)variant='new';
  if(ended&&!scenario)scenario='ok';
  const [step,tag,icon,title,message,tip,detail,button,hint,tone='']=screens[waiting&&variant==='old'?'old':state];
- // Só a leitura permitida completa a barra. Antes dela, a última etapa fica mais clara. Falha e recusa marcam a etapa interrompida.
- document.querySelectorAll('.steps span').forEach((s,i)=>s.className=i===step-1&&tone?tone:i<step?'on':'');
- el('step').textContent='Etapa '+step+' de 5';
- for(const [id,value] of Object.entries({tag,title,message,tip,detail}))el(id).textContent=value;
+ // Só a leitura permitida completa as etapas, em verde. A etapa atual fica em laranja. Falha e recusa marcam onde o pedido parou.
+ const stages=document.querySelectorAll('.steps span');
+ stages.forEach((s,i)=>{s.className=i===step-1&&tone?tone:i<step?'on':'';s.toggleAttribute('data-now',i===step-1&&!tone&&state!=='done')});
+ document.querySelector('.phone').classList.toggle('good',state==='done');
+ // O nome aparece embaixo do número. O leitor de tela lê os dois juntos, como “Etapa 2 de 4: Aprovação”.
+ const [count,name]=el('step').children;
+ count.textContent='Etapa '+step+' de '+stages.length;
+ name.textContent=': '+stages[step-1].textContent;
+ for(const [id,value] of Object.entries({tag,title,message,tip,detail}))write(id,value);
  el('action').firstElementChild.textContent=button;
  document.querySelector('.hero').className='hero '+tone;
  el('symbol').setAttribute('href','#'+icon);
  el('hintIcon').setAttribute('href','#'+hint);
  el('feedback').textContent='';
- el('help').hidden=['done','denied'].includes(state);
+ el('feedback').classList.toggle('good',state==='done');
+ el('lines').hidden=state!=='done';
+ el('summary').hidden=true;
+ el('helpCard').hidden=el('help').hidden=['done','denied'].includes(state);
  el('help').setAttribute('aria-expanded','false');
  el('helpText').hidden=true;
  el('helpText').textContent=state==='start'?'Se precisar de apoio, procure o responsável pelos acessos da sua empresa.':'Procure o responsável pelos acessos da Empresa A e informe o pedido REC-001. Não envie senhas ou códigos.';
@@ -298,7 +344,8 @@ el('action').onclick=()=>{
  case 'waiting':
    if(approved)render('approved');
    else{
-    el('feedback').textContent='O pedido ainda aguarda liberação.';
+    // Com a hora, a frase continua verdadeira mesmo quando a aprovação chega depois da consulta.
+    el('feedback').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}).replace(':','h')+': aguardando liberação.';
     // Em tela estreita, a ação do representante fica logo abaixo do celular.
     if(!participant&&innerWidth<=800)el('event').scrollIntoView({block:'end'});
    }
@@ -306,8 +353,8 @@ el('action').onclick=()=>{
  case 'approved':case 'fail':render('verify');break;
  case 'verify':render(scenario==='fail'?'fail':'ready');break;
  case 'ready':render(scenario==='denied'?'denied':'done');break;
- case 'denied':el('feedback').textContent='Use o canal de suporte da empresa. Nunca envie sua senha ou códigos.';break;
- case 'done':el('feedback').textContent='REC-001 · Aprovado, verificado e concluído com a leitura do Relatório A.';break;
+ case 'denied':write('feedback','Se a pessoa responsável não conseguir resolver, procure o atendimento e informe o pedido REC-001. Nunca envie sua senha ou códigos.');el('feedback').scrollIntoView({block:'nearest'});break;
+ case 'done':el('feedback').textContent='Pedido REC-001 concluído.';el('summary').hidden=false;el('summary').scrollIntoView({block:'nearest'});break;
  }
 };
 render('start',false);

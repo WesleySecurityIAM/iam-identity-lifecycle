@@ -1,52 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 315" width="760" height="315" role="img" aria-labelledby="title desc">
 <title id="title">Operador C tenta entrar com a senha errada</title>
 <desc id="desc">O operador C tenta entrar com a senha errada. A conferência para na primeira pergunta, entrou na conta, com a resposta não. Ele nem chega ao cadastro nem ao vínculo com a empresa. A tela de login do Keycloak mostra o texto Invalid username or password, que quer dizer usuário ou senha inválidos.</desc>
-<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8f6"/><stop offset="1" stop-color="#e1eee7"/></linearGradient></defs>
-<rect x="1" y="1" width="758" height="313" rx="18" fill="url(#fundo)" stroke="#cfdcd6" stroke-width="1.5"/>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fd"/><stop offset="1" stop-color="#e2ebf9"/></linearGradient></defs>
+<rect x="1" y="1" width="758" height="313" rx="18" fill="url(#fundo)" stroke="#cdd8e8" stroke-width="1.5"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="22" y="40" fill="#153b3e" font-size="20" font-weight="700">Operador C tenta entrar com a senha errada</text>
-<rect x="642.11" y="20" width="95.8896" height="27" rx="13.5" fill="#f8d8cc" stroke="none" stroke-width="0"/>
-<text x="653.11" y="38" fill="#8f2d10" font-size="14" font-weight="700">Não entrou</text>
-<text x="24" y="76" fill="#456362" font-size="14" font-weight="700">Quem pede</text>
-<text x="198" y="76" fill="#456362" font-size="14" font-weight="700">O que é conferido</text>
-<text x="448" y="76" fill="#456362" font-size="14" font-weight="700">O que aparece na tela de login</text>
-<rect x="22" y="88" width="150" height="205" rx="12" fill="#fff" stroke="#c9d8d1" stroke-width="1.5"/>
-<circle cx="97" cy="162.5" r="26" fill="#1d5c57"/>
+<text x="22" y="40" fill="#14233f" font-size="20" font-weight="700">Operador C tenta entrar com a senha errada</text>
+<rect x="642.11" y="20" width="95.8896" height="27" rx="13.5" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<text x="653.11" y="38" fill="#a3211a" font-size="14" font-weight="700">Não entrou</text>
+<text x="24" y="76" fill="#4a5b76" font-size="14" font-weight="700">Quem pede</text>
+<text x="198" y="76" fill="#4a5b76" font-size="14" font-weight="700">O que é conferido</text>
+<text x="448" y="76" fill="#4a5b76" font-size="14" font-weight="700">O que aparece na tela de login</text>
+<rect x="22" y="88" width="150" height="205" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="97" cy="162.5" r="26" fill="#1e5bb8"/>
 <text x="97" y="171.86" fill="#fff" font-size="27" font-weight="700" text-anchor="middle">C</text>
-<text x="97" y="210.5" fill="#153b3e" font-size="16" font-weight="700" text-anchor="middle">Operador C</text>
-<text x="97" y="230.5" fill="#456362" font-size="14" text-anchor="middle">tenta entrar com a</text>
-<text x="97" y="249.5" fill="#456362" font-size="14" text-anchor="middle">senha errada</text>
-<path transform="translate(177.5 190.5)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="196" y="88" width="226" height="205" rx="12" fill="#fff" stroke="#c9d8d1" stroke-width="1.5"/>
-<rect x="200" y="92" width="218" height="54" rx="9" fill="#fdf1ec" stroke="none" stroke-width="0"/>
-<rect x="210" y="106" width="26" height="26" rx="7.428571428571429" fill="#f8d8cc" stroke="none" stroke-width="0"/>
-<path transform="translate(210 106) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#8f2d10" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="246" y="115" fill="#153b3e" font-size="14.5" font-weight="700">Entrou na conta?</text>
-<text x="246" y="134" fill="#8f2d10" font-size="14" font-weight="700">Não. Parou aqui.</text>
-<path d="M210 150h198" stroke="#e3ece8" stroke-width="1.5"/>
-<rect x="210" y="168" width="26" height="26" rx="7.428571428571429" fill="#fff" stroke="#c3d2cc" stroke-width="1.5"/>
-<path transform="translate(210 168) scale(0.928571)" d="M9 14h10" fill="none" stroke="#6d827d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="246" y="177" fill="#456362" font-size="14.5" font-weight="700">Está no cadastro?</text>
-<text x="246" y="196" fill="#6d827d" font-size="14">Nem chegou</text>
-<path d="M210 212h198" stroke="#e3ece8" stroke-width="1.5"/>
-<rect x="210" y="239.5" width="26" height="26" rx="7.428571428571429" fill="#fff" stroke="#c3d2cc" stroke-width="1.5"/>
-<path transform="translate(210 239.5) scale(0.928571)" d="M9 14h10" fill="none" stroke="#6d827d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="246" y="239" fill="#456362" font-size="14.5" font-weight="700">Tem vínculo com a</text>
-<text x="246" y="258" fill="#456362" font-size="14.5" font-weight="700">empresa?</text>
-<text x="246" y="277" fill="#6d827d" font-size="14">Nem chegou</text>
-<path transform="translate(427.5 190.5)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="446" y="86.75" width="292" height="177.5" rx="12" fill="#fff" stroke="#b9cbc4" stroke-width="1.5"/>
-<path d="M446 118.75h292" stroke="#dbe6e1" stroke-width="1.5"/>
-<circle cx="462" cy="102.75" r="4" fill="#c3d2cc"/>
-<circle cx="475" cy="102.75" r="4" fill="#c3d2cc"/>
-<circle cx="488" cy="102.75" r="4" fill="#c3d2cc"/>
-<rect x="504" y="93.75" width="222" height="18" rx="9" fill="#eef4f1" stroke="none" stroke-width="0"/>
-<text x="514" y="107.25" fill="#58736f" font-size="11.5">127.0.0.1:8080 · login do Keycloak</text>
-<text x="462" y="145.75" fill="#58736f" font-size="14">Username or email</text>
-<text x="462" y="171.65" fill="#153b3e" font-size="14" font-weight="700">operador-c</text>
-<text x="462" y="197.55" fill="#58736f" font-size="14">Password</text>
-<text x="462" y="223.45" fill="#153b3e" font-size="14" font-weight="700">••••••••</text>
-<text x="462" y="249.35" fill="#8f2d10" font-size="14" font-weight="700">Invalid username or password.</text>
-<text x="592" y="288.25" fill="#456362" font-size="14" text-anchor="middle">Em português: usuário ou senha inválidos.</text>
+<text x="97" y="210.5" fill="#14233f" font-size="16" font-weight="700" text-anchor="middle">Operador C</text>
+<text x="97" y="230.5" fill="#4a5b76" font-size="14" text-anchor="middle">tenta entrar com a</text>
+<text x="97" y="249.5" fill="#4a5b76" font-size="14" text-anchor="middle">senha errada</text>
+<path transform="translate(177.5 190.5)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5a6a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="196" y="88" width="226" height="205" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<rect x="200" y="92" width="218" height="54" rx="9" fill="#fdf0ee" stroke="none" stroke-width="0"/>
+<rect x="210" y="106" width="26" height="26" rx="7.428571428571429" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<path transform="translate(210 106) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#a3211a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="246" y="115" fill="#14233f" font-size="14.5" font-weight="700">Entrou na conta?</text>
+<text x="246" y="134" fill="#a3211a" font-size="14" font-weight="700">Não. Parou aqui.</text>
+<path d="M210 150h198" stroke="#e2e9f3" stroke-width="1.5"/>
+<rect x="210" y="168" width="26" height="26" rx="7.428571428571429" fill="#fff" stroke="#c3cfe2" stroke-width="1.5"/>
+<path transform="translate(210 168) scale(0.928571)" d="M9 14h10" fill="none" stroke="#5a6a83" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="246" y="177" fill="#4a5b76" font-size="14.5" font-weight="700">Está no cadastro?</text>
+<text x="246" y="196" fill="#5a6a83" font-size="14">Nem chegou</text>
+<path d="M210 212h198" stroke="#e2e9f3" stroke-width="1.5"/>
+<rect x="210" y="239.5" width="26" height="26" rx="7.428571428571429" fill="#fff" stroke="#c3cfe2" stroke-width="1.5"/>
+<path transform="translate(210 239.5) scale(0.928571)" d="M9 14h10" fill="none" stroke="#5a6a83" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="246" y="239" fill="#4a5b76" font-size="14.5" font-weight="700">Tem vínculo com a</text>
+<text x="246" y="258" fill="#4a5b76" font-size="14.5" font-weight="700">empresa?</text>
+<text x="246" y="277" fill="#5a6a83" font-size="14">Nem chegou</text>
+<path transform="translate(427.5 190.5)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5a6a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="446" y="86.75" width="292" height="177.5" rx="12" fill="#fff" stroke="#b7c6de" stroke-width="1.5"/>
+<path d="M446 118.75h292" stroke="#dbe3ef" stroke-width="1.5"/>
+<circle cx="462" cy="102.75" r="4" fill="#c3cfe2"/>
+<circle cx="475" cy="102.75" r="4" fill="#c3cfe2"/>
+<circle cx="488" cy="102.75" r="4" fill="#c3cfe2"/>
+<rect x="504" y="93.75" width="222" height="18" rx="9" fill="#eef2f9" stroke="none" stroke-width="0"/>
+<text x="514" y="107.25" fill="#546481" font-size="11.5">127.0.0.1:8080 · login do Keycloak</text>
+<text x="462" y="145.75" fill="#546481" font-size="14">Username or email</text>
+<text x="462" y="171.65" fill="#14233f" font-size="14" font-weight="700">operador-c</text>
+<text x="462" y="197.55" fill="#546481" font-size="14">Password</text>
+<text x="462" y="223.45" fill="#14233f" font-size="14" font-weight="700">••••••••</text>
+<text x="462" y="249.35" fill="#a3211a" font-size="14" font-weight="700">Invalid username or password.</text>
+<text x="592" y="288.25" fill="#4a5b76" font-size="14" text-anchor="middle">Em português: usuário ou senha inválidos.</text>
 </g>
 </svg>

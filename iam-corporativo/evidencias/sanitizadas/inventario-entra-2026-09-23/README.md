@@ -10,7 +10,7 @@ Fonte coletiva da preparação de 23/09, com duas identidades. Para acompanhar s
 | [04 - Grupos de Gabriela](04-gabriela-grupos.png) | A tela Groups mostra GG_SUP_TICKET, Security, Assigned, origem Cloud. |
 | [05 - Perfil atual de Carla](05-carla-conta-habilitada.png) | EMP0003, Account enabled = Yes, Member, Financeiro; criação em 21/09/2026, 11:59 no portal. |
 
-Data da coleta informada pelo operador: 23/09/2026. As capturas 01–04 não mostram horário/fuso interno; os horários dos arquivos são metadados de recebimento, não horários comprovados da consulta. A captura 05 mostra o relógio do computador em 23/09/2026 às 12:00, sem fuso explícito. As pesquisas visíveis estão vazias. Não houve exportação completa por API ou teste de acesso nesta conferência.
+Data da coleta informada pelo operador: 23/09/2026. As capturas 01–04 não mostram horário/fuso interno; os horários dos arquivos são metadados de recebimento, não horários comprovados da consulta. A captura 05 mostra o relógio do computador em 23/09/2026 às 12:00, sem fuso explícito, com uma tarja cinza sobre o domínio da conta. As pesquisas visíveis estão vazias. Não houve exportação completa por API ou teste de acesso nesta conferência.
 
 ## Carla: associação residual, sem papel ou aplicação atribuída nas telas
 

@@ -17,8 +17,8 @@
 
 | Pedido | O que o registro mostra | O que eu faria |
 |---|---|---|
-| **REC-A** | Aprovado às 23h48 (`EV-002`). A verificação falhou às 23h50 (`EV-003`). O registro diz em que etapa parou, e não por quê. | Conferir o motivo com a equipe de identidade e ver se a [orientação para tentar de novo](../01-produto-e-experiencia/prototipo/README.md#desfechos) está clara. |
-| **REC-C** | A aprovação das 00h04 é o último evento (`EV-009`). Não dá para saber se a pessoa parou ou se um registro se perdeu. | Comparar o registro do servidor com o da coleta, pelo mesmo pedido. |
+| **REC-A** | Aprovado às 23h48. A verificação falhou às 23h50. O registro diz em que etapa parou, e não por quê. | Conferir o motivo com a equipe de identidade e ver se a [orientação para tentar de novo](../01-produto-e-experiencia/prototipo/README.md#desfechos) está clara. |
+| **REC-C** | A aprovação das 00h04 é o último registro. Não dá para saber se a pessoa parou ou se um registro se perdeu. | Comparar o registro do servidor com o da coleta, pelo mesmo pedido. |
 
 **Por onde eu começaria.** Pelo REC-C. Se o servidor registrou a leitura e a coleta a perdeu, o erro está na taxa, e não na tela. Sem essa conferência, a causa continua aberta.
 

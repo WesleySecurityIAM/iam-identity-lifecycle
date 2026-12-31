@@ -2,14 +2,14 @@
 
 **Sim. Ela perdeu a leitura de Suporte, ganhou a do Financeiro e continuou sem poder criar arquivos.** Além do cadastro e dos grupos, testei o que ela conseguia fazer em cada pasta. O caso foi fechado em 28/09/2026.
 
-| Gabriela (EMP0007) | Em Suporte | Depois da mudança | Prova |
-|---|---|---|---|
-| Ler a pasta de Suporte | Permitido | **Negado** | [Antes](06-conexao-gabriela-leitura-permitida.png) e [depois](16-suporte-leitura-negada.png) |
-| Ler a pasta do Financeiro | Não testado | **Permitido** | [Leitura](18-financeiro-leitura-permitida.png) |
-| Criar arquivo na pasta da área | Negado | **Negado** | [Suporte](07-criacao-arquivo-negada.png) e [Financeiro](19-financeiro-criacao-negada.png) |
-| Grupo no AD | `GG_SUP_TICKET` | `GG_FIN_READ` | [Antes](13-gabriela-ad-antes-mover-2026-09-28.png) e [depois](17-ad-cadastro-grupos-finais.png) |
-| Grupo no Entra | `GG_SUP_TICKET` | `GG_FIN_READ` | [Auditoria](22-auditoria-entra-mover.md) e [lista final](21-entra-grupos-finais.png) |
-| Cadastro comparado com o RH | Suporte | Seis verificações conformes | [Comparação final](23-comparacao-final.md) |
+| Gabriela, EMP0007 | Em Suporte | Depois da mudança, com a prova |
+|---|---|---|
+| Ler a pasta de Suporte | Permitido | **Negado**<br>[Antes](06-conexao-gabriela-leitura-permitida.png) e [depois](16-suporte-leitura-negada.png) |
+| Ler a pasta do Financeiro | Não testado | **Permitido**<br>[Leitura](18-financeiro-leitura-permitida.png) |
+| Criar arquivo na pasta da área | Negado | **Negado**<br>[Suporte](07-criacao-arquivo-negada.png) e [Financeiro](19-financeiro-criacao-negada.png) |
+| Grupo no AD | `GG_SUP_TICKET` | `GG_FIN_READ`<br>[Antes](13-gabriela-ad-antes-mover-2026-09-28.png) e [depois](17-ad-cadastro-grupos-finais.png) |
+| Grupo no Entra | `GG_SUP_TICKET` | `GG_FIN_READ`<br>[Auditoria](22-auditoria-entra-mover.md) e [lista final](21-entra-grupos-finais.png) |
+| Cadastro, contra o RH | Suporte | Seis verificações conformes<br>[Comparação final](23-comparacao-final.md) |
 
 **Por que testar a pasta antiga.** O risco de quem muda de área é acumular acesso. Se eu conferisse só o grupo novo, a leitura de Suporte poderia continuar sem ninguém notar. A criação negada mostra o **menor privilégio**: ela recebeu leitura, e nada além disso.
 
@@ -133,7 +133,7 @@ Se a prévia da prova 23 apresentar erro ao abrir, [ler o mesmo arquivo em texto
 - AD e Entra independentes. No Entra foram verificados cadastro e grupos, sem teste de aplicação ou de todas as sessões/atribuições. MemberOf não expande grupos aninhados nem inclui o grupo primário.
 - Testes de escrita verificam criação, sem alteração/exclusão. Pela rede, SMB e NTFS atuam juntos; as capturas não isolam a camada da recusa nem auditam todos os arquivos filhos.
 - Em 22/09, caminho físico informado: `C:\IAM-Lab\Chamados-Suporte`; teste: `\\192.168.21.10\SuporteLab\chamado-teste.txt`. A prova 04 não mostra o valor da variável de caminho nem o mapeamento SMB. A prova 05 não confirma salvamento, troca de senha ou bloqueio anterior; a autenticação posterior funcionou.
-- Provas 02 e 05 sem horário interno. No AD, horários vêm de Get-Date junto às consultas/testes; no Entra, 14 e 20–21 usam o relógio da estação, e 22 usa timestamps dos eventos. As datas 22/09 exibidas em campos da prova 14 não datam a coleta.
+- Provas 02 e 05 sem horário interno. No AD, os horários vêm de Get-Date, junto às consultas e aos testes. No Entra, as provas 14, 20 e 21 usam o relógio da estação, e a 22 usa os horários dos eventos. As datas 22/09 exibidas em campos da prova 14 não datam a coleta.
 - A movimentação de OU é demonstrada pelas consultas antes/depois, sem captura do comando. Não foram verificadas GPOs ou ACLs de delegação. A sequência completa de encerramento de conexões não foi capturada; 28 não repete a identidade da conexão.
 - Originais, nomes de origem e hashes preservados na área privada; imagens sem edição. [RH completo utilizado no Mover](../fontes-rh/rh-2026-09-28-mover.csv), conforme a cópia histórica preservada com o inventário, anterior à revisão do prazo de Diego.
 

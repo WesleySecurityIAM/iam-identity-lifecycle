@@ -15,8 +15,8 @@
 | Critério de aceite | Como verificar | Hoje |
 |---|---|---|
 | A pessoa reconhece o responsável, o canal e a ação disponível. | [Observar a primeira ação sem dar pistas](prototipo/README.md#teste) e pedir que explique a espera, sem depender da cor da tela. | Pendente |
-| Consultar mantém o pedido pendente. Só o representante habilitado aprova. | No protótipo, consultar antes da liberação. No Flask, comparar a [confirmação com e sem alçada](../04-engenharia-iam-ciam/alcada-na-confirmacao.md). | Passou nos dois, separadamente |
-| O sucesso só aparece depois da leitura permitida no celular novo. | Percorrer os [três desfechos](prototipo/README.md#desfechos) e conferir os [estados do pedido quando a verificação falha e quando passa](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao). | Passou nos dois, separadamente |
+| Consultar mantém o pedido pendente. Só o representante habilitado aprova. | No protótipo, consultar antes da liberação. No Flask, comparar a [confirmação com e sem alçada](../04-engenharia-iam-ciam/alcada-na-confirmacao.md). | Passou nos dois, em testes à parte |
+| O sucesso só aparece depois da leitura permitida no celular novo. | Percorrer os [três desfechos](prototipo/README.md#desfechos) e conferir os [estados do pedido quando a verificação falha e quando passa](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao). | Passou nos dois, em testes à parte |
 
 **Fora deste item.** Tela completa do representante, expiração e cancelamento do pedido.
 

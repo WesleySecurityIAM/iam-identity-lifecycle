@@ -6,9 +6,16 @@
 
 **Para Produto,** separar os dois momentos evita tratar uma recusa de permissão como falha de login. Cada um pede uma orientação diferente. Os diagramas mostram o desenho do laboratório, e as respostas reais estão na [prova do navegador](login-keycloak/README.md).
 
-## 1 e 2 · Da entrada à sessão
+<a id="1-e-2--da-entrada-à-sessão"></a>
 
-![Na primeira fase, o navegador segue os redirecionamentos entre Flask e Keycloak. Na segunda, o Flask envia o código e o verificador PKCE ao Keycloak, valida o ID token e cria a sessão.](fluxo-oidc.svg)
+## Da entrada à sessão
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="fluxo-oidc-celular.svg">
+    <img src="fluxo-oidc.svg" alt="O login em seis passos. Um, a pessoa pede para entrar. Dois, o Flask manda para a tela de login. Três, a pessoa digita a senha no Keycloak, e a senha não passa pelo Flask. Quatro, o navegador leva um código de volta. Cinco, direto entre os servidores, o Flask troca o código pela confirmação de quem entrou. Seis, o Flask confere a resposta e abre a sessão. Falta decidir o que essa pessoa pode ler.">
+  </picture>
+</p>
 
 O login usa OpenID Connect (OIDC) com código de autorização e PKCE. O navegador só leva o código até o Flask. A troca do código por tokens acontece entre os servidores, porque o cliente é confidencial.
 
@@ -22,9 +29,16 @@ O login usa OpenID Connect (OIDC) com código de autorização e PKCE. O navegad
 
 O retorno chega a `/oidc/callback`, e a Authlib confere o ID token. O cookie só aponta para a sessão guardada no servidor. [O registro do operador A](login-keycloak/README.md#propria-empresa) mostra a sessão criada e a leitura permitida.
 
-## 3 · Da sessão ao relatório
+<a id="3--da-sessão-ao-relatório"></a>
 
-![Com sessão válida, o Flask consulta o operador, a permissão de leitura, o vínculo com a empresa do relatório e o estado do aparelho. O primeiro requisito ausente interrompe a leitura.](decisao-leitura.svg)
+## Da sessão ao relatório
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="decisao-leitura-celular.svg">
+    <img src="decisao-leitura.svg" alt="Quatro perguntas antes de o relatório abrir. Na primeira resposta não, o pedido para. A pessoa entrou na conta? Se não, falta entrar, com a resposta 401. Ela está no cadastro e pode ler relatórios? Se não, falta a liberação para ler, 403. Ela tem vínculo ativo com a empresa do relatório? Se não, falta o vínculo, 403. Este celular está autorizado para ela? Se não, falta liberar o celular, 403. Com quatro respostas sim, o relatório abre, com a resposta 200.">
+  </picture>
+</p>
 
 O servidor reconhece o operador pelo emissor e pelo identificador do token (`iss` e `sub`), e não pelo e-mail, que pode mudar. A empresa vem do cadastro do relatório. No laboratório, vínculos e aparelhos ficam em memória.
 

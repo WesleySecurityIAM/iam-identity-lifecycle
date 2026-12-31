@@ -22,14 +22,14 @@ A [linha do tempo](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) liga
 
 ## A permissão foi retirada. Quando a leitura parou?
 
-Uma empresa precisa saber quando a retirada passou a proteger o recurso. Compare a conexão de arquivo de Felipe com a sessão do operador PJ. O objetivo é escolher o reteste que confirma o efeito para quem ainda estava conectado.
+**Depende de quando o sistema confere a permissão.** No arquivo compartilhado, Felipe continuou lendo até reconectar. No relatório do CIAM-001, a leitura seguinte já foi negada.
 
-| Teste | Evidência no recurso | Conclusão possível |
+| Onde | O que aconteceu depois da retirada | O que isso mostra |
 |---|---|---|
-| [IAM-009 · Arquivo via SMB](evidencias/sanitizadas/IAM-009/README.md#antes) | Após a retirada do grupo, [a conexão mantida ainda permitia ler](evidencias/sanitizadas/IAM-009/README.md#retirada). [Na reconexão](evidencias/sanitizadas/IAM-009/README.md#reconexao), a leitura falhou. | A mudança no diretório e o bloqueio observado ocorreram em momentos diferentes. O token não foi inspecionado. |
-| [Relatório no Flask local, com o vínculo retirado](../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) | A leitura passou de `200` a `403` na mesma sessão simulada. | A [rota consulta o vínculo atual](../00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/primeiro_teste.py#L35-L39) a cada leitura. |
+| [Arquivo compartilhado](evidencias/sanitizadas/IAM-009/README.md#antes) | [A conexão aberta ainda permitia ler](evidencias/sanitizadas/IAM-009/README.md#retirada). [Ao reconectar](evidencias/sanitizadas/IAM-009/README.md#reconexao), a leitura falhou. | A retirada e o bloqueio aconteceram em momentos diferentes. |
+| [Relatório do CIAM-001](../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) | A leitura passou de `200` para `403` na mesma sessão simulada. | O servidor [confere o vínculo](../00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/primeiro_teste.py#L35-L39) a cada leitura. |
 
-Os testes usam sistemas e identidades diferentes. O que se compara é **como verificar a retirada no recurso**. No SMB, a [leitura foi repetida após restaurar o grupo](evidencias/sanitizadas/IAM-009/README.md#restauracao). No Flask, o teste restaura o cadastro sem repetir a leitura.
+**Por isso, o reteste precisa incluir quem já estava conectado.** Os dois testes usam sistemas e identidades diferentes. No arquivo, o token não foi inspecionado, e a [leitura voltou depois de restaurar o grupo](evidencias/sanitizadas/IAM-009/README.md#restauracao). No Flask, o teste restaura o cadastro sem repetir a leitura.
 
 <a id="ciclo"></a>
 

@@ -61,7 +61,7 @@ Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. P
   </picture>
 </p>
 
-*Testes de 30/12/2026, com Keycloak 26.8.4 e Flask no meu computador. A ordem é a da história, e não a do relógio.*
+*Testes de 30/12/2026, com Keycloak 26.8.4 e Flask no meu computador. As telas das imagens são desenhos, com a mensagem que apareceu no navegador. A ordem é a da história, e não a do relógio.*
 
 <a id="senha-errada"></a>
 
@@ -256,6 +256,13 @@ Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. P
 | **Tempo até o relatório abrir** | Da primeira recusa até a leitura seguinte que abriu, para a mesma conta e o mesmo relatório. | Se a espera não diminui, só a mensagem não bastou, e o próximo passo é olhar quem libera o acesso. |
 
 **Um exemplo da espera.** Com o operador A sem o vínculo, pedi o relatório duas vezes, e ele foi recusado nas duas. Depois devolvi o vínculo à mão, e o relatório abriu.
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="imagens/tempo-ate-abrir-celular.svg">
+    <img src="imagens/tempo-ate-abrir.svg" alt="Linha do tempo do operador A. Às 21:22:50, o relatório não abre, e a contagem começa. Às 21:26:00, continua sem abrir, e a contagem não recomeça. Às 21:28:22, o relatório abre, e a contagem termina. Foram 5 minutos e 32 segundos de espera.">
+  </picture>
+</p>
 
 ```md
   21:22:50  referencia=7f17ebaa  conta=operador-a  operador=operador-a

@@ -26,7 +26,7 @@ Nas duas execuções locais, o representante aprova a REC-001 antes da verifica�
 | Celular antigo | Autorizado · `200` | Revogado · `403` |
 | Pedido ao final | Aguarda verificação | Consumido |
 
-**Por que outro `200` não basta?** Depois da resposta, o Flask registra a retomada apenas para um `GET` de leitura bem-sucedido com o pedido em espera na sessão e correspondência de operador, aparelho e relatório.
+**Por que outro `200` não basta?** O Flask só registra a retomada quando a leitura do relatório dá certo e o pedido estava à espera dela. O operador, o aparelho e o relatório também precisam ser os daquele pedido.
 
 <details>
 <summary>Código dos dois testes · resultado da verificação e primeira leitura</summary>

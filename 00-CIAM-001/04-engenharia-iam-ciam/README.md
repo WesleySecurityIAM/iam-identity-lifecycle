@@ -61,6 +61,10 @@ Dos 12 testes, quatro já foram feitos no navegador, três dependem de ajustes n
 
 **Só no Flask local**
 
-[Representante de outra empresa tenta aprovar](registros-dos-testes/alcada.md#a03) · [Outro representante assume o pedido](registros-dos-testes/alcada.md#a04) · [A verificação de identidade falha](registros-dos-testes/retomada.md#v01) · [O mesmo pedido é usado de novo](registros-dos-testes/retomada.md#v02) · [Um segundo pedido tenta usar a aprovação do primeiro](registros-dos-testes/retomada.md#v03)
+- [Representante de outra empresa tenta aprovar](registros-dos-testes/alcada.md#a03)
+- [Outro representante assume o pedido](registros-dos-testes/alcada.md#a04)
+- [A verificação de identidade falha](registros-dos-testes/retomada.md#v01)
+- [O mesmo pedido é usado de novo](registros-dos-testes/retomada.md#v02)
+- [Um segundo pedido tenta usar a aprovação do primeiro](registros-dos-testes/retomada.md#v03)
 
 **Continue:** [login e decisão em diagramas](arquitetura-oidc.md) · [voltar ao portfólio](../../README.md#engenharia-ciam)

@@ -1,89 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 779" width="760" height="779" role="img" aria-labelledby="title desc">
-<title id="title">O que o cliente precisa saber em cada momento</title>
-<desc id="desc">Três momentos do pedido, com a tela de antes e a de depois. Primeiro, esperando a empresa, o cliente precisa saber que quem aprova é a empresa. Antes, a tela dizia Pedido em análise, com o botão Continuar recuperação. A proposta diz que um representante da Empresa A precisa liberar o pedido em um computador habilitado, com o botão Consultar andamento. Segundo, depois da aprovação, o cliente precisa saber que falta confirmar a identidade. Antes, a tela dizia Pedido aprovado, com o símbolo de sucesso. Agora diz: Falta um passo: confirme sua identidade. Terceiro, quando a leitura é recusada, o cliente precisa saber quem procurar e o que informar. Antes, a tela dizia só: Leitura negada. Agora diz que ele não tem acesso ao relatório no momento, que deve falar com a pessoa responsável pelos acessos da empresa e qual referência informar ao atendimento.</desc>
-<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8f6"/><stop offset="1" stop-color="#e1eee7"/></linearGradient></defs>
-<rect x="1" y="1" width="758" height="777" rx="18" fill="url(#fundo)" stroke="#cfdcd6" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 608" width="760" height="608" role="img" aria-labelledby="title desc">
+<title id="title">O que muda na tela em cada momento</title>
+<desc id="desc">Três momentos do pedido, com a tela de antes e a de depois. Primeiro, esperando a empresa: antes, Pedido em análise, com o botão Continuar recuperação. Na proposta, Aguardando liberação, com o botão Consultar andamento. A tela diz quem aprova e onde. Segundo, depois da aprovação: antes, Pedido aprovado, com o símbolo de sucesso. Agora, Falta um passo: confirme sua identidade. A tela diz que a próxima ação é do operador. Terceiro, quando a leitura é recusada: antes, só Leitura negada. Agora, Você não tem acesso a este relatório no momento. A tela diz quem procurar e qual referência informar.</desc>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fd"/><stop offset="1" stop-color="#e2ebf9"/></linearGradient></defs>
+<rect x="1" y="1" width="758" height="606" rx="18" fill="url(#fundo)" stroke="#cdd8e8" stroke-width="1.5"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="22" y="40" fill="#153b3e" font-size="20" font-weight="700">O que o cliente precisa saber em cada momento</text>
-<rect x="22" y="74" width="716" height="231.1" rx="12" fill="#fff" stroke="#c9d8d1" stroke-width="1.5"/>
-<circle cx="53" cy="154.55" r="15" fill="#1d5c57"/>
-<text x="53" y="159.95" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">1</text>
-<text x="78" y="159.55" fill="#153b3e" font-size="16" font-weight="700">Esperando a</text>
-<text x="78" y="180.55" fill="#153b3e" font-size="16" font-weight="700">empresa</text>
-<text x="38" y="210.55" fill="#456362" font-size="14">Precisa saber que quem</text>
-<text x="38" y="229.55" fill="#456362" font-size="14">aprova é a empresa.</text>
-<rect x="226" y="88" width="208" height="203.1" rx="12" fill="#fafbfa" stroke="#c5d0cc" stroke-width="1.6"/>
-<rect x="240" y="102" width="56.1182" height="24" rx="12" fill="#e6ece9" stroke="none" stroke-width="0"/>
-<text x="250" y="118.5" fill="#4d6461" font-size="13" font-weight="700">Antes</text>
-<text x="240" y="148" fill="#153b3e" font-size="15" font-weight="700">Pedido em análise</text>
-<text x="240" y="171.5" fill="#456362" font-size="14">A liberação está pendente</text>
-<text x="240" y="190.4" fill="#456362" font-size="14">no canal da empresa.</text>
-<rect x="240" y="205.3" width="180" height="34" rx="9" fill="#1d5c57" stroke="none" stroke-width="0"/>
-<text x="330" y="227.3" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Continuar recuperação</text>
-<path transform="translate(441 189.55)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="462" y="88" width="262" height="203.1" rx="12" fill="#fff" stroke="#8bb8e8" stroke-width="1.6" stroke-dasharray="7 4"/>
-<rect x="476" y="102" width="76.3418" height="24" rx="12" fill="#ddf0ff" stroke="none" stroke-width="0"/>
-<text x="486" y="118.5" fill="#0550ae" font-size="13" font-weight="700">Proposta</text>
-<text x="476" y="148" fill="#153b3e" font-size="15" font-weight="700">Aguardando liberação</text>
-<text x="476" y="171.5" fill="#456362" font-size="14">Um representante da Empresa A</text>
-<text x="476" y="190.4" fill="#456362" font-size="14">com permissão para aprovar precisa</text>
-<text x="476" y="209.3" fill="#456362" font-size="14">liberar seu pedido em um</text>
-<text x="476" y="228.2" fill="#456362" font-size="14">computador habilitado.</text>
-<rect x="476" y="243.1" width="234" height="34" rx="9" fill="#1d5c57" stroke="none" stroke-width="0"/>
-<text x="593" y="265.1" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Consultar andamento</text>
-<rect x="22" y="317.1" width="716" height="185.7" rx="12" fill="#fff" stroke="#c9d8d1" stroke-width="1.5"/>
-<circle cx="53" cy="374.95" r="15" fill="#1d5c57"/>
-<text x="53" y="380.35" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">2</text>
-<text x="78" y="379.95" fill="#153b3e" font-size="16" font-weight="700">Depois da</text>
-<text x="78" y="400.95" fill="#153b3e" font-size="16" font-weight="700">aprovação</text>
-<text x="38" y="430.95" fill="#456362" font-size="14">Precisa saber que falta</text>
-<text x="38" y="449.95" fill="#456362" font-size="14">confirmar a identidade.</text>
-<rect x="226" y="331.1" width="208" height="157.7" rx="12" fill="#fafbfa" stroke="#c5d0cc" stroke-width="1.6"/>
-<rect x="240" y="345.1" width="56.1182" height="24" rx="12" fill="#e6ece9" stroke="none" stroke-width="0"/>
-<text x="250" y="361.6" fill="#4d6461" font-size="13" font-weight="700">Antes</text>
-<rect x="240" y="374.1" width="24" height="24" rx="6.857142857142857" fill="#cdf0de" stroke="none" stroke-width="0"/>
-<path transform="translate(240 374.1) scale(0.857143)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#005a46" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="272" y="391.1" fill="#153b3e" font-size="15" font-weight="700">Pedido aprovado</text>
-<text x="240" y="414.6" fill="#456362" font-size="14">A Empresa A liberou a</text>
-<text x="240" y="433.5" fill="#456362" font-size="14">próxima etapa. Agora você</text>
-<text x="240" y="452.4" fill="#456362" font-size="14">precisa confirmar sua</text>
-<text x="240" y="471.3" fill="#456362" font-size="14">identidade neste celular.</text>
-<path transform="translate(441 409.95)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="462" y="331.1" width="262" height="157.7" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.6"/>
-<rect x="476" y="345.1" width="57.5591" height="24" rx="12" fill="#cdf0de" stroke="none" stroke-width="0"/>
-<text x="486" y="361.6" fill="#005a46" font-size="13" font-weight="700">Agora</text>
-<rect x="476" y="374.1" width="24" height="24" rx="7" fill="#ddf0ff" stroke="none" stroke-width="0"/>
-<path d="M482 386.1h12m-5-5l5 5-5 5" fill="none" stroke="#0550ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="508" y="391.1" fill="#153b3e" font-size="15" font-weight="700">Falta um passo: confirme</text>
-<text x="508" y="410.6" fill="#153b3e" font-size="15" font-weight="700">sua identidade</text>
-<text x="476" y="434.1" fill="#456362" font-size="14">A Empresa A aprovou seu pedido.</text>
-<text x="476" y="453" fill="#456362" font-size="14">Agora a próxima ação é sua, neste</text>
-<text x="476" y="471.9" fill="#456362" font-size="14">celular.</text>
-<rect x="22" y="514.8" width="716" height="242.4" rx="12" fill="#fff" stroke="#c9d8d1" stroke-width="1.5"/>
-<circle cx="53" cy="601" r="15" fill="#1d5c57"/>
-<text x="53" y="606.4" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">3</text>
-<text x="78" y="606" fill="#153b3e" font-size="16" font-weight="700">Quando a leitura</text>
-<text x="78" y="627" fill="#153b3e" font-size="16" font-weight="700">é recusada</text>
-<text x="38" y="657" fill="#456362" font-size="14">Precisa saber quem</text>
-<text x="38" y="676" fill="#456362" font-size="14">procurar e o que informar.</text>
-<rect x="226" y="528.8" width="208" height="214.4" rx="12" fill="#fafbfa" stroke="#c5d0cc" stroke-width="1.6"/>
-<rect x="240" y="542.8" width="56.1182" height="24" rx="12" fill="#e6ece9" stroke="none" stroke-width="0"/>
-<text x="250" y="559.3" fill="#4d6461" font-size="13" font-weight="700">Antes</text>
-<text x="240" y="588.8" fill="#153b3e" font-size="15" font-weight="700">Leitura negada.</text>
-<path transform="translate(441 636)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5f7b76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="462" y="528.8" width="262" height="214.4" rx="12" fill="#fff" stroke="#8fcdb4" stroke-width="1.6"/>
-<rect x="476" y="542.8" width="57.5591" height="24" rx="12" fill="#cdf0de" stroke="none" stroke-width="0"/>
-<text x="486" y="559.3" fill="#005a46" font-size="13" font-weight="700">Agora</text>
-<text x="476" y="588.8" fill="#153b3e" font-size="15" font-weight="700">Você não tem acesso a este</text>
-<text x="476" y="608.3" fill="#153b3e" font-size="15" font-weight="700">relatório no momento.</text>
-<text x="476" y="631.8" fill="#456362" font-size="14">Fale com a pessoa responsável</text>
-<text x="476" y="650.7" fill="#456362" font-size="14">pelos acessos da sua empresa. Se</text>
-<text x="476" y="669.6" fill="#456362" font-size="14">ela não conseguir resolver, procure</text>
-<text x="476" y="688.5" fill="#456362" font-size="14">o atendimento e informe a</text>
-<rect x="540.145" y="692.4" width="66.9307" height="21" rx="5" fill="#cdf0de"/>
-<text x="476" y="707.4" fill="#456362" font-size="14">referência</text>
-<text x="543.645" y="707.4" fill="#005a46" font-size="14" font-weight="700">7f17ebaa</text>
-<text x="608.075" y="707.4" fill="#456362" font-size="14">. Nunca envie</text>
-<text x="476" y="726.3" fill="#456362" font-size="14">sua senha.</text>
+<text x="22" y="40" fill="#14233f" font-size="20" font-weight="700">O que muda na tela em cada momento</text>
+<rect x="22" y="70" width="716" height="182" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="52" cy="161" r="15" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="52" y="166.55" fill="#a34700" font-size="16" font-weight="700" text-anchor="middle">1</text>
+<text x="78" y="155.5" fill="#14233f" font-size="16" font-weight="700">Esperando a</text>
+<text x="78" y="176.5" fill="#14233f" font-size="16" font-weight="700">empresa</text>
+<rect x="218" y="84" width="214" height="120" rx="12" fill="#f7f9fd" stroke="#c5cfde" stroke-width="1.6"/>
+<rect x="232" y="98" width="56.1182" height="24" rx="12" fill="#e4eaf4" stroke="none" stroke-width="0"/>
+<text x="242" y="114.5" fill="#4a5b76" font-size="13" font-weight="700">Antes</text>
+<text x="232" y="144" fill="#14233f" font-size="15.5" font-weight="700">Pedido em análise</text>
+<rect x="232" y="160" width="186" height="34" rx="9" fill="#1e5bb8" stroke="none" stroke-width="0"/>
+<text x="325" y="182" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Continuar recuperação</text>
+<path transform="translate(440 144)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5a6a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="460" y="84" width="264" height="120" rx="12" fill="#fff" stroke="#f07f1b" stroke-width="1.6" stroke-dasharray="7 4"/>
+<rect x="474" y="98" width="76.3418" height="24" rx="12" fill="#ffe8d1" stroke="none" stroke-width="0"/>
+<text x="484" y="114.5" fill="#a34700" font-size="13" font-weight="700">Proposta</text>
+<text x="474" y="144" fill="#14233f" font-size="15.5" font-weight="700">Aguardando liberação</text>
+<rect x="474" y="160" width="236" height="34" rx="9" fill="#1e5bb8" stroke="none" stroke-width="0"/>
+<text x="592" y="182" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Consultar andamento</text>
+<rect x="460" y="213" width="22" height="22" rx="6.285714285714286" fill="#e5eefb" stroke="none" stroke-width="0"/>
+<path transform="translate(460 213) scale(0.785714)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#1e5bb8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="491" y="229" fill="#1e5bb8" font-size="14.5" font-weight="700">Diz quem aprova e onde.</text>
+<rect x="22" y="262" width="716" height="158" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="52" cy="341" r="15" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="52" y="346.55" fill="#a34700" font-size="16" font-weight="700" text-anchor="middle">2</text>
+<text x="78" y="335.5" fill="#14233f" font-size="16" font-weight="700">Depois da</text>
+<text x="78" y="356.5" fill="#14233f" font-size="16" font-weight="700">aprovação</text>
+<rect x="218" y="276" width="214" height="96" rx="12" fill="#f7f9fd" stroke="#c5cfde" stroke-width="1.6"/>
+<rect x="232" y="290" width="56.1182" height="24" rx="12" fill="#e4eaf4" stroke="none" stroke-width="0"/>
+<text x="242" y="306.5" fill="#4a5b76" font-size="13" font-weight="700">Antes</text>
+<rect x="232" y="319" width="24" height="24" rx="6.857142857142857" fill="#d5f2e1" stroke="none" stroke-width="0"/>
+<path transform="translate(232 319) scale(0.857143)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#0a5c3a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="264" y="336" fill="#14233f" font-size="15.5" font-weight="700">Pedido aprovado</text>
+<path transform="translate(440 324)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5a6a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="460" y="276" width="264" height="96" rx="12" fill="#fff" stroke="#1e5bb8" stroke-width="1.6"/>
+<rect x="474" y="290" width="57.5591" height="24" rx="12" fill="#1e5bb8" stroke="none" stroke-width="0"/>
+<text x="484" y="306.5" fill="#fff" font-size="13" font-weight="700">Agora</text>
+<rect x="474" y="319" width="24" height="24" rx="7" fill="#ffe8d1" stroke="none" stroke-width="0"/>
+<path d="M480 331h12m-5-5l5 5-5 5" fill="none" stroke="#a34700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506" y="336" fill="#14233f" font-size="15.5" font-weight="700">Falta um passo: confirme</text>
+<text x="506" y="356" fill="#14233f" font-size="15.5" font-weight="700">sua identidade</text>
+<rect x="427.101" y="381" width="22" height="22" rx="6.285714285714286" fill="#e5eefb" stroke="none" stroke-width="0"/>
+<path transform="translate(427.101 381) scale(0.785714)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#1e5bb8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="458.101" y="397" fill="#1e5bb8" font-size="14.5" font-weight="700">Diz que a próxima ação é do operador.</text>
+<rect x="22" y="430" width="716" height="158" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="52" cy="509" r="15" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="52" y="514.55" fill="#a34700" font-size="16" font-weight="700" text-anchor="middle">3</text>
+<text x="78" y="503.5" fill="#14233f" font-size="16" font-weight="700">Quando a leitura</text>
+<text x="78" y="524.5" fill="#14233f" font-size="16" font-weight="700">é recusada</text>
+<rect x="218" y="444" width="214" height="96" rx="12" fill="#f7f9fd" stroke="#c5cfde" stroke-width="1.6"/>
+<rect x="232" y="458" width="56.1182" height="24" rx="12" fill="#e4eaf4" stroke="none" stroke-width="0"/>
+<text x="242" y="474.5" fill="#4a5b76" font-size="13" font-weight="700">Antes</text>
+<text x="232" y="504" fill="#14233f" font-size="15.5" font-weight="700">Leitura negada.</text>
+<path transform="translate(440 492)" d="M0 0h13m-5-5l5 5-5 5" fill="none" stroke="#5a6a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="460" y="444" width="264" height="96" rx="12" fill="#fff" stroke="#1e5bb8" stroke-width="1.6"/>
+<rect x="474" y="458" width="57.5591" height="24" rx="12" fill="#1e5bb8" stroke="none" stroke-width="0"/>
+<text x="484" y="474.5" fill="#fff" font-size="13" font-weight="700">Agora</text>
+<text x="474" y="504" fill="#14233f" font-size="15.5" font-weight="700">Você não tem acesso a este</text>
+<text x="474" y="524" fill="#14233f" font-size="15.5" font-weight="700">relatório no momento.</text>
+<rect x="378.744" y="549" width="22" height="22" rx="6.285714285714286" fill="#e5eefb" stroke="none" stroke-width="0"/>
+<path transform="translate(378.744 549) scale(0.785714)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#1e5bb8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="409.744" y="565" fill="#1e5bb8" font-size="14.5" font-weight="700">Diz quem procurar e qual referência informar.</text>
 </g>
 </svg>

@@ -1,54 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 548" width="880" height="548" role="img" aria-labelledby="title desc">
-  <title id="title">Autorização da leitura no servidor</title>
-  <desc id="desc">Para um relatório existente, o Flask exige sessão autenticada, identidade associada, permissão de leitura, vínculo vigente e aparelho autorizado. Sem sessão responde 401. Se faltar uma condição de autorização, responde 403. Só entrega o relatório após todas as verificações.</desc>
-  <rect width="880" height="548" rx="18" fill="#f1f6f5"/>
-  <g font-family="Arial, Helvetica, sans-serif">
-    <rect x="16" y="16" width="848" height="516" rx="14" fill="#fff" stroke="#d5e4df"/>
-    <text x="40" y="54" fill="#153b3e" font-size="23" font-weight="700" text-anchor="start">03   Decisão de leitura no Flask</text>
-    <text x="838" y="54" fill="#456362" font-size="16" font-weight="400" text-anchor="end">Relatório existente</text>
-    <rect x="38" y="79" width="428" height="52" rx="10" fill="#f2f8f6" stroke="#b6d6cb"/>
-    <text x="252" y="112" fill="#153b3e" font-size="19" font-weight="600" text-anchor="middle">Sessão autenticada?</text>
-    <path d="M466 105 L543 105" fill="none" stroke="#934300" stroke-width="2"/>
-    <path d="M553 105 l-13 -7 l0 14 Z" fill="#934300"/>
-    <text x="508" y="95" fill="#934300" font-size="16" font-weight="600" text-anchor="middle">Não</text>
-    <rect x="556" y="79" width="284" height="52" rx="10" fill="#fff3e8" stroke="#f3dac4"/>
-    <text x="698" y="112" fill="#934300" font-size="18" font-weight="600" text-anchor="middle">401  ·  Entrada necessária</text>
-    <path d="M252 131 L252 161" fill="none" stroke="#016850" stroke-width="2"/>
-    <path d="M252 171 l-7 -13 l14 0 Z" fill="#016850"/>
-    <text x="267" y="157" fill="#016850" font-size="16" font-weight="600" text-anchor="start">Sim</text>
-    <rect x="38" y="173" width="428" height="52" rx="10" fill="#f2f8f6" stroke="#b6d6cb"/>
-    <text x="252" y="206" fill="#153b3e" font-size="19" font-weight="600" text-anchor="middle">Operador associado e com leitura?</text>
-    <path d="M466 199 L543 199" fill="none" stroke="#934300" stroke-width="2"/>
-    <path d="M553 199 l-13 -7 l0 14 Z" fill="#934300"/>
-    <text x="508" y="189" fill="#934300" font-size="16" font-weight="600" text-anchor="middle">Não</text>
-    <rect x="556" y="173" width="284" height="52" rx="10" fill="#fff3e8" stroke="#f3dac4"/>
-    <text x="698" y="206" fill="#934300" font-size="18" font-weight="600" text-anchor="middle">403  ·  Sem autorização</text>
-    <path d="M252 225 L252 255" fill="none" stroke="#016850" stroke-width="2"/>
-    <path d="M252 265 l-7 -13 l14 0 Z" fill="#016850"/>
-    <text x="267" y="251" fill="#016850" font-size="16" font-weight="600" text-anchor="start">Sim</text>
-    <rect x="38" y="267" width="428" height="52" rx="10" fill="#f2f8f6" stroke="#b6d6cb"/>
-    <text x="252" y="300" fill="#153b3e" font-size="19" font-weight="600" text-anchor="middle">Vínculo ativo na empresa do relatório?</text>
-    <path d="M466 293 L543 293" fill="none" stroke="#934300" stroke-width="2"/>
-    <path d="M553 293 l-13 -7 l0 14 Z" fill="#934300"/>
-    <text x="508" y="283" fill="#934300" font-size="16" font-weight="600" text-anchor="middle">Não</text>
-    <rect x="556" y="267" width="284" height="52" rx="10" fill="#fff3e8" stroke="#f3dac4"/>
-    <text x="698" y="300" fill="#934300" font-size="18" font-weight="600" text-anchor="middle">403  ·  Sem vínculo ativo</text>
-    <path d="M252 319 L252 349" fill="none" stroke="#016850" stroke-width="2"/>
-    <path d="M252 359 l-7 -13 l14 0 Z" fill="#016850"/>
-    <text x="267" y="345" fill="#016850" font-size="16" font-weight="600" text-anchor="start">Sim</text>
-    <rect x="38" y="361" width="428" height="52" rx="10" fill="#f2f8f6" stroke="#b6d6cb"/>
-    <text x="252" y="394" fill="#153b3e" font-size="19" font-weight="600" text-anchor="middle">Aparelho autorizado para esse vínculo?</text>
-    <path d="M466 387 L543 387" fill="none" stroke="#934300" stroke-width="2"/>
-    <path d="M553 387 l-13 -7 l0 14 Z" fill="#934300"/>
-    <text x="508" y="377" fill="#934300" font-size="16" font-weight="600" text-anchor="middle">Não</text>
-    <rect x="556" y="361" width="284" height="52" rx="10" fill="#fff3e8" stroke="#f3dac4"/>
-    <text x="698" y="394" fill="#934300" font-size="18" font-weight="600" text-anchor="middle">403  ·  Aparelho bloqueado</text>
-    <path d="M252 413 L252 443" fill="none" stroke="#016850" stroke-width="2"/>
-    <path d="M252 453 l-7 -13 l14 0 Z" fill="#016850"/>
-    <text x="267" y="439" fill="#016850" font-size="16" font-weight="600" text-anchor="start">Sim</text>
-    <rect x="38" y="455" width="428" height="53" rx="10" fill="#016850" stroke="#016850"/>
-    <text x="252" y="488" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">200  ·  Relatório entregue</text>
-    <text x="698" y="475" fill="#153b3e" font-size="17" font-weight="600" text-anchor="middle">O motivo fica no servidor.</text>
-    <text x="698" y="498" fill="#153b3e" font-size="17" font-weight="400" text-anchor="middle">O 403 não inclui o relatório.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 496" width="760" height="496" role="img" aria-labelledby="title desc">
+<title id="title">Quatro perguntas antes de o relatório abrir</title>
+<desc id="desc">A cada pedido de um relatório que existe, o Flask faz quatro perguntas e para na primeira resposta não. Um: a pessoa entrou na conta? Se não, falta entrar, e a resposta é 401. Dois: ela está no cadastro e pode ler relatórios? Se não, falta a liberação para ler, e a resposta é 403. Três: ela tem vínculo ativo com a empresa do relatório? Se não, falta o vínculo com a empresa, e a resposta é 403. Quatro: este celular está autorizado para ela? Se não, falta liberar este celular, e a resposta é 403. Com quatro respostas sim, o relatório abre, com a resposta 200. Na recusa, nenhum dado do relatório é enviado, e o motivo fica no registro do servidor.</desc>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fd"/><stop offset="1" stop-color="#e2ebf9"/></linearGradient></defs>
+<rect x="1" y="1" width="758" height="494" rx="18" fill="url(#fundo)" stroke="#cdd8e8" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="22" y="40" fill="#14233f" font-size="20" font-weight="700">Quatro perguntas antes de o relatório abrir</text>
+<rect x="644.485" y="21" width="24" height="24" rx="7.2" fill="#17458f" stroke="none" stroke-width="0"/>
+<g transform="translate(649.045 25.56) scale(0.62)" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.500 5v6q0 7 8.500 11 8.500-4 8.500-11V5Z"/><path stroke="#ff9d42" stroke-width="2.600" d="m8 12 3 3 5-6"/></g>
+<text x="676.485" y="37.8" fill="#14233f" font-size="13.5" font-weight="700">CIAM-001</text>
+<text x="24" y="78" fill="#4a5b76" font-size="14" font-weight="700">O que o servidor pergunta</text>
+<text x="414" y="78" fill="#4a5b76" font-size="14" font-weight="700">Se a resposta é “não”, para aqui</text>
+<rect x="22" y="90" width="330" height="56" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="48" cy="118" r="14" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="48" y="123.18" fill="#a34700" font-size="15" font-weight="700" text-anchor="middle">1</text>
+<text x="74" y="123.5" fill="#14233f" font-size="15" font-weight="700">A pessoa entrou na conta?</text>
+<path d="M356 118H406" fill="none" stroke="#b3261e" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M407 118m-7-5.500 7 5.500-7 5.500" fill="none" stroke="#b3261e" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="379" y="110" fill="#a3211a" font-size="13.5" font-weight="700" text-anchor="middle">Não</text>
+<rect x="412" y="90" width="326" height="56" rx="12" fill="#fff" stroke="#eba39c" stroke-width="1.5"/>
+<rect x="425" y="105" width="26" height="26" rx="7.428571428571429" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<path transform="translate(425 105) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#a3211a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="123" fill="#14233f" font-size="14.5" font-weight="700">Falta entrar</text>
+<rect x="690.144" y="108" width="34.8557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="697.144" y="122.7" fill="#4a5b76" font-size="12.5">401</text>
+<path d="M48 149V166" fill="none" stroke="#1e5bb8" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 167m-5.500-7 5.500 7 5.500-7" fill="none" stroke="#1e5bb8" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62" y="164" fill="#0a5c3a" font-size="13.5" font-weight="700">Sim</text>
+<rect x="22" y="172" width="330" height="56" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="48" cy="200" r="14" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="48" y="205.18" fill="#a34700" font-size="15" font-weight="700" text-anchor="middle">2</text>
+<text x="74" y="196" fill="#14233f" font-size="15" font-weight="700">Ela está no cadastro</text>
+<text x="74" y="215" fill="#14233f" font-size="15" font-weight="700">e pode ler relatórios?</text>
+<path d="M356 200H406" fill="none" stroke="#b3261e" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M407 200m-7-5.500 7 5.500-7 5.500" fill="none" stroke="#b3261e" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="379" y="192" fill="#a3211a" font-size="13.5" font-weight="700" text-anchor="middle">Não</text>
+<rect x="412" y="172" width="326" height="56" rx="12" fill="#fff" stroke="#eba39c" stroke-width="1.5"/>
+<rect x="425" y="187" width="26" height="26" rx="7.428571428571429" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<path transform="translate(425 187) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#a3211a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="205" fill="#14233f" font-size="14.5" font-weight="700">Falta a liberação para ler</text>
+<rect x="690.144" y="190" width="34.8557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="697.144" y="204.7" fill="#4a5b76" font-size="12.5">403</text>
+<path d="M48 231V248" fill="none" stroke="#1e5bb8" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 249m-5.500-7 5.500 7 5.500-7" fill="none" stroke="#1e5bb8" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62" y="246" fill="#0a5c3a" font-size="13.5" font-weight="700">Sim</text>
+<rect x="22" y="254" width="330" height="56" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="48" cy="282" r="14" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="48" y="287.18" fill="#a34700" font-size="15" font-weight="700" text-anchor="middle">3</text>
+<text x="74" y="278" fill="#14233f" font-size="15" font-weight="700">Ela tem vínculo ativo com</text>
+<text x="74" y="297" fill="#14233f" font-size="15" font-weight="700">a empresa do relatório?</text>
+<path d="M356 282H406" fill="none" stroke="#b3261e" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M407 282m-7-5.500 7 5.500-7 5.500" fill="none" stroke="#b3261e" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="379" y="274" fill="#a3211a" font-size="13.5" font-weight="700" text-anchor="middle">Não</text>
+<rect x="412" y="254" width="326" height="56" rx="12" fill="#fff" stroke="#eba39c" stroke-width="1.5"/>
+<rect x="425" y="269" width="26" height="26" rx="7.428571428571429" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<path transform="translate(425 269) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#a3211a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="287" fill="#14233f" font-size="14.5" font-weight="700">Falta o vínculo com a empresa</text>
+<rect x="690.144" y="272" width="34.8557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="697.144" y="286.7" fill="#4a5b76" font-size="12.5">403</text>
+<path d="M48 313V330" fill="none" stroke="#1e5bb8" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 331m-5.500-7 5.500 7 5.500-7" fill="none" stroke="#1e5bb8" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62" y="328" fill="#0a5c3a" font-size="13.5" font-weight="700">Sim</text>
+<rect x="22" y="336" width="330" height="56" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="48" cy="364" r="14" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="48" y="369.18" fill="#a34700" font-size="15" font-weight="700" text-anchor="middle">4</text>
+<text x="74" y="360" fill="#14233f" font-size="15" font-weight="700">Este celular está</text>
+<text x="74" y="379" fill="#14233f" font-size="15" font-weight="700">autorizado para ela?</text>
+<path d="M356 364H406" fill="none" stroke="#b3261e" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M407 364m-7-5.500 7 5.500-7 5.500" fill="none" stroke="#b3261e" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="379" y="356" fill="#a3211a" font-size="13.5" font-weight="700" text-anchor="middle">Não</text>
+<rect x="412" y="336" width="326" height="56" rx="12" fill="#fff" stroke="#eba39c" stroke-width="1.5"/>
+<rect x="425" y="351" width="26" height="26" rx="7.428571428571429" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<path transform="translate(425 351) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#a3211a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="462" y="369" fill="#14233f" font-size="14.5" font-weight="700">Falta liberar este celular</text>
+<rect x="690.144" y="354" width="34.8557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="697.144" y="368.7" fill="#4a5b76" font-size="12.5">403</text>
+<path d="M48 395V412" fill="none" stroke="#1e5bb8" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 413m-5.500-7 5.500 7 5.500-7" fill="none" stroke="#1e5bb8" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="62" y="410" fill="#0a5c3a" font-size="13.5" font-weight="700">Sim</text>
+<rect x="22" y="418" width="330" height="56" rx="12" fill="#d5f2e1" stroke="#8accab" stroke-width="1.8"/>
+<rect x="35" y="433" width="26" height="26" rx="7.428571428571429" fill="#0b7a4b" stroke="none" stroke-width="0"/>
+<path transform="translate(35 433) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="451" fill="#0a5c3a" font-size="15.5" font-weight="700">O relatório abre</text>
+<rect x="304.144" y="436" width="34.8557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="311.144" y="450.7" fill="#4a5b76" font-size="12.5">200</text>
+<text x="414" y="432" fill="#4a5b76" font-size="13.5">Na recusa, nenhum dado do relatório é enviado, e o</text>
+<text x="414" y="450" fill="#4a5b76" font-size="13.5">motivo fica no registro do servidor. Em cinza, o</text>
+<text x="414" y="468" fill="#4a5b76" font-size="13.5">código da resposta.</text>
+</g>
 </svg>

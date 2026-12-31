@@ -2,7 +2,7 @@
 
 [Capítulo 4](../../README.md#4-discovery-e-delivery-com-produto-e-tecnologia) · **Apresentação para a liderança** · `Planejado` PowerPoint
 
-**Hoje, conferir a medição antes de mudar a tela.** Na [amostra de quatro pedidos fictícios](../02-dados-e-desempenho/aprovacoes-sem-retomada.md), o REC-A tem uma falha de verificação e o REC-C termina na aprovação. Eu procuraria primeiro uma leitura do REC-C no servidor. Se a coleta perdeu esse evento, muda a conta que justificaria a mudança.
+**Hoje, conferir a medição antes de mudar a tela.** Na [amostra de quatro pedidos fictícios](../02-dados-e-desempenho/aprovacoes-sem-retomada.md), um pedido não tem registro depois da aprovação. Eu procuraria primeiro esse registro no servidor. Se o relatório abriu e o registro se perdeu, a conta que justificaria a mudança está errada.
 
 `Planejado` Três slides no PowerPoint, depois do [teste com pessoas](../01-produto-e-experiencia/prototipo/README.md#teste) e da comparação de dois períodos fictícios. Este é o roteiro.
 
@@ -18,7 +18,7 @@ Se a pessoa souber que precisa aguardar, mas achar que a aprovação já devolve
 
 - **Produto.** Observar se a pessoa volta à verificação sem ajuda e só considera o acesso recuperado quando abre o relatório. Acompanhar a primeira leitura permitida no prazo.
 - **Engenharia.** Repetir a [verificação com falha e com sucesso](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao). A aprovação sozinha deve manter o celular novo pendente, e uma falha deve preservar os dois aparelhos.
-- **Quando rever.** Se a pessoa seguir as instruções e o servidor negar a leitura, investigar o [vínculo com a empresa](../04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) e o [aparelho autorizado](../04-engenharia-iam-ciam/troca-de-aparelho.md) antes de mudar o texto outra vez.
+- **Quando rever.** A pessoa seguiu as instruções e o servidor negou a leitura? Antes de mudar o texto outra vez, eu investigaria o [vínculo com a empresa](../04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) e o [aparelho autorizado](../04-engenharia-iam-ciam/troca-de-aparelho.md).
 
 **Limite.** Uma observação ajuda a formular o próximo teste, e taxas sintéticas exercitam a análise. Nenhuma das duas estima o efeito em clientes reais.
 

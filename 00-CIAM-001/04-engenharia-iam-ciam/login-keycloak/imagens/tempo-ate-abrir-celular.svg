@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 361" width="360" height="361" role="img" aria-labelledby="title desc">
+<title id="title">Da primeira recusa até o relatório abrir</title>
+<desc id="desc">Linha do tempo do operador A. Às 21:22:50, o relatório não abre, e a contagem começa. Às 21:26:00, continua sem abrir, e a contagem não recomeça. Às 21:28:22, o relatório abre, e a contagem termina. Da primeira recusa até o relatório abrir, foram 5 minutos e 32 segundos.</desc>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fd"/><stop offset="1" stop-color="#e2ebf9"/></linearGradient></defs>
+<rect x="1" y="1" width="358" height="359" rx="18" fill="url(#fundo)" stroke="#cdd8e8" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="14" y="34" fill="#14233f" font-size="18" font-weight="700">Da primeira recusa até o relatório abrir</text>
+<rect x="33" y="85.04" width="14" height="178" rx="7" fill="#ffe8d1" stroke="none" stroke-width="0"/>
+<circle cx="40" cy="85.04" r="18" fill="#eff4fc"/>
+<rect x="27" y="72.04" width="26" height="26" rx="7.428571428571429" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<path transform="translate(27 72.04) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#a3211a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="83.04" fill="#14233f" font-size="16.5" font-weight="700">21:22:50</text>
+<text x="146" y="83.04" fill="#a3211a" font-size="14.5" font-weight="700">O relatório não abre</text>
+<text x="70" y="103.04" fill="#4a5b76" font-size="14">A contagem começa aqui.</text>
+<circle cx="40" cy="181.04" r="18" fill="#eff4fc"/>
+<rect x="27" y="168.04" width="26" height="26" rx="7.428571428571429" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<path transform="translate(27 168.04) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#a3211a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="179.04" fill="#14233f" font-size="16.5" font-weight="700">21:26:00</text>
+<text x="146" y="179.04" fill="#a3211a" font-size="14.5" font-weight="700">Continua sem abrir</text>
+<text x="70" y="199.04" fill="#4a5b76" font-size="14">A contagem não recomeça.</text>
+<circle cx="40" cy="263.04" r="18" fill="#eff4fc"/>
+<rect x="27" y="250.04" width="26" height="26" rx="7.428571428571429" fill="#d5f2e1" stroke="none" stroke-width="0"/>
+<path transform="translate(27 250.04) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#0a5c3a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="261.04" fill="#14233f" font-size="16.5" font-weight="700">21:28:22</text>
+<text x="146" y="261.04" fill="#0a5c3a" font-size="14.5" font-weight="700">O relatório abre</text>
+<text x="70" y="281.04" fill="#4a5b76" font-size="14">A contagem termina aqui.</text>
+<rect x="14" y="305.04" width="332" height="40" rx="12" fill="#ffe8d1" stroke="none" stroke-width="0"/>
+<text x="180" y="330.04" fill="#a34700" font-size="14.5" font-weight="700" text-anchor="middle">5 minutos e 32 segundos de espera</text>
+</g>
+</svg>

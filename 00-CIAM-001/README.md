@@ -2,7 +2,7 @@
 
 > “A empresa já aprovou meu pedido. Por que ainda não consigo abrir o relatório?”
 
-**Este laboratório segue um operador que trocou de celular, do pedido até o relatório da empresa abrir de novo.** No caminho, um representante da empresa aprova, o operador confirma a identidade, e o servidor decide se aquele celular pode ler. Cada pasta responde a uma parte da história.
+**Porque a aprovação da empresa é só uma das etapas.** Depois dela, o operador ainda confirma a identidade, e o servidor decide se aquele celular pode ler. Esta página segue o pedido até o relatório abrir de novo, e cada pasta responde a uma parte da história.
 
 | Pasta e pergunta | O que pratico |
 |---|---|
@@ -17,47 +17,53 @@ As telas, os eventos e os testes de acesso são exercícios separados, com pesso
 <a id="problema-e-hipótese"></a>
 <a id="1-o-operador-pede-ajuda-no-celular-novo"></a>
 
-## Evoluir a jornada · De quem é a vez em cada momento
+<a id="evoluir-a-jornada--de-quem-é-a-vez-em-cada-momento"></a>
 
-Esta tabela liga a tela à regra e ao teste. É por ela que uma mudança de texto encontra o controle que não pode regredir.
+## Evoluir a jornada · De quem é a vez em cada etapa?
 
-| Momento | De quem é a vez | O que a tela diz | O que o servidor confere | Testes |
-|---|---|---|---|---|
-| **Espera** | Representante | [Quem aprova e onde](01-produto-e-experiencia/prototipo/README.md#espera) | [A alçada na hora de confirmar](04-engenharia-iam-ciam/alcada-na-confirmacao.md) | [4 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#quem-aprova) |
-| **Aprovado** | Operador | [Que falta confirmar a identidade](01-produto-e-experiencia/prototipo/README.md#aprovado) | [A verificação daquele pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) | [2 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido) |
-| **Leitura** | Operador | [Um de três desfechos](01-produto-e-experiencia/prototipo/README.md#desfechos) | [O vínculo com a empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md) e [o aparelho](04-engenharia-iam-ciam/troca-de-aparelho.md) | [5 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#qual-celular) |
-| **Recuperado** | Ninguém | Que o relatório abriu no celular novo | [Que o pedido não vale outra vez](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo) | [1 teste](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido) |
+**Na aprovação, do representante. Depois, do operador.** Cada linha liga o que a tela diz à regra do servidor e ao teste dessa regra. Se um texto mudar, é aqui que se vê o que precisa continuar valendo.
 
-## Investigar · Onde o pedido parou
+| Etapa e de quem é a vez | O que a tela diz | O que o servidor confere |
+|---|---|---|
+| **Aprovação**<br>Representante | [Quem aprova e onde](01-produto-e-experiencia/prototipo/README.md#espera) | [A alçada na hora de confirmar](04-engenharia-iam-ciam/alcada-na-confirmacao.md)<br>[4 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#quem-aprova) |
+| **Verificação**<br>Operador | [Que falta confirmar a identidade](01-produto-e-experiencia/prototipo/README.md#aprovado) | [A verificação daquele pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao)<br>[2 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido) |
+| **Acesso**<br>Operador | [Um de três desfechos](01-produto-e-experiencia/prototipo/README.md#desfechos) | [O vínculo com a empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md) e [o aparelho](04-engenharia-iam-ciam/troca-de-aparelho.md)<br>[5 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#qual-celular) |
+| **Depois do acesso**<br>Ninguém | Que o relatório abriu no celular novo | [Que o pedido não vale outra vez](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo)<br>[1 teste](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido) |
 
-**O mesmo relato pode esconder situações diferentes, e cada uma pede uma ação.** Antes de mudar a tela ou pedir outro login, eu descobriria qual delas aconteceu.
+<a id="onde-o-pedido-parou"></a>
+<a id="investigar--onde-o-pedido-parou"></a>
+
+## Investigar · O que conferir com a Engenharia em cada caso?
+
+**Depende do último registro do pedido.** O mesmo relato pode esconder situações diferentes, e cada uma pede uma ação. Antes de mudar a tela ou pedir outro login, eu descobriria qual delas aconteceu.
 
 <a id="dispositivos-pj"></a>
 <a id="2-a-empresa-aprova-e-o-operador-volta-ao-celular"></a>
 <a id="3-o-relatório-ainda-não-abriu"></a>
 
-| O que o registro mostra | Onde aparece no laboratório | O que eu faria |
+| O que o registro mostra | O que eu conferiria com a Engenharia | O que Produto pode melhorar |
 |---|---|---|
-| **A verificação falhou.** | [REC-A](02-dados-e-desempenho/aprovacoes-sem-retomada.md), no registro de eventos. | Ver o motivo com a equipe de identidade e conferir se a orientação para tentar de novo está clara. |
-| **Nada depois da aprovação.** | [REC-C](02-dados-e-desempenho/aprovacoes-sem-retomada.md), em que a aprovação é o último evento. | Comparar o servidor com a coleta, pelo mesmo pedido, antes de mexer na tela. |
-| **A leitura foi recusada.** | [Vínculo retirado](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) e [aparelho antigo](04-engenharia-iam-ciam/troca-de-aparelho.md), no Flask local. | Olhar o motivo registrado no servidor. Um novo login não devolve a permissão. |
+| **A verificação falhou,**<br>como no [REC-A](02-dados-e-desempenho/aprovacoes-sem-retomada.md). | O motivo da falha, com a equipe de identidade. | A orientação para tentar de novo. |
+| **Nada depois da aprovação,**<br>como no [REC-C](02-dados-e-desempenho/aprovacoes-sem-retomada.md). | Se um registro se perdeu entre o servidor e a coleta dos dados. | O aviso de que falta um passo, se a pessoa parou ali. |
+| **A leitura foi recusada,**<br>com o [vínculo retirado](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) ou no [aparelho antigo](04-engenharia-iam-ciam/troca-de-aparelho.md). | Qual regra recusou e se ela acertou. Um novo login não devolve a permissão. | O próximo passo na tela, sem revelar a regra. |
 
 Nenhum teste deste laboratório identifica a causa do REC-C.
 
 <a id="indicadores-da-jornada"></a>
 
-## Acompanhar indicadores · Quantos recuperaram o acesso
+## Acompanhar indicadores · Quantos recuperaram o acesso?
 
-Defini [duas taxas](02-dados-e-desempenho/README.md). O login mede a entrada. A recuperação mede a primeira leitura no prazo, depois da aprovação e da verificação.
+**Um de três recuperou o acesso no prazo, na amostra fictícia.** [A conta, pedido por pedido](02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo), mostra por quê. As [duas taxas](02-dados-e-desempenho/README.md) separam entrar na conta de voltar a ler o relatório.
 
-Na [contagem manual](02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo), três dos quatro pedidos completaram os 15 minutos, e **um dos três registrou a retomada**. A amostra só tem recuperações, então ainda não há taxa de login.
-
-O próximo passo é comparar dois períodos fictícios: no [Excel, para localizar a diferença por aparelho](02-dados-e-desempenho/README.md#excel), e no [SQL, para conferir se as duas ferramentas contam os mesmos pedidos](02-dados-e-desempenho/README.md#sql). Mesmo que os totais concordem, um evento perdido na coleta continua faltando nos dois.
+`Planejado` Comparar dois períodos fictícios no [Excel](02-dados-e-desempenho/README.md#excel) e conferir os mesmos pedidos em [SQL](02-dados-e-desempenho/README.md#sql).
 
 <a id="próximos-testes-da-jornada-pj"></a>
 <a id="discovery-e-delivery"></a>
+<a id="discovery-e-delivery--da-observação-à-mudança"></a>
 
-## Discovery e delivery · Da observação à mudança
+## Discovery e delivery · Como uma observação vira mudança?
+
+**Em quatro passos: observar, escolher, entregar e decidir.**
 
 - **Observar.** No [teste com pessoas](01-produto-e-experiencia/prototipo/README.md#teste), ver a primeira ação sem ajuda e perguntar quando a pessoa considera que o acesso voltou.
 - **Escolher.** Se ela insistir durante a espera, avaliar a [sugestão de texto da IA](01-produto-e-experiencia/avaliacao-da-ia.md). Se parar depois da aprovação, o próximo teste é a mensagem que chama de volta para a verificação.
@@ -85,7 +91,9 @@ Uma diferença entre dois períodos fictícios exercita essa decisão. Ela não 
 <a id="critérios-de-aceite-e-provas"></a>
 <a id="4-como-conferir-o-que-foi-provado"></a>
 
-## O que está provado e o que continua em aberto
+## O que está provado e o que continua em aberto?
+
+**Cada parte passou nos próprios testes. Falta provar a recuperação inteira, com pessoas e com tudo conectado.**
 
 | Evidência | O que ela permite concluir | O que continua em aberto |
 |---|---|---|
@@ -101,7 +109,7 @@ Para conferir a saída original de um teste, use os [extratos por etapa](04-enge
 
 ### Próxima verificação de Engenharia
 
-A leitura por empresa já foi testada com o login pelo Keycloak. Seria a vez de levar para esse login o que hoje só existe na simulação: os [dois celulares do mesmo operador](04-engenharia-iam-ciam/README.md#dois-celulares) e a [aprovação do representante](04-engenharia-iam-ciam/README.md#confirmacao). Os dois dependem de ajustes na aplicação.
+Levar para o login pelo Keycloak o que hoje só existe na simulação: os [dois celulares do mesmo operador](04-engenharia-iam-ciam/README.md#dois-celulares) e a [aprovação do representante](04-engenharia-iam-ciam/README.md#confirmacao). Os dois dependem de ajustes na aplicação.
 
 <a id="referências-públicas-e-escolhas-do-laboratório"></a>
 

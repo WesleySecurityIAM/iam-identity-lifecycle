@@ -5,13 +5,13 @@
 <a id="execucao"></a>
 <a id="validacao"></a>
 
-| O que conferi | Antes | Depois | Prova |
-|---|---|---|---|
-| **RH × Entra** | Desligada no RH, conta habilitada: exceção | Conforme | [Exceção](../reconciliacao-2026-09-23/excecoes-entra.csv) e [comparação final](08-validacao-final.md) |
-| **Conta** | [Habilitada](../inventario-entra-2026-09-23/05-carla-conta-habilitada.png) | Desabilitada às 17:10:26 | [Auditoria](05-auditoria-leaver.md) e [perfil](02-carla-conta-desabilitada.png) |
-| **Sessões** | Não avaliadas | Revogação registrada às 17:15:36 | [Significado do evento](05-auditoria-leaver.md#revogacao) |
-| **Grupo `GG_FIN_READ`** | [Membro](../inventario-entra-2026-09-23/01-carla-grupos.png) | Retirada às 17:17:18 | [Auditoria](05-auditoria-leaver.md) e [sem grupos](03-carla-sem-grupos.png) |
-| **Nova entrada** | Não testada | **Negada às 17:29:19** | [Log e captura](06-sign-in-bloqueado.md) |
+| O que conferi | Antes | Depois, com a prova |
+|---|---|---|
+| **RH × Entra** | Desligada no RH, conta habilitada: exceção | Conforme<br>[Exceção](../reconciliacao-2026-09-23/excecoes-entra.csv) e [comparação final](08-validacao-final.md) |
+| **Conta** | [Habilitada](../inventario-entra-2026-09-23/05-carla-conta-habilitada.png) | Desabilitada às 17:10:26<br>[Auditoria](05-auditoria-leaver.md) e [perfil](02-carla-conta-desabilitada.png) |
+| **Sessões** | Não avaliadas | Revogação registrada às 17:15:36<br>[Significado do evento](05-auditoria-leaver.md#revogacao) |
+| **Grupo `GG_FIN_READ`** | [Membro](../inventario-entra-2026-09-23/01-carla-grupos.png) | Retirada às 17:17:18<br>[Auditoria](05-auditoria-leaver.md) e [sem grupos](03-carla-sem-grupos.png) |
+| **Nova entrada** | Não testada | **Negada às 17:29:19**<br>[Log e captura](06-sign-in-bloqueado.md) |
 
 **Por que testar a entrada.** A auditoria mostra que a conta foi desabilitada. Só a tentativa mostra o efeito para quem tenta entrar.
 
@@ -30,7 +30,7 @@
 - **Decisão simulada.** Wesley solicitou e executou o tratamento. O registro é das 17:10 e o bloqueio das 17:10:26, o que não comprova aprovação anterior à ação. O [dono do grupo](01-owner-grupo-financeiro.png) aparece como apoio, sem provar aprovação de negócio.
 - **Auditoria.** Cinco eventos representam três ações, em UTC−03:00: `AccountEnabled` de true para false, `Update StsRefreshTokenValidFrom Timestamp` e remoção do grupo.
 - **Alcance.** O código `50057` comprova a entrada negada por conta desabilitada e não valida a senha. A comparação cadastral não verifica grupos. Não houve teste em aplicação financeira, no Azure RBAC ou no AD, que era independente.
-- **Capturas.** Sem edição e sem fuso nas telas de grupos, papéis e aplicações. A captura que acompanha o log da entrada negada é apoio visual, sem horário. Os extratos omitem IPs e identificadores de sessão.
+- **Capturas.** Uma tarja cinza cobre o domínio da conta. Fora isso, sem edição. As telas de grupos, papéis e aplicações não mostram o fuso. A captura que acompanha o log da entrada negada é apoio visual, sem horário. Os extratos omitem IPs e identificadores de sessão.
 
 </details>
 

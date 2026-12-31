@@ -4,7 +4,7 @@
 
 > “Pedi meu acesso de volta no celular novo. Quem garante que ninguém mais usa esse pedido?”
 
-**Quem garante são as regras do servidor, e nos 12 testes todas responderam como previsto.** Elas não deixam outra empresa aprovar o pedido, nem o pedido valer duas vezes, nem o relatório abrir para quem não tem acesso. Cada teste muda uma condição só, como tirar o poder de aprovar de um representante, e compara o que eu esperava com o que o servidor fez. As pessoas, as contas e os celulares são simulados em Python e Flask, sem navegador.
+**Quem garante são as regras do servidor, e nos 12 testes todas responderam como previsto.** Elas não deixam outra empresa aprovar o pedido, nem o pedido valer duas vezes, nem o relatório abrir para quem não tem acesso. Cada teste muda uma condição só, como tirar o poder de aprovar de um representante. Depois, compara o que eu esperava com o que o servidor fez. As pessoas, as contas e os celulares são simulados em Python e Flask, sem navegador.
 
 **Prefere começar pela técnica?** Veja no código: [Qual regra decide quem pode ler?](primeiro_teste.py#L25-L47) · [Qual regra decide quem pode aprovar?](teste_aprovacao.py#L19-L51)
 
@@ -17,7 +17,7 @@
 
 ## A história em quatro perguntas
 
-O operador A troca de celular e pede o acesso de volta. Até o relatório abrir, quatro perguntas precisam da resposta certa: quem aprova, qual celular vale, de qual empresa são os dados e quando o pedido termina.
+O operador A troca de celular e pede o acesso de volta. Até o relatório abrir, quatro perguntas precisam da resposta certa. Quem aprova? Qual celular vale? De qual empresa são os dados? E quando o pedido termina?
 
 <a id="quem-aprova"></a>
 <a id="aprovação-pelo-representante"></a>
@@ -149,14 +149,14 @@ O [GitHub Actions](../../../.github/workflows/matriz-ciam-001.yml) repete os 12 
 
 Para rodar um teste, acrescente o nome curto dele no fim do comando. Por exemplo, `reproduzir.py alcada-retirada`.
 
-| Pergunta | Nomes curtos | Código | Saída de 30/12 |
-|---|---|---|---|
-| **1. Quem aprova** | `aprovacao`<br>`alcada-retirada`<br>`outra-empresa`<br>`outro-representante` | [Confirmação pelo representante](teste_aprovacao.py#L59-L135) | [Quatro decisões](rodada-03.txt#L3-L47) |
-| **2. Qual celular** | `troca-de-celular` | [Duas sessões e a troca](primeiro_teste.py#L128-L166) | [Quatro leituras](rodada-03.txt#L49-L58) |
-| **3. Qual empresa** | `operador-a`<br>`operador-b`<br>`relatorio-de-outra-empresa`<br>`vinculo-retirado` | [Leitura por empresa](primeiro_teste.py#L61-L89) e [vínculo retirado](primeiro_teste.py#L92-L118) | [Cinco leituras](rodada-03.txt#L60-L85) |
-| **4. Fim do pedido** | `verificacao-falha`<br>`pedido-repetido`<br>`segundo-pedido` | [Verificação e fim do pedido](teste_verificacao.py#L62-L129) e [dois pedidos](teste_aprovacao_por_pedido.py#L35-L72) | [Três pedidos](rodada-03.txt#L87-L112) |
+| Pergunta e nomes curtos | Código | Saída de 30/12 |
+|---|---|---|
+| **1. Quem aprova**<br>`aprovacao`<br>`alcada-retirada`<br>`outra-empresa`<br>`outro-representante` | [Confirmação pelo representante](teste_aprovacao.py#L59-L135) | [Quatro decisões](rodada-03.txt#L3-L47) |
+| **2. Qual celular**<br>`troca-de-celular` | [Duas sessões e a troca](primeiro_teste.py#L128-L166) | [Quatro leituras](rodada-03.txt#L49-L58) |
+| **3. Qual empresa**<br>`operador-a`<br>`operador-b`<br>`relatorio-de-outra-empresa`<br>`vinculo-retirado` | [Leitura por empresa](primeiro_teste.py#L61-L89) e [vínculo retirado](primeiro_teste.py#L92-L118) | [Cinco leituras](rodada-03.txt#L60-L85) |
+| **4. Fim do pedido**<br>`verificacao-falha`<br>`pedido-repetido`<br>`segundo-pedido` | [Verificação e fim do pedido](teste_verificacao.py#L62-L129) e [dois pedidos](teste_aprovacao_por_pedido.py#L35-L72) | [Três pedidos](rodada-03.txt#L87-L112) |
 
-As rodadas de [15/12](rodada-01.txt) e [20/12](rodada-02.txt) deram os mesmos resultados. Nelas, cada teste aparece com um código, na mesma ordem dos quadros acima: `A01` a `A04` na pergunta 1, `D01` na 2, `L01` a `L04` na 3 e `V01` a `V03` na 4.
+As rodadas de [15/12](rodada-01.txt) e [20/12](rodada-02.txt) deram os mesmos resultados. Nelas, cada teste aparece com um código, na mesma ordem dos quadros acima. São `A01` a `A04` na pergunta 1, `D01` na 2, `L01` a `L04` na 3 e `V01` a `V03` na 4.
 
 **Limite.** Os pedidos ficam em memória, e a troca foi testada em sequência, sem pedidos ao mesmo tempo nem banco de dados. A simulação não comprova a identidade real, a posse criptográfica do aparelho, a revogação emergencial, a expiração nem o cancelamento.
 

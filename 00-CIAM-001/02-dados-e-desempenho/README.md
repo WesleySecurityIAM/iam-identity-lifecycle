@@ -18,9 +18,9 @@
 ## Regras para a conta ser confiável
 
 1. **Mesmo prazo para todos.** São 15 minutos, contados do início da tentativa. É uma escolha do laboratório, e não uma regra de banco. A data de início, em UTC, define o período, mesmo que a leitura aconteça depois da meia-noite.
-2. **Sem duplicados.** Cópias idênticas saem pelo `event_id`. Se o mesmo ID tiver conteúdo diferente, é preciso investigar antes de fechar o número.
-3. **Uma vez por tentativa.** Cada `attempt_id` conta uma vez por jornada. Prazo em aberto fica separado, e taxa sem denominador aparece como indisponível.
-4. **Períodos comparáveis.** Mesma duração e mesma regra, com frações, taxas e diferença em pontos percentuais. Antes de interpretar, conferir se mudou a proporção de aparelhos novos e conhecidos.
+2. **Sem duplicados.** Se o mesmo evento aparecer duas vezes, ele conta uma. O que identifica cada evento é o `event_id`. Se dois conteúdos diferentes tiverem o mesmo número, investigo antes de fechar a conta.
+3. **Uma vez por tentativa.** Cada tentativa, identificada pelo `attempt_id`, conta uma vez por jornada. Quem ainda está no prazo fica separado. Se não houver tentativas para dividir, a taxa aparece como indisponível.
+4. **Períodos comparáveis.** Os dois têm a mesma duração e a mesma regra. Mostro a fração, a taxa e a diferença em pontos percentuais. Antes de interpretar, confiro se mudou a proporção de aparelhos novos e conhecidos.
 
 <a id="proximas-entregas"></a>
 
@@ -32,7 +32,7 @@ Hoje a amostra só tem recuperações em aparelhos novos. Para comparar período
 
 ### Relatos · Em que etapa os clientes PJ dizem que pararam?
 
-`Planejado` Vou ler relatos públicos de clientes PJ, marcar em que etapa cada pessoa ficou parada e contar no Excel. O resultado ajuda a escolher qual tela testar primeiro.
+`Planejado` **É o que os relatos públicos vão mostrar.** Vou ler cada um, marcar em que etapa a pessoa ficou parada e contar no Excel. O resultado ajuda a escolher qual tela testar primeiro.
 
 **Limite.** Quem reclama em público é só uma parte dos clientes. A contagem não compara bancos nem mostra com que frequência o problema acontece.
 
@@ -40,7 +40,7 @@ Hoje a amostra só tem recuperações em aparelhos novos. Para comparar período
 
 ### Excel · Onde investigar uma mudança na recuperação?
 
-`Planejado` Se a taxa de login subir e a de recuperação cair, quero saber se isso ocorre em todos os aparelhos. Vou montar uma linha por tentativa e uma tabela dinâmica por período e tipo de aparelho.
+`Planejado` **É o que a comparação de dois períodos vai mostrar.** Se a taxa de login subir e a de recuperação cair, quero saber se isso ocorre em todos os aparelhos. Vou montar uma linha por tentativa e uma tabela dinâmica por período e tipo de aparelho.
 
 **Decisão de Produto.** Se a diferença estiver nos celulares novos, separar os pedidos aprovados pelo último evento. Se aparecer só no total, conferir se mudou a proporção de aparelhos.
 
@@ -48,7 +48,7 @@ Hoje a amostra só tem recuperações em aparelhos novos. Para comparar período
 
 ### SQL · Os mesmos pedidos explicam a taxa nas duas ferramentas?
 
-`Planejado` Vou refazer os indicadores no SQLite, a partir do mesmo CSV, e comparar com o Excel as listas de `attempt_id`. Totais iguais podem esconder pedidos diferentes.
+`Planejado` **É o que a conferência vai mostrar.** Vou refazer os indicadores no SQLite, a partir do mesmo CSV. Depois, comparo com o Excel quais tentativas entraram na conta. Totais iguais podem esconder pedidos diferentes.
 
 | Caso de conferência | Resultado esperado | Erro que ele revela |
 |---|---|---|

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 660" width="360" height="660" role="img" aria-labelledby="title desc">
+<title id="title">Isabela e Ana pedem o mesmo relatório</title>
+<desc id="desc">Isabela e Ana entraram e pedem o mesmo relatório. O servidor faz duas perguntas: a conta é do diretório da empresa, identificado por tid, e é a conta liberada para ler, identificada por oid? Isabela, com a Conta 7 no Diretório 1, passa nas duas, e o relatório abre, com 200. Ana, com a Conta 8 no mesmo diretório, para na segunda, e o relatório não abre, com 403.</desc>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fd"/><stop offset="1" stop-color="#e2ebf9"/></linearGradient></defs>
+<rect x="1" y="1" width="358" height="658" rx="18" fill="url(#fundo)" stroke="#cdd8e8" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="14" y="34" fill="#14233f" font-size="18" font-weight="700">Isabela e Ana pedem</text>
+<text x="14" y="57" fill="#14233f" font-size="18" font-weight="700">o mesmo relatório</text>
+<rect x="14" y="82" width="332" height="56" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="46" cy="110" r="19" fill="#1e5bb8"/>
+<text x="46" y="116.84" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">I</text>
+<text x="78" y="107" fill="#14233f" font-size="16" font-weight="700">Isabela</text>
+<text x="78" y="125" fill="#4a5b76" font-size="13.5">já entrou na conta</text>
+<rect x="14" y="146" width="332" height="124" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<rect x="28" y="164" width="26" height="26" rx="7.428571428571429" fill="#d5f2e1" stroke="none" stroke-width="0"/>
+<path transform="translate(28 164) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#0a5c3a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="173" fill="#14233f" font-size="14.5" font-weight="700">É do diretório da empresa?</text>
+<text x="64" y="192" fill="#0a5c3a" font-size="14">Sim, Diretório 1</text>
+<path d="M28 208h304" stroke="#e2e9f3" stroke-width="1.5"/>
+<rect x="28" y="226" width="26" height="26" rx="7.428571428571429" fill="#d5f2e1" stroke="none" stroke-width="0"/>
+<path transform="translate(28 226) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#0a5c3a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="235" fill="#14233f" font-size="14.5" font-weight="700">É a conta liberada para ler?</text>
+<text x="64" y="254" fill="#0a5c3a" font-size="14">Sim, Conta 7</text>
+<rect x="14" y="278" width="332" height="48" rx="12" fill="#d5f2e1" stroke="#8accab" stroke-width="1.8"/>
+<rect x="27" y="289" width="26" height="26" rx="7.428571428571429" fill="#0b7a4b" stroke="none" stroke-width="0"/>
+<path transform="translate(27 289) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="307.5" fill="#0a5c3a" font-size="15.5" font-weight="700">O relatório abre</text>
+<rect x="299.144" y="292" width="34.8557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="306.144" y="306.7" fill="#4a5b76" font-size="12.5">200</text>
+<rect x="14" y="346" width="332" height="56" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<circle cx="46" cy="374" r="19" fill="#1e5bb8"/>
+<text x="46" y="380.84" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<text x="78" y="371" fill="#14233f" font-size="16" font-weight="700">Ana</text>
+<text x="78" y="389" fill="#4a5b76" font-size="13.5">já entrou na conta</text>
+<rect x="14" y="410" width="332" height="124" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<rect x="28" y="428" width="26" height="26" rx="7.428571428571429" fill="#d5f2e1" stroke="none" stroke-width="0"/>
+<path transform="translate(28 428) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#0a5c3a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="437" fill="#14233f" font-size="14.5" font-weight="700">É do diretório da empresa?</text>
+<text x="64" y="456" fill="#0a5c3a" font-size="14">Sim, Diretório 1</text>
+<rect x="18" y="476" width="324" height="54" rx="9" fill="#fdf0ee" stroke="none" stroke-width="0"/>
+<path d="M28 472h304" stroke="#e2e9f3" stroke-width="1.5"/>
+<rect x="28" y="490" width="26" height="26" rx="7.428571428571429" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<path transform="translate(28 490) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#a3211a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="499" fill="#14233f" font-size="14.5" font-weight="700">É a conta liberada para ler?</text>
+<text x="64" y="518" fill="#a3211a" font-size="14" font-weight="700">Não, é a Conta 8</text>
+<rect x="14" y="542" width="332" height="48" rx="12" fill="#fddcd8" stroke="#eba39c" stroke-width="1.8"/>
+<rect x="27" y="553" width="26" height="26" rx="7.428571428571429" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<path transform="translate(27 553) scale(0.928571)" d="M9 9l10 10m0-10l-10 10" fill="none" stroke="#a3211a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="571.5" fill="#a3211a" font-size="15.5" font-weight="700">O relatório não abre</text>
+<rect x="299.144" y="556" width="34.8557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="306.144" y="570.7" fill="#4a5b76" font-size="12.5">403</text>
+<rect x="14" y="604" width="79.3076" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="21" y="618.7" fill="#4a5b76" font-size="12.5">diretório: tid</text>
+<rect x="103.308" y="604" width="68.2053" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="110.308" y="618.7" fill="#4a5b76" font-size="12.5">conta: oid</text>
+<text x="14" y="644" fill="#4a5b76" font-size="13">Os números são fictícios. Em cinza, o nome técnico.</text>
+</g>
+</svg>

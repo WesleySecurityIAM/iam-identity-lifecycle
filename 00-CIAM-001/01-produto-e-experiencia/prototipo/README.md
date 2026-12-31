@@ -12,7 +12,7 @@
   <a href="https://wesleysecurityiam.github.io/iam-identity-lifecycle/"><img src="compartilhar.png" width="72%" alt="Abrir o protótipo. O cliente entende o que fazer em cada etapa? Ao lado, a primeira tela no celular, com o botão Solicitar recuperação."></a>
 </p>
 
-**[Abrir o protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** · Funciona no computador e no celular, sem instalação nem conta. Marca neutra e dados fictícios.
+**[Abrir o protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** · Funciona no computador e no celular, sem instalação nem conta. A marca CIAM-001 e os dados são fictícios.
 
 <details>
 <summary>Roteiro de três passos para percorrer as telas</summary>
@@ -29,12 +29,14 @@ Para usar sem internet, [baixe o ZIP](https://github.com/WesleySecurityIAM/iam-i
 
 ## Qual mensagem de espera deixa claro quem aprova?
 
-Nas duas versões, o pedido está pendente e a regra de aprovação é a mesma. Muda só o que a tela diz.
+**Só a proposta diz quem aprova e onde.** Nas duas versões, o pedido está pendente e a regra de aprovação é a mesma. Muda só o que a tela diz.
 
-| Versão inicial | Proposta para teste |
-|:---:|:---:|
-| <img src="inicial.png" width="285" alt="Pedido em análise. A liberação está pendente no canal da empresa. Botão Continuar recuperação."> | <img src="espera.png" width="285" alt="Aguardando liberação do representante em computador habilitado. Botão Consultar andamento."> |
-| “Continuar recuperação” pode sugerir que o avanço depende do operador. | Diz quem aprova e onde. “Consultar andamento” descreve o que o toque faz. |
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="espera-lado-a-lado-celular.png">
+    <img src="espera-lado-a-lado.png" width="760" alt="As duas telas de espera, lado a lado. Na versão inicial, o título é Pedido em análise e o botão é Continuar recuperação. Ela não diz quem aprova, e o botão parece avançar o pedido. Na proposta para teste, o título é Aguardando liberação, e o texto diz que um representante da Empresa A precisa liberar o pedido em um computador habilitado. O botão é Consultar andamento, que descreve o que o toque faz.">
+  </picture>
+</p>
 
 A proposta veio da IA, e a [conferência do texto](../avaliacao-da-ia.md) está em outra página. A escolha depende do [teste com pessoas](#teste).
 
@@ -42,53 +44,79 @@ A proposta veio da IA, e a [conferência do texto](../avaliacao-da-ia.md) está 
 
 ## O que a tela diz depois da aprovação?
 
+**Que ainda falta um passo, e que a vez é do operador.** O botão **Continuar recuperação** abre a verificação no celular novo.
+
 <p align="center">
-  <img src="aprovado.png" width="235" alt="Falta um passo: confirme sua identidade. A Empresa A aprovou o pedido e o acesso continua bloqueado até a verificação.">
+  <img src="aprovado.png" width="260" alt="Falta um passo: confirme sua identidade. A Empresa A aprovou o pedido e o acesso continua bloqueado até a verificação.">
 </p>
 
-**Que ainda falta um passo, e que a vez é do operador.** O botão **Continuar recuperação** abre a verificação no celular novo. Se ele relatar que continua sem acesso, o caminho é [investigar o último evento do pedido](../../02-dados-e-desempenho/aprovacoes-sem-retomada.md).
+**Antes,** a tela dizia “Pedido aprovado”, com o mesmo símbolo de sucesso da tela final. A pessoa podia achar que o acesso já tinha voltado. Agora o título diz o que falta. A nova versão ainda precisa passar pelo [teste com pessoas](#teste).
 
-**O que mudou em 21/12.** Até 20/12, esta tela se chamava “Pedido aprovado” e usava o mesmo símbolo de sucesso da tela final. A pessoa podia entender a aprovação como acesso de volta. Agora o título diz o que falta. A nova versão ainda precisa passar pelo [teste com pessoas](#teste).
+Se ela fizer a verificação e continuar sem acesso, o caminho é [ver até onde o pedido chegou](../../02-dados-e-desempenho/aprovacoes-sem-retomada.md).
 
 <a id="desfechos"></a>
 
 ## O que a pessoa pode fazer em cada desfecho?
 
-| Acesso recuperado | Verificação sem sucesso | Leitura negada |
-|:---:|:---:|:---:|
-| <img src="retomada.png" width="235" alt="Relatório aberto. Acesso recuperado."> | <img src="falha.png" width="235" alt="Identidade sem confirmação. Tentar novamente."> | <img src="negada.png" width="235" alt="Relatório indisponível. Conferir permissão com a empresa."> |
-| O relatório abriu no celular novo. | O celular continua bloqueado. A pessoa pode tentar de novo. | A identidade foi verificada, mas a leitura foi recusada. A empresa precisa conferir a permissão. |
-| [Quando contar a retomada](../../02-dados-e-desempenho/README.md) | [Como o servidor preserva os aparelhos](../../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao) | [Como conferir o vínculo com a empresa](../../04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) |
+**Se o relatório abriu, está pronto. Se a verificação falhou, ela tenta de novo. Se a leitura foi recusada, ela fala com a empresa.**
 
-A terceira tela ilustra uma hipótese. No Flask, a troca de aparelho e a perda de vínculo foram testadas em separado. Ainda falta retirar o vínculo entre a verificação e a primeira leitura do mesmo pedido.
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="como-termina-celular.png">
+    <img src="como-termina.png" width="760" alt="O que a pessoa pode fazer em cada final. Um, o relatório abriu: as quatro etapas estão completas, e está pronto. Dois, a verificação falhou: o botão Tentar novamente aparece, e ela pode tentar de novo. Três, a leitura foi recusada: a tela orienta a falar com a pessoa responsável pelos acessos da Empresa A e informar o pedido REC-001.">
+  </picture>
+</p>
+
+**A regra por trás de cada tela:**
+
+1. [Quando o acesso conta como recuperado](../../02-dados-e-desempenho/README.md)
+2. [Por que o celular novo segue bloqueado se a verificação falha](../../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao)
+3. [O que acontece quando o vínculo com a empresa é retirado](../../04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo)
+
+A terceira tela ainda é uma hipótese. No servidor, a troca de celular e a perda de vínculo foram testadas em separado, e não no mesmo pedido.
+
+<details>
+<summary>O que o uso mostrou, e o que mudou nas telas</summary>
+
+- **21/12.** A tela da aprovação deixou de usar o símbolo de sucesso da tela final.
+- **22/12.** Na página publicada, escolher um final ou um texto parecia não fazer nada, porque a mudança só aparecia etapas depois. Os 30 percursos passavam, pois sempre seguiam o caminho completo. A tela agora muda na hora, e o teste confere cada escolha.
+- **31/12.** A tela final dizia que o relatório abriu, mas não mostrava nada dele. Agora mostra os números do mês. A tela da recusa diz com quem falar primeiro e, se não resolver, quem procurar depois. É a mesma ordem da [mensagem de recusa do login](../../04-engenharia-iam-ciam/login-keycloak/README.md#duas-melhorias).
+
+</details>
 
 <a id="teste"></a>
+<a id="teste-com-pessoas"></a>
 
-## Teste com pessoas
+## O que a pessoa faz primeiro, sem ajuda?
 
-`Planejado` O teste vai decidir entre manter a orientação ou mudar o trecho que deixa a pessoa em dúvida. Escolher o texto de espera e usar **Mostrar só o celular**, que esconde o painel. Sem explicar os controles, propor a tarefa a uma pessoa por vez.
+`Planejado` **É o que o teste com pessoas vai mostrar.** Uma pessoa por vez recebe só o celular, sem explicação, e esta tarefa:
 
 > Você trocou de celular e já pediu para voltar a acessar a empresa. Mostre o que faria agora.
+
+Com a resposta, eu decido entre manter a orientação ou mudar o trecho que deixa a pessoa em dúvida. A observação alimenta os [critérios do backlog](../hipotese-e-reteste.md#decisao).
+
+<details>
+<summary>O que vou observar em cada momento</summary>
 
 | Momento | O que observar ou perguntar |
 |---|---|
 | **Espera** | Qual foi a primeira ação? Quem deve agir, em qual canal, e como a pessoa saberá que o acesso voltou? |
 | **Depois da aprovação** (**Alt+A** simula) | Ela procura a verificação e tenta abrir o relatório? |
-| **Leitura negada** | “O que você consegue fazer agora?” A última etapa aparece em outra cor. Se ela achar que recuperou o acesso, rever a mensagem antes de mexer na barra. |
+| **Leitura negada** | “O que você consegue fazer agora?” A última etapa aparece em outra cor. Se ela achar que recuperou o acesso, rever a mensagem antes de mexer nas etapas. |
 
-Registrar a versão, a ordem e a dificuldade, sem identificar participantes. A observação alimenta os [critérios do backlog](../hipotese-e-reteste.md#decisao).
+Escolher o texto de espera e usar **Mostrar só o celular**, que esconde o painel. Registrar a versão, a ordem e a dificuldade, sem identificar participantes.
+
+</details>
 
 <a id="validacao-tecnica"></a>
 
-## O que os 30 percursos automatizados conferem
+## O que os 30 percursos automatizados conferem?
 
 [![Protótipo CIAM-001 · 30 percursos](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml)
 
-Duas versões, três desfechos e cinco larguras de tela (320, 390, 820, 1366 e 1440 px). O [teste](teste-navegacao.cjs) confere que cada escolha do painel muda a tela na hora, as mensagens, a consulta sem aprovação e que o símbolo de sucesso e a barra completa só aparecem no acesso recuperado. O GitHub Actions repete tudo a cada mudança no protótipo e só publica a página se os 30 passarem.
+**Que cada tela mostra a etapa certa e que consultar não aprova nada.** São duas versões, três desfechos e cinco larguras de tela, de 320 a 1440 px. No [teste](teste-navegacao.cjs), o símbolo de sucesso, as quatro etapas completas e as linhas do relatório só podem aparecer no acesso recuperado. Ele também mede o contraste das letras e da linha que mostra onde o teclado está. O GitHub Actions repete tudo a cada mudança no protótipo e só publica a página se os 30 passarem.
 
-**O que o uso mostrou em 22/12.** Na página publicada, escolher um final ou um texto parecia não fazer nada, porque a mudança só aparecia etapas depois. Os 30 percursos passavam, pois sempre seguiam o caminho completo. A tela agora muda na hora, e o teste confere cada escolha.
-
-**Limite.** Os percursos conferem botões no Edge, em computador. Não provam que uma pessoa entende a tela. A interface não autentica ninguém, não guarda pedidos e não se conecta ao Flask.
+**O que eles não provam** é que uma pessoa entende a tela. Eles conferem botões no Edge, em computador. A interface não autentica ninguém, não guarda pedidos e não se conecta ao Flask.
 
 <details>
 <summary>Como reproduzir os 30 percursos</summary>

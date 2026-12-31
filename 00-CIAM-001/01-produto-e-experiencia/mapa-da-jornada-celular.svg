@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 627" width="360" height="627" role="img" aria-labelledby="title desc">
+<title id="title">De quem é a vez em cada etapa?</title>
+<desc id="desc">Mapa da jornada em quatro etapas, com duas pessoas e dois canais. Um, pedido: o operador pede a recuperação no celular novo. Dois, aprovação: a vez é do representante, que avalia e libera o pedido no computador habilitado, enquanto o operador só consulta o andamento. Três, verificação: a vez volta para o operador, que verifica a identidade no celular novo. Quatro, acesso: o operador abre o relatório. O acesso continua bloqueado nas três primeiras etapas, mesmo depois da aprovação, e só é recuperado na quarta.</desc>
+<defs><linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fd"/><stop offset="1" stop-color="#e2ebf9"/></linearGradient></defs>
+<rect x="1" y="1" width="358" height="625" rx="18" fill="url(#fundo)" stroke="#cdd8e8" stroke-width="1.5"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="14" y="14" width="22" height="22" rx="6.6" fill="#17458f" stroke="none" stroke-width="0"/>
+<g transform="translate(18.18 18.18) scale(0.568333)" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.500 5v6q0 7 8.500 11 8.500-4 8.500-11V5Z"/><path stroke="#ff9d42" stroke-width="2.600" d="m8 12 3 3 5-6"/></g>
+<text x="44" y="29.8" fill="#14233f" font-size="13.5" font-weight="700">CIAM-001</text>
+<text x="14" y="62" fill="#14233f" font-size="18" font-weight="700">De quem é a vez em cada etapa?</text>
+<path d="M27 136V233" stroke="#a9bfe0" stroke-width="2"/>
+<path d="M27 259V375" stroke="#a9bfe0" stroke-width="2"/>
+<path d="M27 401V517" stroke="#a9bfe0" stroke-width="2"/>
+<rect x="52" y="95" width="294" height="111" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<rect x="64" y="107" width="30" height="30" rx="8.4" fill="#e5eefb" stroke="none" stroke-width="0"/>
+<g transform="translate(70.3 113.3) scale(0.725)" fill="none" stroke="#1e5bb8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></g>
+<text x="104" y="120" fill="#14233f" font-size="14" font-weight="700">Pedido</text>
+<text x="104" y="138" fill="#4a5b76" font-size="13">Operador, no celular novo</text>
+<text x="66" y="165" fill="#14233f" font-size="16" font-weight="700">Pede a recuperação</text>
+<text x="66" y="185" fill="#4a5b76" font-size="14">Não precisa do celular antigo.</text>
+<circle cx="27" cy="123" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="27" y="127.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">1</text>
+<rect x="52" y="218" width="294" height="130" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<rect x="64" y="230" width="30" height="30" rx="8.4" fill="#1e5bb8" stroke="none" stroke-width="0"/>
+<g transform="translate(70.3 236.3) scale(0.725)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4.500 0h9"/></g>
+<text x="104" y="243" fill="#14233f" font-size="14" font-weight="700">Aprovação</text>
+<text x="104" y="261" fill="#4a5b76" font-size="13">Representante, no computador</text>
+<text x="66" y="288" fill="#14233f" font-size="16" font-weight="700">Avalia e libera o pedido</text>
+<text x="66" y="308" fill="#4a5b76" font-size="14">Enquanto isso, o operador</text>
+<text x="66" y="327" fill="#4a5b76" font-size="14">só consulta o andamento.</text>
+<circle cx="27" cy="246" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="27" y="250.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<rect x="52" y="360" width="294" height="130" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
+<rect x="64" y="372" width="30" height="30" rx="8.4" fill="#e5eefb" stroke="none" stroke-width="0"/>
+<g transform="translate(70.3 378.3) scale(0.725)" fill="none" stroke="#1e5bb8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></g>
+<text x="104" y="385" fill="#14233f" font-size="14" font-weight="700">Verificação</text>
+<text x="104" y="403" fill="#4a5b76" font-size="13">Operador, no celular novo</text>
+<text x="66" y="430" fill="#14233f" font-size="16" font-weight="700">Verifica a identidade</text>
+<text x="66" y="450" fill="#4a5b76" font-size="14">A empresa já aprovou, e o</text>
+<text x="66" y="469" fill="#4a5b76" font-size="14">relatório ainda não abre.</text>
+<circle cx="27" cy="388" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="27" y="392.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">3</text>
+<rect x="52" y="502" width="294" height="111" rx="12" fill="#fff" stroke="#8accab" stroke-width="1.8"/>
+<rect x="64" y="514" width="30" height="30" rx="8.4" fill="#e5eefb" stroke="none" stroke-width="0"/>
+<g transform="translate(70.3 520.3) scale(0.725)" fill="none" stroke="#1e5bb8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></g>
+<text x="104" y="527" fill="#14233f" font-size="14" font-weight="700">Acesso</text>
+<text x="104" y="545" fill="#4a5b76" font-size="13">Operador, no celular novo</text>
+<text x="66" y="572" fill="#14233f" font-size="16" font-weight="700">Abre o relatório</text>
+<text x="66" y="592" fill="#0a5c3a" font-size="14" font-weight="700">Só aqui o acesso foi recuperado.</text>
+<circle cx="27" cy="530" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
+<text x="27" y="534.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">4</text>
+<rect x="308" y="516" width="24" height="24" rx="6.857142857142857" fill="#0b7a4b" stroke="none" stroke-width="0"/>
+<path transform="translate(308 516) scale(0.857143)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

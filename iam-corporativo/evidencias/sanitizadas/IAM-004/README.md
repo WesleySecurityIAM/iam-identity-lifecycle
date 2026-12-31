@@ -58,6 +58,6 @@ O ticket registra Wesley como responsável pela decisão didática e Fernanda So
 - O teste `runas` não documenta eventual redefinição prévia de senha nem encerramento de sessões existentes. A revogação no Entra não comprova corte imediato de toda sessão de aplicação.
 - CSV comprova cadastro; contadores comprovam o resumo consultado, sem auditoria de permissões internas de todos os aplicativos. Não houve remoção de vínculos inexistentes.
 - Employee type não foi alterado nem integrou o controle; User type=Member não define contrato.
-- Capturas, JSON, CSV e hashes de origem preservados em área privada.
+- Nas capturas 05 e 08, uma tarja cinza cobre o domínio da conta. Capturas, JSON, CSV e hashes de origem preservados em área privada.
 
 **Continue:** [O desligamento de Carla impede uma nova entrada?](../IAM-003/README.md) · [outros casos do ciclo de vida](../../../README.md#ciclo-de-vida-jml) · [voltar ao portfólio](../../../../README.md#iam-corporativo)

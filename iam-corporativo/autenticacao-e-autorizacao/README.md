@@ -10,10 +10,10 @@ Teste de 14/12/2026, com contas corporativas fictícias, repetido sem roteiro e 
 
 A aplicação, a rota `GET /relatorio` e a regra ficaram iguais. Só a conta mudou, em sessões distintas. As duas viram as boas-vindas com o próprio nome.
 
-| Conta de teste | Esperado | Observado no navegador | Reteste sem roteiro |
-|---|---|---|---|
-| **Isabela** · leitora configurada | Permitir | `200` e conteúdo do relatório | `200` |
-| **Ana** · sem permissão | Negar | `403` e só a mensagem de acesso negado | `403` |
+| Conta de teste | Esperado | Observado nas duas rodadas |
+|---|---|---|
+| **Isabela** · pode ler | Permitir | `200` e conteúdo do relatório |
+| **Ana** · sem permissão | Negar | `403` e só a mensagem de acesso negado |
 
 **Diagnóstico.** O retorno do Entra e a página inicial funcionaram nas duas sessões. A diferença só apareceu no relatório. Contar o `403` de Ana como falha de login distorceria o indicador de autenticação e mandaria o chamado para a equipe errada.
 
@@ -36,22 +36,29 @@ Ana
 
 </details>
 
-## Login e sessão
+<a id="login-e-sessão"></a>
 
-O Entra confirmou a identidade, e o Flask guardou os dados na sessão do servidor. O navegador envia só o cookie `session`, que aponta para essa sessão. **A permissão para ler o relatório é conferida a cada consulta.**
+## Como as duas entraram?
 
-![Login em seis etapas. O Entra autentica a pessoa, o navegador volta com o código e o Flask o troca por tokens e associa a identidade à sessão.](login-entra-flask.svg)
+**Pelo Microsoft Entra ID, do mesmo jeito.** O Entra confirmou a identidade, e o Flask guardou os dados na sessão do servidor. O navegador envia só o cookie `session`, que aponta para essa sessão. **A permissão para ler o relatório é conferida a cada consulta.**
 
-## Onde o servidor decidiu
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="login-entra-flask-celular.svg">
+    <img src="login-entra-flask.svg" alt="O login pelo Microsoft Entra ID em quatro passos. A pessoa abre a aplicação, e o Flask manda para o login. O Entra confirma quem ela é, e a senha não passa pelo Flask. O Flask troca o código pela confirmação, direto entre os servidores. O Flask abre a sessão e dá as boas-vindas. Isabela e Ana chegaram até aqui. Falta decidir quem pode ler o relatório.">
+  </picture>
+</p>
 
-O Flask compara **dois identificadores juntos**: o do diretório (`tid`) e o da conta dentro dele (`oid`). Os números abaixo são fictícios.
+## Onde o servidor decidiu?
 
-| Identificador | Pergunta | Isabela | Ana |
-|---|---|---|---|
-| `tid` | Em qual diretório do Entra está a conta? | Diretório 1 | Diretório 1 |
-| `oid` | Qual é a conta dentro desse diretório? | **Conta 7** | **Conta 8** |
+**Na hora de comparar a conta.** O Flask confere **dois identificadores juntos**: o do diretório (`tid`) e o da conta dentro dele (`oid`). As duas estão no mesmo diretório, mas só a conta de Isabela está liberada.
 
-![Decisão de leitura. O Flask permite a Conta 7 da Isabela no Diretório 1 e nega a Conta 8 da Ana no mesmo diretório.](leitura-relatorio.svg)
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="leitura-relatorio-celular.svg">
+    <img src="leitura-relatorio.svg" alt="Isabela e Ana entraram e pedem o mesmo relatório. O servidor faz duas perguntas. É do diretório da empresa? As duas são, do Diretório 1. É a conta liberada para ler? Isabela, com a Conta 7, é, e o relatório abre, com 200. Ana, com a Conta 8, não é, e o relatório não abre, com 403. Os números são fictícios.">
+  </picture>
+</p>
 
 **Por que conferir os dois?** Se a aplicação olhasse só o diretório, as duas passariam. Se olhasse só a conta, aceitaria também a Conta 7 de outro diretório. [Microsoft Learn · Identificação por `tid` e `oid`](https://learn.microsoft.com/en-us/entra/identity-platform/claims-validation)
 
@@ -88,15 +95,15 @@ def relatorio(*, context):
 
 ## E se um dos dois identificadores mudar?
 
-Com apoio de IA, testei a mesma rota com o cliente de testes do Flask, mudando um campo por vez.
+**A leitura é negada.** Com apoio de IA, testei a mesma rota com o cliente de testes do Flask, mudando um campo por vez.
 
-| Diretório | Conta | Condição testada | Esperado | Observado |
-|---|---|---|---|---|
-| 1 | 7 | Par autorizado | `200` | `200` |
-| 1 | 8 | Outra conta | `403` | `403` |
-| 2 | 7 | Outro diretório | `403` | `403` |
-| Ausente | 7 | Falta `tid` | `403` | `403` |
-| 1 | Ausente | Falta `oid` | `403` | `403` |
+| Diretório e conta | O que mudou | Esperado e observado |
+|---|---|---|
+| 1 e 7 | Nada, é o par autorizado | `200` |
+| 1 e 8 | Outra conta | `403` |
+| 2 e 7 | Outro diretório | `403` |
+| Sem diretório, 7 | Falta `tid` | `403` |
+| 1, sem conta | Falta `oid` | `403` |
 
 Nas quatro negativas, a resposta trouxe apenas a mensagem de acesso negado. As cinco usaram `Cache-Control: no-store`. Esses testes cobrem a regra de leitura. A integração com o Entra foi verificada nas duas entradas pelo navegador.
 
