@@ -8,10 +8,10 @@ A revisão inicial contemplava todas as áreas? Compare as funções registradas
 
 Recorte do [RH completo preservado na coleta de **28/09**](../fontes-rh/rh-2026-09-28-mover.csv), somente as pessoas de TI:
 
-| Matrícula / pessoa | Área / cargo | Gestor | Status naquela fonte |
-|---|---|---|---|
-| EMP0004 — Diego Rocha | TI / Terceiro de Sistemas | Fernanda Souza | ATIVO |
-| EMP0009 — Isabela Ferreira | TI / Analista de Sistemas | Fernanda Souza | ATIVO |
+| Matrícula / pessoa | Área / cargo |
+|---|---|
+| EMP0004 — Diego Rocha | TI / Terceiro de Sistemas<br>**Gestor:** Fernanda Souza<br>**Status naquela fonte:** ATIVO |
+| EMP0009 — Isabela Ferreira | TI / Analista de Sistemas<br>**Gestor:** Fernanda Souza<br>**Status naquela fonte:** ATIVO |
 
 A matriz inicial `matriz_tres_cargos.csv`, de 29/08, previa apenas **Analista Financeiro → GG_FIN_READ**, **Analista de Suporte → GG_SUP_TICKET** e **Analista de RH → GG_RH_READ**. Nenhuma linha definia o acesso funcional de TI. Em 28/09, a [regra por sistema](../../../operacao-itsm/REV-2026-09-28-escopo-reconciliacao.md) ainda mantinha Isabela fora do provisionamento; a ausência não era descumprimento de uma concessão já aprovada.
 
@@ -26,11 +26,11 @@ No [RH completo vigente de 29/09](../fontes-rh/rh-2026-09-29.csv), **Isabela per
 <details>
 <summary>Fontes preservadas e integridade</summary>
 
-| Fonte preservada | SHA-256 |
-|---|---|
-| [RH da coleta de 28/09](../fontes-rh/rh-2026-09-28-mover.csv) — cópia preservada com o inventário | `1836A9BC4F3D9248F30933EA2A65268655ECA51AA7962416A756283C7A128B1E` |
-| Matriz inicial — `290826/matriz_tres_cargos.csv` | `07763A9548A03848B117EBC3CA1725DDB50A1642B1B502AD164A64F24603FDA5` |
-| [RH vigente de 29/09](../fontes-rh/rh-2026-09-29.csv) | `A10F8A3F5768CD5FEC7D77E4D3D1AC9168B779070DB5158F8F648AC3AAF875DC` |
+Fonte preservada e SHA-256:
+
+- [RH da coleta de 28/09](../fontes-rh/rh-2026-09-28-mover.csv) — cópia preservada com o inventário<br>`1836A9BC4F3D9248F30933EA2A65268655ECA51AA7962416A756283C7A128B1E`
+- Matriz inicial — `290826/matriz_tres_cargos.csv`<br>`07763A9548A03848B117EBC3CA1725DDB50A1642B1B502AD164A64F24603FDA5`
+- [RH vigente de 29/09](../fontes-rh/rh-2026-09-29.csv)<br>`A10F8A3F5768CD5FEC7D77E4D3D1AC9168B779070DB5158F8F648AC3AAF875DC`
 
 Recortes documentais dos arquivos fictícios preservados. Esses arquivos definem pessoas/regras; as capturas e inventários posteriores demonstram execução. A ampliação de 29/09 não altera os resultados limitados ao escopo de 28/09.
 

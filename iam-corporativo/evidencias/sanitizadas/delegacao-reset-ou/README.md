@@ -19,11 +19,11 @@ A janela está aberta na sessão administrativa, mas cada `Set-ADAccountPassword
 3. Executar `Set-ADAccountPassword -Reset` com servidor e credencial explícitos para cada conta; usar `-ErrorAction Stop` para capturar a falha real.
 4. Consultar novamente no mesmo DC e comparar `pwdLastSet` com a leitura anterior.
 
-| Hora | Conta / operação | Resultado | Evidência |
-|---|---|---|---|
-| 15:23:23 | `teste.reset.suporte` — reset | Permitido | [01 — Suporte](01-reset-suporte-permitido.png) |
-| 15:25:45 | `teste.reset.terceiro` — reset | `Access is denied` | [02 — Terceiros](02-reset-terceiros-negado.png) |
-| 15:27:19 | Comparação antes/depois | SenhaAlterada: Suporte=True; Terceiros=False. Habilitada=False nas duas contas. | [03 — Validação](03-validacao-antes-depois.png) |
+| Hora | Conta / operação |
+|---|---|
+| 15:23:23 | `teste.reset.suporte` — reset<br>**Resultado:** Permitido<br>**Evidência:** [01 — Suporte](01-reset-suporte-permitido.png) |
+| 15:25:45 | `teste.reset.terceiro` — reset<br>**Resultado:** `Access is denied`<br>**Evidência:** [02 — Terceiros](02-reset-terceiros-negado.png) |
+| 15:27:19 | Comparação antes/depois<br>**Resultado:** SenhaAlterada: Suporte=True; Terceiros=False. Habilitada=False nas duas contas.<br>**Evidência:** [03 — Validação](03-validacao-antes-depois.png) |
 
 Os horários são leituras exibidas antes dos blocos, não timestamps exatos de eventos do AD. Esta é uma nova rodada de validação, posterior à resolução da exigência de troca de senha da conta executora. Os erros de credencial anteriores não são tratados como prova de negação por ACL.
 

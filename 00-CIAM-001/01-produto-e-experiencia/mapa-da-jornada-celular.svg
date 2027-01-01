@@ -15,7 +15,7 @@
 <rect x="64" y="107" width="30" height="30" rx="8.4" fill="#e5eefb" stroke="none" stroke-width="0"/>
 <g transform="translate(70.3 113.3) scale(0.725)" fill="none" stroke="#1e5bb8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></g>
 <text x="104" y="120" fill="#14233f" font-size="14" font-weight="700">Pedido</text>
-<text x="104" y="138" fill="#4a5b76" font-size="13">Operador, no celular novo</text>
+<text x="104" y="138.18" fill="#4a5b76" font-size="13.5">Operador, no celular novo</text>
 <text x="66" y="165" fill="#14233f" font-size="16" font-weight="700">Pede a recuperação</text>
 <text x="66" y="185" fill="#4a5b76" font-size="14">Não precisa do celular antigo.</text>
 <circle cx="27" cy="123" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
@@ -24,7 +24,7 @@
 <rect x="64" y="230" width="30" height="30" rx="8.4" fill="#1e5bb8" stroke="none" stroke-width="0"/>
 <g transform="translate(70.3 236.3) scale(0.725)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M12 17v4m-4.500 0h9"/></g>
 <text x="104" y="243" fill="#14233f" font-size="14" font-weight="700">Aprovação</text>
-<text x="104" y="261" fill="#4a5b76" font-size="13">Representante, no computador</text>
+<text x="104" y="261.18" fill="#4a5b76" font-size="13.5">Representante, no computador</text>
 <text x="66" y="288" fill="#14233f" font-size="16" font-weight="700">Avalia e libera o pedido</text>
 <text x="66" y="308" fill="#4a5b76" font-size="14">Enquanto isso, o operador</text>
 <text x="66" y="327" fill="#4a5b76" font-size="14">só consulta o andamento.</text>
@@ -34,7 +34,7 @@
 <rect x="64" y="372" width="30" height="30" rx="8.4" fill="#e5eefb" stroke="none" stroke-width="0"/>
 <g transform="translate(70.3 378.3) scale(0.725)" fill="none" stroke="#1e5bb8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></g>
 <text x="104" y="385" fill="#14233f" font-size="14" font-weight="700">Verificação</text>
-<text x="104" y="403" fill="#4a5b76" font-size="13">Operador, no celular novo</text>
+<text x="104" y="403.18" fill="#4a5b76" font-size="13.5">Operador, no celular novo</text>
 <text x="66" y="430" fill="#14233f" font-size="16" font-weight="700">Verifica a identidade</text>
 <text x="66" y="450" fill="#4a5b76" font-size="14">A empresa já aprovou, e o</text>
 <text x="66" y="469" fill="#4a5b76" font-size="14">relatório ainda não abre.</text>
@@ -44,7 +44,7 @@
 <rect x="64" y="514" width="30" height="30" rx="8.4" fill="#e5eefb" stroke="none" stroke-width="0"/>
 <g transform="translate(70.3 520.3) scale(0.725)" fill="none" stroke="#1e5bb8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></g>
 <text x="104" y="527" fill="#14233f" font-size="14" font-weight="700">Acesso</text>
-<text x="104" y="545" fill="#4a5b76" font-size="13">Operador, no celular novo</text>
+<text x="104" y="545.18" fill="#4a5b76" font-size="13.5">Operador, no celular novo</text>
 <text x="66" y="572" fill="#14233f" font-size="16" font-weight="700">Abre o relatório</text>
 <text x="66" y="592" fill="#0a5c3a" font-size="14" font-weight="700">Só aqui o acesso foi recuperado.</text>
 <circle cx="27" cy="530" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>

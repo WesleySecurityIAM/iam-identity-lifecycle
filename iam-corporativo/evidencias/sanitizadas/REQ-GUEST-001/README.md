@@ -8,11 +8,11 @@ REQ-GUEST-001 · Microsoft Entra ID · **22 a 25/09/2026** · [requisição](../
 
 ## Sequência das provas
 
-| Ordem / data | Provas necessárias | O que demonstram |
-|---|---|---|
-| 1 — Convite, 22/09 às 14:09 | [03 — criação, convite e sponsor](03-auditoria-convite-aceite.md#convite) + [01 — estado pendente](01-estado-pendente.md). | Criação por Invitation; Guest habilitado, responsável técnico vinculado e Pending acceptance. |
-| 2 — Aceite, 22/09 às 14:17 | [03 — resgate do convite](03-auditoria-convite-aceite.md#aceite) + [02 — estado aceito](02-estado-aceito.md). | O mesmo convidado passou a Accepted. Não demonstra acesso a aplicação. |
-| 3 — Encerramento, 25/09 | [06 — ações auditadas e conferência final](06-encerramento.md). | Bloqueio e revogação (05), mais Disabled/contadores zero (04). |
+| Ordem / data | Provas necessárias |
+|---|---|
+| 1 — Convite, 22/09 às 14:09 | [03 — criação, convite e sponsor](03-auditoria-convite-aceite.md#convite) + [01 — estado pendente](01-estado-pendente.md).<br>**O que demonstram:** Criação por Invitation; Guest habilitado, responsável técnico vinculado e Pending acceptance. |
+| 2 — Aceite, 22/09 às 14:17 | [03 — resgate do convite](03-auditoria-convite-aceite.md#aceite) + [02 — estado aceito](02-estado-aceito.md).<br>**O que demonstram:** O mesmo convidado passou a Accepted. Não demonstra acesso a aplicação. |
+| 3 — Encerramento, 25/09 | [06 — ações auditadas e conferência final](06-encerramento.md).<br>**O que demonstram:** Bloqueio e revogação (05), mais Disabled/contadores zero (04). |
 
 Auditoria registra ação, executor e horário. Os recortes textuais preservam o estado consultado. A [requisição](../../../operacao-itsm/REQ-GUEST-001.md) contém finalidade, responsável e prazo.
 

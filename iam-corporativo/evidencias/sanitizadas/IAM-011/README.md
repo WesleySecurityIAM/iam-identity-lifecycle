@@ -6,15 +6,15 @@
 <a id="2-preparação-e-teste-negativo--1409"></a>
 <a id="3-ativação-e-testes--1509-por-horário"></a>
 
-| Quando<br>(UTC−3) | O que foi feito ou testado | Resultado, com a prova |
-|---|---|---|
-| 14/09 | Conta criada desabilitada, com cadastro e admissão corretos | Pronta, sem acesso<br>[Criação](EV-IAM-011-02-auditoria-criacao.md) e [estado](EV-IAM-011-01-estado-pre-admissao.md) |
-| 14/09 | Consulta ao grupo `GG_FIN_READ` | Ana ausente<br>[Membros do grupo](EV-IAM-011-03-grupo-sem-ana.md) |
-| 14/09, 16:18:05 | Tentativa de entrada | **Negada**, `50057`: conta desabilitada<br>[Entrada bloqueada](EV-IAM-011-04-entrada-bloqueada.md) |
-| 15/09, 11:30:41 e 11:33:44 | Conta habilitada e grupo concedido | Registrado na auditoria<br>[Habilitação e grupo](EV-IAM-011-05-ativacao-grupo-autenticacao.md#habilitacao-e-grupo) |
-| 15/09, 11:37:59 | Tentativa de entrada | **Interrompida**, `50055`: troca de senha exigida<br>[Tentativa intermediária](EV-IAM-011-06-entrada-positiva.md#tentativa-intermediaria) |
-| 15/09, 11:38:51 a 11:40:18 | Troca de senha e cadastro do Authenticator | Exigências cumpridas<br>[Senha e cadastro](EV-IAM-011-05-ativacao-grupo-autenticacao.md#senha-e-cadastro) |
-| 15/09, 11:40:18 | Entrada no Azure Portal | **Permitida**, com MFA concluído<br>[Entrada positiva](EV-IAM-011-06-entrada-positiva.md#entrada-positiva) |
+| Quando (UTC−3) e o que foi feito ou testado | Resultado, com a prova |
+|---|---|
+| 14/09<br>Conta criada desabilitada, com cadastro e admissão corretos | Pronta, sem acesso<br>[Criação](EV-IAM-011-02-auditoria-criacao.md) e [estado](EV-IAM-011-01-estado-pre-admissao.md) |
+| 14/09<br>Consulta ao grupo `GG_FIN_READ` | Ana ausente<br>[Membros do grupo](EV-IAM-011-03-grupo-sem-ana.md) |
+| 14/09, 16:18:05<br>Tentativa de entrada | **Negada**, `50057`: conta desabilitada<br>[Entrada bloqueada](EV-IAM-011-04-entrada-bloqueada.md) |
+| 15/09, 11:30:41 e 11:33:44<br>Conta habilitada e grupo concedido | Registrado na auditoria<br>[Habilitação e grupo](EV-IAM-011-05-ativacao-grupo-autenticacao.md#habilitacao-e-grupo) |
+| 15/09, 11:37:59<br>Tentativa de entrada | **Interrompida**, `50055`: troca de senha exigida<br>[Tentativa intermediária](EV-IAM-011-06-entrada-positiva.md#tentativa-intermediaria) |
+| 15/09, 11:38:51 a 11:40:18<br>Troca de senha e cadastro do Authenticator | Exigências cumpridas<br>[Senha e cadastro](EV-IAM-011-05-ativacao-grupo-autenticacao.md#senha-e-cadastro) |
+| 15/09, 11:40:18<br>Entrada no Azure Portal | **Permitida**, com MFA concluído<br>[Entrada positiva](EV-IAM-011-06-entrada-positiva.md#entrada-positiva) |
 
 **O que levo para o próximo onboarding.** Habilitar a conta às 11:30 não bastou para Ana trabalhar. Fechar o chamado pela auditoria da conta deixaria alguém sem acesso no primeiro dia. O critério de fechamento é a pessoa conseguir entrar.
 

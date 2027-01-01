@@ -4,16 +4,16 @@ O cadastro de Ana pode ser preparado antes do primeiro dia sem antecipar o acess
 
 Extração mínima do CSV de usuários coletado em 14/09/2026. Uma linha, referente a Ana. O original permanece privado.
 
-| Propriedade | Valor observado |
-|---|---|
-| displayName | Ana Ribeiro |
-| employeeId | EMP0001 |
-| jobTitle | Analista Financeiro |
-| department | Financeiro |
-| accountEnabled | False |
-| employeeHireDate | 2026-09-15T03:00:00Z (15/09/2026 00:00 em Brasília) |
-| forceChangePasswordNextSignIn | True |
-| forceChangePasswordNextSignInWithMfa | False |
+Propriedade e valor observado:
+
+- **displayName:** Ana Ribeiro
+- **employeeId:** EMP0001
+- **jobTitle:** Analista Financeiro
+- **department:** Financeiro
+- **accountEnabled:** False
+- **employeeHireDate:** 2026-09-15T03:00:00Z (15/09/2026 00:00 em Brasília)
+- **forceChangePasswordNextSignIn:** True
+- **forceChangePasswordNextSignInWithMfa:** False
 
 O perfil exige troca de senha; ainda não comprova a troca pelo usuário. False no campo WithMfa não descreve todas as políticas de MFA do tenant. O CSV mostra o estado na coleta, sem fornecer seu horário exato.
 

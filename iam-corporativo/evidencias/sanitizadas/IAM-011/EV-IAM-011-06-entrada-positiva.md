@@ -10,9 +10,10 @@ Ana já consegue entrar e concluir a autenticação multifator? Confira o result
 
 ## 1. Tentativa intermediária — antes de concluir a troca
 
-| UTC | Brasília (UTC−03:00) | Aplicação | Resultado |
-|---|---|---|---|
-| 2026-09-15T14:37:59Z | 15/09 11:37:59 | Azure Portal | 50055: senha expirada/exigindo troca; entrada interrompida. |
+- **UTC:** 2026-09-15T14:37:59Z
+- **Brasília (UTC−03:00):** 15/09 11:37:59
+- **Aplicação:** Azure Portal
+- **Resultado:** 50055: senha expirada/exigindo troca; entrada interrompida.
 
 Password in the cloud apresentou succeeded=true e Correct password. A senha foi aceita, mas a entrada não terminou. A [auditoria 05](EV-IAM-011-05-ativacao-grupo-autenticacao.md#senha-e-cadastro) registra depois a troca às 11:38:51 e o cadastro de autenticação.
 
@@ -20,9 +21,10 @@ Password in the cloud apresentou succeeded=true e Correct password. A senha foi 
 
 ## 2. Entrada positiva — após cumprir os requisitos
 
-| UTC | Brasília (UTC−03:00) | Aplicação | Resultado |
-|---|---|---|---|
-| 2026-09-15T14:40:18Z | 15/09 11:40:18 | Azure Portal | errorCode=0: entrada bem-sucedida; MFA completed in Azure AD. |
+- **UTC:** 2026-09-15T14:40:18Z
+- **Brasília (UTC−03:00):** 15/09 11:40:18
+- **Aplicação:** Azure Portal
+- **Resultado:** errorCode=0: entrada bem-sucedida; MFA completed in Azure AD.
 
 authenticationRequirement=multiFactorAuthentication; authenticationDetails.succeeded=true. O campo failureReason contém Other.; ele não representa falha diante de errorCode=0. authenticationMethod está null. Esta entrada sustenta o resultado após a troca e o cadastro.
 

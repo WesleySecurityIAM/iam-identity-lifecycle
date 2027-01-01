@@ -16,22 +16,22 @@ Coleta inicial de 28/09/2026, anterior à definição completa do escopo por sis
 
 Foram avaliadas 34 regras de cadastro nas contas com matrícula: habilitação conforme status RH, departamento e cargo para pessoas ativas. Resultado: 0 divergências nessas regras. Contas sem matrícula não entraram nessa contagem.
 
-| Sistema | Matrículas encontradas | Pessoas do RH sem conta observada |
-|---|---|---|
-| AD | EMP0002, EMP0004, EMP0006, EMP0007 | EMP0001, EMP0003, EMP0005, EMP0008, EMP0009 |
-| Entra | EMP0001 a EMP0008 | EMP0009 |
+| Sistema | Matrículas |
+|---|---|
+| AD | **Matrículas encontradas:** EMP0002, EMP0004, EMP0006, EMP0007<br>**Pessoas do RH sem conta observada:** EMP0001, EMP0003, EMP0005, EMP0008, EMP0009 |
+| Entra | **Matrículas encontradas:** EMP0001 a EMP0008<br>**Pessoas do RH sem conta observada:** EMP0009 |
 
 Ausência observada não significa automaticamente falha de provisionamento: é preciso definir em qual sistema cada pessoa necessita de conta. Carla está desligada; EMP0009 ainda depende de definição explícita de escopo.
 
 ## Achados na coleta
 
-| Objeto | Observação |
-|---|---|
-| Bruno | Cadastro de Suporte no AD; GG_SUP_TICKET sem membros. A necessidade de concessão ainda dependia da definição de escopo. |
-| Gabriela | Financeiro/Analista Financeiro; membro de GG_FIN_READ e ausente de GG_SUP_TICKET; DistinguishedName ainda em OU=Suporte. |
-| svc_relatorio_fin | Desabilitada e membro de GG_SVC_RELATORIO_FIN, conforme estado entregue no IAM-005. Associação não comprova autenticação ou sessão ativa. |
-| Diego | Enabled=True; AccountExpirationDate=01/10/2026 00:00:00 no texto exportado, antes da antecipação do prazo. |
-| Contas sem matrícula | AD: Administrator, Guest, krbtgt, adm.wesley e svc_relatorio_fin. Entra: administrador, duas contas de emergência e convidado. A coleta não verifica owner, papel administrativo ou necessidade atual. |
+Objeto e observação:
+
+- **Bruno:** Cadastro de Suporte no AD; GG_SUP_TICKET sem membros. A necessidade de concessão ainda dependia da definição de escopo.
+- **Gabriela:** Financeiro/Analista Financeiro; membro de GG_FIN_READ e ausente de GG_SUP_TICKET; DistinguishedName ainda em OU=Suporte.
+- **svc_relatorio_fin:** Desabilitada e membro de GG_SVC_RELATORIO_FIN, conforme estado entregue no IAM-005. Associação não comprova autenticação ou sessão ativa.
+- **Diego:** Enabled=True; AccountExpirationDate=01/10/2026 00:00:00 no texto exportado, antes da antecipação do prazo.
+- **Contas sem matrícula:** AD: Administrator, Guest, krbtgt, adm.wesley e svc_relatorio_fin. Entra: administrador, duas contas de emergência e convidado. A coleta não verifica owner, papel administrativo ou necessidade atual.
 
 Inventários originais AD/Entra privados; manifesto com origem, destino e SHA-256. O RH fictício completo está disponível no link acima.
 

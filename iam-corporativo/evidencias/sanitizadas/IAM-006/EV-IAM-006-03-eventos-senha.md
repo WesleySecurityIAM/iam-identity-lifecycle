@@ -9,18 +9,16 @@ Qual intervenção aconteceu entre as tentativas de Felipe? Ordene as operaçõe
 - Categoria: UserManagement
 - Horário utilizado: UTC
 
-| Data/hora UTC | Atividade | Status | Razão | Iniciado por | Destino |
-|---|---|---|---|---|---|
-| 2026-09-03T19:55:48Z | Change password (self-service) | Falha | PasswordDoesnotComplyFuzzyPolicy | EMP0006 — Felipe Gomes | EMP0006 — Felipe Gomes |
-| 2026-09-03T19:57:53Z | Change password (self-service) | Falha | PasswordDoesnotComplyFuzzyPolicy | EMP0006 — Felipe Gomes | EMP0006 — Felipe Gomes |
-| 2026-09-03T19:58:30Z | Change password (self-service) | Falha | PasswordDoesnotComplyFuzzyPolicy | EMP0006 — Felipe Gomes | EMP0006 — Felipe Gomes |
-| 2026-09-03T20:02:07Z | Change password (self-service) | Falha | PasswordDoesnotComplyFuzzyPolicy | EMP0006 — Felipe Gomes | EMP0006 — Felipe Gomes |
-| 2026-09-03T20:05:21Z | Change password (self-service) | Falha | PasswordDoesnotComplyFuzzyPolicy | EMP0006 — Felipe Gomes | EMP0006 — Felipe Gomes |
-| 2026-09-03T20:12:18Z | Change password (self-service) | Êxito | None | EMP0006 — Felipe Gomes | EMP0006 — Felipe Gomes |
-| 2026-09-03T20:14:27Z | Self-service password reset flow activity progress | Êxito | User submitted their user ID | EMP0006 — Felipe Gomes | EMP0006 — Felipe Gomes |
-| 2026-09-03T20:14:27Z | Self-service password reset flow activity progress | Falha | Password reset is not enabled for this user | EMP0006 — Felipe Gomes | EMP0006 — Felipe Gomes |
-| 2026-09-03T20:29:54Z | Reset password (by admin) | Êxito | Successfully completed reset. | ADMIN-LAB-001 (Administrador Global) | EMP0006 — Felipe Gomes |
-| 2026-09-03T20:33:21Z | Change password (self-service) | Êxito | None | EMP0006 — Felipe Gomes | EMP0006 — Felipe Gomes |
+- **2026-09-03T19:55:48Z** · Change password (self-service)<br>**Status:** Falha<br>**Razão:** PasswordDoesnotComplyFuzzyPolicy<br>**Iniciado por:** EMP0006 — Felipe Gomes<br>**Destino:** EMP0006 — Felipe Gomes
+- **2026-09-03T19:57:53Z** · Change password (self-service)<br>**Status:** Falha<br>**Razão:** PasswordDoesnotComplyFuzzyPolicy<br>**Iniciado por:** EMP0006 — Felipe Gomes<br>**Destino:** EMP0006 — Felipe Gomes
+- **2026-09-03T19:58:30Z** · Change password (self-service)<br>**Status:** Falha<br>**Razão:** PasswordDoesnotComplyFuzzyPolicy<br>**Iniciado por:** EMP0006 — Felipe Gomes<br>**Destino:** EMP0006 — Felipe Gomes
+- **2026-09-03T20:02:07Z** · Change password (self-service)<br>**Status:** Falha<br>**Razão:** PasswordDoesnotComplyFuzzyPolicy<br>**Iniciado por:** EMP0006 — Felipe Gomes<br>**Destino:** EMP0006 — Felipe Gomes
+- **2026-09-03T20:05:21Z** · Change password (self-service)<br>**Status:** Falha<br>**Razão:** PasswordDoesnotComplyFuzzyPolicy<br>**Iniciado por:** EMP0006 — Felipe Gomes<br>**Destino:** EMP0006 — Felipe Gomes
+- **2026-09-03T20:12:18Z** · Change password (self-service)<br>**Status:** Êxito<br>**Razão:** None<br>**Iniciado por:** EMP0006 — Felipe Gomes<br>**Destino:** EMP0006 — Felipe Gomes
+- **2026-09-03T20:14:27Z** · Self-service password reset flow activity progress<br>**Status:** Êxito<br>**Razão:** User submitted their user ID<br>**Iniciado por:** EMP0006 — Felipe Gomes<br>**Destino:** EMP0006 — Felipe Gomes
+- **2026-09-03T20:14:27Z** · Self-service password reset flow activity progress<br>**Status:** Falha<br>**Razão:** Password reset is not enabled for this user<br>**Iniciado por:** EMP0006 — Felipe Gomes<br>**Destino:** EMP0006 — Felipe Gomes
+- **2026-09-03T20:29:54Z** · Reset password (by admin)<br>**Status:** Êxito<br>**Razão:** Successfully completed reset.<br>**Iniciado por:** ADMIN-LAB-001 (Administrador Global)<br>**Destino:** EMP0006 — Felipe Gomes
+- **2026-09-03T20:33:21Z** · Change password (self-service)<br>**Status:** Êxito<br>**Razão:** None<br>**Iniciado por:** EMP0006 — Felipe Gomes<br>**Destino:** EMP0006 — Felipe Gomes
 
 <a id="interpretacao"></a>
 

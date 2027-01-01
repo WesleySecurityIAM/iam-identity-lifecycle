@@ -16,17 +16,17 @@
 
 ## Linha do tempo · 03/09/2026, em UTC
 
-| Quando | Evento | Prova |
-|---|---|---|
-| 19:52:21 | Entrada interrompida com `50055` após a validação da senha. | [Entrada A](EV-IAM-006-01-eventos-50055.md) e [senha A](EV-IAM-006-02-detalhes-autenticacao.md) |
-| 19:55:48 a 19:58:30 | Três tentativas de alteração recusadas pela política. | [Eventos de senha](EV-IAM-006-03-eventos-senha.md) |
-| 20:01:38 | Nova interrupção, com senha aceita e `50055`. | [Entrada B](EV-IAM-006-01-eventos-50055.md) e [senha B](EV-IAM-006-02-detalhes-autenticacao.md) |
-| 20:02:07 a 20:12:18 | Mais duas alterações recusadas. Alteração bem-sucedida às 20:12:18. | [Eventos de senha](EV-IAM-006-03-eventos-senha.md) |
-| 20:14:27 | Recuperação por autoatendimento indisponível para Felipe. | [Eventos de recuperação](EV-IAM-006-03-eventos-senha.md) |
-| 20:29:54 | Redefinição pelo administrador concluída. | [Reset password (by admin)](EV-IAM-006-03-eventos-senha.md) |
-| 20:32:12 | Entrada ainda interrompida após a redefinição. | [Entrada C](EV-IAM-006-01-eventos-50055.md) e [senha C](EV-IAM-006-02-detalhes-autenticacao.md) |
-| 20:33:21 | Alteração de senha concluída por Felipe. | [Última alteração](EV-IAM-006-03-eventos-senha.md) |
-| 20:33:27 a 20:34:08 | Entradas com êxito, concluindo a validação. | [Entradas posteriores](EV-IAM-006-04-login-posterior.md) |
+| Quando | Evento, com a prova |
+|---|---|
+| 19:52:21 | Entrada interrompida com `50055` após a validação da senha.<br>[Entrada A](EV-IAM-006-01-eventos-50055.md) e [senha A](EV-IAM-006-02-detalhes-autenticacao.md) |
+| 19:55:48 a 19:58:30 | Três tentativas de alteração recusadas pela política.<br>[Eventos de senha](EV-IAM-006-03-eventos-senha.md) |
+| 20:01:38 | Nova interrupção, com senha aceita e `50055`.<br>[Entrada B](EV-IAM-006-01-eventos-50055.md) e [senha B](EV-IAM-006-02-detalhes-autenticacao.md) |
+| 20:02:07 a 20:12:18 | Mais duas alterações recusadas. Alteração bem-sucedida às 20:12:18.<br>[Eventos de senha](EV-IAM-006-03-eventos-senha.md) |
+| 20:14:27 | Recuperação por autoatendimento indisponível para Felipe.<br>[Eventos de recuperação](EV-IAM-006-03-eventos-senha.md) |
+| 20:29:54 | Redefinição pelo administrador concluída.<br>[Reset password (by admin)](EV-IAM-006-03-eventos-senha.md) |
+| 20:32:12 | Entrada ainda interrompida após a redefinição.<br>[Entrada C](EV-IAM-006-01-eventos-50055.md) e [senha C](EV-IAM-006-02-detalhes-autenticacao.md) |
+| 20:33:21 | Alteração de senha concluída por Felipe.<br>[Última alteração](EV-IAM-006-03-eventos-senha.md) |
+| 20:33:27 a 20:34:08 | Entradas com êxito, concluindo a validação.<br>[Entradas posteriores](EV-IAM-006-04-login-posterior.md) |
 
 Os extratos não explicam por que uma nova recuperação foi pedida depois da alteração das 20:12:18.
 

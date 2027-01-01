@@ -7,11 +7,11 @@ Em cada tentativa de Felipe, a senha chegou a ser validada? Compare a resposta d
 - Fonte: detalhes de autenticação dos logs de entrada
 - Horário utilizado: UTC
 
-| Evento | Data/hora UTC | Método | Detalhe do método | Êxito | Resultado |
-|---|---|---|---|---|---|
-| A | 2026-09-03T19:52:21Z | Password | Password in the cloud | true | Correct password |
-| B | 2026-09-03T20:01:38Z | Password | Password in the cloud | true | Correct password |
-| C | 2026-09-03T20:32:12Z | Password | Password in the cloud | true | Correct password |
+| Evento | O que o registro mostra |
+|---|---|
+| A | **Data/hora UTC:** 2026-09-03T19:52:21Z<br>**Método:** Password<br>**Detalhe do método:** Password in the cloud<br>**Êxito:** true<br>**Resultado:** Correct password |
+| B | **Data/hora UTC:** 2026-09-03T20:01:38Z<br>**Método:** Password<br>**Detalhe do método:** Password in the cloud<br>**Êxito:** true<br>**Resultado:** Correct password |
+| C | **Data/hora UTC:** 2026-09-03T20:32:12Z<br>**Método:** Password<br>**Detalhe do método:** Password in the cloud<br>**Êxito:** true<br>**Resultado:** Correct password |
 
 ## Resultado
 

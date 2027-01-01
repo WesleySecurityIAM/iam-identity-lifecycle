@@ -6,7 +6,14 @@ Se Felipe precisar de um segundo fator, qual método está disponível para a co
 - Fonte: Microsoft Entra → Usuários → Métodos de autenticação
 - Data da consulta: 2026-09-08
 
-![Método de autenticação atual de Felipe Gomes](EV-IAM-007-01-metodo-atual.png)
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="EV-IAM-007-01-metodo-atual-celular.png">
+    <img src="EV-IAM-007-01-metodo-atual.png" alt="Método de autenticação atual de Felipe Gomes: Microsoft Authenticator, no iPhone 12, com notificação do aplicativo como padrão">
+  </picture>
+</p>
+
+[Abrir a captura inteira](EV-IAM-007-01-metodo-atual.png)
 
 ## Resultado
 

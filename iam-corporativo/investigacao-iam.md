@@ -24,10 +24,10 @@ A [linha do tempo](evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo) liga
 
 **Depende de quando o sistema confere a permissão.** No arquivo compartilhado, Felipe continuou lendo até reconectar. No relatório do CIAM-001, a leitura seguinte já foi negada.
 
-| Onde | O que aconteceu depois da retirada | O que isso mostra |
-|---|---|---|
-| [Arquivo compartilhado](evidencias/sanitizadas/IAM-009/README.md#antes) | [A conexão aberta ainda permitia ler](evidencias/sanitizadas/IAM-009/README.md#retirada). [Ao reconectar](evidencias/sanitizadas/IAM-009/README.md#reconexao), a leitura falhou. | A retirada e o bloqueio aconteceram em momentos diferentes. |
-| [Relatório do CIAM-001](../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) | A leitura passou de `200` para `403` na mesma sessão simulada. | O servidor [confere o vínculo](../00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/primeiro_teste.py#L35-L39) a cada leitura. |
+| Onde | O que aconteceu depois da retirada |
+|---|---|
+| [Arquivo compartilhado](evidencias/sanitizadas/IAM-009/README.md#antes) | [A conexão aberta ainda permitia ler](evidencias/sanitizadas/IAM-009/README.md#retirada). [Ao reconectar](evidencias/sanitizadas/IAM-009/README.md#reconexao), a leitura falhou.<br>**O que isso mostra:** a retirada e o bloqueio aconteceram em momentos diferentes. |
+| [Relatório do CIAM-001](../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) | A leitura passou de `200` para `403` na mesma sessão simulada.<br>**O que isso mostra:** o servidor [confere o vínculo](../00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/primeiro_teste.py#L35-L39) a cada leitura. |
 
 **Por isso, o reteste precisa incluir quem já estava conectado.** Os dois testes usam sistemas e identidades diferentes. No arquivo, o token não foi inspecionado, e a [leitura voltou depois de restaurar o grupo](evidencias/sanitizadas/IAM-009/README.md#restauracao). No Flask, o teste restaura o cadastro sem repetir a leitura.
 

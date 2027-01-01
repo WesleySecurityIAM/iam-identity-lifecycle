@@ -14,14 +14,12 @@ felipe.gomes → GG_FIN_READ (Global / Security)
             → leitura NTFS na pasta, subpastas e arquivos
 ```
 
-| Verificação | Estado observado | Evidência |
-|---|---|---|
-| Identidade | Felipe, EMP0006, habilitado; Analista Financeiro, departamento e OU Financeiro. | [01 — Atributos no AD](01-felipe-ad-atributos-emp0006.png) |
-| Grupos | Felipe no GG; GG como membro do DL. | [02 — Escopos e membros](02-grupos-agdlp-escopos-e-membros.png) |
-| NTFS | DL com ReadAndExecute/Synchronize; SYSTEM e Administrators com FullControl. Herança da pasta superior desabilitada; entradas propagáveis aos itens internos. | [03 — Permissões e herança](03-permissoes-ntfs-e-heranca.png) |
-| Sharing | Domain Users: Read; Domain Admins: Full. | [04 — Compartilhamento SMB](04-compartilhamento-smb-e-permissoes.png) |
-| Felipe | Conexão aceita; leitura permitida; criação de arquivo negada. | [05 — Teste positivo e negativo](05-felipe-leitura-permitida-escrita-negada.png) |
-| Bruno | Conexão ao IPC$ aceita; leitura do relatório negada. | [06 — Autenticação e negação](06-bruno-autenticado-leitura-negada.png) |
+- **Verificação:** Identidade<br>**Estado observado:** Felipe, EMP0006, habilitado; Analista Financeiro, departamento e OU Financeiro.<br>**Evidência:** [01 — Atributos no AD](01-felipe-ad-atributos-emp0006.png)
+- **Verificação:** Grupos<br>**Estado observado:** Felipe no GG; GG como membro do DL.<br>**Evidência:** [02 — Escopos e membros](02-grupos-agdlp-escopos-e-membros.png)
+- **Verificação:** NTFS<br>**Estado observado:** DL com ReadAndExecute/Synchronize; SYSTEM e Administrators com FullControl. Herança da pasta superior desabilitada; entradas propagáveis aos itens internos.<br>**Evidência:** [03 — Permissões e herança](03-permissoes-ntfs-e-heranca.png)
+- **Verificação:** Sharing<br>**Estado observado:** Domain Users: Read; Domain Admins: Full.<br>**Evidência:** [04 — Compartilhamento SMB](04-compartilhamento-smb-e-permissoes.png)
+- **Verificação:** Felipe<br>**Estado observado:** Conexão aceita; leitura permitida; criação de arquivo negada.<br>**Evidência:** [05 — Teste positivo e negativo](05-felipe-leitura-permitida-escrita-negada.png)
+- **Verificação:** Bruno<br>**Estado observado:** Conexão ao IPC$ aceita; leitura do relatório negada.<br>**Evidência:** [06 — Autenticação e negação](06-bruno-autenticado-leitura-negada.png)
 
 ## Procedimento e limites
 

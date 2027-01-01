@@ -17,12 +17,12 @@
 
 ## Do pedido à primeira leitura
 
-| Etapa | Quem age e onde | O que o operador precisa saber |
-|---|---|---|
-| **1. Pedido** | O operador inicia o pedido no celular novo, sem o antigo. | O pedido foi registrado. O relatório ainda está protegido. |
-| **2. Aprovação** | Um representante com poder de aprovação, a **alçada**, avalia o pedido em computador habilitado. | Dá para consultar o andamento. Tocar de novo no botão não aprova o pedido. |
-| **3. Verificação** | O operador volta ao celular para [verificar a identidade](prototipo/README.md#aprovado). | Ainda falta um passo. Se a verificação falhar, o celular novo continua bloqueado. |
-| **4. Acesso** | O operador abre o relatório e o servidor confere a permissão para aquela empresa. | Só a primeira leitura autorizada confirma a recuperação neste exercício. |
+| Etapa, quem age e onde | O que o operador precisa saber |
+|---|---|
+| **1. Pedido**<br>O operador inicia o pedido no celular novo, sem o antigo. | O pedido foi registrado. O relatório ainda está protegido. |
+| **2. Aprovação**<br>Um representante com poder de aprovação, a **alçada**, avalia o pedido em computador habilitado. | Dá para consultar o andamento. Tocar de novo no botão não aprova o pedido. |
+| **3. Verificação**<br>O operador volta ao celular para [verificar a identidade](prototipo/README.md#aprovado). | Ainda falta um passo. Se a verificação falhar, o celular novo continua bloqueado. |
+| **4. Acesso**<br>O operador abre o relatório e o servidor confere a permissão para aquela empresa. | Só a primeira leitura autorizada confirma a recuperação neste exercício. |
 
 ## O que esse mapa ajuda a decidir
 
@@ -38,6 +38,8 @@ Para Engenharia, o mesmo mapa mostra de quem o servidor precisa conferir a permi
 ## De onde veio o caso e o que é escolha minha
 
 O atendimento do Itaú Empresas descreve a [passagem do celular do operador para o computador do representante](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro) e a [alçada exigida para liberar o iToken](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/consigo-gerenciar-todos-os-aplicativos-e-itokens-nos-computadores-habilitados).
+
+**Dizer o que falta também é regra no Open Finance.** Quando uma pessoa pede e outra autoriza pela empresa, o [Banco Central](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Instru%C3%A7%C3%A3o%20Normativa%20BCB&numero=760) exige que todos saibam com clareza as etapas para concluir. A norma trata do compartilhamento de dados e serviços, e não da troca de celular.
 
 <details>
 <summary>Como cada banco libera o celular novo, e por que protegi até a consulta</summary>

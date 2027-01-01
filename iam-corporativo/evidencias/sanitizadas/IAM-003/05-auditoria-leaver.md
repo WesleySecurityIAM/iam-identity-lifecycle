@@ -4,13 +4,11 @@ Quais ações o Entra registrou para encerrar o acesso de Carla? Confira a conta
 
 Origem: `AuditLogs_2026-09-23.json`, privado, 17 registros. Recorte: cinco eventos de EMP0003 em targetResources, todos result=success em 23/09/2026. Eventos pareados representam três ações.
 
-| UTC — activityDateTime | Brasília (UTC−03:00) | activityDisplayName | Propriedade e resultado |
-|---|---|---|---|
-| 20:10:26.8440604Z | 17:10:26 | Disable account | AccountEnabled: `[true]` → `[false]` |
-| 20:10:26.8450568Z | 17:10:26 | Update user | Mesma alteração de AccountEnabled |
-| 20:15:36.8098081Z | 17:15:36 | Update StsRefreshTokenValidFrom Timestamp | StsRefreshTokensValidFrom: `2026-09-21T14:59:32Z` → `2026-09-23T20:15:36Z` |
-| 20:15:36.8108078Z | 17:15:36 | Update user | Mesma atualização do marco de validade |
-| 20:17:18.2094674Z | 17:17:18 | Remove member from group | Carla (EMP0003) removida de `GG_FIN_READ`; resultado: sucesso (`result=success`). Alvos: usuário e grupo; `Group.DisplayName`: `GG_FIN_READ` → `null`. |
+- **UTC — activityDateTime:** 20:10:26.8440604Z<br>**Brasília (UTC−03:00):** 17:10:26<br>**activityDisplayName:** Disable account<br>**Propriedade e resultado:** AccountEnabled: `[true]` → `[false]`
+- **UTC — activityDateTime:** 20:10:26.8450568Z<br>**Brasília (UTC−03:00):** 17:10:26<br>**activityDisplayName:** Update user<br>**Propriedade e resultado:** Mesma alteração de AccountEnabled
+- **UTC — activityDateTime:** 20:15:36.8098081Z<br>**Brasília (UTC−03:00):** 17:15:36<br>**activityDisplayName:** Update StsRefreshTokenValidFrom Timestamp<br>**Propriedade e resultado:** StsRefreshTokensValidFrom: `2026-09-21T14:59:32Z` → `2026-09-23T20:15:36Z`
+- **UTC — activityDateTime:** 20:15:36.8108078Z<br>**Brasília (UTC−03:00):** 17:15:36<br>**activityDisplayName:** Update user<br>**Propriedade e resultado:** Mesma atualização do marco de validade
+- **UTC — activityDateTime:** 20:17:18.2094674Z<br>**Brasília (UTC−03:00):** 17:17:18<br>**activityDisplayName:** Remove member from group<br>**Propriedade e resultado:** Carla (EMP0003) removida de `GG_FIN_READ`; resultado: sucesso (`result=success`). Alvos: usuário e grupo; `Group.DisplayName`: `GG_FIN_READ` → `null`.
 
 O alvo User corresponde ao perfil e à reconciliação de Carla; a remoção também identifica o grupo. Mesmo ID de executor nos cinco eventos. UPN, IP e identificadores de eventos/correlação permanecem privados.
 

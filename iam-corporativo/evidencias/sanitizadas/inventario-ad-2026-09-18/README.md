@@ -13,11 +13,9 @@ As seis associações visíveis preservam as relações diretas entre conta, GG 
 
 ## Arquivos e validação
 
-| Arquivo | Registros | Conferência |
-|---|---|---|
-| [Usuários](usuarios-ad.csv) | 8 | Três contas internas (Administrator, Guest, krbtgt), três de negócio, uma administrativa e uma de serviço. |
-| [Grupos](grupos-ad.csv) | 5 | Três Global e dois DomainLocal; todos Security. ManagedBy vazio nos cinco. |
-| [Associações diretas](associacoes-ad.csv) | 6 | Felipe → GG_FIN_READ → DL_FIN_RELATORIOS_READ; conta de serviço → GG → duas DL; adm.wesley → GG_AD_SUP_RESET. |
+- **Arquivo:** [Usuários](usuarios-ad.csv)<br>**Registros:** 8<br>**Conferência:** Três contas internas (Administrator, Guest, krbtgt), três de negócio, uma administrativa e uma de serviço.
+- **Arquivo:** [Grupos](grupos-ad.csv)<br>**Registros:** 5<br>**Conferência:** Três Global e dois DomainLocal; todos Security. ManagedBy vazio nos cinco.
+- **Arquivo:** [Associações diretas](associacoes-ad.csv)<br>**Registros:** 6<br>**Conferência:** Felipe → GG_FIN_READ → DL_FIN_RELATORIOS_READ; conta de serviço → GG → duas DL; adm.wesley → GG_AD_SUP_RESET.
 
 Os CSVs foram lidos novamente e comparados às contagens da captura 02. As relações de Felipe e o estado desabilitado da conta de serviço coincidem com a captura 01. A tarefa Disabled é comprovada somente pela captura, pois não integra estes CSVs.
 

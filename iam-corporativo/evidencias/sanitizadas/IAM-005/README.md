@@ -2,12 +2,12 @@
 
 **Sim, nas duas execuções de 15/09/2026.** A conta `svc_relatorio_fin` leu a entrada e gravou o resumo na pasta de saída. As tentativas de escrever na entrada e de alterar os scripts foram negadas. No fim, a tarefa e a conta foram desabilitadas.
 
-| Pasta | O que a rotina precisa | O que o teste mostrou |
-|---|---|---|
-| **Entrada** | Ler | Duas linhas lidas. Criar arquivo: **negado** |
-| **Saída** | Gravar | `resumo.json` criado e atualizado |
-| **Scripts** | Executar | Alterar arquivo: **negado** |
-| **Depois do encerramento** | Nada | Tarefa e conta desabilitadas em 15/09. Permissões [retiradas em 29/09](../IAM-010/10-servico-remocao-concessoes.md) |
+| Pasta | O que a rotina precisa |
+|---|---|
+| **Entrada** | Ler<br>**O que o teste mostrou:** Duas linhas lidas. Criar arquivo: **negado** |
+| **Saída** | Gravar<br>**O que o teste mostrou:** `resumo.json` criado e atualizado |
+| **Scripts** | Executar<br>**O que o teste mostrou:** Alterar arquivo: **negado** |
+| **Depois do encerramento** | Nada<br>**O que o teste mostrou:** Tarefa e conta desabilitadas em 15/09. Permissões [retiradas em 29/09](../IAM-010/10-servico-remocao-concessoes.md) |
 
 **Por que ela merece cuidado próprio.** Uma conta de serviço é uma **identidade não humana**: roda sozinha, sem ninguém digitando a senha. Precisa de um responsável, de permissão mínima e de um fim. Aqui, a conta foi desligada, mas as permissões só saíram 14 dias depois, na [revisão de acessos](../IAM-010/README.md).
 
@@ -25,16 +25,16 @@ A aprovação simulada do Gestor Financeiro em 15/09, sem horário informado, au
 
 ### 2. Concessões — 15/09
 
-| Caminho da concessão | Finalidade |
-|---|---|
-| svc_relatorio_fin → GG_SVC_RELATORIO_FIN → DL_FIN_RELATORIOS_READ | Ler `C:\IAM-Lab\Relatorios-Financeiros\relatorio-teste.txt`. |
-| svc_relatorio_fin → GG_SVC_RELATORIO_FIN → DL_FIN_SAIDA_WRITE | Gravar/atualizar `C:\IAM-Lab\Saidas-Relatorios-Financeiros\resumo.json`. |
-| Pasta `C:\IAM-Lab\Scripts-Relatorios` | Ler/executar o script; alteração reservada à administração. Concessão descrita no atendimento e teste negativo mostrado adiante. |
+Caminho da concessão e finalidade:
 
-| Prova | O que observar | Limite |
-|---|---|---|
-| [02 — Grupos e ACL da saída](02-grupos-e-permissoes-saida.png) | Conta no GG de serviço; GG nas duas DL; DL de saída com Write, ReadAndExecute e Synchronize; SYSTEM/Administrators com FullControl | A consulta de grupos não é teste funcional de acesso. |
-| [03 — Propagação das regras](03-aplicacao-arquivos-subpastas.png) | ContainerInherit e ObjectInherit; PropagationFlags=None | Mostra flags das regras consultadas; não mostra AreAccessRulesProtected nem consulta individual de cada arquivo/subpasta. |
+- svc_relatorio_fin → GG_SVC_RELATORIO_FIN → DL_FIN_RELATORIOS_READ<br>Ler `C:\IAM-Lab\Relatorios-Financeiros\relatorio-teste.txt`.
+- svc_relatorio_fin → GG_SVC_RELATORIO_FIN → DL_FIN_SAIDA_WRITE<br>Gravar/atualizar `C:\IAM-Lab\Saidas-Relatorios-Financeiros\resumo.json`.
+- Pasta `C:\IAM-Lab\Scripts-Relatorios`<br>Ler/executar o script; alteração reservada à administração. Concessão descrita no atendimento e teste negativo mostrado adiante.
+
+Prova e o que observar:
+
+- [02 — Grupos e ACL da saída](02-grupos-e-permissoes-saida.png)<br>Conta no GG de serviço; GG nas duas DL; DL de saída com Write, ReadAndExecute e Synchronize; SYSTEM/Administrators com FullControl<br>**Limite:** A consulta de grupos não é teste funcional de acesso.
+- [03 — Propagação das regras](03-aplicacao-arquivos-subpastas.png)<br>ContainerInherit e ObjectInherit; PropagationFlags=None<br>**Limite:** Mostra flags das regras consultadas; não mostra AreAccessRulesProtected nem consulta individual de cada arquivo/subpasta.
 
 O [script da rotina](../../../automacao/IAM-005/README.md) conta linhas e produz o resumo. Foi fornecido após as execuções e anexado sem alteração.
 
@@ -44,11 +44,11 @@ RunLevel Limited, logon em lote e negação de logon local/RDP foram descritos n
 
 ### 3. Execuções e testes — 15/09
 
-| Prova | Resultado |
-|---|---|
-| [04 — Primeira execução e resumo](04-primeira-execucao-testes.png) | Às 20:56:14 UTC (17:56:14 Brasília), identidade EMPRESA\svc_relatorio_fin, duas linhas lidas e negativas esperadas. |
-| [05 — Resultado da primeira tarefa](05-primeira-execucao-resultado-zero.png) | Início às 17:56:11 pelo relógio da VM; LastTaskResult=0. |
-| [06 — Reexecução e resultado](06-reexecucao-testes-e-resultado-zero.png) | Início às 18:00:35; saída atualizada às 21:00:36 UTC (18:00:36 Brasília), mesmos testes e código 0. |
+Prova e resultado:
+
+- [04 — Primeira execução e resumo](04-primeira-execucao-testes.png)<br>Às 20:56:14 UTC (17:56:14 Brasília), identidade EMPRESA\svc_relatorio_fin, duas linhas lidas e negativas esperadas.
+- [05 — Resultado da primeira tarefa](05-primeira-execucao-resultado-zero.png)<br>Início às 17:56:11 pelo relógio da VM; LastTaskResult=0.
+- [06 — Reexecução e resultado](06-reexecucao-testes-e-resultado-zero.png)<br>Início às 18:00:35; saída atualizada às 21:00:36 UTC (18:00:36 Brasília), mesmos testes e código 0.
 
 **Positivo:** leitura da entrada e criação/atualização do resumo na saída. **Negativos:** criação de arquivo na entrada e alteração de arquivo descartável na pasta dos scripts negadas, conforme resultado reportado pelo script. O código 0 sozinho não comprova todos os controles: deve ser lido junto do resumo e dos testes registrados.
 

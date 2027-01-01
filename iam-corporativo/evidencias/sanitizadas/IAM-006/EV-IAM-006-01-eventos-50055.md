@@ -8,11 +8,11 @@ Felipe relata que não consegue entrar. Localize as tentativas interrompidas e u
 - Período analisado: 2026-09-03
 - Horário utilizado: UTC
 
-| Evento | Data/hora UTC | Código | Status | Razão | Aplicativo |
-|---|---|---:|---|---|---|
-| A | 2026-09-03T19:52:21Z | 50055 | Interrompido | The password is expired. | My Profile |
-| B | 2026-09-03T20:01:38Z | 50055 | Interrompido | The password is expired. | My Profile |
-| C | 2026-09-03T20:32:12Z | 50055 | Interrompido | The password is expired. | My Profile |
+| Evento | O que o registro mostra |
+|---|---|
+| A | **Data/hora UTC:** 2026-09-03T19:52:21Z<br>**Código:** 50055 · **Status:** Interrompido<br>**Razão:** The password is expired.<br>**Aplicativo:** My Profile |
+| B | **Data/hora UTC:** 2026-09-03T20:01:38Z<br>**Código:** 50055 · **Status:** Interrompido<br>**Razão:** The password is expired.<br>**Aplicativo:** My Profile |
+| C | **Data/hora UTC:** 2026-09-03T20:32:12Z<br>**Código:** 50055 · **Status:** Interrompido<br>**Razão:** The password is expired.<br>**Aplicativo:** My Profile |
 
 ## Resultado
 

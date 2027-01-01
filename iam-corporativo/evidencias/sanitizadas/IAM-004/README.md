@@ -12,27 +12,27 @@ IAM-004 · Diego (`EMP0004`), vínculo fictício · fechado em **29/09/2026** ·
 
 O ticket registra Wesley como responsável pela decisão didática e Fernanda Souza como responsável de negócio fictícia. RH: ATIVO em 28/09 e DESLIGADO após a vigência de 29/09; admissão de 01/06/2026 preservada. [Linha de Diego no RH vigente e interpretação do prazo](00-fonte-rh-encerramento.md). O horário de término vem do ticket, não do CSV.
 
-| Prova | O que demonstra — UTC−03:00 |
-|---|---|
-| [01 — Expiração configurada](01-expiracao-configurada.png) | 17:11:26: EMP0004, Enabled=True, AccountExpirationDate=29/09/2026 08:00:00. |
+Prova e o que demonstra — UTC−03:00:
+
+- [01 — Expiração configurada](01-expiracao-configurada.png)<br>17:11:26: EMP0004, Enabled=True, AccountExpirationDate=29/09/2026 08:00:00.
 
 <a id="validacao-ad"></a>
 
 ## 2. Expiração e tentativa no AD — 29/09/2026
 
-| Prova | O que demonstra — UTC−03:00 |
-|---|---|
-| [02 — Prazo vencido](02-ad-prazo-vencido.png) | 11:08:10: prazo vencido, Enabled=True e fuso da VM conferido. |
-| [03 — Nova autenticação](03-ad-autenticacao-conta-expirada.png) | 11:16:33: `runas` como EMPRESA\diego.rocha retorna 1793, conta expirada. |
+Prova e o que demonstra — UTC−03:00:
+
+- [02 — Prazo vencido](02-ad-prazo-vencido.png)<br>11:08:10: prazo vencido, Enabled=True e fuso da VM conferido.
+- [03 — Nova autenticação](03-ad-autenticacao-conta-expirada.png)<br>11:16:33: `runas` como EMPRESA\diego.rocha retorna 1793, conta expirada.
 
 <a id="execucao-entra"></a>
 
 ## 3. Bloqueio e revogação no Entra — 29/09/2026
 
-| Prova | O que demonstra — UTC−03:00 |
-|---|---|
-| [06 — Auditoria de Diego](06-audit-encerramento-extrato.json) | Bloqueio às 11:19:45 e revogação às 11:19:56, ambos bem-sucedidos. Eventos pareados representam duas ações; JSON preserva UTC. |
-| [04 — Perfil e validade das sessões](04-entra-bloqueio-vigencia-sessoes.png) | EMP0004, Account enabled=No, On-premises sync enabled=No e sessões válidas a partir de 11:19. |
+Prova e o que demonstra — UTC−03:00:
+
+- [06 — Auditoria de Diego](06-audit-encerramento-extrato.json)<br>Bloqueio às 11:19:45 e revogação às 11:19:56, ambos bem-sucedidos. Eventos pareados representam duas ações; JSON preserva UTC.
+- [04 — Perfil e validade das sessões](04-entra-bloqueio-vigencia-sessoes.png)<br>EMP0004, Account enabled=No, On-premises sync enabled=No e sessões válidas a partir de 11:19.
 
 **Prazo × execução:** o bloqueio no Entra ocorreu 3h19min45s após as 08:00. Como AD e Entra eram independentes, foi necessária uma ação manual no Entra. A expiração AD não executou essa ação. O ticket registra o aprendizado de coordenar o encerramento nos dois sistemas; o intervalo não comprova uso efetivo da conta.
 
@@ -47,10 +47,10 @@ O ticket registra Wesley como responsável pela decisão didática e Fernanda So
 
 ## 4. Conferência final — 29/09/2026
 
-| Prova | O que demonstra |
-|---|---|
-| [07 — Comparação posterior](07-comparacao-final.md) | RH DESLIGADO × CSV de 29/09: EMP0004 único, mesmo Object ID e accountEnabled=False; conforme. |
-| [08 — Contadores no portal](08-entra-zero-concessoes.png) | 11:58: Disabled e zero em Group memberships, Applications, Assigned roles e Assigned licenses. |
+Prova e o que demonstra:
+
+- [07 — Comparação posterior](07-comparacao-final.md)<br>RH DESLIGADO × CSV de 29/09: EMP0004 único, mesmo Object ID e accountEnabled=False; conforme.
+- [08 — Contadores no portal](08-entra-zero-concessoes.png)<br>11:58: Disabled e zero em Group memberships, Applications, Assigned roles e Assigned licenses.
 
 ## Limites e origem
 

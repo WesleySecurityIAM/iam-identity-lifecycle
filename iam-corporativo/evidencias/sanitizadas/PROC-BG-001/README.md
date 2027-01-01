@@ -10,17 +10,17 @@ PROC-BG-001 · teste de **24/09/2026** · [procedimento e pendências](../../../
 
 Horários de Brasília (UTC−03:00). Siga de cima para baixo; os números dos arquivos preservam seus identificadores, não a ordem de execução. A consulta de uma tela pode ser posterior ao evento que ela documenta.
 
-| Ordem / horário | Por que e o que ocorreu | Prova necessária |
-|---|---|---|
-| 1 — 17:24:17 / 17:25:52 | Criar duas identidades alternativas. | [Criação auditada](11-eventos-do-teste.md#criacao) e [01 — contas Member/cloud-only](12-recortes-das-capturas.md#contas). |
-| 2 — 18:55:22 | Verificar o método usado pela bg-lab-01. | [07–08 — identidade, senha e notificação da mesma tentativa](12-recortes-das-capturas.md#mfa). |
-| 3 — 19:03:43 / 19:04:04 | Atribuir Global Administrator às contas alternativas. | [Atribuições auditadas](11-eventos-do-teste.md#papeis) e [02 — atribuições diretas](12-recortes-das-capturas.md#contas). |
-| 4 — 19:07:05 | Confirmar entrada da bg-lab-01 no Azure Portal. | [Entrada com código 0](11-eventos-do-teste.md#entradas), MFA previamente satisfeita. |
-| 5 — 19:12:10 | Testar uma operação administrativa pela bg-lab-01. | [03 — grupo criado, sem membros](12-recortes-das-capturas.md#operacoes) e [evento Add group](11-eventos-do-teste.md#grupo). |
-| 6 — 19:21:25 | Confirmar entrada da bg-lab-02 no Azure Portal. | [Entrada com código 0](11-eventos-do-teste.md#entradas), MFA previamente satisfeita. |
-| 7 — 19:23:09 | Identificar o método usado pela bg-lab-02. | [09–10 — identidade, senha e código OATH da mesma tentativa](12-recortes-das-capturas.md#mfa). |
-| 8 — 19:24:38 | Testar alteração pela outra conta no mesmo objeto. | [04 — descrição alterada](12-recortes-das-capturas.md#operacoes) e [evento Update group](11-eventos-do-teste.md#grupo). |
-| 9 — 19:26:14 | Limpar o recurso temporário. | [Delete group pela bg-lab-02](11-eventos-do-teste.md#grupo). |
+| Ordem / horário | Por que e o que ocorreu |
+|---|---|
+| 1 — 17:24:17 / 17:25:52 | Criar duas identidades alternativas.<br>**Prova necessária:** [Criação auditada](11-eventos-do-teste.md#criacao) e [01 — contas Member/cloud-only](12-recortes-das-capturas.md#contas). |
+| 2 — 18:55:22 | Verificar o método usado pela bg-lab-01.<br>**Prova necessária:** [07–08 — identidade, senha e notificação da mesma tentativa](12-recortes-das-capturas.md#mfa). |
+| 3 — 19:03:43 / 19:04:04 | Atribuir Global Administrator às contas alternativas.<br>**Prova necessária:** [Atribuições auditadas](11-eventos-do-teste.md#papeis) e [02 — atribuições diretas](12-recortes-das-capturas.md#contas). |
+| 4 — 19:07:05 | Confirmar entrada da bg-lab-01 no Azure Portal.<br>**Prova necessária:** [Entrada com código 0](11-eventos-do-teste.md#entradas), MFA previamente satisfeita. |
+| 5 — 19:12:10 | Testar uma operação administrativa pela bg-lab-01.<br>**Prova necessária:** [03 — grupo criado, sem membros](12-recortes-das-capturas.md#operacoes) e [evento Add group](11-eventos-do-teste.md#grupo). |
+| 6 — 19:21:25 | Confirmar entrada da bg-lab-02 no Azure Portal.<br>**Prova necessária:** [Entrada com código 0](11-eventos-do-teste.md#entradas), MFA previamente satisfeita. |
+| 7 — 19:23:09 | Identificar o método usado pela bg-lab-02.<br>**Prova necessária:** [09–10 — identidade, senha e código OATH da mesma tentativa](12-recortes-das-capturas.md#mfa). |
+| 8 — 19:24:38 | Testar alteração pela outra conta no mesmo objeto.<br>**Prova necessária:** [04 — descrição alterada](12-recortes-das-capturas.md#operacoes) e [evento Update group](11-eventos-do-teste.md#grupo). |
+| 9 — 19:26:14 | Limpar o recurso temporário.<br>**Prova necessária:** [Delete group pela bg-lab-02](11-eventos-do-teste.md#grupo). |
 
 O grupo validado aparece como `GRUPO-EMERG-01`. O ensaio do administrador habitual usou outro objeto, `GRUPO-ENSAIO-01`. `ADMIN-LAB-001` aparece nas provas 01–02 como executor da preparação.
 

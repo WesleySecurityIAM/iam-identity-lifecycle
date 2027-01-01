@@ -7,11 +7,9 @@ A ação sobre a senha devolveu o acesso? Confira se o Entra registrou uma entra
 - Fonte: logs de entrada do Microsoft Entra ID
 - Horário utilizado: UTC
 
-| Data/hora UTC | Aplicativo | Status | Código | Detalhe |
-|---|---|---|---:|---|
-| 2026-09-03T20:33:27Z | My Profile | Êxito | Não preenchido | Primeiro login bem-sucedido após a alteração obrigatória |
-| 2026-09-03T20:33:43Z | My Signins | Êxito | Não preenchido | First factor requirement satisfied by claim in the token |
-| 2026-09-03T20:34:08Z | My Signins | Êxito | Não preenchido | MFA completed in Azure AD |
+- **2026-09-03T20:33:27Z** · My Profile<br>**Status:** Êxito<br>**Código:** Não preenchido<br>**Detalhe:** Primeiro login bem-sucedido após a alteração obrigatória
+- **2026-09-03T20:33:43Z** · My Signins<br>**Status:** Êxito<br>**Código:** Não preenchido<br>**Detalhe:** First factor requirement satisfied by claim in the token
+- **2026-09-03T20:34:08Z** · My Signins<br>**Status:** Êxito<br>**Código:** Não preenchido<br>**Detalhe:** MFA completed in Azure AD
 
 ## Resultado
 

@@ -8,12 +8,12 @@
 
 ## Do relato ao registro
 
-| O que o cliente relata | O que confirmar primeiro | Prova relacionada |
-|---|---|---|
-| **“Não consigo entrar.”** | Há identidade na sessão depois do retorno do Keycloak? | [Senha errada no login](login-keycloak/README.md#senha-errada) |
-| **“Entrei e o relatório não abre.”** | Qual motivo o servidor registrou? Cadastro, vínculo e celular dão o mesmo `403`. | [Conta fora do cadastro](login-keycloak/README.md#conta-fora-do-cadastro), [vínculo retirado](autorizacao-por-empresa.md#vinculo) e [celular sem autorização](troca-de-aparelho.md) |
-| **“O representante não consegue aprovar.”** | Ele ainda tem vínculo e alçada na hora de confirmar? | [Alçada retirada antes de confirmar](alcada-na-confirmacao.md) |
-| **“A empresa aprovou e nada mudou.”** | Em que estado estão o pedido e cada aparelho? Se não houver evento, [conferir a coleta](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) antes de culpar uma regra. | [Falha e sucesso na verificação](recuperacao-e-uso-unico.md#verificacao) |
+| O que o cliente relata | O que confirmar primeiro, com a prova |
+|---|---|
+| **“Não consigo entrar.”** | Há identidade na sessão depois do retorno do Keycloak?<br>**Prova:** [senha errada no login](login-keycloak/README.md#senha-errada). |
+| **“Entrei e o relatório não abre.”** | Qual motivo o servidor registrou? Cadastro, vínculo e celular dão o mesmo `403`.<br>**Prova:** [conta fora do cadastro](login-keycloak/README.md#conta-fora-do-cadastro), [vínculo retirado](autorizacao-por-empresa.md#vinculo) e [celular sem autorização](troca-de-aparelho.md). |
+| **“O representante não consegue aprovar.”** | Ele ainda tem vínculo e alçada na hora de confirmar?<br>**Prova:** [alçada retirada antes de confirmar](alcada-na-confirmacao.md). |
+| **“A empresa aprovou e nada mudou.”** | Em que estado estão o pedido e cada aparelho? Se não houver evento, [conferir a coleta](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) antes de culpar uma regra.<br>**Prova:** [falha e sucesso na verificação](recuperacao-e-uso-unico.md#verificacao). |
 
 O motivo técnico fica só no servidor. No login pelo Keycloak, a tela diz [o próximo passo e mostra uma referência](login-keycloak/README.md#duas-melhorias), sem revelar a regra nem dados da outra empresa. A [ordem das condições](testes-de-acesso/primeiro_teste.py#L25-L47) está no código.
 

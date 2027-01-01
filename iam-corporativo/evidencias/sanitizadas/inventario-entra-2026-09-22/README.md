@@ -6,16 +6,16 @@ Fonte coletiva de inventário e auditoria usada na preparação dos casos JML. C
 
 Exportação fornecida: 9 contas, sendo 8 identidades fictícias EMP0001–EMP0008 e uma conta administrativa, identificada aqui como ADMIN-LAB-001. Todas aparecem como Member e habilitadas. Member não significa administrador. EMP0009 não consta deste inventário.
 
-| Matrícula | Nome | Cargo | Departamento | Habilitada |
-|---|---|---|---|---|
-| EMP0001 | Ana Ribeiro | Analista Financeiro | Financeiro | True |
-| EMP0002 | Bruno Costa | Analista de Suporte | Suporte | True |
-| EMP0003 | Carla Mendes | Assistente Financeiro | Financeiro | True |
-| EMP0004 | Diego Rocha | Terceiro de Sistemas | TI | True |
-| EMP0005 | Elisa Martins | Analista de RH | RH | True |
-| EMP0006 | Felipe Gomes | Analista Financeiro | Financeiro | True |
-| EMP0007 | Gabriela Santos | Analista de Suporte | Suporte | True |
-| EMP0008 | Henrique Oliveira | Analista de RH | RH | True |
+| Matrícula e nome | Cargo |
+|---|---|
+| EMP0001<br>Ana Ribeiro | Analista Financeiro<br>**Departamento:** Financeiro<br>**Habilitada:** True |
+| EMP0002<br>Bruno Costa | Analista de Suporte<br>**Departamento:** Suporte<br>**Habilitada:** True |
+| EMP0003<br>Carla Mendes | Assistente Financeiro<br>**Departamento:** Financeiro<br>**Habilitada:** True |
+| EMP0004<br>Diego Rocha | Terceiro de Sistemas<br>**Departamento:** TI<br>**Habilitada:** True |
+| EMP0005<br>Elisa Martins | Analista de RH<br>**Departamento:** RH<br>**Habilitada:** True |
+| EMP0006<br>Felipe Gomes | Analista Financeiro<br>**Departamento:** Financeiro<br>**Habilitada:** True |
+| EMP0007<br>Gabriela Santos | Analista de Suporte<br>**Departamento:** Suporte<br>**Habilitada:** True |
+| EMP0008<br>Henrique Oliveira | Analista de RH<br>**Departamento:** RH<br>**Habilitada:** True |
 
 Carla permanece habilitada apesar do desligamento na fonte de RH: a divergência do cenário simulado ainda não foi corrigida e será tratada no futuro Leaver. A expiração de Diego no AD não comprova corte automático no Entra.
 
@@ -35,22 +35,22 @@ Preparação controlada do futuro IAM-003: conta residual de desligada e associa
 
 Eventos selecionados: criação de usuários/grupos, inclusão de membros e owners. Horário convertido de UTC para UTC−03:00. Nomes de usuários correlacionados por ID com o CSV; IDs, UPNs e dados de infraestrutura omitidos.
 
-| Data/hora UTC−03:00 | Ação | Alvo | Grupo | Resultado |
-|---|---|---|---|---|
-| 2026-09-21 11:59:32 | Add user | Carla Mendes | — | success |
-| 2026-09-21 12:06:45 | Add user | Diego Rocha | — | success |
-| 2026-09-22 10:23:10 | Add user | Elisa Martins | — | success |
-| 2026-09-22 10:26:53 | Add user | Gabriela Santos | — | success |
-| 2026-09-22 10:29:43 | Add user | Henrique Oliveira | — | success |
-| 2026-09-22 10:48:37 | Add group | Grupo | GG_SUP_TICKET | success |
-| 2026-09-22 10:48:39 | Add owner to group | ADMIN-LAB-001 | GG_SUP_TICKET | success |
-| 2026-09-22 10:50:12 | Add group | Grupo | GG_RH_READ | success |
-| 2026-09-22 10:50:14 | Add owner to group | ADMIN-LAB-001 | GG_RH_READ | success |
-| 2026-09-22 10:51:29 | Add member to group | Gabriela Santos | GG_SUP_TICKET | success |
-| 2026-09-22 10:59:42 | Add member to group | Elisa Martins | GG_RH_READ | success |
-| 2026-09-22 10:59:42 | Add member to group | Henrique Oliveira | GG_RH_READ | success |
-| 2026-09-22 11:00:33 | Add member to group | Bruno Costa | GG_SUP_TICKET | success |
-| 2026-09-22 11:04:26 | Add owner to group | ADMIN-LAB-001 | GG_FIN_READ | success |
+| Data/hora UTC−03:00 | Ação e alvo |
+|---|---|
+| 2026-09-21 11:59:32 | Add user: Carla Mendes<br>**Grupo:** —<br>**Resultado:** success |
+| 2026-09-21 12:06:45 | Add user: Diego Rocha<br>**Grupo:** —<br>**Resultado:** success |
+| 2026-09-22 10:23:10 | Add user: Elisa Martins<br>**Grupo:** —<br>**Resultado:** success |
+| 2026-09-22 10:26:53 | Add user: Gabriela Santos<br>**Grupo:** —<br>**Resultado:** success |
+| 2026-09-22 10:29:43 | Add user: Henrique Oliveira<br>**Grupo:** —<br>**Resultado:** success |
+| 2026-09-22 10:48:37 | Add group: Grupo<br>**Grupo:** GG_SUP_TICKET<br>**Resultado:** success |
+| 2026-09-22 10:48:39 | Add owner to group: ADMIN-LAB-001<br>**Grupo:** GG_SUP_TICKET<br>**Resultado:** success |
+| 2026-09-22 10:50:12 | Add group: Grupo<br>**Grupo:** GG_RH_READ<br>**Resultado:** success |
+| 2026-09-22 10:50:14 | Add owner to group: ADMIN-LAB-001<br>**Grupo:** GG_RH_READ<br>**Resultado:** success |
+| 2026-09-22 10:51:29 | Add member to group: Gabriela Santos<br>**Grupo:** GG_SUP_TICKET<br>**Resultado:** success |
+| 2026-09-22 10:59:42 | Add member to group: Elisa Martins<br>**Grupo:** GG_RH_READ<br>**Resultado:** success |
+| 2026-09-22 10:59:42 | Add member to group: Henrique Oliveira<br>**Grupo:** GG_RH_READ<br>**Resultado:** success |
+| 2026-09-22 11:00:33 | Add member to group: Bruno Costa<br>**Grupo:** GG_SUP_TICKET<br>**Resultado:** success |
+| 2026-09-22 11:04:26 | Add owner to group: ADMIN-LAB-001<br>**Grupo:** GG_FIN_READ<br>**Resultado:** success |
 
 ## Origem e limites
 

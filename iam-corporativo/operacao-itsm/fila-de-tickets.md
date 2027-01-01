@@ -6,19 +6,19 @@ Para saber qual acesso cada função exige, consulte a [matriz de cargos, recurs
 
 Antes de comparar o cadastro, confira o vínculo na [versão do RH fictício usada naquele dia](../evidencias/sanitizadas/fontes-rh/README.md). Para senha, autenticação multifator (MFA), sessões e contas de serviço, use a política ou a finalidade específica indicada no caso. A data de cada complemento permite separar o fechamento original de verificações posteriores.
 
-| Ticket | Objetivo | Resultado documentado |
-|---|---|---|
-| [IAM-001](#iam-001) | Provisionar Felipe no Entra | Identidade/grupo comprovados; cadastro complementado em 10/09. |
-| [IAM-002](#iam-002) | Mover de Suporte para Financeiro | Fechado: Suporte retirado/negado, Financeiro validado e comparação final conforme. |
-| [IAM-003](#iam-003) | Leaver de Carla no Entra | Fechado: conta/grupo tratados, revogação auditada, entrada bloqueada e comparação final conforme. |
-| [IAM-004](#iam-004) | Encerrar acesso de terceiro por prazo | Fechado em 29/09. Expiração no AD validada, conta no Entra bloqueada, revogação dos tokens de renovação auditada e comparação final conforme. |
-| [IAM-005](#iam-005) | Executar rotina com conta de serviço | Duas execuções, escritas indevidas negadas e desativação final. |
-| [IAM-006](#iam-006) | Restabelecer autenticação | Alteração/redefinição de senha e entradas posteriores confirmadas. |
-| [IAM-007](#iam-007) | Verificar cadastro e uso de MFA | Método cadastrado e uso comprovados separadamente. |
-| [IAM-008](#iam-008) | Avaliar acesso direto | Fechado: acesso por grupo mantido; permissão individual não concedida. |
-| [IAM-009](#iam-009) | Investigar acesso após remoção de grupo | Leitura persistiu na conexão anterior. Nova conexão aceita, leitura negada. Leitura restabelecida após restaurar o grupo e reconectar. |
-| [IAM-010](#iam-010) | Recertificar acessos e avaliar conflito SoD | Fechado em 29/09: decisões e tratamentos registrados; TI, SoD e conferência final AD concluídos no escopo documentado. |
-| [IAM-011](#iam-011) | Preparar e ativar Ana | Pré-admissão bloqueada; ativação, grupo, troca de senha e entrada com MFA. |
+| Ticket | Objetivo |
+|---|---|
+| [IAM-001](#iam-001) | Provisionar Felipe no Entra<br>**Resultado documentado:** Identidade/grupo comprovados; cadastro complementado em 10/09. |
+| [IAM-002](#iam-002) | Mover de Suporte para Financeiro<br>**Resultado documentado:** Fechado: Suporte retirado/negado, Financeiro validado e comparação final conforme. |
+| [IAM-003](#iam-003) | Leaver de Carla no Entra<br>**Resultado documentado:** Fechado: conta/grupo tratados, revogação auditada, entrada bloqueada e comparação final conforme. |
+| [IAM-004](#iam-004) | Encerrar acesso de terceiro por prazo<br>**Resultado documentado:** Fechado em 29/09. Expiração no AD validada, conta no Entra bloqueada, revogação dos tokens de renovação auditada e comparação final conforme. |
+| [IAM-005](#iam-005) | Executar rotina com conta de serviço<br>**Resultado documentado:** Duas execuções, escritas indevidas negadas e desativação final. |
+| [IAM-006](#iam-006) | Restabelecer autenticação<br>**Resultado documentado:** Alteração/redefinição de senha e entradas posteriores confirmadas. |
+| [IAM-007](#iam-007) | Verificar cadastro e uso de MFA<br>**Resultado documentado:** Método cadastrado e uso comprovados separadamente. |
+| [IAM-008](#iam-008) | Avaliar acesso direto<br>**Resultado documentado:** Fechado: acesso por grupo mantido; permissão individual não concedida. |
+| [IAM-009](#iam-009) | Investigar acesso após remoção de grupo<br>**Resultado documentado:** Leitura persistiu na conexão anterior. Nova conexão aceita, leitura negada. Leitura restabelecida após restaurar o grupo e reconectar. |
+| [IAM-010](#iam-010) | Recertificar acessos e avaliar conflito SoD<br>**Resultado documentado:** Fechado em 29/09: decisões e tratamentos registrados; TI, SoD e conferência final AD concluídos no escopo documentado. |
+| [IAM-011](#iam-011) | Preparar e ativar Ana<br>**Resultado documentado:** Pré-admissão bloqueada; ativação, grupo, troca de senha e entrada com MFA. |
 
 **Procedimento complementar:** [PROC-BG-001 — Acesso de emergência](PROC-BG-001-acesso-emergencia.md): teste administrativo validado em 24/09; independência da autenticação e custódia a validar. Não altera a contagem dos 11 cenários.
 
@@ -79,12 +79,12 @@ Não realizado: o grupo não está integrado a uma aplicação. A evidência com
 
 [Roteiro do IAM-001](../evidencias/sanitizadas/IAM-001/README.md): Felipe, do fundamento à conferência cadastral.
 
-| Ordem | Etapa e propósito | Provas do assunto |
-|---|---|---|
-| 1 | Definir identidade e acesso esperado | [01 — RH: recorte e fonte completa](../evidencias/sanitizadas/IAM-001/00-fonte-rh-felipe.md) e [02 — regra do cargo](../evidencias/sanitizadas/IAM-001/EV-IAM-001-02-regra-matriz.csv). |
-| 2 | Comprovar provisionamento e associação | [03 — criação da conta](../evidencias/sanitizadas/IAM-001/EV-IAM-001-03-add-user.md) e [04 — inclusão no grupo](../evidencias/sanitizadas/IAM-001/EV-IAM-001-04-add-member-group.md). |
-| 3 | Conferir o cadastro exportado | [05 — matrícula no inventário](../evidencias/sanitizadas/IAM-001/EV-IAM-001-05-inventario-employee-id.md). |
-| 4 | Complementar o cargo em 10/09 | [07 — confirmação no CSV](../evidencias/sanitizadas/IAM-001/EV-IAM-001-07-cargo-inventario-2026-09-10.md). Complemento posterior, sem alterar o fechamento de 04/09. |
+| Etapa e propósito | Provas do assunto |
+|---|---|
+| 1. Definir identidade e acesso esperado | [01 — RH: recorte e fonte completa](../evidencias/sanitizadas/IAM-001/00-fonte-rh-felipe.md) e [02 — regra do cargo](../evidencias/sanitizadas/IAM-001/EV-IAM-001-02-regra-matriz.csv). |
+| 2. Comprovar provisionamento e associação | [03 — criação da conta](../evidencias/sanitizadas/IAM-001/EV-IAM-001-03-add-user.md) e [04 — inclusão no grupo](../evidencias/sanitizadas/IAM-001/EV-IAM-001-04-add-member-group.md). |
+| 3. Conferir o cadastro exportado | [05 — matrícula no inventário](../evidencias/sanitizadas/IAM-001/EV-IAM-001-05-inventario-employee-id.md). |
+| 4. Complementar o cargo em 10/09 | [07 — confirmação no CSV](../evidencias/sanitizadas/IAM-001/EV-IAM-001-07-cargo-inventario-2026-09-10.md). Complemento posterior, sem alterar o fechamento de 04/09. |
 
 ## Riscos e reversão
 
@@ -139,11 +139,9 @@ Na preparação, Gabriela estava habilitada no AD, EMP0007, Analista de Suporte,
 
 Aplicação da regra à Gabriela, conforme RH, necessidade e escopo do caso:
 
-| Perfil / sistema | Acesso esperado | Recurso e validação |
-|---|---|---|
-| Financeiro / Analista Financeiro ativa, EMP0007 | Consulta de relatórios autorizada por Carlos Lima no cenário; preservar identidade e retirar Suporte | Área e cargo descrevem o perfil; não autorizam todos os recursos do departamento. |
-| AD | GG_FIN_READ → DL_FIN_RELATORIOS_READ; sem GG_SUP_TICKET | RelatoriosFin: leitura permitida e criação negada; SuporteLab: leitura negada após retirada. |
-| Entra | Habilitada, cadastro financeiro, GG_FIN_READ presente e GG_SUP_TICKET ausente | Cadastro e associação; nenhuma aplicação financeira integrada e testada. |
+- **Perfil / sistema:** Financeiro / Analista Financeiro ativa, EMP0007<br>**Acesso esperado:** Consulta de relatórios autorizada por Carlos Lima no cenário; preservar identidade e retirar Suporte<br>**Recurso e validação:** Área e cargo descrevem o perfil; não autorizam todos os recursos do departamento.
+- **Perfil / sistema:** AD<br>**Acesso esperado:** GG_FIN_READ → DL_FIN_RELATORIOS_READ; sem GG_SUP_TICKET<br>**Recurso e validação:** RelatoriosFin: leitura permitida e criação negada; SuporteLab: leitura negada após retirada.
+- **Perfil / sistema:** Entra<br>**Acesso esperado:** Habilitada, cadastro financeiro, GG_FIN_READ presente e GG_SUP_TICKET ausente<br>**Recurso e validação:** Cadastro e associação; nenhuma aplicação financeira integrada e testada.
 
 A matriz é referência do **esperado**; as capturas, auditoria e comparação abaixo documentam o **observado**.
 
@@ -177,14 +175,14 @@ Em 28/09, Suporte ausente no AD às 11:33:46 e leitura negada às 11:36:50. Cada
 
 [Roteiro completo do IAM-002](../evidencias/sanitizadas/IAM-002/README.md). Siga as etapas abaixo de cima para baixo; o índice abre na mesma sequência. As provas de Suporte de 22–23/09 vêm antes da mudança de 28/09.
 
-| Ordem / quando | Etapa e motivo | Abrir as provas da etapa |
-|---|---|---|
-| 1 — 22/09 | Preparar e demonstrar o acesso original de Suporte | [01–07 — cadastro, GG/DL, ACL/SMB, ajuste do teste, leitura e criação negada](../evidencias/sanitizadas/IAM-002/README.md#preparacao-suporte). São testes anteriores ao Mover. |
-| 2 — 23/09 | Preservar cadastro/grupos e comparações ainda em Suporte | [08–11 — conferências anteriores](../evidencias/sanitizadas/IAM-002/README.md#conferencias-anteriores). Somente os resultados de Gabriela; fontes conjuntas identificadas como suporte. |
-| 3 — 28/09, antes de executar | Definir perfil/acesso esperado e coletar o estado imediatamente anterior | [12–14 — RH, decisão simulada e antes no AD/Entra](../evidencias/sanitizadas/IAM-002/README.md#mudanca-e-estado-anterior). A [regra financeira](#iam-002-regra-acesso) explica o esperado; as capturas mostram o observado. |
-| 4 — 28/09, 11:33–11:54 | Retirar Suporte, validar a negação, conceder Financeiro e testar | [15–19 — alteração e testes no AD](../evidencias/sanitizadas/IAM-002/README.md#execucao-ad), na ordem: grupo removido → Suporte negado → cadastro/grupos finais → leitura financeira → criação negada. |
-| 5 — 28/09, 11:56 em diante | Executar separadamente no Entra e conferir após as mudanças | [22 → 20–21 → 23 — auditoria, consultas e conferência final](../evidencias/sanitizadas/IAM-002/README.md#execucao-entra). Os eventos auditados antecedem as telas; seis verificações conformes. Na prova 23, as comparações PowerShell posteriores estão identificadas como complemento. |
-| 6 — 28/09, 15:52–16:59 | Identificar a OU no inventário AD, decidir o alinhamento, mover, retestar e comparar | [24–29 — OU antes/depois, testes e comparação PowerShell](../evidencias/sanitizadas/IAM-002/README.md#complemento-ou). Complemento posterior ao Mover da manhã, preservando a identidade e o grupo. |
+| Ordem / quando | Etapa e motivo |
+|---|---|
+| 1 — 22/09 | Preparar e demonstrar o acesso original de Suporte<br>**Abrir as provas da etapa:** [01–07 — cadastro, GG/DL, ACL/SMB, ajuste do teste, leitura e criação negada](../evidencias/sanitizadas/IAM-002/README.md#preparacao-suporte). São testes anteriores ao Mover. |
+| 2 — 23/09 | Preservar cadastro/grupos e comparações ainda em Suporte<br>**Abrir as provas da etapa:** [08–11 — conferências anteriores](../evidencias/sanitizadas/IAM-002/README.md#conferencias-anteriores). Somente os resultados de Gabriela; fontes conjuntas identificadas como suporte. |
+| 3 — 28/09, antes de executar | Definir perfil/acesso esperado e coletar o estado imediatamente anterior<br>**Abrir as provas da etapa:** [12–14 — RH, decisão simulada e antes no AD/Entra](../evidencias/sanitizadas/IAM-002/README.md#mudanca-e-estado-anterior). A [regra financeira](#iam-002-regra-acesso) explica o esperado; as capturas mostram o observado. |
+| 4 — 28/09, 11:33–11:54 | Retirar Suporte, validar a negação, conceder Financeiro e testar<br>**Abrir as provas da etapa:** [15–19 — alteração e testes no AD](../evidencias/sanitizadas/IAM-002/README.md#execucao-ad), na ordem: grupo removido → Suporte negado → cadastro/grupos finais → leitura financeira → criação negada. |
+| 5 — 28/09, 11:56 em diante | Executar separadamente no Entra e conferir após as mudanças<br>**Abrir as provas da etapa:** [22 → 20–21 → 23 — auditoria, consultas e conferência final](../evidencias/sanitizadas/IAM-002/README.md#execucao-entra). Os eventos auditados antecedem as telas; seis verificações conformes. Na prova 23, as comparações PowerShell posteriores estão identificadas como complemento. |
+| 6 — 28/09, 15:52–16:59 | Identificar a OU no inventário AD, decidir o alinhamento, mover, retestar e comparar<br>**Abrir as provas da etapa:** [24–29 — OU antes/depois, testes e comparação PowerShell](../evidencias/sanitizadas/IAM-002/README.md#complemento-ou). Complemento posterior ao Mover da manhã, preservando a identidade e o grupo. |
 
 Na etapa 6, a leitura do `DistinguishedName` revelou que Gabriela ainda estava na OU Suporte. Após a [decisão de 16:14](REV-2026-09-28-escopo-reconciliacao.md), a comparação em PowerShell confirmou a OU Financeiro para o mesmo ObjectGUID. [Prova 29 — inventários antes/depois e método de comparação](../evidencias/sanitizadas/IAM-002/29-conferencia-ou-ad.md).
 
@@ -246,14 +244,14 @@ Após as mudanças, nova comparação confirmou Carla com habilitação False es
 
 [Roteiro do IAM-003](../evidencias/sanitizadas/IAM-003/README.md): somente Carla/EMP0003, com cada ação ligada à sua validação.
 
-| Ordem | Etapa e propósito | Provas do assunto |
-|---|---|---|
-| 1 | Delimitar o esperado e o estado anterior | [RH de Carla: DESLIGADO](../evidencias/sanitizadas/IAM-003/00-fonte-rh-carla.md) → [perfil, grupo, papéis e aplicações](../evidencias/sanitizadas/IAM-003/README.md#estado-anterior). |
-| 2 | Demonstrar a divergência cadastral | [Exceção EMP0003](../evidencias/sanitizadas/reconciliacao-2026-09-23/excecoes-entra.csv): False esperado pela regra do Leaver / True observado no Entra. |
-| 3 | Decisão e responsabilidade | [Registro e apoio do owner](../evidencias/sanitizadas/IAM-003/README.md#decisao): simulação; a captura 01 não é aprovação de negócio. |
-| 4 | Comprovar as três ações | [05 — auditoria do bloqueio, revogação e retirada do grupo](../evidencias/sanitizadas/IAM-003/05-auditoria-leaver.md). [Localizar e interpretar a revogação](../evidencias/sanitizadas/IAM-003/05-auditoria-leaver.md#revogacao). |
-| 5 | Validar estado e tentativa de entrada | [02 — perfil bloqueado](../evidencias/sanitizadas/IAM-003/02-carla-conta-desabilitada.png), [03 — sem grupos](../evidencias/sanitizadas/IAM-003/03-carla-sem-grupos.png) e **[06 — entrada negada: log e captura 04](../evidencias/sanitizadas/IAM-003/06-sign-in-bloqueado.md)**. |
-| 6 | Comparar novamente com o RH | [08 — resultado final de Carla](../evidencias/sanitizadas/IAM-003/08-validacao-final.md): habilitação False/False, conforme. O CSV original também contém Gabriela; suas linhas são contexto da execução compartilhada. |
+| Etapa e propósito | Provas do assunto |
+|---|---|
+| 1. Delimitar o esperado e o estado anterior | [RH de Carla: DESLIGADO](../evidencias/sanitizadas/IAM-003/00-fonte-rh-carla.md) → [perfil, grupo, papéis e aplicações](../evidencias/sanitizadas/IAM-003/README.md#estado-anterior). |
+| 2. Demonstrar a divergência cadastral | [Exceção EMP0003](../evidencias/sanitizadas/reconciliacao-2026-09-23/excecoes-entra.csv): False esperado pela regra do Leaver / True observado no Entra. |
+| 3. Decisão e responsabilidade | [Registro e apoio do owner](../evidencias/sanitizadas/IAM-003/README.md#decisao): simulação; a captura 01 não é aprovação de negócio. |
+| 4. Comprovar as três ações | [05 — auditoria do bloqueio, revogação e retirada do grupo](../evidencias/sanitizadas/IAM-003/05-auditoria-leaver.md). [Localizar e interpretar a revogação](../evidencias/sanitizadas/IAM-003/05-auditoria-leaver.md#revogacao). |
+| 5. Validar estado e tentativa de entrada | [02 — perfil bloqueado](../evidencias/sanitizadas/IAM-003/02-carla-conta-desabilitada.png), [03 — sem grupos](../evidencias/sanitizadas/IAM-003/03-carla-sem-grupos.png) e **[06 — entrada negada: log e captura 04](../evidencias/sanitizadas/IAM-003/06-sign-in-bloqueado.md)**. |
+| 6. Comparar novamente com o RH | [08 — resultado final de Carla](../evidencias/sanitizadas/IAM-003/08-validacao-final.md): habilitação False/False, conforme. O CSV original também contém Gabriela; suas linhas são contexto da execução compartilhada. |
 
 ## Riscos e reversão
 
@@ -302,12 +300,12 @@ Wesley definiu o prazo acima para o cenário didático. A [linha de Diego na fon
 
 [Roteiro do IAM-004](../evidencias/sanitizadas/IAM-004/README.md): configuração do prazo, efeito observado e tratamento separado no Entra.
 
-| Ordem | Etapa e propósito | Provas do assunto |
-|---|---|---|
-| 1 | Aplicar o prazo antes do término | [01 — expiração configurada](../evidencias/sanitizadas/IAM-004/01-expiracao-configurada.png), em 28/09. |
-| 2 | Validar o efeito depois do término | [02 — prazo vencido](../evidencias/sanitizadas/IAM-004/02-ad-prazo-vencido.png) e [03 — autenticação recusada por expiração](../evidencias/sanitizadas/IAM-004/03-ad-autenticacao-conta-expirada.png). |
-| 3 | Encerrar no Entra independente | [06 — auditoria](../evidencias/sanitizadas/IAM-004/06-audit-encerramento-extrato.json), [04 — perfil/sessões](../evidencias/sanitizadas/IAM-004/04-entra-bloqueio-vigencia-sessoes.png). |
-| 4 | Conferir o estado final | [07 — comparação cadastral](../evidencias/sanitizadas/IAM-004/07-comparacao-final.md) e [08 — contadores de concessões](../evidencias/sanitizadas/IAM-004/08-entra-zero-concessoes.png). |
+| Etapa e propósito | Provas do assunto |
+|---|---|
+| 1. Aplicar o prazo antes do término | [01 — expiração configurada](../evidencias/sanitizadas/IAM-004/01-expiracao-configurada.png), em 28/09. |
+| 2. Validar o efeito depois do término | [02 — prazo vencido](../evidencias/sanitizadas/IAM-004/02-ad-prazo-vencido.png) e [03 — autenticação recusada por expiração](../evidencias/sanitizadas/IAM-004/03-ad-autenticacao-conta-expirada.png). |
+| 3. Encerrar no Entra independente | [06 — auditoria](../evidencias/sanitizadas/IAM-004/06-audit-encerramento-extrato.json), [04 — perfil/sessões](../evidencias/sanitizadas/IAM-004/04-entra-bloqueio-vigencia-sessoes.png). |
+| 4. Conferir o estado final | [07 — comparação cadastral](../evidencias/sanitizadas/IAM-004/07-comparacao-final.md) e [08 — contadores de concessões](../evidencias/sanitizadas/IAM-004/08-entra-zero-concessoes.png). |
 
 ## Validação e limites
 
@@ -370,12 +368,12 @@ Em 15/09, horário de Brasília (UTC−03:00): primeira execução iniciou às 1
 
 [Roteiro do IAM-005](../evidencias/sanitizadas/IAM-005/README.md): identidade da rotina, concessões, execução e desativação de 15/09.
 
-| Ordem | Etapa e propósito | Provas do assunto |
-|---|---|---|
-| 1 | Preservar a referência inicial | [01 — conta ainda desabilitada em 11/09](../evidencias/sanitizadas/IAM-005/01-conta-desabilitada-2026-09-11.png). |
-| 2 | Configurar acessos da rotina | [02 — grupos e ACL](../evidencias/sanitizadas/IAM-005/02-grupos-e-permissoes-saida.png) e [03 — propagação](../evidencias/sanitizadas/IAM-005/03-aplicacao-arquivos-subpastas.png). |
-| 3 | Executar e conferir operações | [04 — primeira execução/testes](../evidencias/sanitizadas/IAM-005/04-primeira-execucao-testes.png) e [05 — resultado da tarefa](../evidencias/sanitizadas/IAM-005/05-primeira-execucao-resultado-zero.png). |
-| 4 | Repetir e desativar | [06 — reexecução](../evidencias/sanitizadas/IAM-005/06-reexecucao-testes-e-resultado-zero.png) e [07 — tarefa/conta desabilitadas](../evidencias/sanitizadas/IAM-005/07-estado-final-desabilitado.png). |
+| Etapa e propósito | Provas do assunto |
+|---|---|
+| 1. Preservar a referência inicial | [01 — conta ainda desabilitada em 11/09](../evidencias/sanitizadas/IAM-005/01-conta-desabilitada-2026-09-11.png). |
+| 2. Configurar acessos da rotina | [02 — grupos e ACL](../evidencias/sanitizadas/IAM-005/02-grupos-e-permissoes-saida.png) e [03 — propagação](../evidencias/sanitizadas/IAM-005/03-aplicacao-arquivos-subpastas.png). |
+| 3. Executar e conferir operações | [04 — primeira execução/testes](../evidencias/sanitizadas/IAM-005/04-primeira-execucao-testes.png) e [05 — resultado da tarefa](../evidencias/sanitizadas/IAM-005/05-primeira-execucao-resultado-zero.png). |
+| 4. Repetir e desativar | [06 — reexecução](../evidencias/sanitizadas/IAM-005/06-reexecucao-testes-e-resultado-zero.png) e [07 — tarefa/conta desabilitadas](../evidencias/sanitizadas/IAM-005/07-estado-final-desabilitado.png). |
 
 [Script da mesma rotina](../automacao/IAM-005/README.md): apoio para interpretar os testes. A [retirada posterior de concessões em 29/09](../evidencias/sanitizadas/IAM-010/10-servico-remocao-concessoes.md) pertence ao IAM-010; explica a evolução da mesma conta após este fechamento.
 
@@ -455,11 +453,11 @@ O campo de código de erro não foi preenchido no CSV exportado.
 
 [Roteiro do IAM-006 — linha do tempo de 03/09](../evidencias/sanitizadas/IAM-006/README.md#linha-do-tempo): falhas e intervenções estão intercaladas por horário. A tentativa das 20:32:12Z ocorreu **depois** da redefinição administrativa.
 
-| Ordem | Etapa e propósito | Provas necessárias |
-|---|---|---|
-| 1 | Interpretar as primeiras interrupções | [01 — resultado geral](../evidencias/sanitizadas/IAM-006/EV-IAM-006-01-eventos-50055.md) e [02 — etapa de senha nos mesmos eventos](../evidencias/sanitizadas/IAM-006/EV-IAM-006-02-detalhes-autenticacao.md): eventos A/B. O evento C pertence à etapa posterior ao reset. |
-| 2 | Acompanhar tentativas de troca, recuperação e reset | [03 — auditoria de senha em ordem de horário](../evidencias/sanitizadas/IAM-006/EV-IAM-006-03-eventos-senha.md). Conferir a nova interrupção C entre reset e troca final, na linha do tempo. |
-| 3 | Validar o resultado posterior | [04 — entradas com êxito](../evidencias/sanitizadas/IAM-006/EV-IAM-006-04-login-posterior.md), após a troca das 20:33:21Z. |
+| Etapa e propósito | Provas necessárias |
+|---|---|
+| 1. Interpretar as primeiras interrupções | [01 — resultado geral](../evidencias/sanitizadas/IAM-006/EV-IAM-006-01-eventos-50055.md) e [02 — etapa de senha nos mesmos eventos](../evidencias/sanitizadas/IAM-006/EV-IAM-006-02-detalhes-autenticacao.md): eventos A/B. O evento C pertence à etapa posterior ao reset. |
+| 2. Acompanhar tentativas de troca, recuperação e reset | [03 — auditoria de senha em ordem de horário](../evidencias/sanitizadas/IAM-006/EV-IAM-006-03-eventos-senha.md). Conferir a nova interrupção C entre reset e troca final, na linha do tempo. |
+| 3. Validar o resultado posterior | [04 — entradas com êxito](../evidencias/sanitizadas/IAM-006/EV-IAM-006-04-login-posterior.md), após a troca das 20:33:21Z. |
 
 ## Riscos e reversão
 
@@ -526,11 +524,11 @@ verificar o método atual e localizar os eventos de cadastro.
 
 [Roteiro do IAM-007](../evidencias/sanitizadas/IAM-007/README.md): três perguntas diferentes sobre o MFA de Felipe.
 
-| Ordem | Pergunta | Prova do assunto |
-|---|---|---|
-| 1 | Quando o método foi cadastrado? | [02 — auditoria do Authenticator](../evidencias/sanitizadas/IAM-007/EV-IAM-007-02-cadastro-authenticator.md), em 03/09. |
-| 2 | Há uso comprovado? | [03 — somente o evento de MFA de 03/09 às 20:34:08 UTC](../evidencias/sanitizadas/IAM-007/03-uso-mfa.md): notificação móvel e MFA concluída; recorte do mesmo evento do IAM-006. |
-| 3 | O método aparece na consulta posterior? | [01 — estado consultado em 08/09](../evidencias/sanitizadas/IAM-007/EV-IAM-007-01-metodo-atual.md). Cadastro disponível e uso em um evento não demonstram exigência em todos os acessos. |
+| Pergunta | Prova do assunto |
+|---|---|
+| 1. Quando o método foi cadastrado? | [02 — auditoria do Authenticator](../evidencias/sanitizadas/IAM-007/EV-IAM-007-02-cadastro-authenticator.md), em 03/09. |
+| 2. Há uso comprovado? | [03 — somente o evento de MFA de 03/09 às 20:34:08 UTC](../evidencias/sanitizadas/IAM-007/03-uso-mfa.md): notificação móvel e MFA concluída; recorte do mesmo evento do IAM-006. |
+| 3. O método aparece na consulta posterior? | [01 — estado consultado em 08/09](../evidencias/sanitizadas/IAM-007/EV-IAM-007-01-metodo-atual.md). Cadastro disponível e uso em um evento não demonstram exigência em todos os acessos. |
 
 ## Riscos e reversão
 
@@ -605,12 +603,12 @@ Histórico de 14/09: leitura permitida e criação de arquivo negada para Felipe
 
 [Roteiro do IAM-008](../evidencias/sanitizadas/IAM-008/README.md): avaliar o pedido de acesso direto pela cadeia já existente.
 
-| Ordem | Etapa e propósito | Prova do assunto |
-|---|---|---|
-| 1 | Referência anterior — 14/09 | [Leitura permitida e criação negada de Felipe](../evidencias/sanitizadas/agdlp-financeiro/05-felipe-leitura-permitida-escrita-negada.png). Contexto do mesmo recurso; não é reteste de 17/09. |
-| 2 | Conferir a associação de Felipe | [01 — usuário no GG_FIN_READ](../evidencias/sanitizadas/IAM-008/01-felipe-no-gg-fin-read.png). |
-| 3 | Conferir o encadeamento | [02 — GG na DL](../evidencias/sanitizadas/IAM-008/02-membros-dl-fin-relatorios-read.png): outros membros visíveis são contexto da lista do grupo. |
-| 4 | Conferir a autorização do recurso | [03 — ACL financeira](../evidencias/sanitizadas/IAM-008/03-acl-pasta-financeira.png): fundamenta manter a concessão por grupo, sem adicionar entrada individual. |
+| Etapa e propósito | Prova do assunto |
+|---|---|
+| 1. Referência anterior — 14/09 | [Leitura permitida e criação negada de Felipe](../evidencias/sanitizadas/agdlp-financeiro/05-felipe-leitura-permitida-escrita-negada.png). Contexto do mesmo recurso; não é reteste de 17/09. |
+| 2. Conferir a associação de Felipe | [01 — usuário no GG_FIN_READ](../evidencias/sanitizadas/IAM-008/01-felipe-no-gg-fin-read.png). |
+| 3. Conferir o encadeamento | [02 — GG na DL](../evidencias/sanitizadas/IAM-008/02-membros-dl-fin-relatorios-read.png): outros membros visíveis são contexto da lista do grupo. |
+| 4. Conferir a autorização do recurso | [03 — ACL financeira](../evidencias/sanitizadas/IAM-008/03-acl-pasta-financeira.png): fundamenta manter a concessão por grupo, sem adicionar entrada individual. |
 
 
 
@@ -684,12 +682,12 @@ A sequência é compatível com manutenção do contexto de autorização da con
 
 [Roteiro do IAM-009](../evidencias/sanitizadas/IAM-009/README.md). Todas as capturas tratam Felipe e o mesmo recurso financeiro.
 
-| Ordem | Etapa | Abrir somente as provas correspondentes |
-|---|---|---|
-| 1 | Estado e leitura antes da retirada | [01–02 — grupo, compartilhamento, conexão e leitura](../evidencias/sanitizadas/IAM-009/README.md#antes). |
-| 2 | Grupo removido e leitura persistente | [03–04 — ausência do grupo e leitura na conexão mantida](../evidencias/sanitizadas/IAM-009/README.md#retirada). |
-| 3 | Nova conexão e negação | [05 — reconexão e leitura negada](../evidencias/sanitizadas/IAM-009/README.md#reconexao). |
-| 4 | Restauração e reteste | [06 — grupo restaurado e leitura permitida](../evidencias/sanitizadas/IAM-009/README.md#restauracao). |
+| Etapa | Abrir somente as provas correspondentes |
+|---|---|
+| 1. Estado e leitura antes da retirada | [01–02 — grupo, compartilhamento, conexão e leitura](../evidencias/sanitizadas/IAM-009/README.md#antes). |
+| 2. Grupo removido e leitura persistente | [03–04 — ausência do grupo e leitura na conexão mantida](../evidencias/sanitizadas/IAM-009/README.md#retirada). |
+| 3. Nova conexão e negação | [05 — reconexão e leitura negada](../evidencias/sanitizadas/IAM-009/README.md#reconexao). |
+| 4. Restauração e reteste | [06 — grupo restaurado e leitura permitida](../evidencias/sanitizadas/IAM-009/README.md#restauracao). |
 
 A captura nominal de 12:25 contém o teste das 12:10 e precede a de restauração na ordem dos eventos. O horário do comando orienta a leitura; o nome original do arquivo não redefine quando o teste ocorreu.
 
@@ -737,15 +735,15 @@ Foram encontrados Bruno sem grupo de Suporte, Gabriela em OU Suporte após o Mov
 
 As ações e suas provas seguem a mesma ordem do [índice do IAM-010](../evidencias/sanitizadas/IAM-010/README.md). Cada tratamento abre somente seu assunto; comparações coletivas têm relatório próprio.
 
-| Ordem / quando | Ação e propósito | Evidência e resultado |
-|---|---|---|
-| 1 — 28/09 | Inventariar e definir o esperado | [01 — fontes e regra](../evidencias/sanitizadas/IAM-010/README.md#inventario-e-regra). Delimita população e sistemas. |
-| 2 — 28/09, 16:20–16:59 | Alinhar OU de Gabriela; conceder Suporte a Bruno e testar | [Tratamentos individuais e comparação coletiva](../evidencias/sanitizadas/IAM-010/README.md#tratamentos-2809). Bruno: grupo incluído, leitura permitida/criação negada; nova coleta confirma sua associação e a OU de Gabriela. |
-| 3 — 28/09, após os tratamentos | Comparar grupos e recertificar | [07 e decisões 08](../evidencias/sanitizadas/IAM-010/README.md#comparacao-e-decisoes-2809). Nove associações departamentais conformes; quinze decisões iniciais. |
-| 4 — 29/09, 11:08–12:23 | Validar o encerramento de Diego e retirar os vínculos residuais da conta de serviço | [Encerramentos](../evidencias/sanitizadas/IAM-010/README.md#encerramentos-2909). Diego encerrou pelo prazo. A conta de serviço continuou desabilitada após a retirada dos três vínculos. A decisão simulada foi documentada depois da retirada. |
-| 5 — 29/09, tarde | Implantar o perfil de TI para Isabela no AD | [Cadastro, GG/DL, ACL/SMB e testes](../evidencias/sanitizadas/IAM-010/README.md#cobertura-ti). Leitura permitida e criação negada; Entra continua planejado. |
-| 6 — cenário SoD de 29/09 | Detectar e tratar o conflito SoD local | [Regra e duas provas de antes/depois](../evidencias/sanitizadas/IAM-010/README.md#sod). Demonstração refeita de Gabriela: um conflito antes e zero depois, preservando a aprovação; sem alterar direitos reais. |
-| 7 — 29/09, 17:24 em diante | Coletar novamente, comparar e encerrar | [18 — coleta → 17 — comparação](../evidencias/sanitizadas/IAM-010/README.md#fechamento). Oito associações AD conformes, zero ausentes/excedentes. |
+| Ordem / quando | Ação e propósito |
+|---|---|
+| 1 — 28/09 | Inventariar e definir o esperado<br>**Evidência e resultado:** [01 — fontes e regra](../evidencias/sanitizadas/IAM-010/README.md#inventario-e-regra). Delimita população e sistemas. |
+| 2 — 28/09, 16:20–16:59 | Alinhar OU de Gabriela; conceder Suporte a Bruno e testar<br>**Evidência e resultado:** [Tratamentos individuais e comparação coletiva](../evidencias/sanitizadas/IAM-010/README.md#tratamentos-2809). Bruno: grupo incluído, leitura permitida/criação negada; nova coleta confirma sua associação e a OU de Gabriela. |
+| 3 — 28/09, após os tratamentos | Comparar grupos e recertificar<br>**Evidência e resultado:** [07 e decisões 08](../evidencias/sanitizadas/IAM-010/README.md#comparacao-e-decisoes-2809). Nove associações departamentais conformes; quinze decisões iniciais. |
+| 4 — 29/09, 11:08–12:23 | Validar o encerramento de Diego e retirar os vínculos residuais da conta de serviço<br>**Evidência e resultado:** [Encerramentos](../evidencias/sanitizadas/IAM-010/README.md#encerramentos-2909). Diego encerrou pelo prazo. A conta de serviço continuou desabilitada após a retirada dos três vínculos. A decisão simulada foi documentada depois da retirada. |
+| 5 — 29/09, tarde | Implantar o perfil de TI para Isabela no AD<br>**Evidência e resultado:** [Cadastro, GG/DL, ACL/SMB e testes](../evidencias/sanitizadas/IAM-010/README.md#cobertura-ti). Leitura permitida e criação negada; Entra continua planejado. |
+| 6 — cenário SoD de 29/09 | Detectar e tratar o conflito SoD local<br>**Evidência e resultado:** [Regra e duas provas de antes/depois](../evidencias/sanitizadas/IAM-010/README.md#sod). Demonstração refeita de Gabriela: um conflito antes e zero depois, preservando a aprovação; sem alterar direitos reais. |
+| 7 — 29/09, 17:24 em diante | Coletar novamente, comparar e encerrar<br>**Evidência e resultado:** [18 — coleta → 17 — comparação](../evidencias/sanitizadas/IAM-010/README.md#fechamento). Oito associações AD conformes, zero ausentes/excedentes. |
 
 ## Validação e limites
 
@@ -812,11 +810,11 @@ Horários de Brasília (UTC−03:00). Auditoria: AccountEnabled false → true �
 
 [Roteiro do IAM-011](../evidencias/sanitizadas/IAM-011/README.md): Ana/EMP0001, da pré-admissão à ativação e validação.
 
-| Ordem | Etapa e propósito | Provas do assunto |
-|---|---|---|
-| 1 | Preparar a identidade sem habilitar entrada | [02 — criação](../evidencias/sanitizadas/IAM-011/EV-IAM-011-02-auditoria-criacao.md), [01 — estado da pré-admissão](../evidencias/sanitizadas/IAM-011/EV-IAM-011-01-estado-pre-admissao.md) e [03 — grupo sem Ana](../evidencias/sanitizadas/IAM-011/EV-IAM-011-03-grupo-sem-ana.md). |
-| 2 | Validar o bloqueio anterior | [04 — tentativa negada](../evidencias/sanitizadas/IAM-011/EV-IAM-011-04-entrada-bloqueada.md). |
-| 3 | Ativar e validar — 15/09 | [Ações e testes intercalados por horário](../evidencias/sanitizadas/IAM-011/README.md#ativacao-e-testes): habilitar → grupo → tentativa interrompida → troca/cadastro → entrada positiva. |
+| Etapa e propósito | Provas do assunto |
+|---|---|
+| 1. Preparar a identidade sem habilitar entrada | [02 — criação](../evidencias/sanitizadas/IAM-011/EV-IAM-011-02-auditoria-criacao.md), [01 — estado da pré-admissão](../evidencias/sanitizadas/IAM-011/EV-IAM-011-01-estado-pre-admissao.md) e [03 — grupo sem Ana](../evidencias/sanitizadas/IAM-011/EV-IAM-011-03-grupo-sem-ana.md). |
+| 2. Validar o bloqueio anterior | [04 — tentativa negada](../evidencias/sanitizadas/IAM-011/EV-IAM-011-04-entrada-bloqueada.md). |
+| 3. Ativar e validar — 15/09 | [Ações e testes intercalados por horário](../evidencias/sanitizadas/IAM-011/README.md#ativacao-e-testes): habilitar → grupo → tentativa interrompida → troca/cadastro → entrada positiva. |
 
 ## Riscos e reversão
 

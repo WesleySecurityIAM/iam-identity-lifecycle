@@ -12,17 +12,13 @@ Em que momento o Entra registrou a configuração do Authenticator de Felipe? Us
 
 ## Eventos identificados
 
-| Data/hora UTC | Atividade | Propriedade alterada | Resultado |
-|---|---|---|---|
-| 2026-09-03T20:19:20.4121854Z | Update user | StrongAuthenticationPhoneAppDetail | Success |
-| 2026-09-03T20:19:20.8079706Z | Update user | StrongAuthenticationMethod | Success |
+- **2026-09-03T20:19:20.4121854Z** · Update user<br>**Propriedade alterada:** StrongAuthenticationPhoneAppDetail<br>**Resultado:** Success
+- **2026-09-03T20:19:20.8079706Z** · Update user<br>**Propriedade alterada:** StrongAuthenticationMethod<br>**Resultado:** Success
 
 ## Alterações observadas
 
-| Propriedade | Valor anterior | Novo valor — resumo sanitizado |
-|---|---|---|
-| StrongAuthenticationPhoneAppDetail | [] — lista vazia | Aplicativo identificado como Authenticator; dispositivo “iPhone 12”. |
-| StrongAuthenticationMethod | [] — lista vazia | MethodType 6, Default true; MethodType 7, Default false. |
+- **Propriedade:** StrongAuthenticationPhoneAppDetail<br>**Valor anterior:** [] — lista vazia<br>**Novo valor — resumo sanitizado:** Aplicativo identificado como Authenticator; dispositivo “iPhone 12”.
+- **Propriedade:** StrongAuthenticationMethod<br>**Valor anterior:** [] — lista vazia<br>**Novo valor — resumo sanitizado:** MethodType 6, Default true; MethodType 7, Default false.
 
 - MethodType 6: notificação do aplicativo, definida como padrão.
 - MethodType 7: código de uso único do aplicativo, sem definição como padrão.

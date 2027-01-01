@@ -5,13 +5,13 @@
 <a id="execucao"></a>
 <a id="validacao"></a>
 
-| O que conferi | Antes | Depois, com a prova |
-|---|---|---|
-| **RH × Entra** | Desligada no RH, conta habilitada: exceção | Conforme<br>[Exceção](../reconciliacao-2026-09-23/excecoes-entra.csv) e [comparação final](08-validacao-final.md) |
-| **Conta** | [Habilitada](../inventario-entra-2026-09-23/05-carla-conta-habilitada.png) | Desabilitada às 17:10:26<br>[Auditoria](05-auditoria-leaver.md) e [perfil](02-carla-conta-desabilitada.png) |
-| **Sessões** | Não avaliadas | Revogação registrada às 17:15:36<br>[Significado do evento](05-auditoria-leaver.md#revogacao) |
-| **Grupo `GG_FIN_READ`** | [Membro](../inventario-entra-2026-09-23/01-carla-grupos.png) | Retirada às 17:17:18<br>[Auditoria](05-auditoria-leaver.md) e [sem grupos](03-carla-sem-grupos.png) |
-| **Nova entrada** | Não testada | **Negada às 17:29:19**<br>[Log e captura](06-sign-in-bloqueado.md) |
+| O que conferi | Antes e depois, com a prova |
+|---|---|
+| **RH × Entra** | Antes: desligada no RH, com a conta habilitada, uma [exceção](../reconciliacao-2026-09-23/excecoes-entra.csv)<br>Depois: conforme, na [comparação final](08-validacao-final.md) |
+| **Conta** | Antes: [habilitada](../inventario-entra-2026-09-23/05-carla-conta-habilitada.png)<br>Depois: desabilitada às 17:10:26, na [auditoria](05-auditoria-leaver.md) e no [perfil](02-carla-conta-desabilitada.png) |
+| **Sessões** | Antes: não avaliadas<br>Depois: revogação registrada às 17:15:36. Veja o [significado do evento](05-auditoria-leaver.md#revogacao) |
+| **Grupo `GG_FIN_READ`** | Antes: [membro](../inventario-entra-2026-09-23/01-carla-grupos.png)<br>Depois: retirada às 17:17:18, na [auditoria](05-auditoria-leaver.md), e [sem grupos](03-carla-sem-grupos.png) |
+| **Nova entrada** | Antes: não testada<br>Depois: **negada às 17:29:19**, no [log e na captura](06-sign-in-bloqueado.md) |
 
 **Por que testar a entrada.** A auditoria mostra que a conta foi desabilitada. Só a tentativa mostra o efeito para quem tenta entrar.
 

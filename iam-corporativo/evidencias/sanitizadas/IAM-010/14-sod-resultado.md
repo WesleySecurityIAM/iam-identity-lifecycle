@@ -29,7 +29,12 @@ O achado é um **conflito de funções/permissões**, não prova de que Gabriela
 
 O script lê os direitos de Gabriela no CSV fictício: manter fornecedores **e** aprovar orçamento no mesmo escopo. Resultado: **CONFLITO** pela SoD-001.
 
-![Demonstração refeita: regra, dois direitos presentes e conflito de Gabriela](sod-demonstracao/antes.png)
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="sod-demonstracao/antes-celular.png">
+    <img src="sod-demonstracao/antes.png" alt="Demonstração refeita: regra, dois direitos presentes e conflito de Gabriela">
+  </picture>
+</p>
 
 [Relatório estruturado — antes](sod-demonstracao/antes.json).
 
@@ -39,7 +44,12 @@ O script lê os direitos de Gabriela no CSV fictício: manter fornecedores **e**
 
 **Decisão simulada atribuída a Carlos Lima:** manter B e retirar A, pois Gabriela aprova orçamentos no cenário e a manutenção de fornecedores cabe a outra pessoa. A atribuição dessa função a outra pessoa não foi implementada. A etapa Depois aplica a decisão somente aos dados em memória e avalia novamente:
 
-![Demonstração refeita: manutenção de fornecedores retirada no modelo, aprovação preservada e sem conflito](sod-demonstracao/depois.png)
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="sod-demonstracao/depois-celular.png">
+    <img src="sod-demonstracao/depois.png" alt="Demonstração refeita: manutenção de fornecedores retirada no modelo, aprovação preservada e sem conflito">
+  </picture>
+</p>
 
 **Validação:** somente B permanece; a contagem passa de um para zero conflitos. [Relatório estruturado — depois](sod-demonstracao/depois.json).
 

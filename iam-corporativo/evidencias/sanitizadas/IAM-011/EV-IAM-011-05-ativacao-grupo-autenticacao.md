@@ -10,10 +10,8 @@ No dia da admissão, quais mudanças prepararam Ana para o primeiro acesso? Siga
 
 ## 1. Habilitação e grupo — 11:30–11:33
 
-| Data/hora Brasília | Evento/propriedade | Resultado observado |
-|---|---|---|
-| 15/09 11:30:41 | Enable account / Update user | Success; AccountEnabled mudou de false para true. |
-| 15/09 11:33:44 | Add member to group | Success; Ana incluída no GG_FIN_READ. |
+- **15/09 11:30:41** · Enable account / Update user<br>**Resultado observado:** Success; AccountEnabled mudou de false para true.
+- **15/09 11:33:44** · Add member to group<br>**Resultado observado:** Success; Ana incluída no GG_FIN_READ.
 
 <a id="senha-e-cadastro"></a>
 
@@ -21,12 +19,10 @@ No dia da admissão, quais mudanças prepararam Ana para o primeiro acesso? Siga
 
 Entre os dois blocos houve uma [entrada interrompida às 11:37:59](EV-IAM-011-06-entrada-positiva.md#tentativa-intermediaria). A sequência abaixo concluiu os requisitos de entrada.
 
-| Data/hora Brasília | Evento/propriedade | Resultado observado |
-|---|---|---|
-| 15/09 11:38:51 | Change password (self-service) / Change user password | Success; alteração de senha pela identidade Ana. |
-| 15/09 11:38:51 | Update PasswordProfile | Success; ForceChangePassword mudou de True para False. |
-| 15/09 11:39:49 | Update user | Success; StrongAuthenticationPhoneAppDetail e StrongAuthenticationMethod passaram de listas vazias a dados cadastrados; aplicativo identificado como Authenticator. |
-| 15/09 11:40:18 | User registered all required security info | Success; cadastro das informações exigidas concluído. |
+- **15/09 11:38:51** · Change password (self-service) / Change user password<br>**Resultado observado:** Success; alteração de senha pela identidade Ana.
+- **15/09 11:38:51** · Update PasswordProfile<br>**Resultado observado:** Success; ForceChangePassword mudou de True para False.
+- **15/09 11:39:49** · Update user<br>**Resultado observado:** Success; StrongAuthenticationPhoneAppDetail e StrongAuthenticationMethod passaram de listas vazias a dados cadastrados; aplicativo identificado como Authenticator.
+- **15/09 11:40:18** · User registered all required security info<br>**Resultado observado:** Success; cadastro das informações exigidas concluído.
 
 Os eventos de habilitação e inclusão no grupo identificam a conta administrativa do operador como iniciadora. Registros técnicos relacionados à mesma alteração não são contados como novas ações independentes. A mudança de ForceChangePassword acompanha a troca bem-sucedida, não uma dispensa manual comprovada da exigência.
 

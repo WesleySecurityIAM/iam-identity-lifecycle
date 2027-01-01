@@ -7,13 +7,13 @@
 <a id="reconexao"></a>
 <a id="restauracao"></a>
 
-| Horário em 17/09/2026 | Situação de Felipe | Lê o arquivo? |
-|---|---|---|
-| 11:55:20 | No grupo `GG_FIN_READ`, conectado | Sim<br>[Conexão e leitura](02-conexao-felipe-leitura-permitida.png) |
-| 12:06:10 | Fora do grupo, conexão mantida | Ainda não testado<br>[Grupo sem Felipe](03-felipe-ausente-do-grupo.png) |
-| 12:07:07 | Fora do grupo, **mesma conexão** | **Sim**<br>[Leitura após a retirada](04-leitura-permitida-apos-remocao.png) |
-| 12:10:22 | Fora do grupo, **nova conexão** | **Não**<br>[Reconexão e recusa](05-reconexao-leitura-negada.png) |
-| 12:16:59 | De volta ao grupo, nova conexão | Sim<br>[Grupo restaurado](06-grupo-restaurado-leitura-permitida.png) |
+| Horário em 17/09/2026 e situação de Felipe | Lê o arquivo? |
+|---|---|
+| 11:55:20<br>No grupo `GG_FIN_READ`, conectado | Sim<br>[Conexão e leitura](02-conexao-felipe-leitura-permitida.png) |
+| 12:06:10<br>Fora do grupo, conexão mantida | Ainda não testado<br>[Grupo sem Felipe](03-felipe-ausente-do-grupo.png) |
+| 12:07:07<br>Fora do grupo, **mesma conexão** | **Sim**<br>[Leitura após a retirada](04-leitura-permitida-apos-remocao.png) |
+| 12:10:22<br>Fora do grupo, **nova conexão** | **Não**<br>[Reconexão e recusa](05-reconexao-leitura-negada.png) |
+| 12:16:59<br>De volta ao grupo, nova conexão | Sim<br>[Grupo restaurado](06-grupo-restaurado-leitura-permitida.png) |
 
 **O que isso muda em um desligamento.** Retirar o grupo não garante que o acesso acabou. É preciso encerrar a conexão e testar a leitura. Se eu tivesse conferido só o grupo, a leitura das 12:07 passaria despercebida.
 

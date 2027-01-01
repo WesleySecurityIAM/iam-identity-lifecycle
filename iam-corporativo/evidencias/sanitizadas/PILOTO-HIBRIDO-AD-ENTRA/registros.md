@@ -11,10 +11,10 @@ Recortes transcritos de consultas PowerShell, logs e telas do laboratório de **
 
 ## Provisionamento
 
-| Hora | Objeto | Ação | Resultado | Correlação conferida |
-| --- | --- | --- | --- | --- |
-| 16:02:18 | Conta piloto | `Create` | `Success` | O `Source ID` bateu com o GUID no AD. O `Target ID` bateu com o `Object ID` da integrante no grupo no Entra. |
-| 16:02:18 | Grupo piloto | `Create` | `Success` | O `Source ID` bateu com o GUID do grupo no AD. A lista de membros do grupo no Entra mostrou a usuária piloto. |
+| Hora e objeto | Ação e conferência |
+|---|---|
+| 16:02:18<br>Conta piloto | **Ação:** `Create` · **Resultado:** `Success`<br>**Correlação conferida:** O `Source ID` bateu com o GUID no AD. O `Target ID` bateu com o `Object ID` da integrante no grupo no Entra. |
+| 16:02:18<br>Grupo piloto | **Ação:** `Create` · **Resultado:** `Success`<br>**Correlação conferida:** O `Source ID` bateu com o GUID do grupo no AD. A lista de membros do grupo no Entra mostrou a usuária piloto. |
 
 ## Entrada
 
@@ -22,15 +22,15 @@ Recortes transcritos de consultas PowerShell, logs e telas do laboratório de **
 
 ## Mudança de cargo
 
-| Hora | Onde conferi | Resultado |
-| --- | --- | --- |
-| 17:24 | Perfil no Entra | Cargo original `Analista de Sistemas`. |
-| 17:26:08 | PowerShell no AD | Cargo temporário `Analista de Sistemas - Teste B1`. |
-| 18:50:00 | Log de provisionamento | `Update` na mesma conta. Em `Modified Properties`, `Title` mostrou o valor temporário. |
-| 18:52 | Perfil no Entra | Cargo temporário visível. |
-| 19:06:21 | PowerShell no AD | Cargo original restaurado. |
-| 19:15:44 | Log de provisionamento | `Update` na mesma conta, com `Title` de volta ao valor original. |
-| 19:25 | Perfil no Entra | Cargo original confirmado. |
+| Hora | Onde conferi |
+|---|---|
+| 17:24 | Perfil no Entra<br>**Resultado:** Cargo original `Analista de Sistemas`. |
+| 17:26:08 | PowerShell no AD<br>**Resultado:** Cargo temporário `Analista de Sistemas - Teste B1`. |
+| 18:50:00 | Log de provisionamento<br>**Resultado:** `Update` na mesma conta. Em `Modified Properties`, `Title` mostrou o valor temporário. |
+| 18:52 | Perfil no Entra<br>**Resultado:** Cargo temporário visível. |
+| 19:06:21 | PowerShell no AD<br>**Resultado:** Cargo original restaurado. |
+| 19:15:44 | Log de provisionamento<br>**Resultado:** `Update` na mesma conta, com `Title` de volta ao valor original. |
+| 19:25 | Perfil no Entra<br>**Resultado:** Cargo original confirmado. |
 
 ## Controle
 

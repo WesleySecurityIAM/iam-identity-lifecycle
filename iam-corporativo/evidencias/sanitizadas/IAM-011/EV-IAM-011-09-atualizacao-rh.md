@@ -6,12 +6,12 @@ Em 18/09/2026, a pedido do operador Wesley, foi criada uma nova versão da fonte
 
 ## Linha relevante para este ticket
 
-| Campo de EMP0001 — Ana Ribeiro | RH de 29/08 | Cópia atualizada em 18/09 |
-|---|---|---|
-| Cargo / área | Analista Financeiro / Financeiro | Mantidos. |
-| Gestor | Carlos Lima | Mantido. |
-| Admissão | 15/09/2026 | Mantida. |
-| Status | PRE_ADMISSAO | ATIVO. |
+| Campo de EMP0001 — Ana Ribeiro | O que dizem as duas fontes |
+|---|---|
+| Cargo / área | **RH de 29/08:** Analista Financeiro / Financeiro<br>**Cópia atualizada em 18/09:** Mantidos. |
+| Gestor | **RH de 29/08:** Carlos Lima<br>**Cópia atualizada em 18/09:** Mantido. |
+| Admissão | **RH de 29/08:** 15/09/2026<br>**Cópia atualizada em 18/09:** Mantida. |
+| Status | **RH de 29/08:** PRE_ADMISSAO<br>**Cópia atualizada em 18/09:** ATIVO. |
 
 Esta atualização manual simulada alinha o cadastro ao resultado da ativação já demonstrada pelas evidências 05 e 06. Não é exportação de um sistema de RH, nem prova de atualização do RH em 15/09. Os demais oito registros foram copiados sem nova validação do estado atual.
 

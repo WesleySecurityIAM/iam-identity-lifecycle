@@ -9,7 +9,10 @@
 **Prefere começar pela técnica?** Vá para [O que os 30 percursos automatizados conferem?](#o-que-os-30-percursos-automatizados-conferem)
 
 <p align="center">
-  <a href="https://wesleysecurityiam.github.io/iam-identity-lifecycle/"><img src="compartilhar.png" width="72%" alt="Abrir o protótipo. O cliente entende o que fazer em cada etapa? Ao lado, a primeira tela no celular, com o botão Solicitar recuperação."></a>
+  <a href="https://wesleysecurityiam.github.io/iam-identity-lifecycle/"><picture>
+    <source media="(max-width: 600px)" srcset="compartilhar-celular.png">
+    <img src="compartilhar.png" width="600" alt="Abrir o protótipo. O cliente entende o que fazer em cada etapa? A imagem mostra a primeira tela no celular, com o título Recupere seu acesso.">
+  </picture></a>
 </p>
 
 **[Abrir o protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** · Funciona no computador e no celular, sem instalação nem conta. A marca CIAM-001 e os dados são fictícios.
@@ -47,7 +50,10 @@ A proposta veio da IA, e a [conferência do texto](../avaliacao-da-ia.md) está 
 **Que ainda falta um passo, e que a vez é do operador.** O botão **Continuar recuperação** abre a verificação no celular novo.
 
 <p align="center">
-  <img src="aprovado.png" width="260" alt="Falta um passo: confirme sua identidade. A Empresa A aprovou o pedido e o acesso continua bloqueado até a verificação.">
+  <picture>
+    <source media="(max-width: 600px)" srcset="aprovado-celular.png">
+    <img src="aprovado.png" width="324" alt="Falta um passo: confirme sua identidade. A Empresa A aprovou o pedido e o acesso continua bloqueado até a verificação. O botão é Continuar recuperação.">
+  </picture>
 </p>
 
 **Antes,** a tela dizia “Pedido aprovado”, com o mesmo símbolo de sucesso da tela final. A pessoa podia achar que o acesso já tinha voltado. Agora o título diz o que falta. A nova versão ainda precisa passar pelo [teste com pessoas](#teste).
@@ -81,6 +87,7 @@ A terceira tela ainda é uma hipótese. No servidor, a troca de celular e a perd
 - **21/12.** A tela da aprovação deixou de usar o símbolo de sucesso da tela final.
 - **22/12.** Na página publicada, escolher um final ou um texto parecia não fazer nada, porque a mudança só aparecia etapas depois. Os 30 percursos passavam, pois sempre seguiam o caminho completo. A tela agora muda na hora, e o teste confere cada escolha.
 - **31/12.** A tela final dizia que o relatório abriu, mas não mostrava nada dele. Agora mostra os números do mês. A tela da recusa diz com quem falar primeiro e, se não resolver, quem procurar depois. É a mesma ordem da [mensagem de recusa do login](../../04-engenharia-iam-ciam/login-keycloak/README.md#duas-melhorias).
+- **01/01.** Em um celular simulado, cinco botões eram pequenos para o dedo. O desenho continua igual, e a área que responde ao toque passou a ter pelo menos 44 px.
 
 </details>
 
@@ -114,7 +121,7 @@ Escolher o texto de espera e usar **Mostrar só o celular**, que esconde o paine
 
 [![Protótipo CIAM-001 · 30 percursos](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml)
 
-**Que cada tela mostra a etapa certa e que consultar não aprova nada.** São duas versões, três desfechos e cinco larguras de tela, de 320 a 1440 px. No [teste](teste-navegacao.cjs), o símbolo de sucesso, as quatro etapas completas e as linhas do relatório só podem aparecer no acesso recuperado. Ele também mede o contraste das letras e da linha que mostra onde o teclado está. O GitHub Actions repete tudo a cada mudança no protótipo e só publica a página se os 30 passarem.
+**Que cada tela mostra a etapa certa e que consultar não aprova nada.** São duas versões, três desfechos e cinco larguras de tela, de 320 a 1440 px. No [teste](teste-navegacao.cjs), o símbolo de sucesso, as quatro etapas completas e as linhas do relatório só podem aparecer no acesso recuperado. Ele também mede o contraste das letras e da linha que mostra onde o teclado está. No celular, confere se cada botão responde ao toque em pelo menos 44 px. O GitHub Actions repete tudo a cada mudança no protótipo e só publica a página se os 30 passarem.
 
 **O que eles não provam** é que uma pessoa entende a tela. Eles conferem botões no Edge, em computador. A interface não autentica ninguém, não guarda pedidos e não se conecta ao Flask.
 

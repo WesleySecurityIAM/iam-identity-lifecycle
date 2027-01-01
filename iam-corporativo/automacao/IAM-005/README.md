@@ -4,13 +4,13 @@ Quais operações a rotina financeira precisa executar? Siga o script da identif
 
 [gerar-resumo.ps1](gerar-resumo.ps1) é a cópia fornecida pelo operador após os testes do laboratório, publicada sem alterar o código. A revisão confirmou sintaxe válida e ausência de credenciais no arquivo; não houve nova execução nesta publicação.
 
-| Etapa | Resultado esperado |
-|---|---|
-| Conferir identidade | Executar como `EMPRESA\svc_relatorio_fin`; outra identidade interrompe o script. |
-| Ler entrada | Contar linhas de `relatorio-teste.txt`. |
-| Testar escrita na entrada | Receber `PermissionDenied` ao criar um arquivo de teste com nome exclusivo. |
-| Testar alteração na pasta de scripts | Receber `PermissionDenied` ao acrescentar texto a `arquivo-protegido.txt`. |
-| Gravar saída | Criar/atualizar `resumo.json` com horário UTC, identidade e resultados. |
+Etapa e resultado esperado:
+
+- **Conferir identidade:** Executar como `EMPRESA\svc_relatorio_fin`; outra identidade interrompe o script.
+- **Ler entrada:** Contar linhas de `relatorio-teste.txt`.
+- **Testar escrita na entrada:** Receber `PermissionDenied` ao criar um arquivo de teste com nome exclusivo.
+- **Testar alteração na pasta de scripts:** Receber `PermissionDenied` ao acrescentar texto a `arquivo-protegido.txt`.
+- **Gravar saída:** Criar/atualizar `resumo.json` com horário UTC, identidade e resultados.
 
 ## Como reproduzir no laboratório
 

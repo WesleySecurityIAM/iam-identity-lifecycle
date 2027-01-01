@@ -4,10 +4,10 @@
 
 **Contando a primeira leitura do relatório, e não a aprovação.** Um pedido aprovado ainda pode parar na verificação ou na leitura. Quem acompanha só o login ou só as aprovações não enxerga essa dificuldade.
 
-| Indicador | O que conta como sucesso | Sobre quais tentativas |
-|---|---|---|
-| **Conclusão de login** | Login concluído no prazo, mesmo que uma leitura posterior seja recusada. | Logins iniciados com prazo completo. |
-| **Conclusão de recuperação** | Primeira leitura permitida do relatório no aparelho do pedido, depois da aprovação e da verificação, dentro do prazo. | Recuperações iniciadas com prazo completo, inclusive as que ainda aguardam aprovação. |
+| Indicador | Como ele é calculado |
+|---|---|
+| **Conclusão de login** | **Conta como sucesso:** login concluído no prazo, mesmo que uma leitura posterior seja recusada.<br>**Sobre quais tentativas:** logins iniciados com prazo completo. |
+| **Conclusão de recuperação** | **Conta como sucesso:** primeira leitura permitida do relatório no aparelho do pedido, depois da aprovação e da verificação, dentro do prazo.<br>**Sobre quais tentativas:** recuperações iniciadas com prazo completo, inclusive as que ainda aguardam aprovação. |
 
 **Por que duas taxas.** Uma recusa ao ler dados de outra empresa pode ser a proteção funcionando. Por isso o login mede a entrada, e a recuperação mede a volta do acesso.
 
@@ -50,11 +50,11 @@ Hoje a amostra só tem recuperações em aparelhos novos. Para comparar período
 
 `Planejado` **É o que a conferência vai mostrar.** Vou refazer os indicadores no SQLite, a partir do mesmo CSV. Depois, comparo com o Excel quais tentativas entraram na conta. Totais iguais podem esconder pedidos diferentes.
 
-| Caso de conferência | Resultado esperado | Erro que ele revela |
-|---|---|---|
-| **REC-B** começou às 23h59 e tem a leitura repetida. | Uma conclusão, em 15/12. | Contar duas vezes ou mudar o pedido de dia. |
-| **REC-D** ainda tinha oito minutos no corte. | Fora da taxa por enquanto. | Tratar uma tentativa em andamento como falha. |
-| **REC-C** termina na aprovação. | Entre os aprovados sem leitura registrada. | Confundir aprovação com recuperação, ou deduzir abandono sem evidência. |
+| Caso de conferência | Resultado esperado e erro que ele revela |
+|---|---|
+| **REC-B** começou às 23h59 e tem a leitura repetida. | Uma conclusão, em 15/12.<br>**Erro que revela:** contar duas vezes ou mudar o pedido de dia. |
+| **REC-D** ainda tinha oito minutos no corte. | Fora da taxa por enquanto.<br>**Erro que revela:** tratar uma tentativa em andamento como falha. |
+| **REC-C** termina na aprovação. | Entre os aprovados sem leitura registrada.<br>**Erro que revela:** confundir aprovação com recuperação, ou deduzir abandono sem evidência. |
 
 **Limite para Engenharia.** Se um evento faltar no CSV, faltará nos dois cálculos. Para o REC-C, seria preciso comparar a coleta com o registro do servidor.
 

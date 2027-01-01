@@ -16,17 +16,17 @@
 <rect x="52" y="95" width="294" height="91" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
 <text x="66" y="119" fill="#4a5b76" font-size="13.5" font-weight="700">Do navegador para o Flask</text>
 <text x="66" y="142" fill="#14233f" font-size="15.5" font-weight="700">A pessoa pede para entrar</text>
-<rect x="66" y="153" width="73.0515" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="167.7" fill="#4a5b76" font-size="12.5">GET /login</text>
+<rect x="66" y="153" width="77.775" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="168.06" fill="#4a5b76" font-size="13.5">GET /login</text>
 <circle cx="27" cy="121" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
 <text x="27" y="125.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">1</text>
 <rect x="52" y="198" width="294" height="118" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
 <text x="66" y="222" fill="#4a5b76" font-size="13.5" font-weight="700">Do Flask para o Keycloak</text>
 <text x="66" y="245" fill="#14233f" font-size="15.5" font-weight="700">O Flask manda para a tela de login</text>
-<rect x="66" y="256" width="127.965" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="270.7" fill="#4a5b76" font-size="12.5">302 para o Keycloak</text>
-<rect x="66" y="283" width="194.64" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="297.7" fill="#4a5b76" font-size="12.5">pedido OIDC com desafio PKCE</text>
+<rect x="66" y="256" width="137.081" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="271.06" fill="#4a5b76" font-size="13.5">302 para o Keycloak</text>
+<rect x="66" y="283" width="209.09" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="298.06" fill="#4a5b76" font-size="13.5">pedido OIDC com desafio PKCE</text>
 <circle cx="27" cy="224" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
 <text x="27" y="228.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">2</text>
 <rect x="52" y="328" width="294" height="80" rx="12" fill="#fff" stroke="#1e5bb8" stroke-width="1.8"/>
@@ -39,33 +39,33 @@
 <text x="66" y="444" fill="#4a5b76" font-size="13.5" font-weight="700">Do Keycloak para o Flask</text>
 <text x="66" y="467" fill="#14233f" font-size="15.5" font-weight="700">O navegador leva</text>
 <text x="66" y="488" fill="#14233f" font-size="15.5" font-weight="700">um código de volta</text>
-<rect x="66" y="499" width="150.218" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="513.7" fill="#4a5b76" font-size="12.5">302 após a autenticação</text>
-<rect x="66" y="526" width="167.552" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="540.7" fill="#4a5b76" font-size="12.5">callback com código e state</text>
+<rect x="66" y="499" width="161.114" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="514.06" fill="#4a5b76" font-size="13.5">302 após a autenticação</text>
+<rect x="66" y="526" width="179.835" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="541.06" fill="#4a5b76" font-size="13.5">callback com código e state</text>
 <circle cx="27" cy="446" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
 <text x="27" y="450.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">4</text>
 <rect x="52" y="571" width="294" height="139" rx="12" fill="#fff" stroke="#a9c4ec" stroke-width="1.8"/>
 <text x="66" y="595" fill="#1e5bb8" font-size="13.5" font-weight="700">Direto entre os servidores</text>
 <text x="66" y="618" fill="#14233f" font-size="15.5" font-weight="700">O Flask troca o código pela</text>
 <text x="66" y="639" fill="#14233f" font-size="15.5" font-weight="700">confirmação de quem entrou</text>
-<rect x="66" y="650" width="224.498" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="664.7" fill="#4a5b76" font-size="12.5">POST com código e verificador PKCE</text>
-<rect x="66" y="677" width="225.908" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="691.7" fill="#4a5b76" font-size="12.5">resposta com ID token e access token</text>
+<rect x="66" y="650" width="241.337" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="665.06" fill="#4a5b76" font-size="13.5">POST com código e verificador PKCE</text>
+<rect x="66" y="677" width="242.86" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="692.06" fill="#4a5b76" font-size="13.5">resposta com ID token e access token</text>
 <circle cx="27" cy="597" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
 <text x="27" y="601.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">5</text>
 <rect x="52" y="722" width="294" height="112" rx="12" fill="#fff" stroke="#a9c4ec" stroke-width="1.8"/>
 <text x="66" y="746" fill="#1e5bb8" font-size="13.5" font-weight="700">No Flask</text>
 <text x="66" y="769" fill="#14233f" font-size="15.5" font-weight="700">O Flask confere a</text>
 <text x="66" y="790" fill="#14233f" font-size="15.5" font-weight="700">resposta e abre a sessão</text>
-<rect x="66" y="801" width="107.109" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="815.7" fill="#4a5b76" font-size="12.5">valida o ID token</text>
+<rect x="66" y="801" width="114.557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="816.06" fill="#4a5b76" font-size="13.5">valida o ID token</text>
 <circle cx="27" cy="748" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
 <text x="27" y="752.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">6</text>
 <rect x="14" y="846" width="332" height="58" rx="12" fill="#17458f" stroke="none" stroke-width="0"/>
 <text x="180" y="871" fill="#fff" font-size="14.5" font-weight="700" text-anchor="middle">Agora o Flask sabe quem entrou. Falta</text>
 <text x="180" y="891" fill="#fff" font-size="14.5" font-weight="700" text-anchor="middle">decidir o que essa pessoa pode ler.</text>
-<text x="180" y="926" fill="#4a5b76" font-size="13" text-anchor="middle">Em cinza, o nome técnico.</text>
+<text x="180" y="926.18" fill="#4a5b76" font-size="13.5" text-anchor="middle">Em cinza, o nome técnico.</text>
 </g>
 </svg>

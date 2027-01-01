@@ -36,11 +36,11 @@ Preparação solicitada por Wesley em 22/09/2026 para o próprio laboratório. F
 
 [Roteiro completo do convidado](../evidencias/sanitizadas/REQ-GUEST-001/README.md): convite e aceite em 22/09, encerramento em 25/09. As provas abaixo pertencem à mesma identidade externa.
 
-| Ordem / data | O que acompanhar | Abrir somente essa etapa |
-|---|---|---|
-| 1 — 22/09, 14:09 | Convite, sponsor e estado pendente | [Eventos do convite](../evidencias/sanitizadas/REQ-GUEST-001/03-auditoria-convite-aceite.md#convite) e [01 — estado pendente](../evidencias/sanitizadas/REQ-GUEST-001/01-estado-pendente.md). |
-| 2 — 22/09, 14:17 | Resgate e estado aceito | [Eventos de aceite](../evidencias/sanitizadas/REQ-GUEST-001/03-auditoria-convite-aceite.md#aceite) e [02 — estado aceito](../evidencias/sanitizadas/REQ-GUEST-001/02-estado-aceito.md). |
-| 3 — 25/09 | Bloqueio/revogação e consulta final | [04–06 — encerramento](../evidencias/sanitizadas/REQ-GUEST-001/06-encerramento.md). Sem novo teste de entrada. |
+| Ordem / data | O que acompanhar |
+|---|---|
+| 1 — 22/09, 14:09 | Convite, sponsor e estado pendente<br>**Abrir somente essa etapa:** [Eventos do convite](../evidencias/sanitizadas/REQ-GUEST-001/03-auditoria-convite-aceite.md#convite) e [01 — estado pendente](../evidencias/sanitizadas/REQ-GUEST-001/01-estado-pendente.md). |
+| 2 — 22/09, 14:17 | Resgate e estado aceito<br>**Abrir somente essa etapa:** [Eventos de aceite](../evidencias/sanitizadas/REQ-GUEST-001/03-auditoria-convite-aceite.md#aceite) e [02 — estado aceito](../evidencias/sanitizadas/REQ-GUEST-001/02-estado-aceito.md). |
+| 3 — 25/09 | Bloqueio/revogação e consulta final<br>**Abrir somente essa etapa:** [04–06 — encerramento](../evidencias/sanitizadas/REQ-GUEST-001/06-encerramento.md). Sem novo teste de entrada. |
 
 ## Riscos, limites e reversão
 

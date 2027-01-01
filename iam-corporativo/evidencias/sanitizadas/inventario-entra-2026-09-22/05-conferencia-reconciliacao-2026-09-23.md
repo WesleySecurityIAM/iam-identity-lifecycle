@@ -8,19 +8,19 @@ Revisão documental para preparar a reconciliação. Não houve nova consulta ao
 
 Fonte privada: `exportUsers_2026-9-22.csv`. Matrículas e estados lidos diretamente do arquivo; sem horário de exportação por linha. O arquivo também contém os identificadores de objeto para a correlação privada, omitidos deste resumo.
 
-| Identidade | Matrícula | Habilitada | Departamento | Cargo |
-|---|---|---|---|---|
-| Carla Mendes | EMP0003 | True | Financeiro | Assistente Financeiro |
-| Gabriela Santos | EMP0007 | True | Suporte | Analista de Suporte |
+| Identidade e matrícula | Cadastro |
+|---|---|
+| Carla Mendes<br>EMP0003 | **Habilitada:** True<br>**Departamento:** Financeiro<br>**Cargo:** Assistente Financeiro |
+| Gabriela Santos<br>EMP0007 | **Habilitada:** True<br>**Departamento:** Suporte<br>**Cargo:** Analista de Suporte |
 
 ## Evidências reaproveitadas
 
-| Verificação | Fonte existente | Alcance |
-|---|---|---|
-| Carla em GG_FIN_READ | [Captura com Ana, Carla e Felipe](03-membros-financeiro-com-carla.png) | Membros diretos apresentados na captura de 22/09; não lista todos os grupos da Carla |
-| Inclusão de Carla | [Auditoria complementar](04-auditoria-inclusao-carla.md) | Add member to group, success, 22/09 às 13:53:22 UTC-03:00 |
-| Inclusão de Gabriela em GG_SUP_TICKET | [Extrato de auditoria](README.md) | Add member to group, success, 22/09 às 10:51:29 UTC-03:00; evento, não inventário atual completo |
-| Membros de RH | [Captura de GG_RH_READ](02-membros-rh.png) | Elisa e Henrique na captura de 22/09 |
+| Verificação | Fonte existente |
+|---|---|
+| Carla em GG_FIN_READ | [Captura com Ana, Carla e Felipe](03-membros-financeiro-com-carla.png)<br>**Alcance:** Membros diretos apresentados na captura de 22/09; não lista todos os grupos da Carla |
+| Inclusão de Carla | [Auditoria complementar](04-auditoria-inclusao-carla.md)<br>**Alcance:** Add member to group, success, 22/09 às 13:53:22 UTC-03:00 |
+| Inclusão de Gabriela em GG_SUP_TICKET | [Extrato de auditoria](README.md)<br>**Alcance:** Add member to group, success, 22/09 às 10:51:29 UTC-03:00; evento, não inventário atual completo |
+| Membros de RH | [Captura de GG_RH_READ](02-membros-rh.png)<br>**Alcance:** Elisa e Henrique na captura de 22/09 |
 
 ## O que ainda falta
 

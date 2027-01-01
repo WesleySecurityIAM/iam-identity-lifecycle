@@ -6,8 +6,8 @@
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="14" y="34" fill="#14233f" font-size="18" font-weight="700">Operador A perde o vínculo sem sair</text>
 <text x="14" y="57.04" fill="#14233f" font-size="18" font-weight="700">da conta</text>
-<rect x="14" y="66.08" width="112.289" height="26" rx="13.0" fill="#d5f2e1" stroke="none" stroke-width="0"/>
-<text x="25" y="83.08" fill="#0a5c3a" font-size="13" font-weight="700">Parou e voltou</text>
+<rect x="14" y="66.08" width="115.762" height="26" rx="13.0" fill="#d5f2e1" stroke="none" stroke-width="0"/>
+<text x="25" y="83.26" fill="#0a5c3a" font-size="13.5" font-weight="700">Parou e voltou</text>
 <rect x="14" y="104.08" width="332" height="52" rx="10" fill="#ddf0ff" stroke="#a9d0f2" stroke-width="1.5"/>
 <text x="180" y="125.08" fill="#0550ae" font-size="14" font-weight="700" text-anchor="middle">O operador A continua dentro da conta o</text>
 <text x="180" y="144.08" fill="#0550ae" font-size="14" font-weight="700" text-anchor="middle">tempo todo, sem novo login</text>

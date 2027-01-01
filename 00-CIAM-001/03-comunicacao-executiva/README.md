@@ -6,11 +6,11 @@
 
 `Planejado` Três slides no PowerPoint, depois do [teste com pessoas](../01-produto-e-experiencia/prototipo/README.md#teste) e da comparação de dois períodos fictícios. Este é o roteiro.
 
-| Slide | O que mostrar | Decisão que ele apoia |
-|---|---|---|
-| **1. Onde o operador parou?** | Na [jornada entre celular e computador](../01-produto-e-experiencia/README.md), marcar o pedido, a aprovação, a verificação e a primeira leitura. Destacar a primeira dificuldade observada. | Orientar a espera, explicar a volta ao celular ou investigar uma recusa de leitura. |
-| **2. Qual é o tamanho do problema?** | As [taxas calculadas no Excel](../02-dados-e-desempenho/README.md#excel) e [conferidas em SQL](../02-dados-e-desempenho/README.md#sql), em barras na mesma escala, com períodos, aparelhos, frações e diferença em pontos percentuais. | Qual grupo investigar e se a contagem é confiável. |
-| **3. O que testar primeiro?** | Uma mudança, o comportamento esperado e a regra de autorização que precisa continuar valendo. Nas notas, a [avaliação da sugestão da IA](../01-produto-e-experiencia/avaliacao-da-ia.md). | Qual é o próximo teste e que resultado faria a equipe rever a escolha. |
+| Slide | O que mostrar e que decisão ele apoia |
+|---|---|
+| **1. Onde o operador parou?** | Na [jornada entre celular e computador](../01-produto-e-experiencia/README.md), marcar o pedido, a aprovação, a verificação e a primeira leitura. Destacar a primeira dificuldade observada.<br>**Decisão:** orientar a espera, explicar a volta ao celular ou investigar uma recusa de leitura. |
+| **2. Qual é o tamanho do problema?** | As [taxas calculadas no Excel](../02-dados-e-desempenho/README.md#excel) e [conferidas em SQL](../02-dados-e-desempenho/README.md#sql), em barras na mesma escala, com períodos, aparelhos, frações e diferença em pontos percentuais.<br>**Decisão:** qual grupo investigar e se a contagem é confiável. |
+| **3. O que testar primeiro?** | Uma mudança, o comportamento esperado e a regra de autorização que precisa continuar valendo. Nas notas, a [avaliação da sugestão da IA](../01-produto-e-experiencia/avaliacao-da-ia.md).<br>**Decisão:** qual é o próximo teste e que resultado faria a equipe rever a escolha. |
 
 ## Exemplo de recomendação, se a hipótese se confirmar
 

@@ -19,17 +19,17 @@ Comparação executada após o tratamento de Bruno e a movimentação de OU de G
 
 ## Associações conferidas
 
-| Sistema | Matrícula | Grupo observado e esperado | Resultado |
-|---|---|---|---|
-| AD | EMP0002 — Bruno | GG_SUP_TICKET | Conforme |
-| AD | EMP0006 — Felipe | GG_FIN_READ | Conforme |
-| AD | EMP0007 — Gabriela | GG_FIN_READ | Conforme |
-| Entra | EMP0001 — Ana | GG_FIN_READ | Conforme |
-| Entra | EMP0002 — Bruno | GG_SUP_TICKET | Conforme |
-| Entra | EMP0005 — Elisa | GG_RH_READ | Conforme |
-| Entra | EMP0006 — Felipe | GG_FIN_READ | Conforme |
-| Entra | EMP0007 — Gabriela | GG_FIN_READ | Conforme |
-| Entra | EMP0008 — Henrique | GG_RH_READ | Conforme |
+| Sistema e matrícula | Grupo observado e esperado, e resultado |
+|---|---|
+| AD · EMP0002 — Bruno | GG_SUP_TICKET<br>Conforme |
+| AD · EMP0006 — Felipe | GG_FIN_READ<br>Conforme |
+| AD · EMP0007 — Gabriela | GG_FIN_READ<br>Conforme |
+| Entra · EMP0001 — Ana | GG_FIN_READ<br>Conforme |
+| Entra · EMP0002 — Bruno | GG_SUP_TICKET<br>Conforme |
+| Entra · EMP0005 — Elisa | GG_RH_READ<br>Conforme |
+| Entra · EMP0006 — Felipe | GG_FIN_READ<br>Conforme |
+| Entra · EMP0007 — Gabriela | GG_FIN_READ<br>Conforme |
+| Entra · EMP0008 — Henrique | GG_RH_READ<br>Conforme |
 
 Carla e Diego não aparecem nos três grupos departamentais Entra; Diego não aparece nos grupos departamentais AD coletados. EMP0009 está ausente nos dois sistemas, conforme escopo. Ana, Carla, Elisa e Henrique não têm conta observada no AD, conforme o recorte definido. Não foi exigida criação de conta onde a matriz não prevê provisionamento.
 

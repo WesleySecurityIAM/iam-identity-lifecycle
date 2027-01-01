@@ -10,20 +10,16 @@ Data: 22/09/2026. Horário abaixo em Brasília (UTC-03:00), convertido de activi
 
 ## 1. Convite e responsável — 14:09
 
-| Hora | Evento | O que comprova |
-|---|---|---|
-| 14:09:48 | Add user | Criação: UserType=Guest, CreationType=Invitation, AccountEnabled=true e UserState=PendingAcceptance. |
-| 14:09:48 | Invite external user | Convite processado para Convidado LAB 01; não comprova aceite sozinho. |
-| 14:09:49 | Add user sponsor | ADMIN-LAB-001 adicionado como sponsor do convidado. |
+- **14:09:48** · Add user<br>Criação: UserType=Guest, CreationType=Invitation, AccountEnabled=true e UserState=PendingAcceptance.
+- **14:09:48** · Invite external user<br>Convite processado para Convidado LAB 01; não comprova aceite sozinho.
+- **14:09:49** · Add user sponsor<br>ADMIN-LAB-001 adicionado como sponsor do convidado.
 
 <a id="aceite"></a>
 
 ## 2. Aceite — 14:17
 
-| Hora | Evento | O que comprova |
-|---|---|---|
-| 14:17:23 | Update user | UserState mudou de PendingAcceptance para Accepted. |
-| 14:17:23 | Redeem external user invite | Resgate do convite concluído. |
+- **14:17:23** · Update user<br>UserState mudou de PendingAcceptance para Accepted.
+- **14:17:23** · Redeem external user invite<br>Resgate do convite concluído.
 
 O campo AcceptedOn registra 17:17:22Z (14:17:22 Brasília); os eventos de atualização/resgate foram registrados às 17:17:23Z. São campos distintos, não uma divergência a corrigir.
 

@@ -104,11 +104,11 @@ return resposta
 
 ## O que o servidor confere a cada leitura
 
-| Pergunta | Dado consultado | Ideia de controle de acesso |
-|---|---|---|
-| A pessoa pode ler relatórios? | Lista de leitores | Permissão por papel, como no **RBAC** |
-| Ela tem vínculo ativo com a empresa **dona deste relatório**? | Vínculo entre operador e empresa | Atributo da relação, como no **ABAC** |
-| Este aparelho está autorizado para ela nessa empresa? | Estado do aparelho | Atributo do aparelho, como no **ABAC** |
+| Pergunta | Dado consultado e ideia de controle de acesso |
+|---|---|
+| A pessoa pode ler relatórios? | **Dado:** lista de leitores<br>**Ideia:** permissão por papel, como no **RBAC** |
+| Ela tem vínculo ativo com a empresa **dona deste relatório**? | **Dado:** vínculo entre operador e empresa<br>**Ideia:** atributo da relação, como no **ABAC** |
+| Este aparelho está autorizado para ela nessa empresa? | **Dado:** estado do aparelho<br>**Ideia:** atributo do aparelho, como no **ABAC** |
 
 É uma [regra escrita em Python](testes-de-acesso/primeiro_teste.py#L25-L47), sem motor de políticas. Ela ilustra o raciocínio dos dois modelos, sem implementar nenhum por completo.
 

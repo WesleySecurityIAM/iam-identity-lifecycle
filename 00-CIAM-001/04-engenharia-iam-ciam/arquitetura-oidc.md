@@ -44,10 +44,10 @@ O servidor reconhece o operador pelo emissor e pelo identificador do token (`iss
 
 ## Por que consultar a permissão a cada leitura
 
-| Opção | Ganho | Custo |
-|---|---|---|
-| **Consultar a cada leitura** (escolhida) | A retirada vale na leitura seguinte, como no [teste do vínculo retirado](autorizacao-por-empresa.md#vinculo). | Se o cadastro estiver em outro sistema, cada leitura demora mais e depende de ele estar disponível. |
-| **Guardar a permissão no login** | Menos consultas. | A pessoa pode continuar lendo depois de perder o direito. |
+| Opção | Ganho e custo |
+|---|---|
+| **Consultar a cada leitura** (escolhida) | **Ganho:** A retirada vale na leitura seguinte, como no [teste do vínculo retirado](autorizacao-por-empresa.md#vinculo).<br>**Custo:** Se o cadastro estiver em outro sistema, cada leitura demora mais e depende de ele estar disponível. |
+| **Guardar a permissão no login** | **Ganho:** Menos consultas.<br>**Custo:** A pessoa pode continuar lendo depois de perder o direito. |
 
 Aqui a primeira opção protege melhor. O relatório é de uma empresa cliente, e uma leitura indevida pesa mais do que uma consulta extra.
 

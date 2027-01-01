@@ -6,11 +6,11 @@ O operador já enviou o pedido. Agora precisa saber se pode avançar ou se depen
 
 Na leitura guiada do protótipo, “Continuar recuperação” sugeria que o operador já poderia avançar. A mensagem também deixava em aberto onde a empresa deveria aprovar o pedido. A hipótese é que identificar o responsável e o canal ajude o operador a escolher a próxima ação.
 
-| Na tela de espera | Versão inicial | Proposta |
-|---|---|---|
-| Estado | Pedido em análise | Aguardando liberação |
-| Orientação | A liberação está pendente no canal da empresa. | Um representante da Empresa A com permissão para aprovar precisa liberar seu pedido em um computador habilitado. |
-| Ação | Continuar recuperação | Consultar andamento |
+| Na tela de espera | Versão inicial e proposta |
+|---|---|
+| Estado | **Inicial:** Pedido em análise<br>**Proposta:** Aguardando liberação |
+| Orientação | **Inicial:** A liberação está pendente no canal da empresa.<br>**Proposta:** Um representante da Empresa A com permissão para aprovar precisa liberar seu pedido em um computador habilitado. |
+| Ação | **Inicial:** Continuar recuperação<br>**Proposta:** Consultar andamento |
 
 **Depois da aprovação**, “Continuar recuperação” passa a fazer sentido. O operador pode iniciar a verificação no celular. A confirmação de acesso fica para a primeira leitura autorizada no novo aparelho.
 

@@ -4,9 +4,10 @@ Para decidir se o atendimento pode ser encerrado, compare a situação de Carla 
 
 Comparação da [fonte de RH de Carla](00-fonte-rh-carla.md) com a exportação Entra de **23/09/2026**, mantendo a regra inicial e o Object ID da conta (EMP0003):
 
-| Regra | Antes — CSV 22/09 | Depois — CSV 23/09 | Resultado posterior |
-|---|---|---|---|
-| Conta habilitada conforme RH | False esperado / True observado | False esperado / False observado | CONFORME |
+- **Regra:** Conta habilitada conforme RH
+- **Antes — CSV 22/09:** False esperado / True observado
+- **Depois — CSV 23/09:** False esperado / False observado
+- **Resultado posterior:** CONFORME
 
 A exceção cadastral foi corrigida; conta mantida no diretório, sem exclusão. O CSV de usuários não verifica grupos, sessões ou aplicações.
 
@@ -17,11 +18,11 @@ As demais condições de fechamento têm provas próprias: [perfil desabilitado]
 
 [CSV preservado](07-reconciliacao-pos-leaver.csv): somente a linha EMP0003 sustenta o resultado acima. As outras duas linhas estão documentadas no [histórico de Gabriela](../IAM-002/09-11-referencias-antes-mover.md).
 
-| Fonte/resultado | SHA256 |
-|---|---|
-| RH vigente preservado | `532D4EB71ACF3DCBFE7C8BF94848FE1112F21A58D5501D64695B2F296D45B510` |
-| exportUsers_2026-9-23.csv — privado | `C40A2BC7C2A2F0FC9F2DFF05CD3A7657AF86114F65A9A14FA7B037D4431CF2AA` |
-| 07-reconciliacao-pos-leaver.csv | `2D01B6829E003453FFAD3C43804AE76EC29679E59E9C4731E53431BAE624829F` |
+Fonte/resultado e SHA256:
+
+- RH vigente preservado<br>`532D4EB71ACF3DCBFE7C8BF94848FE1112F21A58D5501D64695B2F296D45B510`
+- exportUsers_2026-9-23.csv — privado<br>`C40A2BC7C2A2F0FC9F2DFF05CD3A7657AF86114F65A9A14FA7B037D4431CF2AA`
+- 07-reconciliacao-pos-leaver.csv<br>`2D01B6829E003453FFAD3C43804AE76EC29679E59E9C4731E53431BAE624829F`
 
 </details>
 

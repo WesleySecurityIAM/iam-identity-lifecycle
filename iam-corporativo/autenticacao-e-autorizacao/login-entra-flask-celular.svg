@@ -13,45 +13,45 @@
 <text x="66" y="106" fill="#4a5b76" font-size="13.5" font-weight="700">No navegador</text>
 <text x="66" y="129" fill="#14233f" font-size="15.5" font-weight="700">A pessoa abre a aplicação</text>
 <text x="66" y="150" fill="#4a5b76" font-size="14">O Flask manda para o login.</text>
-<rect x="66" y="160" width="46.6416" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="174.7" fill="#4a5b76" font-size="12.5">GET /</text>
-<rect x="66" y="187" width="68.895" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="201.7" fill="#4a5b76" font-size="12.5">/authorize</text>
+<rect x="66" y="160" width="49.253" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="175.06" fill="#4a5b76" font-size="13.5">GET /</text>
+<rect x="66" y="187" width="73.286" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="202.06" fill="#4a5b76" font-size="13.5">/authorize</text>
 <circle cx="27" cy="108" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
 <text x="27" y="112.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">1</text>
 <rect x="52" y="232" width="294" height="138" rx="12" fill="#fff" stroke="#cbd7e8" stroke-width="1.5"/>
 <text x="66" y="256" fill="#4a5b76" font-size="13.5" font-weight="700">No Microsoft Entra ID</text>
 <text x="66" y="279" fill="#14233f" font-size="15.5" font-weight="700">O Entra confirma quem ela é</text>
 <text x="66" y="300" fill="#4a5b76" font-size="14">A senha não passa pelo Flask.</text>
-<rect x="66" y="310" width="136.308" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="324.7" fill="#4a5b76" font-size="12.5">código de autorização</text>
-<rect x="66" y="337" width="59.1538" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="351.7" fill="#4a5b76" font-size="12.5">/redirect</text>
+<rect x="66" y="310" width="146.091" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="325.06" fill="#4a5b76" font-size="13.5">código de autorização</text>
+<rect x="66" y="337" width="62.766" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="352.06" fill="#4a5b76" font-size="13.5">/redirect</text>
 <circle cx="27" cy="258" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
 <text x="27" y="262.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">2</text>
 <rect x="52" y="382" width="294" height="139" rx="12" fill="#fff" stroke="#a9c4ec" stroke-width="1.5"/>
 <text x="66" y="406" fill="#1e5bb8" font-size="13.5" font-weight="700">Direto entre os servidores</text>
 <text x="66" y="429" fill="#14233f" font-size="15.5" font-weight="700">O Flask troca o código</text>
 <text x="66" y="450" fill="#14233f" font-size="15.5" font-weight="700">pela confirmação</text>
-<rect x="66" y="461" width="85.5576" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="475.7" fill="#4a5b76" font-size="12.5">POST /token</text>
-<rect x="66" y="488" width="180.046" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="502.7" fill="#4a5b76" font-size="12.5">credencial e verificador PKCE</text>
+<rect x="66" y="461" width="91.282" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="476.06" fill="#4a5b76" font-size="13.5">POST /token</text>
+<rect x="66" y="488" width="193.328" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="503.06" fill="#4a5b76" font-size="13.5">credencial e verificador PKCE</text>
 <circle cx="27" cy="408" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
 <text x="27" y="412.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">3</text>
 <rect x="52" y="533" width="294" height="139" rx="12" fill="#fff" stroke="#a9c4ec" stroke-width="1.5"/>
 <text x="66" y="557" fill="#1e5bb8" font-size="13.5" font-weight="700">No Flask</text>
 <text x="66" y="580" fill="#14233f" font-size="15.5" font-weight="700">O Flask abre a sessão</text>
 <text x="66" y="601" fill="#14233f" font-size="15.5" font-weight="700">e dá as boas-vindas</text>
-<rect x="66" y="612" width="107.109" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="626.7" fill="#4a5b76" font-size="12.5">valida o ID token</text>
-<rect x="66" y="639" width="34.8557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
-<text x="73" y="653.7" fill="#4a5b76" font-size="12.5">200</text>
+<rect x="66" y="612" width="114.557" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="627.06" fill="#4a5b76" font-size="13.5">valida o ID token</text>
+<rect x="66" y="639" width="36.524" height="20.5" rx="6" fill="#e8eef7" stroke="none" stroke-width="0"/>
+<text x="73" y="654.06" fill="#4a5b76" font-size="13.5">200</text>
 <circle cx="27" cy="559" r="13" fill="#fff8f0" stroke="#f07f1b" stroke-width="2"/>
 <text x="27" y="563.81" fill="#a34700" font-size="14" font-weight="700" text-anchor="middle">4</text>
 <rect x="14" y="686" width="332" height="60" rx="12" fill="#17458f" stroke="none" stroke-width="0"/>
 <text x="180" y="712" fill="#fff" font-size="14.5" font-weight="700" text-anchor="middle">Isabela e Ana chegaram até aqui. Falta</text>
 <text x="180" y="732" fill="#fff" font-size="14.5" font-weight="700" text-anchor="middle">decidir quem pode ler o relatório.</text>
-<text x="180" y="770" fill="#4a5b76" font-size="13" text-anchor="middle">Em cinza, o nome técnico.</text>
+<text x="180" y="770.18" fill="#4a5b76" font-size="13.5" text-anchor="middle">Em cinza, o nome técnico.</text>
 </g>
 </svg>

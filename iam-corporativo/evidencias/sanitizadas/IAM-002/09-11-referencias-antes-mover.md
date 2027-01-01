@@ -10,10 +10,10 @@ Recorte documental de **EMP0007 — Gabriela Santos**, preparado em 06/10/2026 a
 
 ## 10–11 — Comparações em 23/09
 
-| Regra de Gabriela | Esperado | CSV Entra 22/09 — prova 10 | CSV Entra 23/09 — prova 11 |
-|---|---|---|---|
-| Conta habilitada | True | True — CONFORME | True — CONFORME |
-| Departamento | Suporte | Suporte — CONFORME | Suporte — CONFORME |
+| Regra de Gabriela | Esperado e observado |
+|---|---|
+| Conta habilitada | **Esperado:** True<br>**CSV Entra 22/09 — prova 10:** True — CONFORME<br>**CSV Entra 23/09 — prova 11:** True — CONFORME |
+| Departamento | **Esperado:** Suporte<br>**CSV Entra 22/09 — prova 10:** Suporte — CONFORME<br>**CSV Entra 23/09 — prova 11:** Suporte — CONFORME |
 
 O comparador consultou habilitação e departamento; não verificou grupos, AD, aplicações ou sessões. Esses resultados antecedem o Mover de 28/09.
 

@@ -6,8 +6,8 @@
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="14" y="34" fill="#14233f" font-size="18" font-weight="700">Representante perde a alçada antes</text>
 <text x="14" y="57.04" fill="#14233f" font-size="18" font-weight="700">de confirmar</text>
-<rect x="14" y="66.08" width="84.1309" height="26" rx="13.0" fill="#fddcd8" stroke="none" stroke-width="0"/>
-<text x="25" y="83.08" fill="#a3211a" font-size="13" font-weight="700">Recusado</text>
+<rect x="14" y="66.08" width="86.52" height="26" rx="13.0" fill="#fddcd8" stroke="none" stroke-width="0"/>
+<text x="25" y="83.26" fill="#a3211a" font-size="13.5" font-weight="700">Recusado</text>
 <rect x="14" y="106.08" width="332" height="84" rx="12" fill="#fff" stroke="#a9c4ec" stroke-width="1.5"/>
 <rect x="28" y="135.08" width="26" height="26" rx="7.428571428571429" fill="#e5eefb" stroke="none" stroke-width="0"/>
 <path transform="translate(28 135.08) scale(0.928571)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#1e5bb8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>

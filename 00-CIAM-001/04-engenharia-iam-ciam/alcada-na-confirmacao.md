@@ -16,10 +16,10 @@
 
 Os dois testes rodam no Flask local, com o mesmo representante, empresa e pedido REC-001. A abertura (`GET`) mostra o operador, o aparelho e o efeito da aprovação. Só no segundo, o teste [retira a alçada antes de confirmar](testes-de-acesso/teste_aprovacao.py#L80-L106).
 
-| Registro | Resultado esperado | Resultado observado |
-|---|---|---|
-| [Representante com alçada aprova o pedido](testes-de-acesso/rodada-03.txt#L3-L11) | Aprovar e aguardar a verificação. | `GET 200` e `POST 200`. Pedido aprovado. |
-| [Representante perde a alçada antes de confirmar](testes-de-acesso/rodada-03.txt#L13-L22) | Recusar e manter o pedido pendente. | `GET 200` e `POST 403`. Pedido pendente, sem aprovador. |
+| Registro e resultado esperado | Resultado observado |
+|---|---|
+| [Representante com alçada aprova o pedido](testes-de-acesso/rodada-03.txt#L3-L11)<br>Esperado: aprovar e aguardar a verificação. | `GET 200` e `POST 200`. Pedido aprovado. |
+| [Representante perde a alçada antes de confirmar](testes-de-acesso/rodada-03.txt#L13-L22)<br>Esperado: recusar e manter o pedido pendente. | `GET 200` e `POST 403`. Pedido pendente, sem aprovador. |
 
 **Por que conferir duas vezes.** Entre abrir e confirmar, a permissão pode mudar. Essa brecha tem nome em segurança: **TOCTOU**, do inglês *time of check to time of use*, quando algo muda entre a conferência e o uso. A [OWASP, na seção 2.8](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#28-system-should-check-each-transaction-execution-and-make-sure-it-has-been-properly-authorized), pede uma conferência final no momento da execução.
 

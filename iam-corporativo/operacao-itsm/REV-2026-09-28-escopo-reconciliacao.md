@@ -20,17 +20,17 @@ Sequência documental: inventário observado → análise da necessidade → dec
 
 ## Matriz vigente para esta revisão
 
-| Pessoa | AD | Entra |
-|---|---|---|
-| Ana — EMP0001 | Fora do escopo de provisionamento AD nesta etapa | Habilitada; GG_FIN_READ |
-| Bruno — EMP0002 | Habilitada; GG_SUP_TICKET, para leitura de SuporteLab | Habilitada; GG_SUP_TICKET |
-| Carla — EMP0003 | Sem necessidade de provisionamento; investigar se surgir conta residual | Desabilitada; sem GG_FIN_READ, GG_SUP_TICKET ou GG_RH_READ |
-| Diego — EMP0004 | Expiração em 29/09/2026 às 08:00 UTC−03:00; sem os grupos departamentais deste escopo | Bloquear/revogar sessões a partir do encerramento em 29/09 às 08:00; sem os três grupos departamentais |
-| Elisa — EMP0005 | Fora do escopo de provisionamento AD nesta etapa | Habilitada; GG_RH_READ |
-| Felipe — EMP0006 | Habilitada; GG_FIN_READ | Habilitada; GG_FIN_READ |
-| Gabriela — EMP0007 | Habilitada; GG_FIN_READ; OU Financeiro | Habilitada; GG_FIN_READ |
-| Henrique — EMP0008 | Fora do escopo de provisionamento AD nesta etapa | Habilitada; GG_RH_READ |
-| Isabela — EMP0009 | Sem provisionamento previsto nesta etapa | Sem provisionamento previsto nesta etapa |
+| Pessoa | AD e Entra |
+|---|---|
+| Ana — EMP0001 | **AD:** Fora do escopo de provisionamento AD nesta etapa<br>**Entra:** Habilitada; GG_FIN_READ |
+| Bruno — EMP0002 | **AD:** Habilitada; GG_SUP_TICKET, para leitura de SuporteLab<br>**Entra:** Habilitada; GG_SUP_TICKET |
+| Carla — EMP0003 | **AD:** Sem necessidade de provisionamento; investigar se surgir conta residual<br>**Entra:** Desabilitada; sem GG_FIN_READ, GG_SUP_TICKET ou GG_RH_READ |
+| Diego — EMP0004 | **AD:** Expiração em 29/09/2026 às 08:00 UTC−03:00; sem os grupos departamentais deste escopo<br>**Entra:** Bloquear/revogar sessões a partir do encerramento em 29/09 às 08:00; sem os três grupos departamentais |
+| Elisa — EMP0005 | **AD:** Fora do escopo de provisionamento AD nesta etapa<br>**Entra:** Habilitada; GG_RH_READ |
+| Felipe — EMP0006 | **AD:** Habilitada; GG_FIN_READ<br>**Entra:** Habilitada; GG_FIN_READ |
+| Gabriela — EMP0007 | **AD:** Habilitada; GG_FIN_READ; OU Financeiro<br>**Entra:** Habilitada; GG_FIN_READ |
+| Henrique — EMP0008 | **AD:** Fora do escopo de provisionamento AD nesta etapa<br>**Entra:** Habilitada; GG_RH_READ |
+| Isabela — EMP0009 | **AD:** Sem provisionamento previsto nesta etapa<br>**Entra:** Sem provisionamento previsto nesta etapa |
 
 Nos grupos departamentais avaliados, o esperado é somente o grupo indicado por pessoa; combinações adicionais exigem análise. No AD, avaliar as associações diretas aos GG e o encadeamento conhecido para as DL. No Entra, avaliar as associações aos três grupos, sem alegar acesso a uma aplicação ou pasta.
 

@@ -10,15 +10,15 @@
 <text x="44" y="89.72" fill="#a34700" font-size="15" font-weight="700" text-anchor="middle">1</text>
 <text x="70" y="89.54" fill="#14233f" font-size="16" font-weight="700">Esperando a empresa</text>
 <rect x="28" y="106.04" width="304" height="120" rx="12" fill="#f7f9fd" stroke="#c5cfde" stroke-width="1.6"/>
-<rect x="42" y="120.04" width="56.1182" height="24" rx="12" fill="#e4eaf4" stroke="none" stroke-width="0"/>
-<text x="52" y="136.54" fill="#4a5b76" font-size="13" font-weight="700">Antes</text>
+<rect x="42" y="120.04" width="57.507" height="24" rx="12" fill="#e4eaf4" stroke="none" stroke-width="0"/>
+<text x="52" y="136.72" fill="#4a5b76" font-size="13.5" font-weight="700">Antes</text>
 <text x="42" y="166.04" fill="#14233f" font-size="15.5" font-weight="700">Pedido em análise</text>
 <rect x="42" y="182.04" width="276" height="34" rx="9" fill="#1e5bb8" stroke="none" stroke-width="0"/>
 <text x="180" y="204.04" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Continuar recuperação</text>
 <path transform="translate(180 233.04)" d="M0 0v13m-5-5l5 5 5-5" fill="none" stroke="#5a6a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="28" y="254.04" width="304" height="120" rx="12" fill="#fff" stroke="#f07f1b" stroke-width="1.6" stroke-dasharray="7 4"/>
-<rect x="42" y="268.04" width="76.3418" height="24" rx="12" fill="#ffe8d1" stroke="none" stroke-width="0"/>
-<text x="52" y="284.54" fill="#a34700" font-size="13" font-weight="700">Proposta</text>
+<rect x="42" y="268.04" width="78.509" height="24" rx="12" fill="#ffe8d1" stroke="none" stroke-width="0"/>
+<text x="52" y="284.72" fill="#a34700" font-size="13.5" font-weight="700">Proposta</text>
 <text x="42" y="314.04" fill="#14233f" font-size="15.5" font-weight="700">Aguardando liberação</text>
 <rect x="42" y="330.04" width="276" height="34" rx="9" fill="#1e5bb8" stroke="none" stroke-width="0"/>
 <text x="180" y="352.04" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Consultar andamento</text>
@@ -30,15 +30,15 @@
 <text x="44" y="457.72" fill="#a34700" font-size="15" font-weight="700" text-anchor="middle">2</text>
 <text x="70" y="457.54" fill="#14233f" font-size="16" font-weight="700">Depois da aprovação</text>
 <rect x="28" y="474.04" width="304" height="76" rx="12" fill="#f7f9fd" stroke="#c5cfde" stroke-width="1.6"/>
-<rect x="42" y="488.04" width="56.1182" height="24" rx="12" fill="#e4eaf4" stroke="none" stroke-width="0"/>
-<text x="52" y="504.54" fill="#4a5b76" font-size="13" font-weight="700">Antes</text>
+<rect x="42" y="488.04" width="57.507" height="24" rx="12" fill="#e4eaf4" stroke="none" stroke-width="0"/>
+<text x="52" y="504.72" fill="#4a5b76" font-size="13.5" font-weight="700">Antes</text>
 <rect x="42" y="517.04" width="24" height="24" rx="6.857142857142857" fill="#d5f2e1" stroke="none" stroke-width="0"/>
 <path transform="translate(42 517.04) scale(0.857143)" d="M7.5 14.5l4.5 4.5 8.5-9.5" fill="none" stroke="#0a5c3a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="74" y="534.04" fill="#14233f" font-size="15.5" font-weight="700">Pedido aprovado</text>
 <path transform="translate(180 557.04)" d="M0 0v13m-5-5l5 5 5-5" fill="none" stroke="#5a6a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="28" y="578.04" width="304" height="96" rx="12" fill="#fff" stroke="#1e5bb8" stroke-width="1.6"/>
-<rect x="42" y="592.04" width="57.5591" height="24" rx="12" fill="#1e5bb8" stroke="none" stroke-width="0"/>
-<text x="52" y="608.54" fill="#fff" font-size="13" font-weight="700">Agora</text>
+<rect x="42" y="592.04" width="59.004" height="24" rx="12" fill="#1e5bb8" stroke="none" stroke-width="0"/>
+<text x="52" y="608.72" fill="#fff" font-size="13.5" font-weight="700">Agora</text>
 <rect x="42" y="621.04" width="24" height="24" rx="7" fill="#ffe8d1" stroke="none" stroke-width="0"/>
 <path d="M48 633.04h12m-5-5l5 5-5 5" fill="none" stroke="#a34700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="74" y="638.04" fill="#14233f" font-size="15.5" font-weight="700">Falta um passo: confirme sua</text>
@@ -51,13 +51,13 @@
 <text x="44" y="757.72" fill="#a34700" font-size="15" font-weight="700" text-anchor="middle">3</text>
 <text x="70" y="757.54" fill="#14233f" font-size="16" font-weight="700">Quando a leitura é recusada</text>
 <rect x="28" y="774.04" width="304" height="76" rx="12" fill="#f7f9fd" stroke="#c5cfde" stroke-width="1.6"/>
-<rect x="42" y="788.04" width="56.1182" height="24" rx="12" fill="#e4eaf4" stroke="none" stroke-width="0"/>
-<text x="52" y="804.54" fill="#4a5b76" font-size="13" font-weight="700">Antes</text>
+<rect x="42" y="788.04" width="57.507" height="24" rx="12" fill="#e4eaf4" stroke="none" stroke-width="0"/>
+<text x="52" y="804.72" fill="#4a5b76" font-size="13.5" font-weight="700">Antes</text>
 <text x="42" y="834.04" fill="#14233f" font-size="15.5" font-weight="700">Leitura negada.</text>
 <path transform="translate(180 857.04)" d="M0 0v13m-5-5l5 5 5-5" fill="none" stroke="#5a6a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="28" y="878.04" width="304" height="96" rx="12" fill="#fff" stroke="#1e5bb8" stroke-width="1.6"/>
-<rect x="42" y="892.04" width="57.5591" height="24" rx="12" fill="#1e5bb8" stroke="none" stroke-width="0"/>
-<text x="52" y="908.54" fill="#fff" font-size="13" font-weight="700">Agora</text>
+<rect x="42" y="892.04" width="59.004" height="24" rx="12" fill="#1e5bb8" stroke="none" stroke-width="0"/>
+<text x="52" y="908.72" fill="#fff" font-size="13.5" font-weight="700">Agora</text>
 <text x="42" y="938.04" fill="#14233f" font-size="15.5" font-weight="700">Você não tem acesso a este relatório</text>
 <text x="42" y="958.04" fill="#14233f" font-size="15.5" font-weight="700">no momento.</text>
 <rect x="28" y="984.04" width="22" height="22" rx="6.285714285714286" fill="#e5eefb" stroke="none" stroke-width="0"/>

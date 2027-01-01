@@ -4,10 +4,10 @@ Ao fim da colaboração, que acesso ainda poderia permanecer? Confira o estado d
 
 **Resultado:** conta desabilitada, ação de revogação auditada e zero associações/atribuições nos contadores de grupos, aplicações e papéis do portal. Objeto mantido para rastreabilidade. REQ-GUEST-001 fechado no escopo do laboratório.
 
-| Prova | Resultado |
-|---|---|
-| [05 — Auditoria selecionada](05-auditoria-encerramento.json) | Disable account / Update user às 11:38:41; Update StsRefreshTokenValidFrom Timestamp / Update user às 11:40:20, todos success. |
-| 04 — Recorte textual do estado final | GUEST-LAB-01, Guest, Disabled. Groups = 0, Applications = 0, Assigned roles = 0. Relógio da captura original: 25/09, 11:40. |
+Prova e resultado:
+
+- [05 — Auditoria selecionada](05-auditoria-encerramento.json)<br>Disable account / Update user às 11:38:41; Update StsRefreshTokenValidFrom Timestamp / Update user às 11:40:20, todos success.
+- 04 — Recorte textual do estado final<br>GUEST-LAB-01, Guest, Disabled. Groups = 0, Applications = 0, Assigned roles = 0. Relógio da captura original: 25/09, 11:40.
 
 Horários de Brasília (UTC−03:00). Em UTC, **14:38:41Z** e **14:40:20Z**. Os eventos foram correlacionados ao mesmo convidado, GUEST-LAB-01. O executor é ADMIN-LAB-001.
 

@@ -18,21 +18,19 @@ Após a nova coleta de **16:59:31**, a rotina histórica `arquivar-bruno-final.p
 
 O [recorte PowerShell de Gabriela](../../../automacao/IAM-002/Compare-MoverOu.ps1) é uma versão de consulta extraída da rotina histórica, sem as operações de arquivamento do original. [Entradas, execução e limites](../../../automacao/IAM-002/README.md).
 
-| Verificação | Antes — 15:52:51 | Depois — 16:59:31 | Conclusão |
-|---|---|---|---|
-| Matrícula / ObjectGUID | EMP0007 / cc17f00e-178a-47be-91be-dab949512b83 | Mesmos valores | Identidade preservada. |
-| Localização — DistinguishedName | CN=Gabriela Santos,OU=Suporte,DC=empresa,DC=lab | CN=Gabriela Santos,OU=Financeiro,DC=empresa,DC=lab | Única mudança nos campos cadastrais comparados de Gabriela; destino conforme a decisão. |
-| Demais campos comparados | SamAccountName, Enabled, Department, Title e AccountExpirationDate | Sem diferenças | Movimentação de OU preservou esses dados. |
+- **Verificação:** Matrícula / ObjectGUID<br>**Antes — 15:52:51:** EMP0007 / cc17f00e-178a-47be-91be-dab949512b83<br>**Depois — 16:59:31:** Mesmos valores<br>**Conclusão:** Identidade preservada.
+- **Verificação:** Localização — DistinguishedName<br>**Antes — 15:52:51:** CN=Gabriela Santos,OU=Suporte,DC=empresa,DC=lab<br>**Depois — 16:59:31:** CN=Gabriela Santos,OU=Financeiro,DC=empresa,DC=lab<br>**Conclusão:** Única mudança nos campos cadastrais comparados de Gabriela; destino conforme a decisão.
+- **Verificação:** Demais campos comparados<br>**Antes — 15:52:51:** SamAccountName, Enabled, Department, Title e AccountExpirationDate<br>**Depois — 16:59:31:** Sem diferenças<br>**Conclusão:** Movimentação de OU preservou esses dados.
 
 Em `Compare-Object`, `<=` representa o DN apenas no inventário **antes**; `=>`, apenas no **depois**. Essas duas linhas representam uma mudança de localização da mesma conta, não duas contas nem duas falhas.
 
 ## Fontes e limite
 
-| Fonte privada | SHA-256 |
-|---|---|
-| usuarios-ad.csv — coleta de 15:52:51 | `ecee6032a68b32e60a718f42bde127cd5375cbbd504672a04f3e977e1750a692` |
-| depois-165931/usuarios-ad.csv | `d246e7e7aa9beb432a900d9c03530be497134de65542e18f25988376e538d120` |
-| depois-165931/comparacao-antes-depois.json | `c34d6ac0ebead4e395b6335433c1918ac39db4fd2c7e166bf861bccd2480a393` |
+Fonte privada e SHA-256:
+
+- usuarios-ad.csv — coleta de 15:52:51<br>`ecee6032a68b32e60a718f42bde127cd5375cbbd504672a04f3e977e1750a692`
+- depois-165931/usuarios-ad.csv<br>`d246e7e7aa9beb432a900d9c03530be497134de65542e18f25988376e538d120`
+- depois-165931/comparacao-antes-depois.json<br>`c34d6ac0ebead4e395b6335433c1918ac39db4fd2c7e166bf861bccd2480a393`
 
 Arquivos da reconciliação ampliada de 28/09. O JSON também contém outro tratamento; este recorte apresenta somente Gabriela. [Origem coletiva no IAM-010](../IAM-010/06b-comparacao-coletiva-ad.md).
 

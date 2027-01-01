@@ -16,10 +16,12 @@
 
 Dois clientes de teste do Flask representam celulares diferentes do operador A. A empresa, o relatório, a permissão e o vínculo permanecem iguais. O [teste altera os dois estados no cadastro](testes-de-acesso/primeiro_teste.py#L128-L156) e repete a mesma leitura em cada sessão.
 
-| Aparelho e expectativa | [Antes da troca](testes-de-acesso/rodada-03.txt#L49-L53) | [Depois da troca](testes-de-acesso/rodada-03.txt#L54-L58) |
+**O que eu esperava:** o novo só lê quando autorizado, e o antigo perde a leitura.
+
+| Celular | [Antes da troca](testes-de-acesso/rodada-03.txt#L49-L53) | [Depois da troca](testes-de-acesso/rodada-03.txt#L54-L58) |
 |---|---|---|
-| Novo · ler só quando autorizado | Pendente · `403` | Autorizado · `200` |
-| Antigo · perder a leitura | Autorizado · `200` | Revogado · `403` |
+| Novo | Pendente · `403` | Autorizado · `200` |
+| Antigo | Autorizado · `200` | Revogado · `403` |
 
 **Por que a recusa indica o aparelho?** O servidor [consulta o estado pela combinação de operador, empresa e aparelho](testes-de-acesso/primeiro_teste.py#L35-L47). As duas negativas tiveram o motivo interno `aparelho_sem_autorizacao`. O [teste compara o corpo exato](testes-de-acesso/primeiro_teste.py#L159-L166) com `Leitura negada.` e verifica que o cookie antigo permaneceu igual. Uma sessão ausente daria `401` nessa rota.
 
@@ -60,6 +62,8 @@ print("PASSOU - Mesmo cookie de sessao antes e depois da revogacao.")
 ```
 
 </details>
+
+**E se o aparelho for um computador?** A pergunta do servidor é a mesma: este aparelho está autorizado para esta pessoa e esta empresa? A regra não olha o tipo do aparelho. Aqui, testei só celulares.
 
 **O que falta demonstrar.** Este teste altera o cadastro diretamente. [Outros dois](recuperacao-e-uso-unico.md#verificacao) verificam quando a troca pode acontecer. Os aparelhos são identificadores simulados. O teste não demonstra posse física, vínculo criptográfico com o dispositivo ou encerramento da sessão no provedor.
 

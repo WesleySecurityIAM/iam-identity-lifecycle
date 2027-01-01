@@ -24,30 +24,28 @@ Essa reprodução cobre os grupos e membros diretos. As demais verificações ca
 
 ## População e controles
 
-| Verificação | Resultado |
-|---|---|
-| População AD | 10 contas: cinco pessoas com matrícula e cinco contas especiais, classificadas separadamente. |
-| Pessoas previstas no AD | Bruno EMP0002, Diego EMP0004, Felipe EMP0006, Gabriela EMP0007 e Isabela EMP0009 presentes, com matrícula única. |
-| Ausências intencionais no AD | Ana, Carla, Elisa e Henrique ausentes, conforme escopo por sistema; não são falhas de provisionamento. |
-| Quatro pessoas ativas no AD | Bruno, Felipe, Gabriela e Isabela habilitados; departamento e cargo correspondem ao RH. |
-| OU de Gabriela / Isabela | Financeiro / TI, respectivamente. OU não substitui concessão ao recurso. |
-| Diego | Expiração `2026-09-29T08:00:00-03:00`, anterior à coleta; nenhuma associação direta nos nove grupos avaliados. Enabled=True é compatível com o encerramento por expiração definido no IAM-004. A recusa de autenticação foi comprovada naquele ticket, não por este CSV. |
-| Conta de serviço | svc_relatorio_fin=False; nenhuma associação direta aos grupos consultados. Tarefa IAM-005-Relatorio-Financeiro=Disabled. |
-| Grupos | Nove grupos Security; prefixos GG com escopo Global e DL com DomainLocal. |
+Verificação e resultado:
+
+- **População AD:** 10 contas: cinco pessoas com matrícula e cinco contas especiais, classificadas separadamente.
+- **Pessoas previstas no AD:** Bruno EMP0002, Diego EMP0004, Felipe EMP0006, Gabriela EMP0007 e Isabela EMP0009 presentes, com matrícula única.
+- **Ausências intencionais no AD:** Ana, Carla, Elisa e Henrique ausentes, conforme escopo por sistema; não são falhas de provisionamento.
+- **Quatro pessoas ativas no AD:** Bruno, Felipe, Gabriela e Isabela habilitados; departamento e cargo correspondem ao RH.
+- **OU de Gabriela / Isabela:** Financeiro / TI, respectivamente. OU não substitui concessão ao recurso.
+- **Diego:** Expiração `2026-09-29T08:00:00-03:00`, anterior à coleta; nenhuma associação direta nos nove grupos avaliados. Enabled=True é compatível com o encerramento por expiração definido no IAM-004. A recusa de autenticação foi comprovada naquele ticket, não por este CSV.
+- **Conta de serviço:** svc_relatorio_fin=False; nenhuma associação direta aos grupos consultados. Tarefa IAM-005-Relatorio-Financeiro=Disabled.
+- **Grupos:** Nove grupos Security; prefixos GG com escopo Global e DL com DomainLocal.
 
 ## Associações comparadas
 
-| Grupo | Membros esperados e observados | Resultado |
-|---|---|---|
-| GG_FIN_READ | Felipe e Gabriela | Conforme |
-| GG_SUP_TICKET | Bruno | Conforme |
-| GG_TI_READ | Isabela | Conforme |
-| GG_AD_SUP_RESET | adm.wesley | Conforme |
-| DL_FIN_RELATORIOS_READ | GG_FIN_READ | Conforme |
-| DL_SUP_TICKET_READ | GG_SUP_TICKET | Conforme |
-| DL_TI_PROCEDIMENTOS_READ | GG_TI_READ | Conforme |
-| GG_SVC_RELATORIO_FIN | Vazio | Conforme |
-| DL_FIN_SAIDA_WRITE | Vazio | Conforme |
+- **Grupo:** GG_FIN_READ<br>**Membros esperados e observados:** Felipe e Gabriela<br>**Resultado:** Conforme
+- **Grupo:** GG_SUP_TICKET<br>**Membros esperados e observados:** Bruno<br>**Resultado:** Conforme
+- **Grupo:** GG_TI_READ<br>**Membros esperados e observados:** Isabela<br>**Resultado:** Conforme
+- **Grupo:** GG_AD_SUP_RESET<br>**Membros esperados e observados:** adm.wesley<br>**Resultado:** Conforme
+- **Grupo:** DL_FIN_RELATORIOS_READ<br>**Membros esperados e observados:** GG_FIN_READ<br>**Resultado:** Conforme
+- **Grupo:** DL_SUP_TICKET_READ<br>**Membros esperados e observados:** GG_SUP_TICKET<br>**Resultado:** Conforme
+- **Grupo:** DL_TI_PROCEDIMENTOS_READ<br>**Membros esperados e observados:** GG_TI_READ<br>**Resultado:** Conforme
+- **Grupo:** GG_SVC_RELATORIO_FIN<br>**Membros esperados e observados:** Vazio<br>**Resultado:** Conforme
+- **Grupo:** DL_FIN_SAIDA_WRITE<br>**Membros esperados e observados:** Vazio<br>**Resultado:** Conforme
 
 **Oito associações diretas conformes; zero ausentes e zero excedentes.** As três relações de serviço anteriormente removidas continuam ausentes, e os caminhos humanos de Financeiro, Suporte e TI permanecem. Não somar esses números às nove associações departamentais históricas (AD + Entra) de 28/09: são recortes e momentos diferentes.
 

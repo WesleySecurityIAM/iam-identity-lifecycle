@@ -14,39 +14,35 @@ Cada linha corresponde a uma associação observada, não a uma pessoa adicional
 
 ## Decisão por associação observada
 
-| Sistema | Identidade ou grupo membro | Grupo concedido | Decisão | Responsável no cenário | Justificativa |
-|---|---|---|---|---|---|
-| AD | Bruno — EMP0002 | GG_SUP_TICKET | Manter | Daniela Alves | Leitura de chamados necessária à função simulada; tratamento e teste permitiram leitura e negaram criação. |
-| AD | Felipe — EMP0006 | GG_FIN_READ | Manter | Carlos Lima | Consulta de relatórios financeiros compatível com função e matriz. |
-| AD | Gabriela — EMP0007 | GG_FIN_READ | Manter | Carlos Lima | Transferência efetiva para Financeiro; acesso anterior retirado e retestes documentados. |
-| Entra | Ana — EMP0001 | GG_FIN_READ | Manter | Carlos Lima | Joiner ativo em Financeiro, conforme RH e matriz. |
-| Entra | Bruno — EMP0002 | GG_SUP_TICKET | Manter | Daniela Alves | Associação departamental de Suporte prevista no cenário. |
-| Entra | Elisa — EMP0005 | GG_RH_READ | Manter | Gabriel Nunes | Atividade de RH e grupo previsto na matriz. |
-| Entra | Felipe — EMP0006 | GG_FIN_READ | Manter | Carlos Lima | Cargo financeiro e associação previstos. |
-| Entra | Gabriela — EMP0007 | GG_FIN_READ | Manter | Carlos Lima | Mover concluído; associação de Suporte removida. |
-| Entra | Henrique — EMP0008 | GG_RH_READ | Manter | Gabriel Nunes | Atividade de RH e grupo previsto na matriz. |
-| AD | adm.wesley | GG_AD_SUP_RESET | Manter no escopo do laboratório | Wesley — responsável técnico simulado | Finalidade de administração delegada em Suporte, com prova anterior de reset permitido e negação fora do escopo testado; não equivale a administração de todo o domínio. |
-| AD | GG_FIN_READ | DL_FIN_RELATORIOS_READ | Manter | Carlos Lima | Encadeamento que sustenta leitura financeira; não concede escrita por si só. |
-| AD | GG_SUP_TICKET | DL_SUP_TICKET_READ | Manter | Daniela Alves | Encadeamento que sustenta leitura de Suporte; teste de Bruno confirmou o comportamento esperado. |
-| AD | svc_relatorio_fin | GG_SVC_RELATORIO_FIN | Investigar retenção | Carlos Lima, com execução técnica de Wesley | Conta e tarefa encerradas no IAM-005, mas associação persiste. Definir se existe necessidade de futura reativação ou se os acessos devem ser retirados. |
-| AD | GG_SVC_RELATORIO_FIN | DL_FIN_RELATORIOS_READ | Investigar retenção | Carlos Lima | Caminho de leitura da rotina desativada; justificar retenção ou remover após decisão. |
-| AD | GG_SVC_RELATORIO_FIN | DL_FIN_SAIDA_WRITE | Investigar retenção | Carlos Lima | Caminho de escrita da rotina desativada; preservar como pendência, não aprovar automaticamente por estar desabilitada. |
+- **AD · Bruno — EMP0002**<br>**Grupo concedido:** GG_SUP_TICKET<br>**Decisão:** Manter<br>**Responsável no cenário:** Daniela Alves<br>**Justificativa:** Leitura de chamados necessária à função simulada; tratamento e teste permitiram leitura e negaram criação.
+- **AD · Felipe — EMP0006**<br>**Grupo concedido:** GG_FIN_READ<br>**Decisão:** Manter<br>**Responsável no cenário:** Carlos Lima<br>**Justificativa:** Consulta de relatórios financeiros compatível com função e matriz.
+- **AD · Gabriela — EMP0007**<br>**Grupo concedido:** GG_FIN_READ<br>**Decisão:** Manter<br>**Responsável no cenário:** Carlos Lima<br>**Justificativa:** Transferência efetiva para Financeiro; acesso anterior retirado e retestes documentados.
+- **Entra · Ana — EMP0001**<br>**Grupo concedido:** GG_FIN_READ<br>**Decisão:** Manter<br>**Responsável no cenário:** Carlos Lima<br>**Justificativa:** Joiner ativo em Financeiro, conforme RH e matriz.
+- **Entra · Bruno — EMP0002**<br>**Grupo concedido:** GG_SUP_TICKET<br>**Decisão:** Manter<br>**Responsável no cenário:** Daniela Alves<br>**Justificativa:** Associação departamental de Suporte prevista no cenário.
+- **Entra · Elisa — EMP0005**<br>**Grupo concedido:** GG_RH_READ<br>**Decisão:** Manter<br>**Responsável no cenário:** Gabriel Nunes<br>**Justificativa:** Atividade de RH e grupo previsto na matriz.
+- **Entra · Felipe — EMP0006**<br>**Grupo concedido:** GG_FIN_READ<br>**Decisão:** Manter<br>**Responsável no cenário:** Carlos Lima<br>**Justificativa:** Cargo financeiro e associação previstos.
+- **Entra · Gabriela — EMP0007**<br>**Grupo concedido:** GG_FIN_READ<br>**Decisão:** Manter<br>**Responsável no cenário:** Carlos Lima<br>**Justificativa:** Mover concluído; associação de Suporte removida.
+- **Entra · Henrique — EMP0008**<br>**Grupo concedido:** GG_RH_READ<br>**Decisão:** Manter<br>**Responsável no cenário:** Gabriel Nunes<br>**Justificativa:** Atividade de RH e grupo previsto na matriz.
+- **AD · adm.wesley**<br>**Grupo concedido:** GG_AD_SUP_RESET<br>**Decisão:** Manter no escopo do laboratório<br>**Responsável no cenário:** Wesley — responsável técnico simulado<br>**Justificativa:** Finalidade de administração delegada em Suporte, com prova anterior de reset permitido e negação fora do escopo testado; não equivale a administração de todo o domínio.
+- **AD · GG_FIN_READ**<br>**Grupo concedido:** DL_FIN_RELATORIOS_READ<br>**Decisão:** Manter<br>**Responsável no cenário:** Carlos Lima<br>**Justificativa:** Encadeamento que sustenta leitura financeira; não concede escrita por si só.
+- **AD · GG_SUP_TICKET**<br>**Grupo concedido:** DL_SUP_TICKET_READ<br>**Decisão:** Manter<br>**Responsável no cenário:** Daniela Alves<br>**Justificativa:** Encadeamento que sustenta leitura de Suporte; teste de Bruno confirmou o comportamento esperado.
+- **AD · svc_relatorio_fin**<br>**Grupo concedido:** GG_SVC_RELATORIO_FIN<br>**Decisão:** Investigar retenção<br>**Responsável no cenário:** Carlos Lima, com execução técnica de Wesley<br>**Justificativa:** Conta e tarefa encerradas no IAM-005, mas associação persiste. Definir se existe necessidade de futura reativação ou se os acessos devem ser retirados.
+- **AD · GG_SVC_RELATORIO_FIN**<br>**Grupo concedido:** DL_FIN_RELATORIOS_READ<br>**Decisão:** Investigar retenção<br>**Responsável no cenário:** Carlos Lima<br>**Justificativa:** Caminho de leitura da rotina desativada; justificar retenção ou remover após decisão.
+- **AD · GG_SVC_RELATORIO_FIN**<br>**Grupo concedido:** DL_FIN_SAIDA_WRITE<br>**Decisão:** Investigar retenção<br>**Responsável no cenário:** Carlos Lima<br>**Justificativa:** Caminho de escrita da rotina desativada; preservar como pendência, não aprovar automaticamente por estar desabilitada.
 
 **28/09: 15 associações revisadas, 12 manter e 3 investigar**, estas da mesma conta de serviço. Sem nova concessão ou remoção nesta etapa.
 
 ## Contas especiais e ausências
 
-| Categoria | Contas | Tratamento |
-|---|---|---|
-| Internas AD | Administrator, Guest, krbtgt | Classificar como contas internas; não criar matrícula RH ou conceder grupo departamental. Revisão completa de privilégios internos fora do escopo. |
-| Administração AD | adm.wesley | Finalidade técnica identificada; decisão da associação delegada consta acima. |
-| Serviço AD | svc_relatorio_fin | Desabilitada na coleta; retenção das três associações requer decisão. Não comprovar necessidade apenas pelo estado Enabled=False. |
-| Administração Entra | wesley lima | Conta administrativa do laboratório; conservar fora da matriz departamental. Papéis não foram reexportados nesta rodada. |
-| Emergência Entra | Emergência LAB 01 e 02 | Finalidade documentada no PROC-BG-001; conservar separadas do provisionamento RH. Limites de independência/custódia permanecem os do procedimento. |
-| Convidado Entra | Convidado LAB 01 | Encerrado no REQ-GUEST-001; coleta de usuários mostra desabilitado e os três grupos departamentais não o contêm. |
-| Carla — EMP0003 | Entra | Manter bloqueada e sem grupos departamentais; não reprovisionar no AD. |
-| Diego — EMP0004 | AD e Entra | Encerramento definido para 29/09 às 08:00 UTC−03:00 no IAM-004. Configuração/efeito do prazo e encerramento Entra precisam de evidência própria; a coleta de 16:59 antecede essa definição. |
-| EMP0009 e demais ausências previstas | Conforme matriz | Não provisionar por ausência isolada. Rever escopo se surgir necessidade de negócio. |
+- **Internas AD:** Administrator, Guest, krbtgt<br>**Tratamento:** Classificar como contas internas; não criar matrícula RH ou conceder grupo departamental. Revisão completa de privilégios internos fora do escopo.
+- **Administração AD:** adm.wesley<br>**Tratamento:** Finalidade técnica identificada; decisão da associação delegada consta acima.
+- **Serviço AD:** svc_relatorio_fin<br>**Tratamento:** Desabilitada na coleta; retenção das três associações requer decisão. Não comprovar necessidade apenas pelo estado Enabled=False.
+- **Administração Entra:** wesley lima<br>**Tratamento:** Conta administrativa do laboratório; conservar fora da matriz departamental. Papéis não foram reexportados nesta rodada.
+- **Emergência Entra:** Emergência LAB 01 e 02<br>**Tratamento:** Finalidade documentada no PROC-BG-001; conservar separadas do provisionamento RH. Limites de independência/custódia permanecem os do procedimento.
+- **Convidado Entra:** Convidado LAB 01<br>**Tratamento:** Encerrado no REQ-GUEST-001; coleta de usuários mostra desabilitado e os três grupos departamentais não o contêm.
+- **Carla — EMP0003:** Entra<br>**Tratamento:** Manter bloqueada e sem grupos departamentais; não reprovisionar no AD.
+- **Diego — EMP0004:** AD e Entra<br>**Tratamento:** Encerramento definido para 29/09 às 08:00 UTC−03:00 no IAM-004. Configuração/efeito do prazo e encerramento Entra precisam de evidência própria; a coleta de 16:59 antecede essa definição.
+- **EMP0009 e demais ausências previstas:** Conforme matriz<br>**Tratamento:** Não provisionar por ausência isolada. Rever escopo se surgir necessidade de negócio.
 
 ## Encaminhamentos de 29/09
 
@@ -66,10 +62,8 @@ Cada linha corresponde a uma associação observada, não a uma pessoa adicional
 
 Após [provisionamento e testes de leitura permitida/criação negada](ti-isabela/README.md), a decisão complementar foi:
 
-| Associação AD | Decisão | Justificativa |
-|---|---|---|
-| Isabela → GG_TI_READ | Manter | Consulta de procedimentos necessária à função simulada. |
-| GG_TI_READ → DL_TI_PROCEDIMENTOS_READ | Manter | Encadeamento que concede leitura no recurso; sem privilégio administrativo pelo cargo. |
+- **Associação AD:** Isabela → GG_TI_READ<br>**Decisão:** Manter<br>**Justificativa:** Consulta de procedimentos necessária à função simulada.
+- **Associação AD:** GG_TI_READ → DL_TI_PROCEDIMENTOS_READ<br>**Decisão:** Manter<br>**Justificativa:** Encadeamento que concede leitura no recurso; sem privilégio administrativo pelo cargo.
 
 São **duas associações adicionais** às quinze de 28/09. Entra permanece planejado. Isabela não mudou de área no RH; a atualização de 29/09 registrou o encerramento de Diego. Inventários e regras anteriores foram preservados. A [conferência final AD](17-conferencia-final-ad.md) valida o novo recorte.
 

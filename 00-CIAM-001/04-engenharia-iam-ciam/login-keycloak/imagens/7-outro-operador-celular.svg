@@ -6,8 +6,8 @@
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="14" y="34" fill="#14233f" font-size="18" font-weight="700">Operador B lê enquanto o operador A</text>
 <text x="14" y="57.04" fill="#14233f" font-size="18" font-weight="700">está sem vínculo</text>
-<rect x="14" y="66.08" width="128.907" height="26" rx="13.0" fill="#d5f2e1" stroke="none" stroke-width="0"/>
-<text x="25" y="83.08" fill="#0a5c3a" font-size="13" font-weight="700">Operador B abriu</text>
+<rect x="14" y="66.08" width="133.019" height="26" rx="13.0" fill="#d5f2e1" stroke="none" stroke-width="0"/>
+<text x="25" y="83.26" fill="#0a5c3a" font-size="13.5" font-weight="700">Operador B abriu</text>
 <text x="16" y="114.08" fill="#4a5b76" font-size="13.5" font-weight="700">Ao mesmo tempo</text>
 <rect x="14" y="124.08" width="332" height="128" rx="12" fill="#fff" stroke="#eba39c" stroke-width="1.5"/>
 <circle cx="46" cy="158.08" r="20" fill="#1e5bb8"/>

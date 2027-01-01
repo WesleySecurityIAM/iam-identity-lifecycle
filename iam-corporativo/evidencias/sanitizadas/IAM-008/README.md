@@ -16,11 +16,9 @@ Consulta opcional: [teste de Felipe no mesmo recurso em 14/09 — leitura permit
 Felipe → GG_FIN_READ → DL_FIN_RELATORIOS_READ → leitura na pasta financeira
 ```
 
-| Passo | Prova | Resultado |
-|---|---|---|
-| Identidade no grupo de função | [01 — Felipe no GG_FIN_READ](01-felipe-no-gg-fin-read.png) | Felipe pertence ao GG_FIN_READ. |
-| Grupo de função no grupo do recurso | [02 — Membros da DL_FIN_RELATORIOS_READ](02-membros-dl-fin-relatorios-read.png) | GG_FIN_READ pertence à DL. O grupo adicional é contexto da consulta. |
-| Permissão no recurso | [03 — ACL da pasta financeira](03-acl-pasta-financeira.png) | DL com Allow, ReadAndExecute/Synchronize; nenhuma entrada direta para Felipe na ACL mostrada. |
+- **Passo:** Identidade no grupo de função<br>**Prova:** [01 — Felipe no GG_FIN_READ](01-felipe-no-gg-fin-read.png)<br>**Resultado:** Felipe pertence ao GG_FIN_READ.
+- **Passo:** Grupo de função no grupo do recurso<br>**Prova:** [02 — Membros da DL_FIN_RELATORIOS_READ](02-membros-dl-fin-relatorios-read.png)<br>**Resultado:** GG_FIN_READ pertence à DL. O grupo adicional é contexto da consulta.
+- **Passo:** Permissão no recurso<br>**Prova:** [03 — ACL da pasta financeira](03-acl-pasta-financeira.png)<br>**Resultado:** DL com Allow, ReadAndExecute/Synchronize; nenhuma entrada direta para Felipe na ACL mostrada.
 
 ## 3. Decisão e fechamento — 17/09
 

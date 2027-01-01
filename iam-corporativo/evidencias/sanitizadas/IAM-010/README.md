@@ -4,15 +4,15 @@
 
 Aqui, “permissão” é a ligação entre uma conta e um grupo, ou entre dois grupos.
 
-| Etapa | O que foi feito | O que apareceu |
-|---|---|---|
-| **1. Listar** | Comparar o RH (9 pessoas) com as contas do AD (9) e do Entra (12). | Estar na lista não prova que a pessoa precisa do acesso. |
-| **2. Definir o esperado** | Escrever a regra por cargo e por sistema. | Bruno estava sem o acesso de Suporte. Gabriela ainda estava na unidade antiga. |
-| **3. Corrigir e testar** | Ajustar os dois e coletar o AD outra vez. | Bruno lê os chamados e não cria arquivos. |
-| **4. Decidir** | Revisar as 15 permissões, com responsável e justificativa. | 12 para manter e 3 para investigar. |
-| **5. Retirar** | Conferir o que ainda usava a conta de serviço antes de tirar as três. | A rotina estava desligada, e nada mais usava a conta naquele servidor. |
-| **6. Completar** | Criar a regra de TI, que faltava. | Isabela lê os procedimentos e não cria arquivos. |
-| **7. Conferir de novo** | Coletar o AD e comparar com o RH e a regra. | 8 certas, 0 faltando, 0 sobrando. |
+| Etapa e o que foi feito | O que apareceu |
+|---|---|
+| **1. Listar**<br>Comparar o RH (9 pessoas) com as contas do AD (9) e do Entra (12). | Estar na lista não prova que a pessoa precisa do acesso. |
+| **2. Definir o esperado**<br>Escrever a regra por cargo e por sistema. | Bruno estava sem o acesso de Suporte. Gabriela ainda estava na unidade antiga. |
+| **3. Corrigir e testar**<br>Ajustar os dois e coletar o AD outra vez. | Bruno lê os chamados e não cria arquivos. |
+| **4. Decidir**<br>Revisar as 15 permissões, com responsável e justificativa. | 12 para manter e 3 para investigar. |
+| **5. Retirar**<br>Conferir o que ainda usava a conta de serviço antes de tirar as três. | A rotina estava desligada, e nada mais usava a conta naquele servidor. |
+| **6. Completar**<br>Criar a regra de TI, que faltava. | Isabela lê os procedimentos e não cria arquivos. |
+| **7. Conferir de novo**<br>Coletar o AD e comparar com o RH e a regra. | 8 certas, 0 faltando, 0 sobrando. |
 
 **Por que não aprovar tudo de uma vez.** Uma conta desabilitada parece inofensiva, mas as três permissões voltariam a valer se alguém a reativasse. Por isso elas ficaram como “investigar” até a dependência ser conferida.
 
@@ -43,11 +43,11 @@ Horários em Brasília (UTC−03:00). Os números dos arquivos identificam as pr
 <details>
 <summary>2. Correções e testes · 28/09</summary>
 
-| Ordem dos tratamentos | Abrir somente o assunto | Provas e propósito |
-|---|---|---|
-| Gabriela — 16:20–16:35 | [Complemento de OU no IAM-002](../IAM-002/README.md#complemento-ou) | 24–28: OU antes/depois, identidade preservada e retestes. O link abre essa etapa do Mover, sem repetir as capturas aqui. |
-| Bruno — 16:41–16:57 | [06 — Concessão e testes de Suporte](06-tratamento-validacao-ad.md) | 02–05: ausência do grupo → inclusão → conexão/leitura → criação negada. A página contém somente as provas de Bruno. |
-| Nova coleta — 16:59:31 | [06b — Comparação coletiva AD](06b-comparacao-coletiva-ad.md) | Confirma as duas mudanças entre coletas: associação de Bruno e OU de Gabriela. Por ser comparação de população, reúne os dois resultados. |
+| Ordem dos tratamentos | Abrir somente o assunto |
+|---|---|
+| Gabriela — 16:20–16:35 | [Complemento de OU no IAM-002](../IAM-002/README.md#complemento-ou)<br>**Provas e propósito:** 24–28: OU antes/depois, identidade preservada e retestes. O link abre essa etapa do Mover, sem repetir as capturas aqui. |
+| Bruno — 16:41–16:57 | [06 — Concessão e testes de Suporte](06-tratamento-validacao-ad.md)<br>**Provas e propósito:** 02–05: ausência do grupo → inclusão → conexão/leitura → criação negada. A página contém somente as provas de Bruno. |
+| Nova coleta — 16:59:31 | [06b — Comparação coletiva AD](06b-comparacao-coletiva-ad.md)<br>**Provas e propósito:** Confirma as duas mudanças entre coletas: associação de Bruno e OU de Gabriela. Por ser comparação de população, reúne os dois resultados. |
 
 </details>
 
@@ -69,10 +69,10 @@ Horários em Brasília (UTC−03:00). Os números dos arquivos identificam as pr
 <details>
 <summary>4. Encerramento de Diego e da rotina de serviço · 29/09</summary>
 
-| Assunto e horário | Abrir | O que procurar |
-|---|---|---|
-| Diego — 11:08–11:58 | [IAM-004 — efeito da expiração e encerramento](../IAM-004/README.md#validacao-ad) | Encerramento pelo prazo do terceiro: autenticação AD recusada, bloqueio/revogação Entra e contadores finais. Não foi encerrado por faltar TI na matriz. |
-| Serviço — 12:08–12:14; decisão registrada às 12:23:24 | [10 — Dependências, retirada e registro da decisão](10-servico-remocao-concessoes.md) | 11–13: vínculos presentes → dependências locais → três vínculos ausentes. Conta desabilitada e GG_FIN_READ preservado. O registro posterior explica o motivo e os responsáveis simulados; não comprova aprovação anterior à execução. |
+| Assunto e horário | Abrir |
+|---|---|
+| Diego — 11:08–11:58 | [IAM-004 — efeito da expiração e encerramento](../IAM-004/README.md#validacao-ad)<br>**O que procurar:** Encerramento pelo prazo do terceiro: autenticação AD recusada, bloqueio/revogação Entra e contadores finais. Não foi encerrado por faltar TI na matriz. |
+| Serviço — 12:08–12:14; decisão registrada às 12:23:24 | [10 — Dependências, retirada e registro da decisão](10-servico-remocao-concessoes.md)<br>**O que procurar:** 11–13: vínculos presentes → dependências locais → três vínculos ausentes. Conta desabilitada e GG_FIN_READ preservado. O registro posterior explica o motivo e os responsáveis simulados; não comprova aprovação anterior à execução. |
 
 </details>
 

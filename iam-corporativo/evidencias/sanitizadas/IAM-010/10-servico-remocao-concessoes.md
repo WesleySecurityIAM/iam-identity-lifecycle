@@ -8,11 +8,11 @@ Na [recertificação de 28/09](08-recertificacao-simulada.md#decisoes-2809), os 
 
 ## Antes, dependências e depois
 
-| Prova | Resultado observado |
-|---|---|
-| [11 — Antes](11-servico-antes-associacoes.png) | 12:08:09 UTC−03:00: conta Enabled=False; tarefa Disabled; GG com svc_relatorio_fin como único membro; GG associado a DL_FIN_RELATORIOS_READ e DL_FIN_SAIDA_WRITE |
-| [12 — Dependências locais](12-servico-dependencias-locais.png) | Relógio visível 12:12 de 29/09; filtro de tarefas por Principal.UserId encontra apenas IAM-005-Relatorio-Financeiro, Disabled; filtro de Win32_Service por StartName não retorna linhas |
-| [13 — Depois](13-servico-depois-remocoes.png) | 12:14:13 UTC−03:00: GG de serviço vazio; DL de escrita vazia; DL de leitura contém somente GG_FIN_READ; conta permanece Enabled=False |
+Prova e resultado observado:
+
+- [11 — Antes](11-servico-antes-associacoes.png)<br>12:08:09 UTC−03:00: conta Enabled=False; tarefa Disabled; GG com svc_relatorio_fin como único membro; GG associado a DL_FIN_RELATORIOS_READ e DL_FIN_SAIDA_WRITE
+- [12 — Dependências locais](12-servico-dependencias-locais.png)<br>Relógio visível 12:12 de 29/09; filtro de tarefas por Principal.UserId encontra apenas IAM-005-Relatorio-Financeiro, Disabled; filtro de Win32_Service por StartName não retorna linhas
+- [13 — Depois](13-servico-depois-remocoes.png)<br>12:14:13 UTC−03:00: GG de serviço vazio; DL de escrita vazia; DL de leitura contém somente GG_FIN_READ; conta permanece Enabled=False
 
 <a id="decisao-servico"></a>
 
@@ -24,11 +24,9 @@ Na [recertificação de 28/09](08-recertificacao-simulada.md#decisoes-2809), os 
 
 **Quando foi documentado:** em **29/09/2026 às 12:23:24 UTC−03:00**, depois da retirada já demonstrada na captura das **12:14:13**. O roteiro técnico havia sido fornecido antes da execução; a decisão foi registrada no ticket após a apresentação das capturas. Portanto, 12:23:24 é o horário do registro, não uma prova de autorização anterior à retirada. Para comprovar aprovação prévia, seria necessário um registro anterior à execução.
 
-| Associação revisada | Decisão final | Verificação |
-|---|---|---|
-| svc_relatorio_fin → GG_SVC_RELATORIO_FIN | Remover | GG com zero membros |
-| GG_SVC_RELATORIO_FIN → DL_FIN_RELATORIOS_READ | Remover | DL contém somente GG_FIN_READ |
-| GG_SVC_RELATORIO_FIN → DL_FIN_SAIDA_WRITE | Remover | DL com zero membros |
+- **Associação revisada:** svc_relatorio_fin → GG_SVC_RELATORIO_FIN<br>**Decisão final:** Remover<br>**Verificação:** GG com zero membros
+- **Associação revisada:** GG_SVC_RELATORIO_FIN → DL_FIN_RELATORIOS_READ<br>**Decisão final:** Remover<br>**Verificação:** DL contém somente GG_FIN_READ
+- **Associação revisada:** GG_SVC_RELATORIO_FIN → DL_FIN_SAIDA_WRITE<br>**Decisão final:** Remover<br>**Verificação:** DL com zero membros
 
 ## Limites
 

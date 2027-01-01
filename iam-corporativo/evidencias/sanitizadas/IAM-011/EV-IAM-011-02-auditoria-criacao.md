@@ -4,10 +4,8 @@ Quando o Entra criou a conta de Ana? Compare o horário da criação com a data 
 
 Eventos de Ana no Entra, identificados no original pelo UPN da conta. Aprovações de negócio não são comprovadas por estes eventos.
 
-| Data/hora UTC | Atividade | Resultado |
-|---|---|---|
-| 2026-09-14T18:24:45.7423764+00:00 | Update PasswordProfile | Success |
-| 2026-09-14T18:24:46.0013757+00:00 | Add user | Success |
+- **2026-09-14T18:24:45.7423764+00:00**<br>**Atividade:** Update PasswordProfile<br>**Resultado:** Success
+- **2026-09-14T18:24:46.0013757+00:00**<br>**Atividade:** Add user<br>**Resultado:** Success
 
 Horários aproximados em Brasília: 15:24:45 para Update PasswordProfile e 15:24:46 para Add user, em 14/09/2026. Não inferir uma redefinição manual separada somente pela presença de Update PasswordProfile na criação.
 

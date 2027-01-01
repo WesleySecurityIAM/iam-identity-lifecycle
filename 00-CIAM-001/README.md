@@ -23,12 +23,12 @@ As telas, os eventos e os testes de acesso são exercícios separados, com pesso
 
 **Na aprovação, do representante. Depois, do operador.** Cada linha liga o que a tela diz à regra do servidor e ao teste dessa regra. Se um texto mudar, é aqui que se vê o que precisa continuar valendo.
 
-| Etapa e de quem é a vez | O que a tela diz | O que o servidor confere |
-|---|---|---|
-| **Aprovação**<br>Representante | [Quem aprova e onde](01-produto-e-experiencia/prototipo/README.md#espera) | [A alçada na hora de confirmar](04-engenharia-iam-ciam/alcada-na-confirmacao.md)<br>[4 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#quem-aprova) |
-| **Verificação**<br>Operador | [Que falta confirmar a identidade](01-produto-e-experiencia/prototipo/README.md#aprovado) | [A verificação daquele pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao)<br>[2 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido) |
-| **Acesso**<br>Operador | [Um de três desfechos](01-produto-e-experiencia/prototipo/README.md#desfechos) | [O vínculo com a empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md) e [o aparelho](04-engenharia-iam-ciam/troca-de-aparelho.md)<br>[5 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#qual-celular) |
-| **Depois do acesso**<br>Ninguém | Que o relatório abriu no celular novo | [Que o pedido não vale outra vez](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo)<br>[1 teste](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido) |
+| Etapa e de quem é a vez | O que a tela diz e o que o servidor confere |
+|---|---|
+| **Aprovação**<br>Representante | **Tela:** [quem aprova e onde](01-produto-e-experiencia/prototipo/README.md#espera).<br>**Servidor:** [a alçada na hora de confirmar](04-engenharia-iam-ciam/alcada-na-confirmacao.md), em [4 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#quem-aprova). |
+| **Verificação**<br>Operador | **Tela:** [que falta confirmar a identidade](01-produto-e-experiencia/prototipo/README.md#aprovado).<br>**Servidor:** [a verificação daquele pedido](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao), em [2 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido). |
+| **Acesso**<br>Operador | **Tela:** [um de três desfechos](01-produto-e-experiencia/prototipo/README.md#desfechos).<br>**Servidor:** [o vínculo com a empresa](04-engenharia-iam-ciam/autorizacao-por-empresa.md) e [o aparelho](04-engenharia-iam-ciam/troca-de-aparelho.md), em [5 testes](04-engenharia-iam-ciam/testes-de-acesso/README.md#qual-celular). |
+| **Depois do acesso**<br>Ninguém | **Tela:** que o relatório abriu no celular novo.<br>**Servidor:** [que o pedido não vale outra vez](04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#codigo), em [1 teste](04-engenharia-iam-ciam/testes-de-acesso/README.md#fim-do-pedido). |
 
 <a id="onde-o-pedido-parou"></a>
 <a id="investigar--onde-o-pedido-parou"></a>
@@ -41,11 +41,11 @@ As telas, os eventos e os testes de acesso são exercícios separados, com pesso
 <a id="2-a-empresa-aprova-e-o-operador-volta-ao-celular"></a>
 <a id="3-o-relatório-ainda-não-abriu"></a>
 
-| O que o registro mostra | O que eu conferiria com a Engenharia | O que Produto pode melhorar |
-|---|---|---|
-| **A verificação falhou,**<br>como no [REC-A](02-dados-e-desempenho/aprovacoes-sem-retomada.md). | O motivo da falha, com a equipe de identidade. | A orientação para tentar de novo. |
-| **Nada depois da aprovação,**<br>como no [REC-C](02-dados-e-desempenho/aprovacoes-sem-retomada.md). | Se um registro se perdeu entre o servidor e a coleta dos dados. | O aviso de que falta um passo, se a pessoa parou ali. |
-| **A leitura foi recusada,**<br>com o [vínculo retirado](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) ou no [aparelho antigo](04-engenharia-iam-ciam/troca-de-aparelho.md). | Qual regra recusou e se ela acertou. Um novo login não devolve a permissão. | O próximo passo na tela, sem revelar a regra. |
+| O que o registro mostra | O que eu faria |
+|---|---|
+| **A verificação falhou,**<br>no [REC-A](02-dados-e-desempenho/aprovacoes-sem-retomada.md). | **Conferir com a Engenharia:** o motivo da falha, com a equipe de identidade.<br>**Melhorar em Produto:** a orientação para tentar de novo. |
+| **Nada depois da aprovação,**<br>no [REC-C](02-dados-e-desempenho/aprovacoes-sem-retomada.md). | **Conferir com a Engenharia:** se um registro se perdeu entre o servidor e a coleta dos dados.<br>**Melhorar em Produto:** o aviso de que falta um passo, se a pessoa parou ali. |
+| **A leitura foi recusada,**<br>com o [vínculo retirado](04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo) ou no [aparelho antigo](04-engenharia-iam-ciam/troca-de-aparelho.md). | **Conferir com a Engenharia:** qual regra recusou e se ela acertou. Um novo login não devolve a permissão.<br>**Melhorar em Produto:** o próximo passo na tela, sem revelar a regra. |
 
 Nenhum teste deste laboratório identifica a causa do REC-C.
 
@@ -95,11 +95,11 @@ Uma diferença entre dois períodos fictícios exercita essa decisão. Ela não 
 
 **Cada parte passou nos próprios testes. Falta provar a recuperação inteira, com pessoas e com tudo conectado.**
 
-| Evidência | O que ela permite concluir | O que continua em aberto |
-|---|---|---|
-| [Telas e 30 percursos automatizados](01-produto-e-experiencia/prototipo/README.md#validacao-tecnica) | Os botões e desfechos seguem o fluxo previsto nas larguras testadas. | Uma pessoa entende o que fazer sem ajuda? |
-| [Sete testes com login no navegador](04-engenharia-iam-ciam/login-keycloak/README.md#resultados-no-navegador) | O operador A e o operador B abriram o relatório da própria empresa, e o servidor recusou quem não tinha vínculo. | As mensagens de recusa ficam claras para outras pessoas? |
-| [12 cenários em Python, com sessões e celulares simulados](04-engenharia-iam-ciam/testes-de-acesso/README.md) | As regras locais deram as respostas esperadas, e qualquer pessoa pode repetir. | A recuperação inteira funciona com o provedor de identidade e o celular conectados? |
+| Evidência | O que ela permite concluir e o que continua em aberto |
+|---|---|
+| [Telas e 30 percursos automatizados](01-produto-e-experiencia/prototipo/README.md#validacao-tecnica) | Os botões e desfechos seguem o fluxo previsto nas larguras testadas.<br>**Em aberto:** uma pessoa entende o que fazer sem ajuda? |
+| [Sete testes com login no navegador](04-engenharia-iam-ciam/login-keycloak/README.md#resultados-no-navegador) | O operador A e o operador B abriram o relatório da própria empresa, e o servidor recusou quem não tinha vínculo.<br>**Em aberto:** as mensagens de recusa ficam claras para outras pessoas? |
+| [12 cenários em Python, com sessões e celulares simulados](04-engenharia-iam-ciam/testes-de-acesso/README.md) | As regras locais deram as respostas esperadas, e qualquer pessoa pode repetir.<br>**Em aberto:** a recuperação inteira funciona com o provedor de identidade e o celular conectados? |
 
 Para conferir a saída original de um teste, use os [extratos por etapa](04-engenharia-iam-ciam/registros-dos-testes/README.md).
 

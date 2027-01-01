@@ -8,17 +8,17 @@
 
 ## Ajustes realizados
 
-| Casos | Ajuste para a leitura e a conferência |
-|---|---|
-| IAM-001 e IAM-011 — provisionamento/Joiner | Separados fundamento, criação, associação e validação. Cargo consultado depois e atualização posterior do RH aparecem como complementos datados. |
-| IAM-002 — Mover | Matriz consolidada vinculada ao fundamento, com distinção da decisão original. Provas separadas em preparação, execução de 28/09 e complemento de OU. Referências históricas focadas em EMP0007. |
-| IAM-003 — Leaver | Estado anterior, exceção, três ações e validação focados em Carla. A regra dela foi distinguida das duas regras de Gabriela no CSV compartilhado. |
-| IAM-004 — terceiro | Prazo configurado, autenticação expirada, ações no Entra e estado final apresentados por etapa. Expiração e desabilitação continuam distintas. |
-| IAM-005 — serviço | Sete provas organizadas pela rotina de 15/09. Remoção posterior de vínculos identificada como tratamento do IAM-010 em 29/09. |
-| IAM-006 e IAM-007 — autenticação/MFA | Diagnóstico, intervenções e entradas posteriores separados. O IAM-007 aponta exatamente o evento compartilhado que demonstra uso de MFA. ServiceNow identificado como documentação retrospectiva. |
-| IAM-008 e IAM-009 — autorização/sessão | Cadeia de grupos/ACL separada do teste funcional histórico; remoção, leitura persistente, reconexão e restauração ordenadas pelos eventos. |
-| IAM-010 — recertificação/SoD | Inventário, regras, decisões, Bruno, serviço, TI, SoD e fechamento com páginas próprias. Pendências históricas distinguidas do resultado final; captura de coleta não apresentada como saída de zero exceções. |
-| Emergência e Guest | Preparação, operações, autenticação e encerramento separados. Métodos registrados não tratados como prova automática de uso ou independência. |
+Casos e ajuste para a leitura e a conferência:
+
+- **IAM-001 e IAM-011 — provisionamento/Joiner:** Separados fundamento, criação, associação e validação. Cargo consultado depois e atualização posterior do RH aparecem como complementos datados.
+- **IAM-002 — Mover:** Matriz consolidada vinculada ao fundamento, com distinção da decisão original. Provas separadas em preparação, execução de 28/09 e complemento de OU. Referências históricas focadas em EMP0007.
+- **IAM-003 — Leaver:** Estado anterior, exceção, três ações e validação focados em Carla. A regra dela foi distinguida das duas regras de Gabriela no CSV compartilhado.
+- **IAM-004 — terceiro:** Prazo configurado, autenticação expirada, ações no Entra e estado final apresentados por etapa. Expiração e desabilitação continuam distintas.
+- **IAM-005 — serviço:** Sete provas organizadas pela rotina de 15/09. Remoção posterior de vínculos identificada como tratamento do IAM-010 em 29/09.
+- **IAM-006 e IAM-007 — autenticação/MFA:** Diagnóstico, intervenções e entradas posteriores separados. O IAM-007 aponta exatamente o evento compartilhado que demonstra uso de MFA. ServiceNow identificado como documentação retrospectiva.
+- **IAM-008 e IAM-009 — autorização/sessão:** Cadeia de grupos/ACL separada do teste funcional histórico; remoção, leitura persistente, reconexão e restauração ordenadas pelos eventos.
+- **IAM-010 — recertificação/SoD:** Inventário, regras, decisões, Bruno, serviço, TI, SoD e fechamento com páginas próprias. Pendências históricas distinguidas do resultado final; captura de coleta não apresentada como saída de zero exceções.
+- **Emergência e Guest:** Preparação, operações, autenticação e encerramento separados. Métodos registrados não tratados como prova automática de uso ou independência.
 
 ## Conferência e limites
 

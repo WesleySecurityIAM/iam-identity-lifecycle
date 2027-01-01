@@ -2,14 +2,14 @@
 
 **Sim. Ela perdeu a leitura de Suporte, ganhou a do Financeiro e continuou sem poder criar arquivos.** Além do cadastro e dos grupos, testei o que ela conseguia fazer em cada pasta. O caso foi fechado em 28/09/2026.
 
-| Gabriela, EMP0007 | Em Suporte | Depois da mudança, com a prova |
-|---|---|---|
-| Ler a pasta de Suporte | Permitido | **Negado**<br>[Antes](06-conexao-gabriela-leitura-permitida.png) e [depois](16-suporte-leitura-negada.png) |
-| Ler a pasta do Financeiro | Não testado | **Permitido**<br>[Leitura](18-financeiro-leitura-permitida.png) |
-| Criar arquivo na pasta da área | Negado | **Negado**<br>[Suporte](07-criacao-arquivo-negada.png) e [Financeiro](19-financeiro-criacao-negada.png) |
-| Grupo no AD | `GG_SUP_TICKET` | `GG_FIN_READ`<br>[Antes](13-gabriela-ad-antes-mover-2026-09-28.png) e [depois](17-ad-cadastro-grupos-finais.png) |
-| Grupo no Entra | `GG_SUP_TICKET` | `GG_FIN_READ`<br>[Auditoria](22-auditoria-entra-mover.md) e [lista final](21-entra-grupos-finais.png) |
-| Cadastro, contra o RH | Suporte | Seis verificações conformes<br>[Comparação final](23-comparacao-final.md) |
+| Gabriela, EMP0007 | Antes, em Suporte, e depois da mudança |
+|---|---|
+| Ler a pasta de Suporte | [Antes](06-conexao-gabriela-leitura-permitida.png): permitido<br>[Depois](16-suporte-leitura-negada.png): **negado** |
+| Ler a pasta do Financeiro | Antes: não testado<br>[Depois](18-financeiro-leitura-permitida.png): **permitido** |
+| Criar arquivo na pasta da área | [Antes](07-criacao-arquivo-negada.png), em Suporte: negado<br>[Depois](19-financeiro-criacao-negada.png), no Financeiro: **negado** |
+| Grupo no AD | [Antes](13-gabriela-ad-antes-mover-2026-09-28.png): `GG_SUP_TICKET`<br>[Depois](17-ad-cadastro-grupos-finais.png): `GG_FIN_READ` |
+| Grupo no Entra | Antes: `GG_SUP_TICKET`<br>Depois: `GG_FIN_READ`, na [auditoria](22-auditoria-entra-mover.md) e na [lista final](21-entra-grupos-finais.png) |
+| Cadastro, contra o RH | Antes: Suporte<br>Depois: seis verificações conformes, na [comparação final](23-comparacao-final.md) |
 
 **Por que testar a pasta antiga.** O risco de quem muda de área é acumular acesso. Se eu conferisse só o grupo novo, a leitura de Suporte poderia continuar sem ninguém notar. A criação negada mostra o **menor privilégio**: ela recebeu leitura, e nada além disso.
 
@@ -28,15 +28,15 @@ As etapas estão em ordem. Os números são os dos arquivos.
 
 Cadeia observada: `gabriela.santos → GG_SUP_TICKET → DL_SUP_TICKET_READ → SuporteLab`, recurso fictício. Horários abaixo em UTC−03:00.
 
-| Prova | O que demonstra |
-|---|---|
-| [01 — Cadastro AD](01-gabriela-estado-inicial-ad.png) | EMP0007, Analista de Suporte, OU Suporte, Enabled=True e pwdLastSet=0. |
-| [02 — Grupo global](02-grupo-global-suporte.png) | GG_SUP_TICKET, Global/Security, com Gabriela. |
-| [03 — Associação GG/DL](03-associacao-gg-dl.png) | 11:26:08: Gabriela no GG e GG na DL. |
-| [04 — NTFS e SMB](04-acl-ntfs-e-compartilhamento.png) | 11:35:49: DL com ReadAndExecute/Synchronize no NTFS e Read no compartilhamento; SYSTEM/Administrators com FullControl. |
-| [05 — Ajuste de senha](05-ajuste-troca-obrigatoria-senha.png) | Troca obrigatória desmarcada na tela; alteração informada pelo operador. |
-| [06 — Leitura permitida](06-conexao-gabriela-leitura-permitida.png) | 11:57:15: conexões inicialmente vazias, conexão como Gabriela e arquivo lido. |
-| [07 — Criação negada](07-criacao-arquivo-negada.png) | 11:58:50: New-Item retorna PermissionDenied/UnauthorizedAccessException. |
+Prova e o que demonstra:
+
+- [01 — Cadastro AD](01-gabriela-estado-inicial-ad.png)<br>EMP0007, Analista de Suporte, OU Suporte, Enabled=True e pwdLastSet=0.
+- [02 — Grupo global](02-grupo-global-suporte.png)<br>GG_SUP_TICKET, Global/Security, com Gabriela.
+- [03 — Associação GG/DL](03-associacao-gg-dl.png)<br>11:26:08: Gabriela no GG e GG na DL.
+- [04 — NTFS e SMB](04-acl-ntfs-e-compartilhamento.png)<br>11:35:49: DL com ReadAndExecute/Synchronize no NTFS e Read no compartilhamento; SYSTEM/Administrators com FullControl.
+- [05 — Ajuste de senha](05-ajuste-troca-obrigatoria-senha.png)<br>Troca obrigatória desmarcada na tela; alteração informada pelo operador.
+- [06 — Leitura permitida](06-conexao-gabriela-leitura-permitida.png)<br>11:57:15: conexões inicialmente vazias, conexão como Gabriela e arquivo lido.
+- [07 — Criação negada](07-criacao-arquivo-negada.png)<br>11:58:50: New-Item retorna PermissionDenied/UnauthorizedAccessException.
 
 </details>
 

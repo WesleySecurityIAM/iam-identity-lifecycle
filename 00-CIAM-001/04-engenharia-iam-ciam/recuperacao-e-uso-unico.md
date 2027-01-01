@@ -17,10 +17,10 @@
 
 Nas duas execuções locais, o representante aprova a REC-001 antes da verificação. O [servidor consulta um resultado simulado](testes-de-acesso/teste_verificacao.py#L24-L43), ligado ao pedido, ao operador e ao aparelho. Se a verificação falha, nada muda nos aparelhos. Se passa, a permissão troca de celular.
 
-| Etapa observada | [Verificação que falha](testes-de-acesso/rodada-03.txt#L87-L94) | [Verificação que passa](testes-de-acesso/rodada-03.txt#L96-L105) |
+| Etapa | [Se falha](testes-de-acesso/rodada-03.txt#L87-L94) | [Se passa](testes-de-acesso/rodada-03.txt#L96-L105) |
 |---|---|---|
-| Aprovação | `200` | `200` |
-| Verificação | `403` | `200` |
+| Aprovar | `200` | `200` |
+| Verificar | `403` | `200` |
 | Antes da leitura | Aguarda verificação | Aguarda retomada |
 | Celular novo | Pendente · `403` | Autorizado · `200` com relatório A |
 | Celular antigo | Autorizado · `200` | Revogado · `403` |

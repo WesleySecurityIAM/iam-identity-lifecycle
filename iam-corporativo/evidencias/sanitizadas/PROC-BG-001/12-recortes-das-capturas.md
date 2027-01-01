@@ -8,10 +8,10 @@ Transcrição dos campos relevantes das oito capturas do laboratório. Os númer
 
 ## 01–02 — Contas e papéis
 
-| Prova | Observação | Limite |
-|---|---|---|
-| 01 | As duas contas alternativas bg-lab-01 e bg-lab-02 aparecem como Member e cloud-only. | Consulta do estado das contas. A criação está na auditoria. |
-| 02 | As duas contas alternativas aparecem com atribuição direta de Global Administrator, mantida na conferência. | Atribuição registrada. Independência de custódia e recuperação ainda a validar. |
+| Prova | Observação |
+|---|---|
+| 01 | As duas contas alternativas bg-lab-01 e bg-lab-02 aparecem como Member e cloud-only.<br>**Limite:** Consulta do estado das contas. A criação está na auditoria. |
+| 02 | As duas contas alternativas aparecem com atribuição direta de Global Administrator, mantida na conferência.<br>**Limite:** Atribuição registrada. Independência de custódia e recuperação ainda a validar. |
 
 <a id="operacoes"></a>
 

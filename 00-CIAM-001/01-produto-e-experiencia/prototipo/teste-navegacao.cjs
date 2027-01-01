@@ -176,6 +176,45 @@ async function conferirContraste(page) {
   console.log(telas + ' telas com letras e linha do teclado visíveis');
 }
 
+// Em um celular de 360 × 660, cada botão e link responde ao toque em pelo menos 44 × 44 px, sem ficar com a área do vizinho.
+// Enquanto o operador espera a empresa, o botão principal aparece inteiro, sem rolar a tela.
+async function conferirToque(page) {
+  const medir = () => page.evaluate(() => {
+    const alvos = [...document.querySelectorAll('a[href], button')]
+      .filter(e => e.checkVisibility() && e.getBoundingClientRect().width > 1);
+    return alvos.map(e => {
+      e.scrollIntoView({ block: 'center' });
+      const r = e.getBoundingClientRect();
+      const meio = [r.left + r.width / 2, r.top + r.height / 2];
+      // Do meio para fora, conta até onde o toque ainda é deste botão.
+      const alcance = (x, y) => {
+        let n = 0;
+        while (n < 400 && e.contains(document.elementFromPoint(meio[0] + x * (n + 1), meio[1] + y * (n + 1)))) n++;
+        return n;
+      };
+      return [alcance(-1, 0) + alcance(1, 0) + 1, alcance(0, -1) + alcance(0, 1) + 1, e.textContent.trim()];
+    });
+  });
+  let telas = 0;
+  const abrir = async (...botoes) => {
+    for (const botao of botoes) await page.tap(botao);
+    for (const [largura, altura, texto] of await medir()) {
+      assert(largura >= 44 && altura >= 44, `Toque de ${largura} × ${altura} px em “${texto}”`);
+    }
+    telas++;
+  };
+  await abrir('#reset');
+  await abrir('[data-variant=new]');
+  await page.evaluate(() => scrollTo(0, 0));
+  const botao = await page.locator('#action').boundingBox();
+  assert(botao.y + botao.height <= page.viewportSize().height, 'O botão da espera aparece cortado');
+  await abrir('#approve', '#action');
+  await abrir('#help');
+  await abrir('[data-scenario=ok]');
+  await abrir('#mode');
+  console.log(telas + ' telas com botões fáceis de tocar no celular');
+}
+
 async function executar() {
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
   try {
@@ -202,6 +241,9 @@ async function executar() {
       console.log(width + ' px · 6 percursos concluídos');
     }
     await conferirContraste(page);
+    const celular = await browser.newPage({ viewport: { width: 360, height: 660 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+    await celular.goto(page.url());
+    await conferirToque(celular);
     assert.deepEqual(erros, []);
     console.log(total + ' percursos, sem erros de script nem requisições externas.');
   } finally {

@@ -10,10 +10,10 @@ Teste de 14/12/2026, com contas corporativas fictícias, repetido sem roteiro e 
 
 A aplicação, a rota `GET /relatorio` e a regra ficaram iguais. Só a conta mudou, em sessões distintas. As duas viram as boas-vindas com o próprio nome.
 
-| Conta de teste | Esperado | Observado nas duas rodadas |
-|---|---|---|
-| **Isabela** · pode ler | Permitir | `200` e conteúdo do relatório |
-| **Ana** · sem permissão | Negar | `403` e só a mensagem de acesso negado |
+| Conta de teste | Esperado e observado |
+|---|---|
+| **Isabela** · pode ler | **Esperado:** Permitir<br>**Observado nas duas rodadas:** `200` e conteúdo do relatório |
+| **Ana** · sem permissão | **Esperado:** Negar<br>**Observado nas duas rodadas:** `403` e só a mensagem de acesso negado |
 
 **Diagnóstico.** O retorno do Entra e a página inicial funcionaram nas duas sessões. A diferença só apareceu no relatório. Contar o `403` de Ana como falha de login distorceria o indicador de autenticação e mandaria o chamado para a equipe errada.
 
