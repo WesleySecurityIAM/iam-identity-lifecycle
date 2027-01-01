@@ -1,9 +1,9 @@
+"""Propósito: abrir o relatório só para a pessoa certa, da empresa certa e no celular certo."""
 from argparse import ArgumentParser
 from copy import deepcopy
 from secrets import token_hex
 
 from flask import Flask, Response, g, session
-
 
 app = Flask(__name__)
 app.config.update(TESTING=True, SECRET_KEY=token_hex(32))

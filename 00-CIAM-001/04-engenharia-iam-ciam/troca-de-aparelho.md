@@ -6,7 +6,7 @@
 
 **Por que testar os dois.** Se a equipe olhar só o celular novo, a troca parece concluída enquanto o antigo ainda pode consultar os dados da empresa.
 
-**Prefere começar pela técnica?** Veja no código: [Qual regra decide se o celular pode abrir o relatório?](testes-de-acesso/primeiro_teste.py#L41-L47)
+**Prefere começar pela técnica?** Veja, linha por linha: [Qual regra decide se o celular pode abrir o relatório?](#regra-do-celular)
 
 <a id="codigo"></a>
 
@@ -25,20 +25,32 @@ Dois clientes de teste do Flask representam celulares diferentes do operador A. 
 
 **Por que a recusa indica o aparelho?** O servidor [consulta o estado pela combinação de operador, empresa e aparelho](testes-de-acesso/primeiro_teste.py#L35-L47). As duas negativas tiveram o motivo interno `aparelho_sem_autorizacao`. O [teste compara o corpo exato](testes-de-acesso/primeiro_teste.py#L159-L166) com `Leitura negada.` e verifica que o cookie antigo permaneceu igual. Uma sessão ausente daria `401` nessa rota.
 
-<details>
-<summary>Código do teste · regra do aparelho e reteste com o cookie antigo</summary>
+<a id="regra-do-celular"></a>
 
-[Onde o Flask consulta o estado do aparelho](testes-de-acesso/primeiro_teste.py#L41-L47)
+<details>
+<summary>Qual regra decide se o celular pode abrir o relatório? · o código, linha por linha</summary>
+
+É o fim da [regra de leitura](testes-de-acesso/primeiro_teste.py#L41-L47). Ela só chega aqui depois de conferir a pessoa e a empresa.
 
 ```python
-chave_aparelho = (operador, relatorio["empresa"], session.get("aparelho_id"))
-if APARELHOS.get(chave_aparelho) != "autorizado":
-    g.motivo = "aparelho_sem_autorizacao"
-    return Response("Leitura negada.", status=403, mimetype="text/plain")
+# Propósito: conferir se o celular está autorizado naquele momento.
 
-g.motivo = "leitura_permitida"
-return Response(relatorio["conteudo"], mimetype="text/plain")
+chave_aparelho = (operador, relatorio["empresa"],       # Junta o operador, a empresa
+                  session.get("aparelho_id"))           # e o celular em uso.
+if APARELHOS.get(chave_aparelho) != "autorizado":       # Este celular não está autorizado?
+    g.motivo = "aparelho_sem_autorizacao"               # Anota o motivo no servidor.
+    return Response("Leitura negada.",                  # Recusa, mesmo com a conta aberta.
+                    status=403, mimetype="text/plain")  # 403: a conta vale, o celular não.
+
+g.motivo = "leitura_permitida"                          # Passou em tudo. Anota
+return Response(relatorio["conteudo"],                  # e entrega o relatório
+                mimetype="text/plain")                  # como texto simples.
 ```
+
+</details>
+
+<details>
+<summary>Código do teste · reteste com o cookie antigo</summary>
 
 [Como o teste compara as quatro leituras e a sessão antiga](testes-de-acesso/primeiro_teste.py#L138-L153)
 

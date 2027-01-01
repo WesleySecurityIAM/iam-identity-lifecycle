@@ -6,7 +6,7 @@
 
 **Para o cliente,** isso evita a tela de sucesso enquanto o acesso continua bloqueado. **Para a empresa,** evita que uma aprovação antiga libere outra troca.
 
-**Prefere começar pela técnica?** Veja no código: [Qual regra encerra o pedido?](testes-de-acesso/teste_verificacao.py#L46-L59)
+**Prefere começar pela técnica?** Veja, linha por linha: [Qual regra troca o celular, e qual encerra o pedido?](#regra-do-fim)
 
 <a id="codigo"></a>
 <a id="verificacao"></a>
@@ -28,8 +28,66 @@ Nas duas execuções locais, o representante aprova a REC-001 antes da verifica�
 
 **Por que outro `200` não basta?** O Flask só registra a retomada quando a leitura do relatório dá certo e o pedido estava à espera dela. O operador, o aparelho e o relatório também precisam ser os daquele pedido.
 
+<a id="regra-do-fim"></a>
+
 <details>
-<summary>Código dos dois testes · resultado da verificação e primeira leitura</summary>
+<summary>Qual regra troca o celular, e qual encerra o pedido? · o código, linha por linha</summary>
+
+**Parte 1 · O celular pode ser trocado?** Esta regra roda quando o operador termina a verificação. [A função inteira](testes-de-acesso/teste_verificacao.py#L14-L43) também confere se os dois celulares estão como deveriam antes da troca.
+
+```python
+# Propósito: trocar de celular só com o pedido aprovado e a identidade confirmada.
+
+if (operador, aparelho) != (                         # O operador ou o celular
+        pedido["operador"], pedido["aparelho"]):     # não são os do pedido?
+    return jsonify(                                  # Recusa e para aqui.
+        resultado="Verificacao negada"), 403         # 403: não pode usar este pedido.
+
+if (pedido["estado"]                                 # O pedido não está
+        != "aprovado_aguardando_verificacao"         # à espera da verificação,
+        or datetime.now(timezone.utc)                # ou o prazo dele
+        >= pedido["expira_em"]):                     # já acabou?
+    return jsonify(                                  # Recusa e para aqui.
+        resultado="Pedido indisponivel"), 409        # 409: o pedido não está nessa etapa.
+
+if ((pedido_id, operador, aparelho)                  # A identidade não foi confirmada
+        not in VERIFICACOES_SIMULADAS):              # para este pedido e este celular?
+    return jsonify(                                  # Recusa, e nada muda
+        resultado="Verificacao nao concluida"), 403  # nos dois celulares.
+
+APARELHOS.update({novo: "autorizado",                # Libera o celular novo
+                  antigo: "revogado"})               # e bloqueia o antigo.
+pedido["estado"] = "aguardando_retomada"             # Agora falta abrir o relatório.
+```
+
+**Parte 2 · O pedido terminou?** Esta regra roda depois de cada resposta do servidor. [A função inteira](testes-de-acesso/teste_verificacao.py#L46-L59) também limpa a sessão no fim.
+
+```python
+# Propósito: encerrar o pedido só quando o relatório dele abre no celular novo.
+
+if (request.method != "GET"                            # Não foi uma leitura
+        or request.endpoint != "ler_relatorio"         # do relatório
+        or resposta.status_code != 200):               # que deu certo?
+    return resposta                                    # Então o pedido não muda.
+
+pedido = PEDIDOS.get(session.get("recuperacao_id"))    # Pega o pedido desta sessão.
+if (pedido is not None                                 # Existe um pedido
+        and pedido["estado"] == "aguardando_retomada"  # à espera desta leitura?
+        and (request.view_args or {}).get(             # O relatório que abriu
+            "relatorio_id") == pedido["relatorio"]     # é o do pedido?
+        and session.get("operador_id")                 # Quem abriu
+            == pedido["operador"]                      # é o operador do pedido?
+        and session.get("aparelho_id")                 # E foi no celular
+            == pedido["aparelho"]):                    # do pedido?
+    pedido.update(                                     # Tudo certo:
+        estado="consumido",                            # encerra o pedido
+        concluido_em=datetime.now(timezone.utc))       # e anota a hora.
+```
+
+</details>
+
+<details>
+<summary>Código dos dois testes · resultado da verificação</summary>
 
 [Como o teste simula o resultado e confere a preservação dos aparelhos na falha](testes-de-acesso/teste_verificacao.py#L93-L102)
 
@@ -44,32 +102,6 @@ conferir(pedido["estado"] == estado_esperado, "Estado do pedido incorreto.")
 print(f'Verificacao simulada: {resposta.status}\nEstado antes da leitura: {pedido["estado"]}')
 if not sucesso:
     conferir(APARELHOS == anteriores, "Uma verificacao sem sucesso alterou os aparelhos.")
-```
-
-[Como a rota altera os aparelhos após a verificação favorável](testes-de-acesso/teste_verificacao.py#L39-L43)
-
-```python
-# Transicao logica em memoria no teste. A persistencia transacional fica fora deste recorte.
-APARELHOS.update({novo: "autorizado", antigo: "revogado"})
-pedido["estado"] = "aguardando_retomada"
-session["recuperacao_id"] = pedido_id
-return jsonify(pedido=pedido_id, estado=pedido["estado"])
-```
-
-[Critérios para concluir o pedido após a leitura](testes-de-acesso/teste_verificacao.py#L49-L59)
-
-```python
-if request.method != "GET" or request.endpoint != "ler_relatorio" or resposta.status_code != 200:
-    return resposta
-pedido = PEDIDOS.get(session.get("recuperacao_id"))
-if (pedido is not None
-        and pedido["estado"] == "aguardando_retomada"
-        and (request.view_args or {}).get("relatorio_id") == pedido["relatorio"]
-        and session.get("operador_id") == pedido["operador"]
-        and session.get("aparelho_id") == pedido["aparelho"]):
-    pedido.update(estado="consumido", concluido_em=datetime.now(timezone.utc))
-    session.pop("recuperacao_id", None)
-return resposta
 ```
 
 </details>

@@ -6,7 +6,7 @@
 
 **Quem garante são as regras do servidor, e nos 12 testes todas responderam como previsto.** Elas não deixam outra empresa aprovar o pedido, nem o pedido valer duas vezes, nem o relatório abrir para quem não tem acesso. Cada teste muda uma condição só, como tirar o poder de aprovar de um representante. Depois, compara o que eu esperava com o que o servidor fez. As pessoas, as contas e os celulares são simulados em Python e Flask, sem navegador.
 
-**Prefere começar pela técnica?** Veja no código: [Qual regra decide quem pode ler?](primeiro_teste.py#L25-L47) · [Qual regra decide quem pode aprovar?](teste_aprovacao.py#L19-L51)
+**Prefere começar pela técnica?** Veja, linha por linha: [Qual regra decide quem pode ler?](../../../README.md#engenharia-ciam) · No arquivo: [Qual regra decide quem pode aprovar?](teste_aprovacao.py#L19-L51)
 
 <a id="decisão-de-produto"></a>
 <a id="onde-o-flask-decide"></a>

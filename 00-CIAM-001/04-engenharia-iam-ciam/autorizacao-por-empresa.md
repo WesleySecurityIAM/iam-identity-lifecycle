@@ -26,11 +26,17 @@ A comparação entre dois operadores, sozinha, não isola o vínculo. Para isso 
 [Como o servidor avalia o vínculo e responde sem expor o motivo](testes-de-acesso/primeiro_teste.py#L35-L39)
 
 ```python
-vinculo_ativo = VINCULOS.get((operador, relatorio["empresa"]), False)
-if operador not in LEITORES or not vinculo_ativo:
-    # Motivo interno da requisição, nunca incluído na resposta ao operador.
-    g.motivo = "sem_permissao" if operador not in LEITORES else "vinculo_ausente_ou_inativo"
-    return Response("Leitura negada.", status=403, mimetype="text/plain")
+# Propósito: conferir se a empresa do relatório é a do operador.
+
+vinculo_ativo = VINCULOS.get(                           # Procura o vínculo do operador
+    (operador, relatorio["empresa"]),                   # com a empresa do relatório.
+    False)                                              # Se não achar, a resposta é não.
+if operador not in LEITORES or not vinculo_ativo:       # Sem permissão ou sem vínculo?
+    g.motivo = ("sem_permissao"                         # Anota no servidor qual
+                if operador not in LEITORES             # dos dois motivos
+                else "vinculo_ausente_ou_inativo")      # barrou a leitura.
+    return Response("Leitura negada.",                  # O operador recebe só a recusa.
+                    status=403, mimetype="text/plain")  # 403: sei quem é, mas não pode ler.
 ```
 
 [Como o teste confere a leitura do operador A, a do operador B e a tentativa entre empresas](testes-de-acesso/primeiro_teste.py#L77-L84)
@@ -110,6 +116,6 @@ return resposta
 | Ela tem vínculo ativo com a empresa **dona deste relatório**? | **Dado:** vínculo entre operador e empresa<br>**Ideia:** atributo da relação, como no **ABAC** |
 | Este aparelho está autorizado para ela nessa empresa? | **Dado:** estado do aparelho<br>**Ideia:** atributo do aparelho, como no **ABAC** |
 
-É uma [regra escrita em Python](testes-de-acesso/primeiro_teste.py#L25-L47), sem motor de políticas. Ela ilustra o raciocínio dos dois modelos, sem implementar nenhum por completo.
+É uma [regra escrita em Python](testes-de-acesso/primeiro_teste.py#L25-L47), sem motor de políticas. Ela ilustra o raciocínio dos dois modelos, sem implementar nenhum por completo. As [três partes dela](../../README.md#engenharia-ciam), linha por linha, estão na página principal.
 
 **Continue:** [quando o pedido pode ser encerrado?](recuperacao-e-uso-unico.md) · [reproduzir os quatro testes](testes-de-acesso/README.md#como-reproduzir) · [extrato das leituras](registros-dos-testes/vinculo.md) · [a mesma pergunta com grupo do Active Directory](../../iam-corporativo/evidencias/sanitizadas/IAM-009/README.md#reconexao)

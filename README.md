@@ -119,14 +119,23 @@ O caso é individual. Ao time, eu levaria:
 
 ## As regras de IAM/CIAM que sustentam a jornada
 
-**A tela orienta, mas quem protege é o servidor.** Um operador trocou de celular, e o relatório só pode abrir para a pessoa certa, da empresa certa e no celular certo. [O caso completo](00-CIAM-001/README.md) liga cada tela à regra e ao teste que a protege.
+**A tela orienta, mas quem protege é o servidor.** Um operador trocou de celular, e o relatório só pode abrir para a pessoa certa, da empresa certa e no celular certo. Uma [regra em Python e Flask](00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/primeiro_teste.py#L25-L47) confere isso em três partes, a cada leitura. Basta um “não” para o relatório continuar fechado. Abaixo, cada parte está junto da pergunta que responde, com a explicação à direita de cada linha.
 
 <a id="autenticacao"></a>
 <a id="keycloak"></a>
 
 ### Autenticação · Quem está entrando?
 
-**O Keycloak confirma quem é o operador, e isso ainda não libera o relatório.** Depois do login, o servidor guarda essa identidade em uma sessão e decide cada leitura.
+**O Keycloak confirma quem é o operador, e isso ainda não libera o relatório.** Depois do login, o servidor guarda essa identidade em uma sessão. A regra começa por ela e recusa quem não entrou:
+
+```python
+# Propósito: conferir se a pessoa entrou na conta (parte 1 de 3).
+
+operador = session.get("operador_id")                   # Pega, na sessão, quem entrou.
+if operador is None:                                    # Ninguém entrou?
+    return Response("Entre para consultar.",            # Pede para entrar e para aqui.
+                    status=401, mimetype="text/plain")  # 401: ainda não sei quem é.
+```
 
 - **[O que o login pelo Keycloak já comprovou no navegador?](00-CIAM-001/04-engenharia-iam-ciam/login-keycloak/README.md)** Sete testes, da senha errada ao acesso que volta.
 - **[Quem confirma a identidade e quem decide a leitura?](00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md)** O login com OpenID Connect (OIDC) e PKCE, em diagramas.
@@ -135,17 +144,82 @@ O caso é individual. Ao time, eu levaria:
 
 ### Autorização e gestão de dispositivos · O que a pessoa pode ler, e em qual celular?
 
-**A cada leitura, o servidor confere se o operador ainda pode ver os dados daquela empresa, e naquele celular.** A [regra, em Python e Flask](00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/primeiro_teste.py#L25-L47), junta a permissão de leitura, como no RBAC, com o vínculo e o aparelho, como no ABAC.
+**Só os dados da empresa dela, e só no celular autorizado.** Essa permissão pode ser retirada com a conta ainda aberta. Por isso, o servidor confere de novo a cada leitura.
+
+**[A pessoa ainda pode ler os dados dessa empresa?](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md)** Só enquanto tiver vínculo com ela. A empresa vem do próprio relatório, e não do que o celular informa. Assim, trocar o número do relatório não abre os dados de outra empresa.
+
+```python
+# Propósito: conferir se a empresa do relatório é a dela (parte 2 de 3).
+
+relatorio = RELATORIOS.get(relatorio_id)                # Procura o relatório no cadastro.
+vinculo_ativo = VINCULOS.get(                           # Procura o vínculo do operador
+    (operador, relatorio["empresa"]),                   # com a empresa do relatório.
+    False)                                              # Se não achar, a resposta é não.
+if operador not in LEITORES or not vinculo_ativo:       # Sem permissão ou sem vínculo?
+    return Response("Leitura negada.",                  # Recusa e para aqui.
+                    status=403, mimetype="text/plain")  # 403: sei quem é, mas não pode ler.
+```
+
+**[Qual celular pode abrir o relatório?](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md)** O autorizado naquele momento. Depois da troca, o novo lê, e o antigo recebe `403`, mesmo com a conta ainda aberta.
+
+```python
+# Propósito: conferir se o celular está autorizado (parte 3 de 3).
+
+chave_aparelho = (operador, relatorio["empresa"],       # Junta o operador, a empresa
+                  session.get("aparelho_id"))           # e o celular em uso.
+if APARELHOS.get(chave_aparelho) != "autorizado":       # Este celular não está autorizado?
+    return Response("Leitura negada.",                  # Recusa, mesmo com a conta aberta.
+                    status=403, mimetype="text/plain")  # 403: a conta vale, o celular não.
+
+return Response(relatorio["conteudo"],                  # Passou em tudo: o relatório abre.
+                mimetype="text/plain")                  # Vai como texto simples.
+```
+
+**O que não está no cadastro também é recusado.** A permissão de leitura lembra o RBAC, em que o papel decide. O vínculo e o celular lembram o ABAC, em que os atributos decidem. Este é o código dos 12 testes, com sessões simuladas, e o do [login pelo Keycloak](00-CIAM-001/04-engenharia-iam-ciam/login-keycloak/README.md#onde-o-acesso-é-decidido) segue a mesma ordem.
+
+<details>
+<summary>Ver a regra inteira, como está no arquivo</summary>
+
+Ela decide se o relatório abre para este operador, desta empresa e neste celular. Além das três partes, responde `404` quando o relatório não existe e anota o motivo de cada decisão em `g.motivo`, só no servidor.
+
+```python
+@app.get("/relatorios/<relatorio_id>")
+def ler_relatorio(relatorio_id):
+    operador = session.get("operador_id")
+    if operador is None:
+        return Response("Entre para consultar.", status=401, mimetype="text/plain")
+
+    relatorio = RELATORIOS.get(relatorio_id)
+    if relatorio is None:
+        return Response("Relatorio nao encontrado.", status=404, mimetype="text/plain")
+
+    vinculo_ativo = VINCULOS.get((operador, relatorio["empresa"]), False)
+    if operador not in LEITORES or not vinculo_ativo:
+        # Motivo interno da requisição, nunca incluído na resposta ao operador.
+        g.motivo = "sem_permissao" if operador not in LEITORES else "vinculo_ausente_ou_inativo"
+        return Response("Leitura negada.", status=403, mimetype="text/plain")
+
+    chave_aparelho = (operador, relatorio["empresa"], session.get("aparelho_id"))
+    if APARELHOS.get(chave_aparelho) != "autorizado":
+        g.motivo = "aparelho_sem_autorizacao"
+        return Response("Leitura negada.", status=403, mimetype="text/plain")
+
+    g.motivo = "leitura_permitida"
+    return Response(relatorio["conteudo"], mimetype="text/plain")
+```
+
+</details>
+
+**E antes e depois da leitura?** Outras duas regras protegem o pedido:
 
 | Pergunta da jornada | O que o servidor decide |
 |---|---|
 | **[Quem pode aprovar o pedido?](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md)** | Quem ainda tem alçada na hora de confirmar, e não só ao abrir. Sem ela, `403`, e o pedido continua pendente. |
-| **[Qual celular pode abrir o relatório?](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md)** | O autorizado naquele momento. O novo lê, e o antigo recebe `403` na mesma sessão. |
-| **[A pessoa ainda pode ler os dados dessa empresa?](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md)** | Enquanto tiver vínculo com ela. Sem ele, a mesma sessão passa de `200` para `403`. |
 | **[Quando o pedido pode ser encerrado?](00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** | Quando o relatório abre no celular novo. Depois, usar o mesmo pedido retorna `409`. |
 
 - **[As regras respondem como previsto em cada caso?](00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/README.md)** Sim, nos 12 cenários, com sessões e celulares simulados.
 - **[Onde procurar quando o acesso é recusado?](00-CIAM-001/04-engenharia-iam-ciam/README.md)** Do relato do cliente ao motivo registrado no servidor.
+- **[Qual regra e qual teste protegem cada tela?](00-CIAM-001/README.md#evoluir-a-jornada--de-quem-é-a-vez-em-cada-momento)** O caso completo liga os três, etapa por etapa.
 
 [![Matriz CIAM-001 · 12 cenários](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml) [![Protótipo CIAM-001 · 30 percursos](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml)
 

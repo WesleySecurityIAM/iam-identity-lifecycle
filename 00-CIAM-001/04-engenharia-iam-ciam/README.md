@@ -15,7 +15,7 @@
 | **“O representante não consegue aprovar.”** | Ele ainda tem vínculo e alçada na hora de confirmar?<br>**Prova:** [alçada retirada antes de confirmar](alcada-na-confirmacao.md). |
 | **“A empresa aprovou e nada mudou.”** | Em que estado estão o pedido e cada aparelho? Se não houver evento, [conferir a coleta](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) antes de culpar uma regra.<br>**Prova:** [falha e sucesso na verificação](recuperacao-e-uso-unico.md#verificacao). |
 
-O motivo técnico fica só no servidor. No login pelo Keycloak, a tela diz [o próximo passo e mostra uma referência](login-keycloak/README.md#duas-melhorias), sem revelar a regra nem dados da outra empresa. A [ordem das condições](testes-de-acesso/primeiro_teste.py#L25-L47) está no código.
+O motivo técnico fica só no servidor. No login pelo Keycloak, a tela diz [o próximo passo e mostra uma referência](login-keycloak/README.md#duas-melhorias), sem revelar a regra nem dados da outra empresa. A [ordem das condições](../../README.md#engenharia-ciam) está na regra, linha por linha.
 
 <a id="regras-testadas-no-flask-local"></a>
 
