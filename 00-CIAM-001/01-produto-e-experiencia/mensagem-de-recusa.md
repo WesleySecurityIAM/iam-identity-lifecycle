@@ -42,7 +42,7 @@ Parte 4 · **Decisão**
 **O motivo mostra o que consertar.** Se a maioria das recusas é de conta ainda não liberada, o conserto está na liberação, e não no login.
 
 <details>
-<summary><b>Para a equipe técnica: o que fica no registro?</b></summary>
+<summary><b>Para a equipe técnica: o que fica no registro?</b> Quem pediu, o que pediu e o motivo, sem a senha.</summary>
 
 <br>
 

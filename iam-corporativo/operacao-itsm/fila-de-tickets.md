@@ -733,17 +733,17 @@ Foram encontrados Bruno sem grupo de Suporte, Gabriela em OU Suporte após o Mov
 
 ## Evidências por etapa e tratamento
 
-As ações e suas provas seguem a mesma ordem do [índice do IAM-010](../evidencias/sanitizadas/IAM-010/README.md). Cada tratamento abre somente seu assunto; comparações coletivas têm relatório próprio.
+As ações e suas provas seguem a mesma ordem do [índice do IAM-010](../evidencias/sanitizadas/IAM-010/provas-por-etapa.md). Cada tratamento abre somente seu assunto; comparações coletivas têm relatório próprio.
 
 | Ordem / quando | Ação e propósito |
 |---|---|
-| 1 — 28/09 | Inventariar e definir o esperado<br>**Evidência e resultado:** [01 — fontes e regra](../evidencias/sanitizadas/IAM-010/README.md#inventario-e-regra). Delimita população e sistemas. |
-| 2 — 28/09, 16:20–16:59 | Alinhar OU de Gabriela; conceder Suporte a Bruno e testar<br>**Evidência e resultado:** [Tratamentos individuais e comparação coletiva](../evidencias/sanitizadas/IAM-010/README.md#tratamentos-2809). Bruno: grupo incluído, leitura permitida/criação negada; nova coleta confirma sua associação e a OU de Gabriela. |
-| 3 — 28/09, após os tratamentos | Comparar grupos e recertificar<br>**Evidência e resultado:** [07 e decisões 08](../evidencias/sanitizadas/IAM-010/README.md#comparacao-e-decisoes-2809). Nove associações departamentais conformes; quinze decisões iniciais. |
-| 4 — 29/09, 11:08–12:23 | Validar o encerramento de Diego e retirar os vínculos residuais da conta de serviço<br>**Evidência e resultado:** [Encerramentos](../evidencias/sanitizadas/IAM-010/README.md#encerramentos-2909). Diego encerrou pelo prazo. A conta de serviço continuou desabilitada após a retirada dos três vínculos. A decisão simulada foi documentada depois da retirada. |
-| 5 — 29/09, tarde | Implantar o perfil de TI para Isabela no AD<br>**Evidência e resultado:** [Cadastro, GG/DL, ACL/SMB e testes](../evidencias/sanitizadas/IAM-010/README.md#cobertura-ti). Leitura permitida e criação negada; Entra continua planejado. |
-| 6 — cenário SoD de 29/09 | Detectar e tratar o conflito SoD local<br>**Evidência e resultado:** [Regra e duas provas de antes/depois](../evidencias/sanitizadas/IAM-010/README.md#sod). Demonstração refeita de Gabriela: um conflito antes e zero depois, preservando a aprovação; sem alterar direitos reais. |
-| 7 — 29/09, 17:24 em diante | Coletar novamente, comparar e encerrar<br>**Evidência e resultado:** [18 — coleta → 17 — comparação](../evidencias/sanitizadas/IAM-010/README.md#fechamento). Oito associações AD conformes, zero ausentes/excedentes. |
+| 1 — 28/09 | Inventariar e definir o esperado<br>**Evidência e resultado:** [01 — fontes e regra](../evidencias/sanitizadas/IAM-010/provas-por-etapa.md#inventario-e-regra). Delimita população e sistemas. |
+| 2 — 28/09, 16:20–16:59 | Alinhar OU de Gabriela; conceder Suporte a Bruno e testar<br>**Evidência e resultado:** [Tratamentos individuais e comparação coletiva](../evidencias/sanitizadas/IAM-010/provas-por-etapa.md#tratamentos-2809). Bruno: grupo incluído, leitura permitida/criação negada; nova coleta confirma sua associação e a OU de Gabriela. |
+| 3 — 28/09, após os tratamentos | Comparar grupos e recertificar<br>**Evidência e resultado:** [07 e decisões 08](../evidencias/sanitizadas/IAM-010/provas-por-etapa.md#comparacao-e-decisoes-2809). Nove associações departamentais conformes; quinze decisões iniciais. |
+| 4 — 29/09, 11:08–12:23 | Validar o encerramento de Diego e retirar os vínculos residuais da conta de serviço<br>**Evidência e resultado:** [Encerramentos](../evidencias/sanitizadas/IAM-010/provas-por-etapa.md#encerramentos-2909). Diego encerrou pelo prazo. A conta de serviço continuou desabilitada após a retirada dos três vínculos. A decisão simulada foi documentada depois da retirada. |
+| 5 — 29/09, tarde | Implantar o perfil de TI para Isabela no AD<br>**Evidência e resultado:** [Cadastro, GG/DL, ACL/SMB e testes](../evidencias/sanitizadas/IAM-010/provas-por-etapa.md#cobertura-ti). Leitura permitida e criação negada; Entra continua planejado. |
+| 6 — cenário SoD de 29/09 | Detectar e tratar o conflito SoD local<br>**Evidência e resultado:** [Regra e duas provas de antes/depois](../evidencias/sanitizadas/IAM-010/provas-por-etapa.md#sod). Demonstração refeita de Gabriela: um conflito antes e zero depois, preservando a aprovação; sem alterar direitos reais. |
+| 7 — 29/09, 17:24 em diante | Coletar novamente, comparar e encerrar<br>**Evidência e resultado:** [18 — coleta → 17 — comparação](../evidencias/sanitizadas/IAM-010/provas-por-etapa.md#fechamento). Oito associações AD conformes, zero ausentes/excedentes. |
 
 ## Validação e limites
 

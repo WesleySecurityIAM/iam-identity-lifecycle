@@ -14,4 +14,4 @@ Eles vêm depois do teste com pessoas e da comparação de dois períodos.
 
 <a id="exemplo-de-recomendação-se-a-hipótese-se-confirmar"></a>
 
-**Continue:** [as regras por trás da tela](../../README.md#engenharia-ciam) · [voltar ao portfólio](../../README.md#4-discovery-e-delivery-com-produto-e-tecnologia)
+**Continue no portfólio:** [as regras de IAM/CIAM por trás da tela](../../README.md#engenharia-ciam)

@@ -24,7 +24,7 @@ Parte 2 · **Investigação** · `Planejado` Relatos de clientes
 **1. A confirmação de identidade falhou**
 
 - **Descobrir o motivo,** com a Engenharia. O registro só diz a etapa.
-- **Dizer [o que acontece se falhar de novo](../01-produto-e-experiencia/prototipo/README.md#banco),** em Produto. A vez passa a ser do banco.
+- **Avisar que, se falhar de novo, [a vez é do banco](../01-produto-e-experiencia/prototipo/README.md#banco),** em Produto.
 
 **2. Nada foi registrado depois da aprovação**
 
@@ -41,8 +41,8 @@ Parte 2 · **Investigação** · `Planejado` Relatos de clientes
 
 **Pode. A [página do iToken](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro), do Itaú Empresas, mostra dois riscos parecidos:**
 
-- **A confirmação pode falhar.** O representante que o banco não identifica pode ter de ir ao caixa eletrônico.
-- **A aprovação pode não ser o fim.** No computador, o operador já liberado ainda precisa entrar de novo e pedir o iToken.
+- **A confirmação pode falhar.** O representante não identificado pode ter de ir ao caixa eletrônico.
+- **A aprovação pode não ser o fim.** No computador, mesmo liberado, o operador ainda entra de novo e pede o iToken.
 
 <a id="relatos"></a>
 

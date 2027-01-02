@@ -36,4 +36,4 @@ Recortes documentais dos arquivos fictícios preservados. Esses arquivos definem
 
 </details>
 
-[Próximo: implantação e testes de Isabela](ti-isabela/README.md) · [Decisão das duas associações](08-recertificacao-simulada.md#cobertura-ti-2909) · [Índice do IAM-010](README.md#cobertura-ti).
+[Próximo: implantação e testes de Isabela](ti-isabela/README.md) · [Decisão das duas associações](08-recertificacao-simulada.md#cobertura-ti-2909) · [Índice do IAM-010](provas-por-etapa.md#cobertura-ti).

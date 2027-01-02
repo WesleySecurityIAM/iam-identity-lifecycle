@@ -16,8 +16,8 @@ Regras de IAM/CIAM · **Do relato ao registro**
 
 **“Entrei e o relatório não abre.”**
 
-- **Confirme:** qual motivo o servidor anotou? Cadastro, vínculo e celular dão a mesma resposta, `403`.
-- **Procure** no registro do servidor, como na [conta fora do cadastro](login-keycloak/README.md#conta-fora-do-cadastro), no [vínculo retirado](autorizacao-por-empresa.md#vinculo) e no [celular sem autorização](troca-de-aparelho.md).
+- **Confirme:** qual foi o motivo? Cadastro, vínculo e celular dão a mesma resposta, `403`.
+- **Procure** no registro do servidor, que guarda o motivo, como nos [testes do login](login-keycloak/README.md#resultados-no-navegador) e na [troca de celular](troca-de-aparelho.md).
 
 **“O representante não consegue aprovar.”**
 
@@ -26,8 +26,8 @@ Regras de IAM/CIAM · **Do relato ao registro**
 
 **“A empresa aprovou e nada mudou.”**
 
-- **Confirme:** em que etapa o pedido está? Sem registro, [confira a coleta dos dados](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) antes de culpar uma regra.
-- **Procure** na verificação, como nos testes em que ela [falha e em que passa](recuperacao-e-uso-unico.md#verificacao).
+- **Confirme:** em que etapa o pedido está? Sem registro, confira a coleta dos dados antes de culpar uma regra, como no [pedido sem registro](../02-dados-e-desempenho/aprovacoes-sem-retomada.md).
+- **Procure** na verificação, como nos [testes da confirmação de identidade](recuperacao-e-uso-unico.md#verificacao).
 
 O motivo técnico fica só no servidor. Para o cliente, a tela diz [o próximo passo e uma referência](../01-produto-e-experiencia/mensagem-de-recusa.md).
 

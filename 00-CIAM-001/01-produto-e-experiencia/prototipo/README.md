@@ -4,27 +4,14 @@ Parte 1 · **Produto**
 
 **De quem é a vez e o que falta fazer.** O sinal de sucesso só aparece quando o relatório abre no celular novo.
 
-**[Testar o protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** · Funciona no computador e no celular, sem instalação nem conta. A marca CIAM-001 e os dados são fictícios.
-
-<details>
-<summary><b>Como percorrer as telas em três passos?</b></summary>
-
-<br>
-
-1. No painel, escolha um final ou um texto de espera. A tela aparece no celular na hora.
-2. Para seguir o pedido inteiro, use **Ver desde o começo** e **Solicitar recuperação**. Consulte o andamento, use **Simular aprovação externa** e consulte de novo. Em tela estreita, a aprovação fica logo abaixo do celular.
-3. Selecione **Continuar recuperação** e **Simular verificação**. Se a verificação passar, tente **Abrir Relatório A**.
-
-Para usar sem internet, [baixe o ZIP](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip), extraia e abra `index.html`.
-
-</details>
+**[Testar o protótipo no navegador](https://wesleysecurityiam.github.io/iam-identity-lifecycle/)** · No painel, escolha um final, e a tela aparece na hora. A marca CIAM-001 e os dados são fictícios.
 
 <a id="espera"></a>
 <a id="qual-mensagem-de-espera-deixa-claro-quem-aprova"></a>
 
 ## “Enviei o pedido. E agora?”
 
-**Agora a vez é da empresa, e só a proposta diz isso.** Na versão inicial, a tela não conta quem aprova, e o botão parece avançar o pedido. Nas duas, a regra de aprovação é a mesma.
+**Agora a vez é da empresa, e só a proposta diz isso.**
 
 <p>
   <picture>
@@ -40,7 +27,7 @@ A proposta veio da IA. [Veja como conferi o texto antes de aceitar](../avaliacao
 
 ## “A empresa aprovou. Já acabou?”
 
-**Ainda não. Falta confirmar a identidade, e a vez é do operador.** A tela antiga usava o mesmo sinal de sucesso do final. A nova diz o que falta.
+**Ainda não. Falta confirmar a identidade, e a vez é do operador.**
 
 <p>
   <picture>
@@ -76,52 +63,44 @@ A proposta veio da IA. [Veja como conferi o texto antes de aceitar](../avaliacao
   </picture>
 </p>
 
-- **De onde vem o prazo:** do [iToken para empresas](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro), no pedido que o representante envia por formulário.
+- **O prazo** é o que o [Itaú Empresas publica](https://www.itau.com.br/atendimento-itau/para-empresas/itoken/quais-sao-os-tipos-de-itoken-e-como-faco-o-cadastro) para o representante que envia um formulário.
 - **Falta decidir com a Engenharia:** no servidor, o pedido vence em minutos, e a análise leva dias.
 - **Sinal de que ajudou:** menos pedidos repetidos.
 
 <a id="teste"></a>
+<a id="o-que-falta-descobrir"></a>
 <a id="o-que-a-pessoa-faz-primeiro-sem-ajuda"></a>
 <a id="teste-com-pessoas"></a>
-
-## O que falta descobrir?
-
-**Se outra pessoa entende as telas sem ajuda.** `Planejado` É o que o [teste com pessoas](../teste-com-pessoas.md) vai mostrar.
-
-<details>
-<summary><b>O que o uso mostrou, e o que mudou nas telas?</b></summary>
-
-<br>
-
-- **21/12.** A tela da aprovação deixou de usar o sinal de sucesso da tela final.
-- **22/12.** Na página publicada, escolher um final ou um texto parecia não fazer nada, porque a mudança só aparecia etapas depois. Os 30 percursos passavam, pois sempre seguiam o caminho completo. A tela agora muda na hora, e o teste confere cada escolha.
-- **31/12.** A tela final dizia que o relatório abriu, mas não mostrava nada dele. Agora mostra os números do mês. A tela da recusa diz com quem falar primeiro e, se não resolver, quem procurar depois. É a mesma ordem da [mensagem de recusa do login](../mensagem-de-recusa.md).
-- **01/01.** Em um celular simulado, cinco botões eram pequenos para o dedo. O desenho continua igual, e a área que responde ao toque passou a ter pelo menos 44 px.
-
-</details>
-
 <a id="validacao-tecnica"></a>
 <a id="o-que-os-30-percursos-automatizados-conferem"></a>
 
+## Como sei que as telas seguem a ordem certa?
+
+**Um programa usa o protótipo como o operador usaria, em 30 percursos.** São duas versões da espera, três finais e cinco tamanhos de tela. Consultar não pode aprovar nada, e o sucesso só pode aparecer com o relatório aberto.
+
+**Um erro só apareceu no uso.** Escolher um final no painel parecia não fazer nada, e os 30 percursos passavam. Hoje, o teste confere cada escolha.
+
+**Falta ver se outra pessoa entende sem ajuda.** `Planejado` É o que o [teste com pessoas](../teste-com-pessoas.md) vai mostrar.
+
 <details>
-<summary><b>Para a equipe técnica: o que os 30 percursos automáticos conferem?</b></summary>
+<summary><b>Para a equipe técnica: como repetir os 30 percursos?</b> Com Node.js e Microsoft Edge.</summary>
 
 <br>
 
 [![Protótipo CIAM-001 · 30 percursos](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml)
 
-**Que cada tela mostra a etapa certa e que consultar não aprova nada.** São duas versões, três finais e cinco larguras de tela, de 320 a 1440 px. No [teste](teste-navegacao.cjs), o sinal de sucesso, as quatro etapas completas e as linhas do relatório só podem aparecer no acesso recuperado. Ele também mede o contraste das letras e da linha que mostra onde o teclado está. No celular, confere se cada botão responde ao toque em pelo menos 44 px. O GitHub Actions repete tudo a cada mudança no protótipo e só publica a página se os 30 passarem.
-
-**O que eles não provam** é que uma pessoa entende a tela. A interface não autentica ninguém, não guarda pedidos e não se conecta ao Flask. No servidor, a troca de celular e a perda de vínculo foram testadas em separado, e não no mesmo pedido.
-
-**Como repetir.** Em uma cópia do repositório, com Node.js e Microsoft Edge instalados, abra a pasta que contém [index.html](index.html) e [teste-navegacao.cjs](teste-navegacao.cjs). O ZIP de demonstração inclui apenas a interface.
+O GitHub Actions repete os 30 quando o protótipo muda e só publica a página se todos passarem. Para rodar no seu computador, baixe o repositório e abra esta pasta no terminal:
 
 ```sh
 npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
 node teste-navegacao.cjs
 ```
 
-A execução de referência usou Node.js 24.24.0, a mesma versão fixada no [workflow](../../../.github/workflows/prototipo-ciam-001.yml). Não houve erro de script nem requisição externa.
+[O teste](teste-navegacao.cjs) também confere se tudo cabe na tela, de 320 a 1440 px. As letras precisam ter contraste, e cada botão do celular, pelo menos 44 px para o toque.
+
+**Para usar sem internet,** [baixe o ZIP](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/raw/refs/heads/main/00-CIAM-001/01-produto-e-experiencia/prototipo/CIAM-001.zip), extraia e abra `index.html`.
+
+**Limite.** A interface é uma simulação. Não autentica ninguém, não guarda pedidos e não se conecta ao Flask.
 
 </details>
 

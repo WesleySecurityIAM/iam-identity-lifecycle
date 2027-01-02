@@ -44,4 +44,4 @@ $exceptions = @($results | Where-Object Resultado -ne 'CONFORME')
 
 A reprodução pública cobre grupos e membros diretos. Cadastro, OU, expiração, tarefa de serviço e preservação histórica dos GUIDs continuam descritos na [conferência completa](../17-conferencia-final-ad.md). Não há consulta ao AD/Entra nem validação de ACLs ou sessões. Diferenças retornam código 1; erro de entrada interrompe a análise sem gerar novo resultado.
 
-[Decisões de recertificação](../08-recertificacao-simulada.md) · [Provas do IAM-010](../README.md#fechamento) · [Investigações](../../../../investigacao-iam.md#controles)
+[Decisões de recertificação](../08-recertificacao-simulada.md) · [Provas do IAM-010](../provas-por-etapa.md#fechamento) · [Investigações](../../../../investigacao-iam.md#controles)

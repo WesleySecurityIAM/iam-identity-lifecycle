@@ -236,7 +236,7 @@ Regras de IAM/CIAM · **Autenticação e autorização**
 
 </details>
 
-*O operador A é da Empresa A, e o operador B, da Empresa B. O operador C tem conta, mas ainda não foi liberado. Testes de 30/12/2026, com Keycloak 26.8.4 e Flask no meu computador. As telas são desenhos, com a mensagem que apareceu no navegador. A ordem é a da história, e não a do relógio.*
+*O operador A é da Empresa A, e o operador B, da Empresa B. O operador C tem conta, mas ainda não foi liberado. Testes de 30/12/2026, com Keycloak 26.8.4, no meu computador. As telas são desenhos, com a mensagem que apareceu no navegador.*
 
 <a id="duas-melhorias"></a>
 <a id="o-que-os-primeiros-testes-mostraram"></a>
@@ -245,7 +245,7 @@ Regras de IAM/CIAM · **Autenticação e autorização**
 <a id="o-que-produto-pode-acompanhar-depois"></a>
 <a id="o-que-acompanhar"></a>
 
-**A recusa também mudou.** Antes, a tela dizia só `Leitura negada.` Agora, ela diz quem procurar e mostra uma referência. [Veja antes e agora](../../01-produto-e-experiencia/mensagem-de-recusa.md).
+**A mensagem de recusa também mudou.** [Veja antes e agora](../../01-produto-e-experiencia/mensagem-de-recusa.md).
 
 <a id="onde-o-acesso-é-decidido"></a>
 
@@ -254,7 +254,7 @@ Regras de IAM/CIAM · **Autenticação e autorização**
 **No servidor, depois do login, em duas partes.** A primeira descobre a qual operador a conta pertence. A segunda é a [regra de leitura](../regra-de-leitura.md), na mesma ordem.
 
 <details>
-<summary><b>Para a equipe técnica: que código liga a conta ao operador?</b></summary>
+<summary><b>Para a equipe técnica: que código liga a conta ao operador?</b> Uma consulta ao cadastro, logo depois do login.</summary>
 
 <br>
 

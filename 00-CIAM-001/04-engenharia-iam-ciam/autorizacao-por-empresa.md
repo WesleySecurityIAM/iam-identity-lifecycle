@@ -20,11 +20,9 @@ Regras de IAM/CIAM · **Autorização**
 
 ## O que os testes mostraram?
 
-**Os quatro casos da imagem responderam como previsto,** e nenhum dado de outra empresa apareceu. Veja o resultado de cada um:
+**Os quatro casos da imagem responderam como previsto,** e nenhum dado de outra empresa apareceu. Ao perder o vínculo, o operador A continuou com a conta aberta, e mesmo assim foi recusado.
 
-- **Operador A:** [abriu o da Empresa A](testes-de-acesso/rodada-03.txt#L60-L64) e [foi recusado no da Empresa B](testes-de-acesso/rodada-03.txt#L72-L76).
-- **Operador B:** [abriu o da Empresa B](testes-de-acesso/rodada-03.txt#L66-L70).
-- **Operador A, sem o vínculo:** [abriu antes e foi recusado depois](testes-de-acesso/rodada-03.txt#L78-L85), sem sair da conta.
+**A prova:** [o que o servidor respondeu em cada leitura](testes-de-acesso/rodada-03.txt#L60-L85)
 
 <a id="trocar-o-número-do-relatório-não-abre-outra-empresa"></a>
 
@@ -37,11 +35,11 @@ Regras de IAM/CIAM · **Autorização**
 <a id="o-que-o-servidor-confere-a-cada-leitura"></a>
 
 <details>
-<summary><b>Para a equipe técnica: como saber que a recusa veio do vínculo?</b></summary>
+<summary><b>Para a equipe técnica: como saber que a recusa veio do vínculo?</b> Porque só ele muda no teste.</summary>
 
 <br>
 
-**Só o vínculo muda.** A conta, o celular, a permissão de leitura e o relatório ficam iguais. O teste confere o texto exato da resposta, o motivo interno, que passa de `leitura_permitida` para `vinculo_ausente_ou_inativo`, e se os cadastros continuaram como estavam. Uma recusa por causa do celular falharia nessa conferência.
+A conta, o celular, a permissão de leitura e o relatório ficam iguais. O teste confere o texto exato da resposta, o motivo interno, que passa de `leitura_permitida` para `vinculo_ausente_ou_inativo`, e se os cadastros continuaram como estavam. Uma recusa por causa do celular falharia nessa conferência.
 
 **O código:** [a regra, linha por linha](regra-de-leitura.md) · [as três leituras](testes-de-acesso/primeiro_teste.py#L61-L89) · [o vínculo retirado](testes-de-acesso/primeiro_teste.py#L92-L118)
 

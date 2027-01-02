@@ -27,13 +27,13 @@ Tenho interesse em **Produtos Digitais com foco em identidade e acesso (IAM/CIAM
 
 **Por que isso importa?** O celular já concentra 63% das transações digitais de empresas ([Febraban, 2026](https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Pesquisa%20Febraban%202026.pdf)). Sem explicação, o cliente pode insistir ou desistir. Sem conferência, outra pessoa pode ver os dados da empresa.
 
-**Objetivo:** devolver o acesso ao cliente PJ que troca de celular, sem enfraquecer a segurança.<br>**Proposta: a tela passa a dizer quem precisa agir e o que falta.** As regras de acesso continuam as mesmas.<br>**Hoje:** das quatro mudanças que proponho na tela, duas estão prontas. Falta testar com pessoas.
+**Objetivo:** devolver o acesso ao cliente PJ que troca de celular, sem enfraquecer a segurança.<br>**Proposta: a tela passa a dizer quem precisa agir e o que falta.**<br>**Hoje:** das quatro mudanças que proponho, duas estão prontas. Falta testar com pessoas.
 
 **A história tem quatro partes, e cada uma prepara a próxima:**
 
-1. **[Produto](#produto-e-indicadores):** percorro a jornada do cliente e vejo se a tela diz de quem é a vez.
+1. **[Produto](#produto-e-indicadores):** vejo se a tela diz de quem é a vez, em cada etapa da jornada.
 2. **[Investigação](#2-investigar-problemas-e-oportunidades):** descubro onde o pedido parou, para não consertar a coisa errada.
-3. **[Indicadores](#3-acompanhar-indicadores-e-desempenho):** conto quantos recuperam o acesso no prazo, para saber o tamanho do problema.
+3. **[Indicadores](#3-acompanhar-indicadores-e-desempenho):** conto quantos recuperam o acesso no prazo.
 4. **[Decisão](#4-discovery-e-delivery-com-produto-e-tecnologia):** escolho o que mudar primeiro e como saber se ajudou.
 
 *Caso fictício, com base [no que os bancos publicam para empresas](00-CIAM-001/01-produto-e-experiencia/README.md#referencias). `Planejado` marca o que ainda não entreguei.*
@@ -45,9 +45,7 @@ Tenho interesse em **Produtos Digitais com foco em identidade e acesso (IAM/CIAM
 
 ### 1. Produto · A pessoa sabe o que fazer em cada etapa da jornada?
 
-**Só se a tela disser de quem é a vez.** Enquanto a empresa decide, o operador só acompanha. Depois da aprovação, a vez volta para ele. Sem esse aviso, ele pode parar achando que já acabou.
-
-Na primeira versão, o sinal de certo aparecia já na aprovação. **Agora, o sucesso só aparece quando o relatório abre:**
+**Só se a tela disser de quem é a vez.** Enquanto a empresa decide, o operador só acompanha. Depois da aprovação, a vez volta para ele. Por isso, o sinal de certo saiu da aprovação. **Agora, o sucesso só aparece quando o relatório abre:**
 
 <p>
   <picture>
@@ -62,14 +60,14 @@ Na primeira versão, o sinal de certo aparecia já na aprovação. **Agora, o su
 - **[Quem age em cada etapa?](00-CIAM-001/01-produto-e-experiencia/README.md)** O mapa da jornada, e por que o celular novo não é liberado na hora.
 - **[O que a tela diz em cada momento?](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md)** As telas antes e depois, com o motivo de cada texto.
 
-*A tela mostra o que o cliente vê. Para saber onde ele parou, é preciso olhar o registro do pedido.*
+*A tela mostra o que o cliente vê. Onde ele parou, só o registro de cada etapa mostra.*
 
 <a id="2-investigar-problemas-e-oportunidades"></a>
 <a id="2-investigações-de-problemas-e-oportunidades-identificadas-pelos-clientes"></a>
 
 ### 2. Investigação · Em que etapa o pedido parou?
 
-**De dois pedidos aprovados, um parou na confirmação de identidade. Do outro, ainda não dá para saber.** Os dois clientes fazem a mesma reclamação. Quem mostra a diferença é o registro, onde o sistema anota cada etapa.
+**De dois pedidos aprovados, um parou na confirmação de identidade. Do outro, ainda não dá para saber.** E os dois clientes fazem a mesma reclamação:
 
 <p>
   <picture>
@@ -78,9 +76,9 @@ Na primeira versão, o sinal de certo aparecia já na aprovação. **Agora, o su
   </picture>
 </p>
 
-**Por que olhar isso antes de mudar a tela?** Para não consertar a coisa errada. Se o relatório abriu e o registro se perdeu, o erro está na medição. Por isso, eu começaria pelo pedido sem registro.
+**Por que olhar isso antes de mudar a tela?** Porque o erro pode estar na medição. É o que acontece se o relatório abriu e o registro se perdeu.
 
-**Isso acontece de verdade?** A confirmação falha, sim: o Itaú avisa que o representante não identificado pode ter de ir ao caixa eletrônico. O registro perdido ainda é hipótese. As fontes estão na prova:
+**Isso acontece de verdade?** A confirmação falha, sim: a mesma página do Itaú avisa que o representante não identificado pode ter de ir ao caixa eletrônico. O registro perdido ainda é hipótese.
 
 - **[Onde cada pedido parou?](00-CIAM-001/02-dados-e-desempenho/aprovacoes-sem-retomada.md)** O caminho de cada um, o que conferir com a Engenharia e o que melhorar em Produto.
 - `Planejado` **Em que etapa os clientes PJ dizem que pararam?** Relatos públicos, sem nomes, contados no Excel.
@@ -93,7 +91,7 @@ Na primeira versão, o sinal de certo aparecia já na aprovação. **Agora, o su
 
 ### 3. Indicadores · Quantos recuperam o acesso no prazo?
 
-**Um de três, na amostra fictícia.** A empresa aprovou quatro pedidos. Para três deles, os 15 minutos de prazo já acabaram. Só um abriu o relatório a tempo.
+**Um de três, na amostra fictícia.** Cada pedido tem 15 minutos para chegar ao relatório aberto:
 
 <p>
   <picture>
@@ -102,11 +100,10 @@ Na primeira versão, o sinal de certo aparecia já na aprovação. **Agora, o su
   </picture>
 </p>
 
-**Contando só aprovações, seriam quatro de quatro, e pareceria que deu tudo certo.** Por isso, aqui o sucesso é o relatório aberto no celular novo. Consultar é o uso mais comum: no celular, 80% das operações de empresas não movimentam dinheiro, segundo a mesma pesquisa da Febraban.
+**Contando só aprovações, seriam quatro de quatro, e pareceria que deu tudo certo.** Por isso, aqui o sucesso é o relatório aberto no celular novo.
 
 - **[Como medir se o acesso voltou?](00-CIAM-001/02-dados-e-desempenho/README.md)** O cálculo dos quatro pedidos, um por um.
-- `Planejado` **Excel · Onde investigar uma mudança na recuperação?** Dois períodos, por tipo de aparelho.
-- `Planejado` **SQL · Os mesmos pedidos explicam a taxa nas duas ferramentas?** A lista de pedidos, e não só o total.
+- `Planejado` **Excel e SQL · O que mudou entre duas semanas?** A taxa por tipo de aparelho, com os mesmos pedidos conferidos nas duas ferramentas.
 
 *Sabendo onde os pedidos param e quantos são, dá para escolher o que mudar.*
 
@@ -126,7 +123,7 @@ São quatro mudanças, uma para cada dúvida do cliente:
   </picture>
 </p>
 
-**Duas já funcionam:** [a tela depois da aprovação](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#aprovado), no protótipo, e [a mensagem de recusa](00-CIAM-001/01-produto-e-experiencia/mensagem-de-recusa.md), no login. **A mais nova é uma proposta:** [a análise no banco](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#banco), para quem não consegue confirmar a identidade. Nenhuma libera o que a regra bloqueia.
+**Veja de perto:** [a mensagem de recusa](00-CIAM-001/01-produto-e-experiencia/mensagem-de-recusa.md), que já funciona no login, e [a análise no banco](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#banco), a proposta mais nova.
 
 **O que se espera ganhar?** Menos clientes parados e menos contatos na central. No Itaú, o investimento em segurança para empresas [reduziu em 26% os contatos sobre o tema](https://www.mobiletime.com.br/noticias/14/04/2025/itau-controle-app-pj/).
 
@@ -147,7 +144,16 @@ São quatro mudanças, uma para cada dúvida do cliente:
 
 ## As regras de IAM/CIAM por trás da tela
 
-**A tela orienta, mas quem protege é o servidor.** Antes de abrir o relatório, ele faz três perguntas. Um “não” já mantém o relatório fechado.
+**A tela orienta, mas quem protege é o servidor.** Antes de abrir o relatório, ele faz três perguntas. Um só “não” mantém o relatório fechado:
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="00-CIAM-001/04-engenharia-iam-ciam/o-que-impedem-celular.png">
+    <img src="00-CIAM-001/04-engenharia-iam-ciam/o-que-impedem.png" alt="As três perguntas do servidor. Autenticação: quem está entrando? Impede que alguém entre no lugar do cliente. Autorização: pode ler os dados desta empresa? Impede que uma empresa veja os dados da outra. Gestão de dispositivos: este celular está autorizado? Impede que o celular antigo continue abrindo o relatório.">
+  </picture>
+</p>
+
+**As três estão em uma regra só, em Python com Flask.** Ela roda no servidor toda vez que alguém pede o relatório. **[Veja a regra, explicada linha por linha](00-CIAM-001/04-engenharia-iam-ciam/regra-de-leitura.md)**, e o que ela tem de RBAC e ABAC.
 
 <a id="autenticação--quem-está-entrando"></a>
 <a id="autorização-e-gestão-de-dispositivos--o-que-a-pessoa-pode-ler-e-em-qual-celular"></a>
@@ -155,27 +161,25 @@ São quatro mudanças, uma para cada dúvida do cliente:
 <a id="keycloak"></a>
 <a id="autorizacao-e-dispositivos"></a>
 
-1. **Autenticação · [Quem está entrando?](00-CIAM-001/04-engenharia-iam-ciam/arquitetura-oidc.md)** · [7 testes no navegador](00-CIAM-001/04-engenharia-iam-ciam/login-keycloak/README.md)<br>O Keycloak confirma quem é a pessoa, com OpenID Connect (OIDC) e PKCE.
-2. **Autorização · [Ela pode ler os dados dessa empresa?](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md)** · 4 testes<br>Só enquanto tiver vínculo com ela, mesmo com a conta aberta.
-3. **Gestão de dispositivos · [Este celular está autorizado?](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md)** · 1 teste<br>O novo abre o relatório, e o antigo não abre mais.
+**O que testei em cada pergunta:**
 
-**Outras duas regras cuidam do pedido:**
+1. **Autenticação · [Quem confirma que é o cliente?](00-CIAM-001/04-engenharia-iam-ciam/login-keycloak/README.md)**<br>O Keycloak, com OpenID Connect (OIDC) e PKCE. A senha nunca chega à aplicação. Foram sete testes no navegador.
+2. **Autorização · [E se a pessoa sair da empresa?](00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md)**<br>O relatório para de abrir na leitura seguinte, mesmo com a conta ainda aberta.
+3. **Gestão de dispositivos · [O celular antigo ainda abre?](00-CIAM-001/04-engenharia-iam-ciam/troca-de-aparelho.md)**<br>Não. Depois da troca, só o novo abre. O antigo pode estar perdido ou com outra pessoa.
 
-- **[Quem pode aprovar?](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md)** · 4 testes<br>Quem ainda tem esse poder na hora de confirmar.
-- **[Quando o pedido termina?](00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** · 3 testes<br>Quando o relatório abre. Depois, ele não vale de novo.
+**O pedido de troca tem mais duas regras:**
 
-**O código e as provas:**
+- **[Quem pode aprovar?](00-CIAM-001/04-engenharia-iam-ciam/alcada-na-confirmacao.md)** Só o representante que ainda tem esse poder na hora de confirmar.
+- **[Quando o pedido termina?](00-CIAM-001/04-engenharia-iam-ciam/recuperacao-e-uso-unico.md)** Quando o relatório abre. Depois, ninguém usa o mesmo pedido de novo.
 
-- **[O que o servidor confere antes de abrir o relatório?](00-CIAM-001/04-engenharia-iam-ciam/regra-de-leitura.md)** A regra em Python e Flask, linha por linha, e o que ela lembra de RBAC e ABAC.
-- **[As regras respondem como previsto?](00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/README.md)** Sim, nos 12 testes, com sessões e celulares simulados.
-- **[Onde procurar quando o acesso é recusado?](00-CIAM-001/04-engenharia-iam-ciam/README.md)** Do que o cliente conta ao motivo no registro.
-- **[Qual regra e qual teste protegem cada tela?](00-CIAM-001/README.md)** As três coisas lado a lado.
+### Como sei que a tela e as regras funcionam?
 
-[![Matriz CIAM-001 · 12 cenários](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml) [![Protótipo CIAM-001 · 30 percursos](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml/badge.svg?branch=main)](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml)
+**Dois testes automáticos rodam de novo quando algo muda.** O selo verde diz que passaram:
 
-*O GitHub Actions repete os 12 a cada push e os 30 quando o protótipo muda.*
+- **[30 percursos na tela](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#validacao-tecnica).** Um programa usa o protótipo como o operador usaria. São duas versões da espera, três finais e cinco tamanhos de tela. O sucesso só pode aparecer com o relatório aberto.<br>[![Protótipo CIAM-001 · 30 percursos](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/prototipo-ciam-001.yml/badge.svg?branch=main)](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#validacao-tecnica)
+- **[12 cenários no servidor](00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/README.md).** Cada um cria uma situação, como um representante que perdeu o poder de aprovar. A resposta precisa ser a esperada.<br>[![Matriz CIAM-001 · 12 cenários](https://github.com/WesleySecurityIAM/iam-identity-lifecycle/actions/workflows/matriz-ciam-001.yml/badge.svg?branch=main)](00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/README.md)
 
-**Até onde vai a prova?** O protótipo e o servidor foram testados separadamente, e um não comprova o outro. A recuperação inteira, de ponta a ponta, continua em aberto.
+**Falta provar** que uma pessoa entende a tela e que a recuperação funciona de ponta a ponta. As contas e os celulares são simulados.
 
 ## Também neste portfólio
 
@@ -211,12 +215,12 @@ São quatro mudanças, uma para cada dúvida do cliente:
 Em um laboratório separado, com **Active Directory e Microsoft Entra ID**, acompanho contas de funcionários.
 
 - **[Por que Felipe não conseguia entrar, se a senha estava certa?](iam-corporativo/evidencias/sanitizadas/IAM-006/README.md)** Porque ela estava expirada (`50055`). Dois logs, unidos pelo `Request ID`, mostraram onde o login parava.
-- **[Tirar o grupo corta a leitura com a conexão aberta?](iam-corporativo/evidencias/sanitizadas/IAM-009/README.md)** Não, só depois de reconectar. [No CIAM-001 é diferente](iam-corporativo/investigacao-iam.md#retirada): o servidor confere o vínculo a cada leitura.
+- **[Tirar o grupo corta a leitura com a conexão aberta?](iam-corporativo/evidencias/sanitizadas/IAM-009/README.md)** Não, só depois de reconectar. No CIAM-001 é diferente: o servidor confere o vínculo a cada leitura.
 - **[Quem ainda precisa de cada permissão?](iam-corporativo/evidencias/sanitizadas/IAM-010/README.md)** De 15 permissões revisadas, 12 ficaram e 3 saíram, com a retirada confirmada.
 
-**Também testei:** [MFA cadastrado e usado](iam-corporativo/evidencias/sanitizadas/IAM-007/README.md) · [permissão depois do login pelo Entra ID](iam-corporativo/autenticacao-e-autorizacao/README.md)<br>**Ciclo de vida da conta (JML):** [admissão](iam-corporativo/evidencias/sanitizadas/IAM-011/README.md) · [mudança de área](iam-corporativo/evidencias/sanitizadas/IAM-002/README.md) · [desligamento](iam-corporativo/evidencias/sanitizadas/IAM-003/README.md)
+**Também testei** o cadastro e o uso do MFA, a permissão depois do login pelo Entra ID e o ciclo de vida da conta (JML): admissão, mudança de área e desligamento.
 
-**Para ir mais fundo:** [os outros casos, os tickets e os scripts](iam-corporativo/README.md) · [datas e ambientes](CHANGELOG.md)
+**Para ir mais fundo:** [todos os casos, os tickets e os scripts](iam-corporativo/README.md)
 
 </details>
 

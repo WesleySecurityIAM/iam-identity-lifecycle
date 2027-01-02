@@ -11,7 +11,7 @@ Regras de IAM/CIAM · **Autenticação, autorização e gestão de dispositivos*
   </picture>
 </p>
 
-É uma [regra em Python e Flask](testes-de-acesso/primeiro_teste.py#L25-L47), que roda a cada leitura. A explicação de cada linha fica à direita dela.
+É uma [regra em Python e Flask](testes-de-acesso/primeiro_teste.py#L25-L47), que roda a cada leitura. A explicação de cada linha fica à direita dela. No celular, deslize o código para o lado.
 
 ## 1. A pessoa entrou na conta?
 
@@ -28,7 +28,7 @@ if operador is None:                                    # Ninguém entrou?
 
 ## 2. Ela pode ler os dados desta empresa?
 
-**Só com permissão para ler e vínculo com a empresa.** A empresa vem do próprio relatório, e não do que o celular informa. Por isso, trocar o número não abre os dados de outra empresa.
+**Só com permissão para ler e vínculo com a empresa.** A empresa vem do próprio relatório, e não do que o celular informa.
 
 ```python
 # Propósito: conferir se a empresa do relatório é a dela (parte 2 de 3).
@@ -59,8 +59,18 @@ return Response(relatorio["conteudo"],                  # Passou em tudo: o rela
                 mimetype="text/plain")                  # Vai como texto simples.
 ```
 
+## Por que conferir a cada leitura?
+
+**Porque a permissão pode acabar com a conta ainda aberta.** Guardada no login, ela continuaria valendo depois de retirada. Conferir sempre custa uma consulta a mais, e é o que [a OWASP orienta](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request).
+
+<a id="modelos-de-acesso"></a>
+
+## Isso é RBAC ou ABAC?
+
+**Lembra os dois, sem seguir nenhum por completo.** A permissão para ler vem do papel da pessoa, como no **RBAC**. O vínculo com a empresa e o celular são atributos, como no **ABAC**.
+
 <details>
-<summary><b>Como a regra inteira aparece no arquivo?</b></summary>
+<summary><b>Para a equipe técnica: como a regra inteira aparece no arquivo?</b> As três partes juntas, com o motivo de cada decisão.</summary>
 
 <br>
 
@@ -92,28 +102,10 @@ def ler_relatorio(relatorio_id):
     return Response(relatorio["conteudo"], mimetype="text/plain")
 ```
 
-</details>
+**O que não está no cadastro também é recusado.** Este é o código dos 12 cenários, com sessões simuladas. O do [login pelo Keycloak](login-keycloak/README.md#onde-o-acesso-é-decidido) segue a mesma ordem.
 
-## Por que conferir a cada leitura?
-
-**Porque a permissão pode acabar com a conta ainda aberta.** Havia duas opções:
-
-- **Conferir a cada leitura,** a escolhida. A retirada vale na leitura seguinte, como [orienta a OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request). O custo é uma consulta a mais.
-- **Guardar a permissão no login.** São menos consultas, mas a pessoa pode continuar lendo depois de perder o direito.
-
-Uma leitura indevida pesa mais do que uma consulta extra.
-
-<a id="modelos-de-acesso"></a>
-
-<details>
-<summary><b>Para a equipe técnica: que modelos de acesso a regra lembra?</b></summary>
-
-<br>
-
-**O que não está no cadastro também é recusado.** A permissão de leitura lembra o **RBAC**, em que o papel decide. O vínculo e o celular lembram o **ABAC**, em que os atributos decidem. É uma regra escrita em Python, sem motor de políticas, e não implementa nenhum dos dois por completo.
-
-Este é o código dos 12 testes, com sessões simuladas, e o do [login pelo Keycloak](login-keycloak/README.md#onde-o-acesso-é-decidido) segue a mesma ordem. No laboratório, os cadastros ficam em memória.
+**Limite.** É uma regra escrita em Python, sem motor de políticas. No laboratório, os cadastros ficam em memória.
 
 </details>
 
-**Continue:** [as regras respondem como previsto?](testes-de-acesso/README.md) · [voltar ao portfólio](../../README.md#engenharia-ciam)
+**Continue:** [o que o login pelo Keycloak já comprovou?](login-keycloak/README.md) · [voltar ao portfólio](../../README.md#engenharia-ciam)

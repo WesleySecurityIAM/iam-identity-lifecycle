@@ -1,29 +1,38 @@
 # Tirar o grupo corta a leitura com a conexão aberta?
 
-**Não. A leitura só foi negada depois de reconectar.** Felipe saiu do grupo financeiro e continuou lendo o arquivo pela conexão que já estava aberta. Na conexão seguinte, o servidor o reconheceu e negou a leitura.
+IAM corporativo · **Permissão em arquivo de rede**
 
-<a id="antes"></a>
-<a id="retirada"></a>
-<a id="reconexao"></a>
-<a id="restauracao"></a>
-
-| Horário em 17/09/2026 e situação de Felipe | Lê o arquivo? |
-|---|---|
-| 11:55:20<br>No grupo `GG_FIN_READ`, conectado | Sim<br>[Conexão e leitura](02-conexao-felipe-leitura-permitida.png) |
-| 12:06:10<br>Fora do grupo, conexão mantida | Ainda não testado<br>[Grupo sem Felipe](03-felipe-ausente-do-grupo.png) |
-| 12:07:07<br>Fora do grupo, **mesma conexão** | **Sim**<br>[Leitura após a retirada](04-leitura-permitida-apos-remocao.png) |
-| 12:10:22<br>Fora do grupo, **nova conexão** | **Não**<br>[Reconexão e recusa](05-reconexao-leitura-negada.png) |
-| 12:16:59<br>De volta ao grupo, nova conexão | Sim<br>[Grupo restaurado](06-grupo-restaurado-leitura-permitida.png) |
-
-**O que isso muda em um desligamento.** Retirar o grupo não garante que o acesso acabou. É preciso encerrar a conexão e testar a leitura. Se eu tivesse conferido só o grupo, a leitura das 12:07 passaria despercebida.
-
-**Por que acontece.** A explicação compatível é que a conexão mantém a autorização carregada na entrada. Não inspecionei o token, então ela continua como hipótese. Na aplicação do CIAM-001, a escolha foi outra: o Flask consulta o vínculo [a cada leitura](../../../../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo), e a retirada vale na leitura seguinte.
+**Não. A leitura só foi negada depois de reconectar.** Felipe saiu do grupo financeiro e continuou lendo o arquivo pela conexão que já estava aberta.
 
 <a id="o-que-a-sequência-permite-concluir"></a>
+
+## O que o teste mostrou?
+
+**O mesmo arquivo, em quatro momentos de 17/09/2026:**
+
+1. <a id="antes"></a>**11:55 · no grupo, conectado.** [Felipe leu o arquivo](02-conexao-felipe-leitura-permitida.png).
+2. <a id="retirada"></a>**12:07 · fora do grupo, na mesma conexão.** [Continuou lendo](04-leitura-permitida-apos-remocao.png).
+3. <a id="reconexao"></a>**12:10 · fora do grupo, em uma conexão nova.** [Foi recusado](05-reconexao-leitura-negada.png).
+4. <a id="restauracao"></a>**12:16 · de volta ao grupo, em outra conexão.** [Voltou a ler](06-grupo-restaurado-leitura-permitida.png).
+
+## O que isso muda em um desligamento?
+
+**Tirar o grupo não basta. É preciso encerrar a conexão e testar a leitura.** Se eu tivesse conferido só o grupo, a leitura das 12:07 passaria despercebida.
+
+## No CIAM-001 é igual?
+
+**Não. Lá, o servidor confere o vínculo [a cada leitura](../../../../00-CIAM-001/04-engenharia-iam-ciam/autorizacao-por-empresa.md#vinculo),** e a retirada vale na leitura seguinte. São sistemas diferentes, e cada um precisa do próprio teste.
+
 <a id="origem-e-limites"></a>
 
 <details>
-<summary>Origem das capturas e limites</summary>
+<summary><b>Para a equipe técnica: por que isso acontece?</b> Há uma explicação provável, e o token não foi inspecionado.</summary>
+
+<br>
+
+**A explicação compatível é que a conexão mantém a autorização carregada na entrada.** Como não inspecionei o token, ela continua como hipótese. Às 12:06:10, [Felipe já estava fora do grupo](03-felipe-ausente-do-grupo.png), com a conexão mantida.
+
+**Origem das capturas e limites**
 
 - Horários em UTC−03:00, exibidos junto aos comandos. O [estado inicial](01-grupo-e-compartilhamento-iniciais.png), às 11:51:53, mostra Felipe no grupo e a pasta RelatoriosFin.
 - O [ticket](../../../operacao-itsm/fila-de-tickets.md#iam-009) inclui uma aprovação simulada às 11:50. Esse horário é fictício.
@@ -35,4 +44,4 @@
 
 </details>
 
-**Continue:** [outros problemas de acesso](../../../investigacao-iam.md#retirada) · [voltar ao portfólio](../../../../README.md#iam-corporativo)
+**Continue:** [quem ainda precisa de cada permissão?](../IAM-010/README.md) · [voltar ao portfólio](../../../../README.md#iam-corporativo)

@@ -17,10 +17,10 @@ Parte 4 · **Decisão**
 > **Como** operador, **quero** saber quem pode liberar meu pedido e como retomá-lo no celular, **para** não repetir uma etapa que depende da empresa.
 
 1. **A pessoa reconhece quem aprova, onde e o que ela pode fazer.**<br>Hoje: falta o [teste com pessoas](teste-com-pessoas.md).
-2. **Consultar não aprova o pedido.** Só o representante com esse poder aprova.<br>Hoje: passou nas telas e [no servidor](../04-engenharia-iam-ciam/alcada-na-confirmacao.md), em testes separados.
-3. **O sucesso só aparece com o relatório aberto no celular novo.**<br>Hoje: passou nas telas e [no servidor](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao), em testes separados.
+2. **Consultar não aprova o pedido.** Só o representante com esse poder aprova.<br>Hoje: passou nas telas e na [regra de quem aprova](../04-engenharia-iam-ciam/alcada-na-confirmacao.md), em testes separados.
+3. **O sucesso só aparece com o relatório aberto no celular novo.**<br>Hoje: passou nas telas e na [regra que encerra o pedido](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao), em testes separados.
 
-Ficam fora deste item a [análise no banco](prototipo/README.md#banco), a tela completa do representante, a expiração e o cancelamento do pedido.
+Ficam fora deste item a análise no banco, a tela completa do representante, a expiração e o cancelamento do pedido.
 
 <a id="decisao"></a>
 <a id="o-que-me-faria-mudar-de-ideia"></a>

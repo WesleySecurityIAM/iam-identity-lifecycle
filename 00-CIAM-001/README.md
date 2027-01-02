@@ -43,11 +43,7 @@ CIAM-001 · **O caso completo, do pedido ao relatório aberto**
 
 ## O que já está provado, e o que falta?
 
-**Cada parte passou nos próprios testes. Falta provar a recuperação inteira, com pessoas e com tudo conectado.**
-
-- **As telas:** passaram em [30 percursos automáticos](01-produto-e-experiencia/prototipo/README.md#validacao-tecnica). Falta ver se uma pessoa entende sem ajuda.
-- **O login:** passou em [sete testes no navegador](04-engenharia-iam-ciam/login-keycloak/README.md#resultados-no-navegador). Falta ver se a mensagem de recusa fica clara para outras pessoas.
-- **As regras:** passaram em [12 testes que qualquer pessoa pode repetir](04-engenharia-iam-ciam/testes-de-acesso/README.md). Falta rodar todos com o login e o celular conectados.
+**Cada parte passou nos próprios testes: as telas, o login e as regras.** Falta provar a recuperação inteira, com pessoas e com tudo conectado.
 
 São exercícios separados, com pessoas e empresas fictícias. Um não comprova o outro.
 

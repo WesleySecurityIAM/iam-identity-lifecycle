@@ -13,7 +13,7 @@ Parte 3 · **Indicadores** · `Planejado` Excel e SQL
 
 *Quatro pedidos fictícios, de 15 e 16/12/2026, do [arquivo de eventos](tentativas.csv).*
 
-**Por que o relatório, e não um pagamento?** Porque consultar é o uso mais comum. Empresas clientes do Itaú fazem, em média, [27 acessos e três transações por mês](https://www.mobiletime.com.br/noticias/14/04/2025/itau-controle-app-pj/). No país, 80% das operações de empresas no celular não movem dinheiro ([Febraban, 2026, p. 25](https://cmsarquivos.febraban.org.br/Arquivos/documentos/PDF/Pesquisa%20Febraban%202026.pdf)).
+**Por que o relatório, e não um pagamento?** Porque consultar é o uso mais comum. Empresas clientes do Itaú fazem, em média, [27 acessos e três transações por mês](https://www.mobiletime.com.br/noticias/14/04/2025/itau-controle-app-pj/).
 
 <a id="calculo"></a>
 
@@ -29,11 +29,11 @@ Parte 3 · **Indicadores** · `Planejado` Excel e SQL
 <a id="regras-para-a-conta-ser-confiável"></a>
 
 <details>
-<summary><b>Que regras deixam o cálculo confiável?</b></summary>
+<summary><b>Que regras deixam o cálculo confiável?</b> São seis, como o mesmo prazo para todos.</summary>
 
 <br>
 
-1. **O que conta em cada taxa.** No login, quem entrou no prazo, mesmo que a leitura seja recusada depois. Na recuperação, a primeira leitura permitida no celular do pedido, depois da aprovação e da verificação. Ela não mostra que a pessoa já pode pagar.
+1. **O que conta em cada taxa.** São duas, porque entrar e não conseguir ler pode ser a proteção funcionando, e não uma falha de login. No login, conta quem entrou no prazo, mesmo que a leitura seja recusada depois. Ela ainda não tem dados. Na recuperação, conta a primeira leitura permitida no celular do pedido, depois da aprovação e da verificação. Ela não mostra que a pessoa já pode pagar.
 2. **Mesmo prazo para todos.** São 15 minutos, contados do início. É uma escolha do laboratório, e não uma regra de banco. O dia de início, em UTC, define o período. O REC-B começou em um dia e terminou no outro, então vale o primeiro.
 3. **Sem duplicados.** Cada evento tem um número, o `event_id`, e conta uma vez. Aqui, a leitura do REC-B aparece duas vezes: são 12 linhas e 11 eventos. Se dois conteúdos diferentes tiverem o mesmo número, investigo antes de fechar o cálculo.
 4. **Uma vez por tentativa.** Cada tentativa, identificada pelo `attempt_id`, conta uma vez. Quem ainda está no prazo fica separado. Sem tentativas para dividir, a taxa aparece como indisponível.
@@ -42,36 +42,20 @@ Parte 3 · **Indicadores** · `Planejado` Excel e SQL
 
 </details>
 
-<details>
-<summary><b>Por que o login tem uma taxa separada?</b></summary>
-
-<br>
-
-Porque entrar e não conseguir ler pode ser a proteção funcionando, e não uma falha de login.
-
-- **Taxa de login:** quem entrou na conta. Ainda não tem dados.
-- **Taxa de recuperação:** quem abriu o relatório no celular novo, dentro do prazo.
-
-</details>
-
 **Limite.** Quatro pedidos conferem a regra do cálculo, mas não mostram se uma mudança na tela ajudou.
 
 <a id="proximas-entregas"></a>
 <a id="próximas-entregas"></a>
 
-## O que falta entregar?
-
+<a id="o-que-falta-entregar"></a>
 <a id="excel"></a>
-
-### Excel · Onde investigar uma mudança na recuperação?
-
-`Planejado` **É o que a comparação de dois períodos vai mostrar,** por tipo de aparelho. Se a diferença estiver nos celulares novos, separo os pedidos pela última etapa.
-
+<a id="excel--onde-investigar-uma-mudança-na-recuperação"></a>
 <a id="sql"></a>
+<a id="sql--os-mesmos-pedidos-explicam-a-taxa-nas-duas-ferramentas"></a>
 
-### SQL · Os mesmos pedidos explicam a taxa nas duas ferramentas?
+## E de uma semana para a outra?
 
-`Planejado` **É o que o mesmo cálculo no SQLite vai mostrar,** pedido por pedido. Totais iguais podem esconder pedidos diferentes.
+`Planejado` **É o que a comparação no Excel vai mostrar,** por tipo de aparelho. Depois, o SQL precisa achar os mesmos pedidos, e não só o mesmo total.
 
 <a id="relatos--em-que-etapa-os-clientes-pj-dizem-que-pararam"></a>
 <a id="powerpoint--que-decisão-os-dados-ajudam-a-defender"></a>

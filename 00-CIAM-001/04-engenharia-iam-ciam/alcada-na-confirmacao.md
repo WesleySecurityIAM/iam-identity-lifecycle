@@ -20,21 +20,23 @@ Regras de IAM/CIAM · **Autorização**
 
 **Sem alçada na empresa do pedido, ninguém aprovou.**
 
-1. **Representante com alçada.** Viu quem pedia, de qual celular e o que a aprovação faria. Depois, [aprovou](testes-de-acesso/rodada-03.txt#L3-L11), e o pedido passou a esperar o operador.
-2. **Representante que perde a alçada antes de confirmar.** [Foi recusado](testes-de-acesso/rodada-03.txt#L13-L22), e o pedido continuou pendente.
-3. **Representante de outra empresa.** [Foi recusado](testes-de-acesso/rodada-03.txt#L24-L31) ao abrir e ao confirmar, sem ver os dados do pedido.
-4. **Outro representante assume o pedido.** O primeiro foi recusado, e [o segundo aprovou](testes-de-acesso/rodada-03.txt#L33-L47). O pedido guarda quem aprovou.
+1. **Representante com alçada.** Viu quem pedia, de qual celular e o que a aprovação faria. Depois, aprovou, e o pedido passou a esperar o operador.
+2. **Representante que perde a alçada antes de confirmar.** Foi recusado, e o pedido continuou pendente.
+3. **Representante de outra empresa.** Foi recusado ao abrir e ao confirmar, sem ver os dados do pedido.
+4. **Outro representante assume o pedido.** O primeiro foi recusado, e o segundo aprovou. O pedido guarda quem aprovou.
+
+**A prova:** [o que o servidor respondeu nos quatro testes](testes-de-acesso/rodada-03.txt#L3-L47)
 
 ## O que isso muda para o cliente?
 
 **Ele continua esperando alguém que possa aprovar.** Abrir o pedido não garante a aprovação. Por isso, a tela não pode mostrar que deu certo antes da hora.
 
 <details>
-<summary><b>Para a equipe técnica: por que conferir duas vezes?</b></summary>
+<summary><b>Para a equipe técnica: por que conferir duas vezes?</b> Porque a permissão pode mudar entre abrir e confirmar.</summary>
 
 <br>
 
-**Porque a permissão pode mudar entre abrir e confirmar.** Essa brecha tem nome em segurança: **TOCTOU**, do inglês *time of check to time of use*. A [OWASP, na seção 2.8](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#28-system-should-check-each-transaction-execution-and-make-sure-it-has-been-properly-authorized), pede uma conferência final no momento da execução.
+Essa brecha tem nome em segurança: **TOCTOU**, do inglês *time of check to time of use*. A [OWASP, na seção 2.8](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#28-system-should-check-each-transaction-execution-and-make-sure-it-has-been-properly-authorized), pede uma conferência final no momento da execução.
 
 Ao confirmar, o servidor pega a empresa do pedido e confere de novo o vínculo e a alçada. Com a alçada retirada, o motivo interno foi `sem_alcada_vigente`. Com outra empresa, foi `sem_vinculo_na_empresa`. Em nenhum dos testes a aprovação mudou a autorização dos celulares.
 

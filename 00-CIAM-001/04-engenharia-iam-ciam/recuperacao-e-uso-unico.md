@@ -18,29 +18,31 @@ Regras de IAM/CIAM · **Segurança da recuperação**
 
 ## E se a confirmação de identidade falhar?
 
-**Nada muda nos celulares.** Só quando ela passa, a permissão sai do antigo e vai para o novo.
+**Nada muda nos celulares.** Só quando ela passa, a permissão sai do antigo e vai para o novo. Aqui, a confirmação é simulada.
 
-- **[Se falha](testes-de-acesso/rodada-03.txt#L87-L94),** o novo não lê (`403`), o antigo continua lendo (`200`), e o pedido segue à espera.
-- **[Se passa](testes-de-acesso/rodada-03.txt#L96-L103),** o novo lê (`200`), o antigo para de ler (`403`), e o pedido termina com a leitura.
+- **Se falha,** o novo não lê, o antigo continua lendo, e o pedido segue à espera.
+- **Se passa,** o novo lê, o antigo para de ler, e o pedido termina com a leitura.
 
 <a id="dois-testes-de-uso-indevido"></a>
 <a id="uma-aprovação-serve-para-um-pedido-só"></a>
 
 ## Uma aprovação serve para outro pedido?
 
-**Não. Cada aprovação vale para um pedido só, e uma vez.** A OWASP também pede uma [autorização para cada operação](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#210-authorization-credentials-should-be-unique-for-every-operation).
+**Não. Cada aprovação vale para um pedido só, e uma vez.**
 
-- **Usar de novo o pedido que terminou.** [Foi recusado](testes-de-acesso/rodada-03.txt#L104-L105), com `409`. Os celulares e a hora do fim ficaram iguais.
-- **Usar a aprovação de outro pedido.** [Foi recusado](testes-de-acesso/rodada-03.txt#L107-L112) também. Depois de ganhar a própria aprovação, o segundo pedido funcionou, e o primeiro ficou como estava.
+- **Usar de novo o pedido que terminou.** Foi recusado. Os celulares e a hora do fim ficaram iguais.
+- **Usar a aprovação de outro pedido.** Foi recusado. Depois de ganhar a própria aprovação, o segundo pedido funcionou.
+
+**A prova:** [o que o servidor respondeu nos três testes](testes-de-acesso/rodada-03.txt#L87-L112)
 
 <a id="regra-do-fim"></a>
 
 <details>
-<summary><b>Para a equipe técnica: que código troca o celular e encerra o pedido?</b></summary>
+<summary><b>Para a equipe técnica: que código troca o celular e encerra o pedido?</b> Duas partes, explicadas linha por linha.</summary>
 
 <br>
 
-**Parte 1 · O celular pode ser trocado?** Esta regra roda quando o operador termina a verificação. [A função inteira](testes-de-acesso/teste_verificacao.py#L14-L43) também confere se os dois celulares estão como deveriam antes da troca.
+**Parte 1 · O celular pode ser trocado?** Esta regra roda quando o operador termina a verificação. [A função inteira da troca](testes-de-acesso/teste_verificacao.py#L14-L43) também confere se os dois celulares estão como deveriam antes da troca.
 
 ```python
 # Propósito: trocar de celular só com o pedido aprovado e a identidade confirmada.
@@ -67,7 +69,7 @@ APARELHOS.update({novo: "autorizado",                # Libera o celular novo
 pedido["estado"] = "aguardando_retomada"             # Agora falta abrir o relatório.
 ```
 
-**Parte 2 · O pedido terminou?** Esta regra roda depois de cada resposta do servidor. [A função inteira](testes-de-acesso/teste_verificacao.py#L46-L59) também limpa a sessão no fim.
+**Parte 2 · O pedido terminou?** Esta regra roda depois de cada resposta do servidor. [A função inteira do encerramento](testes-de-acesso/teste_verificacao.py#L46-L59) também limpa a sessão no fim.
 
 ```python
 # Propósito: encerrar o pedido só quando o relatório dele abre no celular novo.
@@ -93,8 +95,10 @@ if (pedido is not None                                 # Existe um pedido
 
 **Os testes:** [a verificação que falha e a que passa](testes-de-acesso/teste_verificacao.py#L62-L129) · [os dois pedidos](testes-de-acesso/teste_aprovacao_por_pedido.py#L35-L72)
 
+**Por que uma vez só?** A OWASP pede uma [autorização para cada operação](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#210-authorization-credentials-should-be-unique-for-every-operation). Aqui, o pedido encerrado responde `409`.
+
 **Limite.** A verificação é simulada e não comprova MFA real. Os pedidos ficam em memória e foram testados em sequência, sem requisições ao mesmo tempo. O teste da falha não tenta uma segunda verificação.
 
 </details>
 
-**Continue:** [o que o servidor confere antes de abrir o relatório?](regra-de-leitura.md) · [voltar ao portfólio](../../README.md#engenharia-ciam)
+**Continue:** [as regras respondem como previsto?](testes-de-acesso/README.md) · [voltar ao portfólio](../../README.md#engenharia-ciam)

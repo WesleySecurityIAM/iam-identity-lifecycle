@@ -1,20 +1,35 @@
 # Por que Felipe não conseguia entrar, se a senha estava certa?
 
-**Porque a senha era aceita, mas estava expirada.** O Entra validava a senha e interrompia a entrada com o código `50055` até Felipe concluir a troca. Depois da alteração das 20:33:21 (UTC) de 03/09/2026, ele entrou. Ticket encerrado em 04/09.
+IAM corporativo · **Login no Microsoft Entra ID**
 
-| O que os logs mostraram | O que isso significa |
-|---|---|
-| Etapa da senha com êxito e entrada com falha `50055` | A senha digitada estava certa. O login parou depois, por expiração. |
-| O mesmo `Request ID` nos dois registros | É uma tentativa só, vista por dois logs, e não dois problemas. |
-| Entrada interrompida às 20:32:12, depois da redefinição pelo administrador | Redefinir a senha não bastou. Faltava o próprio Felipe fazer a troca. |
-| Entradas com êxito a partir das 20:33:27 | Só aqui o incidente podia ser encerrado. |
+**Porque ela estava expirada.** O Entra aceitava a senha e parava a entrada com o código `50055`, até Felipe concluir a troca. Depois disso, ele entrou.
 
-**O que levo para o atendimento.** Olhar só o status da entrada faria parecer senha errada. Cruzar os dois logs pelo `Request ID` mostra em que etapa a pessoa parou.
+## Como saber que não era senha errada?
+
+**Comparando dois registros da mesma tentativa, ligados pelo `Request ID`:**
+
+- **O da senha deu certo.** A senha digitada estava correta.
+- **O da entrada falhou,** com `50055`. O login parou depois da senha, por expiração.
+
+Quem olhasse só o resultado da entrada acharia que a senha estava errada.
+
+## Redefinir a senha resolveu?
+
+**Não. Ainda faltava Felipe fazer a troca.** Depois da redefinição pelo administrador, a entrada parou de novo, às 20:32:12. Ele trocou a senha às 20:33:21 e entrou às 20:33:27. Só aí o caso podia ser encerrado.
 
 <a id="linha-do-tempo"></a>
 <a id="1-diagnóstico-e-tratamento--0309-horários-utc"></a>
+<a id="linha-do-tempo--03092026-em-utc"></a>
+<a id="2-validação-e-fechamento-original--030409"></a>
+<a id="3-documentação-posterior--1809"></a>
+<a id="origem-e-limites"></a>
 
-## Linha do tempo · 03/09/2026, em UTC
+<details>
+<summary><b>Para a equipe técnica: o que aconteceu, minuto a minuto?</b> Nove momentos de 03/09/2026, com a prova de cada um.</summary>
+
+<br>
+
+Horários em UTC. O [ticket IAM-006](../../../operacao-itsm/fila-de-tickets.md#iam-006) foi encerrado em 04/09.
 
 | Quando | Evento, com a prova |
 |---|---|
@@ -30,12 +45,7 @@
 
 Os extratos não explicam por que uma nova recuperação foi pedida depois da alteração das 20:12:18.
 
-<a id="2-validação-e-fechamento-original--030409"></a>
-<a id="3-documentação-posterior--1809"></a>
-<a id="origem-e-limites"></a>
-
-<details>
-<summary>Validação, documentação no ServiceNow e limites</summary>
+**Validação e limites**
 
 - Na [prova 04](EV-IAM-006-04-login-posterior.md), o êxito das 20:33:27Z vem do log principal, sem etapa correspondente no arquivo de detalhes. Às 20:33:43Z, o primeiro fator foi satisfeito por informação no token, o que não demonstra nova digitação de senha. Às 20:34:08Z, o log registrou a conclusão da autenticação multifator no My Signins.
 - [INC0010001 no ServiceNow](servicenow/README.md) reúne quatro capturas feitas em 18/09 para documentar o caso em uma instância de estudo, sem nova intervenção no Entra. Os SLAs mostrados ali não medem o atendimento de 03–04/09.
@@ -44,4 +54,4 @@ Os extratos não explicam por que uma nova recuperação foi pedida depois da al
 
 </details>
 
-**Continue:** [ticket IAM-006](../../../operacao-itsm/fila-de-tickets.md#iam-006) · [outros problemas de acesso](../../../investigacao-iam.md#login) · [voltar ao portfólio](../../../../README.md#iam-corporativo)
+**Continue:** [tirar o grupo corta a leitura com a conexão aberta?](../IAM-009/README.md) · [voltar ao portfólio](../../../../README.md#iam-corporativo)
