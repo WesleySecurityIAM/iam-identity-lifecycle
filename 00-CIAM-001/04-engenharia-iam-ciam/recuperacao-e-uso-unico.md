@@ -1,37 +1,44 @@
 # Quando o pedido pode ser encerrado?
 
-[Base técnica](../../README.md#autorizacao-e-dispositivos) · **Segurança da recuperação**
+Regras de IAM/CIAM · **Segurança da recuperação**
 
-**Quando o operador abre o relatório no celular novo, depois de verificar a identidade.** A aprovação só permite a verificação. Depois da primeira leitura, o pedido fica consumido, e tentar usá-lo de novo retorna `409`.
+**Quando o relatório abre no celular novo.** Antes disso, o acesso continua bloqueado, e a tela não pode mostrar sucesso.
 
-**Para o cliente,** isso evita a tela de sucesso enquanto o acesso continua bloqueado. **Para a empresa,** evita que uma aprovação antiga libere outra troca.
-
-**Prefere começar pela técnica?** Veja, linha por linha: [Qual regra troca o celular, e qual encerra o pedido?](#regra-do-fim)
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="fim-do-pedido-celular.png">
+    <img src="fim-do-pedido.png" width="760" alt="O pedido só termina quando o relatório abre. A empresa aprovou: ainda não acabou. A identidade foi confirmada: ainda não acabou. O relatório abriu no celular novo: o pedido termina aqui. Usar o mesmo pedido de novo? O servidor recusa.">
+  </picture>
+</p>
 
 <a id="codigo"></a>
 <a id="verificacao"></a>
-
 <a id="v01-e-v02--a-verificação-falha-ou-passa"></a>
+<a id="a-verificação-falha-ou-passa"></a>
 
-## A verificação falha ou passa
+## E se a confirmação de identidade falhar?
 
-Nas duas execuções locais, o representante aprova a REC-001 antes da verificação. O [servidor consulta um resultado simulado](testes-de-acesso/teste_verificacao.py#L24-L43), ligado ao pedido, ao operador e ao aparelho. Se a verificação falha, nada muda nos aparelhos. Se passa, a permissão troca de celular.
+**Nada muda nos celulares.** Só quando ela passa, a permissão sai do antigo e vai para o novo.
 
-| Etapa | [Se falha](testes-de-acesso/rodada-03.txt#L87-L94) | [Se passa](testes-de-acesso/rodada-03.txt#L96-L105) |
-|---|---|---|
-| Aprovar | `200` | `200` |
-| Verificar | `403` | `200` |
-| Antes da leitura | Aguarda verificação | Aguarda retomada |
-| Celular novo | Pendente · `403` | Autorizado · `200` com relatório A |
-| Celular antigo | Autorizado · `200` | Revogado · `403` |
-| Pedido ao final | Aguarda verificação | Consumido |
+- **[Se falha](testes-de-acesso/rodada-03.txt#L87-L94),** o novo não lê (`403`), o antigo continua lendo (`200`), e o pedido segue à espera.
+- **[Se passa](testes-de-acesso/rodada-03.txt#L96-L103),** o novo lê (`200`), o antigo para de ler (`403`), e o pedido termina com a leitura.
 
-**Por que outro `200` não basta?** O Flask só registra a retomada quando a leitura do relatório dá certo e o pedido estava à espera dela. O operador, o aparelho e o relatório também precisam ser os daquele pedido.
+<a id="dois-testes-de-uso-indevido"></a>
+<a id="uma-aprovação-serve-para-um-pedido-só"></a>
+
+## Uma aprovação serve para outro pedido?
+
+**Não. Cada aprovação vale para um pedido só, e uma vez.** A OWASP também pede uma [autorização para cada operação](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html#210-authorization-credentials-should-be-unique-for-every-operation).
+
+- **Usar de novo o pedido que terminou.** [Foi recusado](testes-de-acesso/rodada-03.txt#L104-L105), com `409`. Os celulares e a hora do fim ficaram iguais.
+- **Usar a aprovação de outro pedido.** [Foi recusado](testes-de-acesso/rodada-03.txt#L107-L112) também. Depois de ganhar a própria aprovação, o segundo pedido funcionou, e o primeiro ficou como estava.
 
 <a id="regra-do-fim"></a>
 
 <details>
-<summary>Qual regra troca o celular, e qual encerra o pedido? · o código, linha por linha</summary>
+<summary><b>Para a equipe técnica: que código troca o celular e encerra o pedido?</b></summary>
+
+<br>
 
 **Parte 1 · O celular pode ser trocado?** Esta regra roda quando o operador termina a verificação. [A função inteira](testes-de-acesso/teste_verificacao.py#L14-L43) também confere se os dois celulares estão como deveriam antes da troca.
 
@@ -84,83 +91,10 @@ if (pedido is not None                                 # Existe um pedido
         concluido_em=datetime.now(timezone.utc))       # e anota a hora.
 ```
 
-</details>
+**Os testes:** [a verificação que falha e a que passa](testes-de-acesso/teste_verificacao.py#L62-L129) · [os dois pedidos](testes-de-acesso/teste_aprovacao_por_pedido.py#L35-L72)
 
-<details>
-<summary>Código dos dois testes · resultado da verificação</summary>
-
-[Como o teste simula o resultado e confere a preservação dos aparelhos na falha](testes-de-acesso/teste_verificacao.py#L93-L102)
-
-```python
-sucesso = resultado == "sucesso"
-if sucesso:
-    VERIFICACOES_SIMULADAS.add(chave)
-resposta = cliente_novo.post(f"/recuperacoes/{pedido_id}/verificacao")
-estado_esperado = "aguardando_retomada" if sucesso else "aprovado_aguardando_verificacao"
-conferir(resposta.status_code == (200 if sucesso else 403), "Resultado de verificacao inesperado.")
-conferir(pedido["estado"] == estado_esperado, "Estado do pedido incorreto.")
-print(f'Verificacao simulada: {resposta.status}\nEstado antes da leitura: {pedido["estado"]}')
-if not sucesso:
-    conferir(APARELHOS == anteriores, "Uma verificacao sem sucesso alterou os aparelhos.")
-```
+**Limite.** A verificação é simulada e não comprova MFA real. Os pedidos ficam em memória e foram testados em sequência, sem requisições ao mesmo tempo. O teste da falha não tenta uma segunda verificação.
 
 </details>
 
-<a id="dois-testes-de-uso-indevido"></a>
-
-## Uma aprovação serve para um pedido só
-
-- **O mesmo pedido é usado de novo.** O [segundo envio da verificação](testes-de-acesso/teste_verificacao.py#L121-L129) recebeu `409`. O teste exige que o horário de conclusão e os aparelhos permaneçam iguais.
-- **Um segundo pedido tenta usar a aprovação do primeiro.** A REC-001 já estava aprovada. Para a REC-002, o teste [mantém a sessão e a verificação favorável](testes-de-acesso/teste_aprovacao_por_pedido.py#L42-L71). Sem aprovação própria, [verificação e leitura retornaram `409` e `403`](testes-de-acesso/rodada-03.txt#L107-L112). Após aprovar a REC-002, ambas retornaram `200` e a REC-001 permaneceu intacta.
-
-<details>
-<summary>Código destes dois testes · repetição e independência dos pedidos</summary>
-
-[Por que o teste exige mais do que o status 409](testes-de-acesso/teste_verificacao.py#L121-L129)
-
-```python
-if testar_consumo:
-    estado_dos_aparelhos = APARELHOS.copy()
-    conclusao = pedido["concluido_em"]
-    repeticao = cliente_novo.post(f"/recuperacoes/{pedido_id}/verificacao")
-    conferir(repeticao.status_code == 409, "A solicitação consumida deveria ser recusada.")
-    conferir(pedido["estado"] == "consumido" and pedido["concluido_em"] == conclusao
-             and APARELHOS == estado_dos_aparelhos, "A repeticao alterou a conclusao ou os aparelhos.")
-    print(f"Segunda tentativa na REC-001: {repeticao.status}")
-    print("PASSOU - pedido consumido, sem nova troca de aparelho.")
-```
-
-[Verificação da REC-002 sem aprovação própria](testes-de-acesso/teste_aprovacao_por_pedido.py#L49-L56)
-
-```python
-primeira = cliente_rec002.post("/recuperacoes/REC-002/verificacao")
-leitura_negada = cliente_rec002.get(caminho_relatorio)
-conferir(primeira.status_code == 409 and primeira.get_json() == {"resultado": "Pedido indisponivel"},
-         "A REC-002 pendente deveria ser recusada.")
-conferir(leitura_negada.status_code == 403 and leitura_negada.get_data(as_text=True) == "Leitura negada.",
-         "O aparelho da REC-002 pendente nao deveria receber o relatorio.")
-conferir(APARELHOS == estados_antes and all(PEDIDOS[k] == v for k, v in pedidos_antes.items()),
-         "O teste recusado alterou os pedidos ou os aparelhos.")
-```
-
-[Reteste após aprovar a REC-002 e conferência da REC-001](testes-de-acesso/teste_aprovacao_por_pedido.py#L60-L70)
-
-```python
-aprovacao_dois = representante.post("/recuperacoes/REC-002/aprovacao")
-conferir(aprovacao_dois.status_code == 200, "A aprovacao propria da REC-002 deveria passar.")
-segunda = cliente_rec002.post("/recuperacoes/REC-002/verificacao")
-leitura_permitida = cliente_rec002.get(caminho_relatorio)
-conferir(segunda.status_code == 200 and leitura_permitida.status_code == 200
-         and leitura_permitida.get_data(as_text=True) == "Relatorio A - Empresa A",
-         "A REC-002 com aprovacao propria deveria liberar a leitura.")
-conferir(PEDIDOS["REC-001"] == pedidos_antes["REC-001"]
-         and APARELHOS[operador, empresa, aparelho_um] == "pendente",
-         "A conclusao da REC-002 alterou a REC-001 ou seu aparelho.")
-conferir(PEDIDOS["REC-002"]["estado"] == "consumido", "A REC-002 deveria ficar consumida.")
-```
-
-</details>
-
-**Limite.** A sequência em memória não comprova MFA real nem uso único sob requisições simultâneas. O teste da falha não inclui uma segunda verificação bem-sucedida.
-
-**Continue:** [como Produto conta a retomada](../02-dados-e-desempenho/aprovacoes-sem-retomada.md#calculo) · [reproduzir os três testes](testes-de-acesso/README.md#como-reproduzir) · [extrato dos pedidos](registros-dos-testes/retomada.md) · [outras causas de recusa](README.md)
+**Continue:** [o que o servidor confere antes de abrir o relatório?](regra-de-leitura.md) · [voltar ao portfólio](../../README.md#engenharia-ciam)

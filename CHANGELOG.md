@@ -6,7 +6,8 @@ As datas mostram qual versão da regra, quais sistemas e quais limites valem par
 
 | Data | Entrega e ambiente |
 |---|---|
-| 01/01 | [As regras de IAM/CIAM](README.md#engenharia-ciam) aparecem em três partes, cada uma junto da pergunta que responde, com o propósito e a explicação de cada linha. As regras e os resultados dos testes não mudaram.<br>**Ambiente:** Repositório. |
+| 01/01 | O [README](README.md) conta a história em quatro partes, e cada uma diz o propósito antes do link. O código saiu da página principal e ganhou [página própria](00-CIAM-001/04-engenharia-iam-ciam/regra-de-leitura.md). As provas ficaram mais curtas e com imagens novas, cada uma com uma pergunta só. As cenas principais do caso apontam as [páginas públicas](00-CIAM-001/01-produto-e-experiencia/README.md#referencias) de onde vieram. Entrou uma proposta de tela, a da [análise no banco](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#banco), para quem não consegue confirmar a identidade. A pasta `registros-dos-testes` saiu, porque repetia a [saída dos testes](00-CIAM-001/04-engenharia-iam-ciam/testes-de-acesso/rodada-03.txt). As regras e os resultados são os mesmos.<br>**Ambiente:** Repositório. |
+| 01/01 | [A regra de leitura](00-CIAM-001/04-engenharia-iam-ciam/regra-de-leitura.md) aparece em três partes, cada uma junto da pergunta que responde, com o propósito e a explicação de cada linha. As regras e os resultados dos testes não mudaram.<br>**Ambiente:** Repositório. |
 | 01/01 | [Protótipo](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#validacao-tecnica) e páginas mais fáceis de usar no celular. Os botões respondem melhor ao toque, as tabelas cabem na tela e as imagens têm letras maiores. O teste automático confere os botões a cada mudança.<br>**Ambiente:** Repositório e GitHub Pages, com celular simulado no Edge. |
 
 ## Dezembro de 2026

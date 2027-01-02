@@ -2,34 +2,43 @@
 
 <a id="o-que-precisa-funcionar-para-a-mudança-entrar"></a>
 
-[Capítulo 4](../../README.md#4-discovery-e-delivery-com-produto-e-tecnologia) · **Discovery e delivery**
+Parte 4 · **Decisão**
 
-**Três coisas: a pessoa entende quem aprova, a consulta não libera nada e o sucesso só aparece com o relatório aberto.** As duas últimas já passaram em testes separados, no protótipo e no servidor. A primeira depende de observar pessoas.
+**Três coisas, e duas já passaram nos testes.** Falta ver se a pessoa entende quem aprova, e isso depende de observar pessoas.
 
-**Hipótese.** Enquanto espera a empresa, o operador pode ler “Continuar recuperação” como um convite para avançar sozinho. [“Consultar andamento” e a nova orientação](prototipo/README.md#espera) devem ajudar a identificar quem aprova, em qual canal e como voltar ao pedido.
+**A hipótese.** Enquanto espera a empresa, o operador pode ler “Continuar recuperação” como um convite para avançar sozinho. A nova tela troca o botão por [“Consultar andamento”](prototipo/README.md#espera) e diz quem aprova e onde.
 
-## Proposta para o backlog
+<a id="proposta-para-o-backlog"></a>
+
+## O que entra no backlog?
+
+**Esta história, com três critérios de aceite:**
 
 > **Como** operador, **quero** saber quem pode liberar meu pedido e como retomá-lo no celular, **para** não repetir uma etapa que depende da empresa.
 
-| Critério de aceite | Como verificar e a situação de hoje |
-|---|---|
-| A pessoa reconhece o responsável, o canal e a ação disponível. | [Observar a primeira ação sem dar pistas](prototipo/README.md#teste) e pedir que explique a espera, sem depender da cor da tela.<br>**Hoje:** pendente. |
-| Consultar mantém o pedido pendente. Só o representante habilitado aprova. | No protótipo, consultar antes da liberação. No Flask, comparar a [confirmação com e sem alçada](../04-engenharia-iam-ciam/alcada-na-confirmacao.md).<br>**Hoje:** passou nos dois, em testes à parte. |
-| O sucesso só aparece depois da leitura permitida no celular novo. | Percorrer os [três desfechos](prototipo/README.md#desfechos) e conferir os [estados do pedido quando a verificação falha e quando passa](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao).<br>**Hoje:** passou nos dois, em testes à parte. |
+1. **A pessoa reconhece quem aprova, onde e o que ela pode fazer.**<br>Hoje: falta o [teste com pessoas](teste-com-pessoas.md).
+2. **Consultar não aprova o pedido.** Só o representante com esse poder aprova.<br>Hoje: passou nas telas e [no servidor](../04-engenharia-iam-ciam/alcada-na-confirmacao.md), em testes separados.
+3. **O sucesso só aparece com o relatório aberto no celular novo.**<br>Hoje: passou nas telas e [no servidor](../04-engenharia-iam-ciam/recuperacao-e-uso-unico.md#verificacao), em testes separados.
 
-**Fora deste item.** Tela completa do representante, expiração e cancelamento do pedido.
+Ficam fora deste item a [análise no banco](prototipo/README.md#banco), a tela completa do representante, a expiração e o cancelamento do pedido.
 
 <a id="decisao"></a>
+<a id="o-que-me-faria-mudar-de-ideia"></a>
 
-## O que me faria mudar de ideia?
+<a id="acompanhar-melhoria"></a>
+<a id="como-saber-se-a-mudança-ajudou"></a>
 
-| Se eu observar que a pessoa... | Eu faria |
-|---|---|
-| tenta aprovar pelo celular | Rever a orientação e repetir o teste. Para avaliar só o botão, manter o resto do texto igual. |
-| identifica o representante e retoma sem ajuda | Manter a proposta para outro teste. Uma a três observações ajudam a escolher o próximo passo e não estimam o efeito em todos os clientes. |
-| já recebeu a aprovação e continua bloqueada | [Seguir a verificação e a leitura](../02-dados-e-desempenho/aprovacoes-sem-retomada.md) antes de mexer na espera. |
+## Como saber se a mudança ajudou?
 
-**Depois da mudança.** Comparar a [recuperação no prazo](../02-dados-e-desempenho/README.md) por aparelho, em períodos equivalentes, e revisar os pedidos aprovados sem retomada. A taxa também muda por demora na aprovação, falha de verificação ou perda de eventos. Se houver aprovação indevida ou bloqueio de acesso legítimo, interromper, corrigir e testar de novo.
+**Com três sinais juntos.** Se só a taxa melhorar, a causa pode ser outra, como uma empresa que aprovou mais rápido.
 
-**Continue:** [qual mudança eu recomendaria primeiro à liderança?](../03-comunicacao-executiva/README.md) · [a conferência da sugestão da IA](avaliacao-da-ia.md)
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="tres-sinais-celular.png">
+    <img src="tres-sinais.png" width="760" alt="A mudança só ajudou com os três sinais juntos. A pessoa entendeu: repetir o teste com a tela nova e ouvir o suporte. O acesso voltou no prazo: comparar a taxa em dois períodos. Nenhuma regra afrouxou: repetir os 12 testes do servidor.">
+  </picture>
+</p>
+
+**Se um dos 12 testes falhar, a mudança para.** A taxa de recuperação só vale entre períodos parecidos.
+
+**Continue:** [qual mudança eu recomendaria primeiro à liderança?](../03-comunicacao-executiva/README.md) · [voltar ao portfólio](../../README.md#4-discovery-e-delivery-com-produto-e-tecnologia)

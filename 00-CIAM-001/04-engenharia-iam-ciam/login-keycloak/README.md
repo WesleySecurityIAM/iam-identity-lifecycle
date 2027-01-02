@@ -1,78 +1,44 @@
 # O que o login pelo Keycloak já comprovou no navegador?
 
-[Base técnica](../../../README.md#autenticacao) · **Autenticação e autorização**
+Regras de IAM/CIAM · **Autenticação e autorização**
 
-> “Entrei na minha conta. Por que o relatório não abre?”
+**Que entrar na conta ainda não libera o relatório.** O Keycloak, programa que cuida do login, confirma quem é a pessoa. Depois, o servidor confere se ela pode ver os dados daquela empresa.
 
-**Porque entrar na conta ainda não libera o relatório.** O Keycloak, programa que cuida do login, confirma quem é a pessoa. Depois, o servidor, feito em Python e Flask, confere se ela pode ver os dados daquela empresa. Nos testes, o operador A e o operador B abriram o relatório da própria empresa. Quando o relatório foi recusado, a tela disse qual é o próximo passo.
+## “Entrei na minha conta. Por que o relatório não abre?”
 
-**Prefere começar pela técnica?** Cada linha do código está explicada em [Onde o acesso é decidido?](#onde-o-acesso-é-decidido)
-
-<a id="duas-melhorias"></a>
-
-## O que os primeiros testes mostraram
-
-**Nos testes locais e nas primeiras entregas, a regra acertava, mas o cliente ficava sem saída.** A tela dizia só `Leitura negada.`, qualquer que fosse o motivo. Esse texto não conta se é para trocar a senha, esperar ou procurar alguém. E o registro, onde o servidor anota cada pedido, guardava o motivo, mas não dizia quem tinha sido recusado.
-
-Daí vieram duas melhorias, pensadas primeiro para o cliente. As regras de acesso continuam as mesmas.
-
-### Primeira melhoria: a tela diz o próximo passo
-
-Cada motivo ganhou uma mensagem própria. Ela conta o que aconteceu, quem procurar e o que informar, sem dizer de qual empresa é o relatório.
+**Nos testes, essa reclamação teve três causas, e cada uma se resolve de um jeito:**
 
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="imagens/mensagem-antes-e-agora-celular.svg">
-    <img src="imagens/mensagem-antes-e-agora.svg" alt="Duas telas para a mesma recusa. Antes, o texto era só: Leitura negada. Não dizia o que fazer. Agora, a tela diz: Você não tem acesso a este relatório no momento. Fale com a pessoa responsável pelos acessos da sua empresa. Se ela não conseguir resolver, procure o atendimento e informe a referência 7f17ebaa. Nunca envie sua senha. Ela diz quem procurar e o que informar.">
+    <source media="(max-width: 600px)" srcset="imagens/tres-causas-celular.png">
+    <img src="imagens/tres-causas.png" width="760" alt="O relatório não abre teve três causas. Senha errada: a pessoa nem entra na conta, e ela mesma tenta de novo. Conta fora do cadastro: ela entra, mas ninguém ligou a conta a um operador, e a empresa libera a conta. Sem vínculo com a empresa: ela entra, mas não pode ver os dados daquela empresa, e a empresa confere o vínculo.">
   </picture>
 </p>
 
-**Para Produto.** A pessoa continua sem ler, porque a regra está certa. O que muda é que a tela diz a quem pedir ajuda, para ela não ficar tentando de novo sem resultado.
-
-**Para a equipe técnica.** O servidor escolhe o texto pelo motivo da recusa. A resposta continua sendo `403`: ele sabe quem pediu, mas não autorizou a leitura.
-
-### Segunda melhoria: cada recusa pode ser encontrada
-
-Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. Por isso, cada pedido recebe uma **referência**, uma sequência curta de letras e números. Quando ele é recusado, ela aparece na tela, e a equipe acha a mesma referência no registro.
-
-<p>
-  <picture>
-    <source media="(max-width: 600px)" srcset="imagens/referencia-na-tela-e-no-registro-celular.svg">
-    <img src="imagens/referencia-na-tela-e-no-registro.svg" alt="O operador A pede ajuda e diz: O relatório não abre. A referência é 7f17ebaa. A equipe procura essa referência no registro do servidor e acha o pedido: quem pediu foi o operador-a, o que pediu foi o relatorio-a, em 30/12, às 21:22:50, a resposta foi 403, recusado, e o motivo foi sem vínculo ativo com a empresa.">
-  </picture>
-</p>
-
-**Para Produto.** O cliente informa a referência, e nunca a senha. O atendimento já parte do pedido certo, com quem pediu, quando e por quê.
-
-**Para a equipe técnica.** A referência é nova a cada pedido e não libera nada. Ela só serve para achar a linha. Senha, token e cookie não entram no registro.
+**Cadastro** é a lista que diz a qual operador cada conta pertence. **Vínculo** é a ligação desse operador com uma empresa.
 
 <a id="resultados-no-navegador"></a>
 <a id="próxima-verificação"></a>
 <a id="reteste-local"></a>
 
-## A história em sete testes
+<a id="a-história-em-sete-testes"></a>
 
-**Nos testes, “o relatório não abre” teve três causas, e cada uma se resolve de um jeito.** A senha estava errada, a pessoa ainda não estava no cadastro ou faltava o vínculo com a empresa. **Cadastro** é a lista do servidor que diz a qual operador cada conta pertence. **Vínculo** é a ligação desse operador com uma empresa.
+## O que aconteceu em cada teste?
 
-<p>
-  <picture>
-    <source media="(max-width: 600px)" srcset="imagens/quem-e-quem-celular.svg">
-    <img src="imagens/quem-e-quem.svg" alt="Três operadores. O operador A, da Empresa A, tem login, está no cadastro e tem vínculo com a Empresa A. O operador B, da Empresa B, tem login, está no cadastro e tem vínculo com a Empresa B. O operador C, ainda não liberado, tem login, mas está fora do cadastro e sem vínculo.">
-  </picture>
-</p>
-
-*Testes de 30/12/2026, com Keycloak 26.8.4 e Flask no meu computador. As telas das imagens são desenhos, com a mensagem que apareceu no navegador. A ordem é a da história, e não a do relógio.*
+**Quem podia ler leu, e quem não podia foi recusado.** Abra uma pergunta para ver a tela, o registro e o que ela ensina.
 
 <a id="senha-errada"></a>
+<a id="1-quem-erra-a-senha-consegue-entrar"></a>
 
-### 1. Quem erra a senha consegue entrar?
+<details>
+<summary><b>1. Quem erra a senha consegue entrar?</b> Não. A pessoa fica na tela de login.</summary>
 
-**Não. A pessoa fica na tela de login e nem chega ao relatório.** O operador C tentou entrar com a senha errada, e o Keycloak avisou que o usuário ou a senha eram inválidos.
+<br>
 
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="imagens/1-senha-errada-celular.svg">
-    <img src="imagens/1-senha-errada.svg" alt="O operador C tenta entrar com a senha errada. A conferência para na primeira pergunta, entrou na conta, com a resposta não. Ele nem chega ao cadastro nem ao vínculo com a empresa. A tela de login do Keycloak mostra o texto Invalid username or password, que quer dizer usuário ou senha inválidos.">
+    <source media="(max-width: 600px)" srcset="imagens/1-senha-errada-celular.png">
+    <img src="imagens/1-senha-errada.png" width="760" alt="O operador C tenta entrar com a senha errada. A conferência para na primeira pergunta, entrou na conta, com a resposta não. Ele nem chega ao cadastro nem ao vínculo com a empresa. A tela de login do Keycloak mostra o texto Invalid username or password, que quer dizer usuário ou senha inválidos.">
   </picture>
 </p>
 
@@ -83,21 +49,25 @@ Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. P
 #                     error=invalid_user_credentials  username=operador-c
 ```
 
-**Para Produto.** Dos sete testes, este é o único em que a própria pessoa resolve o problema. Por isso, eu conferiria se a tela oferece um caminho para recuperar a senha. Nesta tela do laboratório, ele não aparece.
+**Para Produto.** Quem errou a digitação resolve sozinho. Quem esqueceu a senha pode depender de outra pessoa: no Itaú Empresas, [a nova senha do operador](https://www.itau.com.br/atendimento-itau/para-empresas/acessos/esqueci-minha-senha-eletronica-o-que-faco) é gerada por quem cuida dos acessos da empresa. Eu conferiria se a tela mostra esse caminho. Nesta tela do laboratório, ele não aparece.
 
-**Para a equipe técnica.** A senha é digitada no Keycloak e não passa pelo Flask. O Flask só registra que um login começou, e o erro fica nos eventos do Keycloak. Se o cliente diz “não consigo entrar”, é lá que eu procuraria primeiro.
+**Para a equipe técnica.** A senha é digitada no Keycloak e não passa pelo Flask. O erro fica nos eventos do Keycloak, e é lá que eu procuraria quando o cliente diz “não consigo entrar”.
+
+</details>
 
 <a id="propria-empresa"></a>
 <a id="extrato-sanitizado-do-login-e-de-l01"></a>
+<a id="2-quem-acerta-a-senha-abre-o-relatório-da-própria-empresa"></a>
 
-### 2. Quem acerta a senha abre o relatório da própria empresa?
+<details>
+<summary><b>2. Quem acerta a senha abre o relatório da própria empresa?</b> Sim, depois de três conferências.</summary>
 
-**Sim. O operador A entrou e abriu o relatório da Empresa A.** Foram três conferências, e as três deram certo: ele entrou na conta, está no cadastro e tem vínculo com a empresa.
+<br>
 
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="imagens/2-operador-a-abre-celular.svg">
-    <img src="imagens/2-operador-a-abre.svg" alt="O operador A, da Empresa A, pede o relatório da Empresa A. As três conferências dão certo: ele entrou na conta, está no cadastro e tem vínculo com a Empresa A. A tela mostra o relatório da Empresa A.">
+    <source media="(max-width: 600px)" srcset="imagens/2-operador-a-abre-celular.png">
+    <img src="imagens/2-operador-a-abre.png" width="760" alt="O operador A, da Empresa A, pede o relatório da Empresa A. As três conferências dão certo: ele entrou na conta, está no cadastro e tem vínculo com a Empresa A. A tela mostra o relatório da Empresa A.">
   </picture>
 </p>
 
@@ -113,16 +83,20 @@ Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. P
 
 **Para a equipe técnica.** São duas decisões, em lugares diferentes. O Keycloak confirma quem é a pessoa, que é a **autenticação**. O Flask decide se ela pode ler, que é a **autorização**. No registro, `conta` é quem entrou, e `operador` é quem o cadastro diz que ela é.
 
+</details>
+
 <a id="empresa-b"></a>
+<a id="3-na-outra-empresa-funciona-do-mesmo-jeito"></a>
 
-### 3. Na outra empresa funciona do mesmo jeito?
+<details>
+<summary><b>3. Na outra empresa funciona do mesmo jeito?</b> Sim, com outra conta e outra empresa.</summary>
 
-**Sim. O operador B entrou e abriu o relatório da Empresa B.** O caminho é igual ao do operador A, com outra conta e outra empresa.
+<br>
 
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="imagens/3-operador-b-abre-celular.svg">
-    <img src="imagens/3-operador-b-abre.svg" alt="O operador B, da Empresa B, pede o relatório da Empresa B. As três conferências dão certo: ele entrou na conta, está no cadastro e tem vínculo com a Empresa B. A tela mostra o relatório da Empresa B.">
+    <source media="(max-width: 600px)" srcset="imagens/3-operador-b-abre-celular.png">
+    <img src="imagens/3-operador-b-abre.png" width="760" alt="O operador B, da Empresa B, pede o relatório da Empresa B. As três conferências dão certo: ele entrou na conta, está no cadastro e tem vínculo com a Empresa B. A tela mostra o relatório da Empresa B.">
   </picture>
 </p>
 
@@ -136,18 +110,22 @@ Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. P
 
 **Para Produto.** Testar uma empresa só não mostra se a regra vale para as outras. Com duas, já dá para comparar.
 
-**Para a equipe técnica.** Este teste também prepara o próximo. Ele mostra que o relatório da Empresa B existe e abre. Assim, quando o operador A for recusado nesse mesmo relatório, já sei que o relatório funciona.
+**Para a equipe técnica.** Este teste prepara o próximo. Ele mostra que o relatório da Empresa B existe e abre. Assim, a recusa do operador A nesse mesmo relatório não é um defeito do relatório.
+
+</details>
 
 <a id="outra-empresa"></a>
+<a id="4-um-operador-consegue-ver-o-relatório-de-outra-empresa"></a>
 
-### 4. Um operador consegue ver o relatório de outra empresa?
+<details>
+<summary><b>4. Um operador consegue ver o relatório de outra empresa?</b> Não, e nenhum dado aparece.</summary>
 
-**Não. O operador A pediu o relatório da Empresa B, e nenhum dado apareceu.** O login dele está certo, mas ele não tem vínculo com a Empresa B.
+<br>
 
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="imagens/4-outra-empresa-celular.svg">
-    <img src="imagens/4-outra-empresa.svg" alt="O operador A, da Empresa A, pede o relatório da Empresa B. Ele entrou na conta e está no cadastro, mas não tem vínculo com a Empresa B, e o pedido para ali. A tela diz: Você não tem acesso a este relatório no momento. Fale com a pessoa responsável pelos acessos da sua empresa. Se ela não conseguir resolver, procure o atendimento e informe a referência 9c375d08. Nunca envie sua senha.">
+    <source media="(max-width: 600px)" srcset="imagens/4-outra-empresa-celular.png">
+    <img src="imagens/4-outra-empresa.png" width="760" alt="O operador A, da Empresa A, pede o relatório da Empresa B. Ele entrou na conta e está no cadastro, mas não tem vínculo com a Empresa B, e o pedido para ali. A tela diz: Você não tem acesso a este relatório no momento. Fale com a pessoa responsável pelos acessos da sua empresa. Se ela não conseguir resolver, procure o atendimento e informe a referência 9c375d08. Nunca envie sua senha.">
   </picture>
 </p>
 
@@ -161,18 +139,22 @@ Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. P
 
 **Para Produto.** Entrar de novo não resolveria. Por isso, a tela não pede outro login e aponta para a pessoa que cuida dos acessos na empresa.
 
-**Para a equipe técnica.** O pedido foi feito direto pelo endereço, sem passar por botão. Esconder o botão na tela não protegeria o relatório. Quem protege é o servidor, que descobre a empresa pelo próprio relatório, e não pelo que o navegador informa.
+**Para a equipe técnica.** O pedido foi feito direto pelo endereço, sem passar por botão. Esconder o botão não protegeria o relatório. Quem protege é o servidor, que descobre a empresa pelo próprio relatório, e não pelo que o navegador informa.
+
+</details>
 
 <a id="conta-fora-do-cadastro"></a>
+<a id="5-ter-uma-conta-basta-para-ler-um-relatório"></a>
 
-### 5. Ter uma conta basta para ler um relatório?
+<details>
+<summary><b>5. Ter uma conta basta para ler um relatório?</b> Não. Ela também precisa estar no cadastro.</summary>
 
-**Não. Desta vez, o operador C acertou a senha e, mesmo assim, foi recusado.** A conta dele ainda não está no cadastro, então o servidor não sabe a quem ela pertence.
+<br>
 
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="imagens/5-conta-fora-do-cadastro-celular.svg">
-    <img src="imagens/5-conta-fora-do-cadastro.svg" alt="O operador C acerta a senha e pede o relatório da Empresa A. Ele entrou na conta, mas não está no cadastro, e o pedido para ali, antes de chegar ao vínculo. A tela diz: Você entrou, mas sua conta ainda não foi liberada para consultar relatórios. Trocar a senha não resolve. Fale com a pessoa responsável pelos acessos da sua empresa. Se ela não conseguir resolver, procure o atendimento e informe a referência 731fa462. Nunca envie sua senha.">
+    <source media="(max-width: 600px)" srcset="imagens/5-conta-fora-do-cadastro-celular.png">
+    <img src="imagens/5-conta-fora-do-cadastro.png" width="760" alt="O operador C acerta a senha e pede o relatório da Empresa A. Ele entrou na conta, mas não está no cadastro, e o pedido para ali, antes de chegar ao vínculo. A tela diz: Você entrou, mas sua conta ainda não foi liberada para consultar relatórios. Trocar a senha não resolve. Fale com a pessoa responsável pelos acessos da sua empresa. Se ela não conseguir resolver, procure o atendimento e informe a referência 731fa462. Nunca envie sua senha.">
   </picture>
 </p>
 
@@ -184,20 +166,24 @@ Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. P
             relatorio=relatorio-a  resultado=403  motivo=identidade sem associação
 ```
 
-**Para Produto.** Aqui o login funcionou, e é isso que pode confundir. A pessoa pode trocar a senha e continuar sem acesso. A mensagem avisa que esse caminho não resolve. Eu olharia para este motivo quando alguém acabou de receber a conta.
+**Para Produto.** O login funcionou, e é isso que pode confundir. A pessoa pode trocar a senha e continuar sem acesso, e a mensagem avisa que esse caminho não resolve. Eu olharia para este motivo quando alguém acabou de receber a conta.
 
-**Para a equipe técnica.** No registro, `operador-c` é o nome da conta no Keycloak. Já `operador=nenhum` mostra que o cadastro ainda não ligou essa conta a ninguém, e por isso o pedido parou antes do vínculo. A resposta é o mesmo `403` do teste 4, mas o conserto é outro. Lá, seria conferir o vínculo do operador com a empresa. Aqui, é ligar a conta ao operador certo.
+**Para a equipe técnica.** No registro, `operador=nenhum` mostra que o cadastro ainda não ligou essa conta a ninguém. A resposta é o mesmo `403` do teste 4, mas o conserto é outro. Lá, seria conferir o vínculo. Aqui, é ligar a conta ao operador certo.
+
+</details>
 
 <a id="vinculo-retirado"></a>
+<a id="6-e-se-a-pessoa-perde-o-acesso-sem-sair-da-conta"></a>
 
-### 6. E se a pessoa perde o acesso sem sair da conta?
+<details>
+<summary><b>6. E se a pessoa perde o acesso sem sair da conta?</b> O relatório para de abrir no pedido seguinte.</summary>
 
-**O relatório para de abrir já no pedido seguinte.** O operador A entrou e abriu o relatório da Empresa A. Com ele ainda dentro da conta, o vínculo foi retirado, e o relatório não abriu mais. Quando o vínculo foi devolvido, o relatório abriu de novo, sem outro login.
+<br>
 
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="imagens/6-vinculo-retirado-celular.svg">
-    <img src="imagens/6-vinculo-retirado.svg" alt="O operador A continua dentro da conta o tempo todo, sem novo login. Às 22:21:07, com o vínculo, o relatório da Empresa A abre. Às 22:21:22, com o vínculo retirado, ele não abre, e a tela mostra a referência 0403917c. Às 22:21:24, com o vínculo devolvido, ele abre de novo.">
+    <source media="(max-width: 600px)" srcset="imagens/6-vinculo-retirado-celular.png">
+    <img src="imagens/6-vinculo-retirado.png" width="760" alt="O operador A não saiu da conta em nenhum momento. Às 22:21:07, com o vínculo, o relatório abre. Às 22:21:22, sem o vínculo, ele não abre. Às 22:21:24, com o vínculo de volta, ele abre de novo.">
   </picture>
 </p>
 
@@ -215,20 +201,24 @@ Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. P
             relatorio=relatorio-a  resultado=200  motivo=leitura permitida
 ```
 
-**Para Produto.** O caso só termina quando a pessoa abre o relatório de novo, e não quando alguém corrige o cadastro. Enquanto isso, a tela mostra a mesma orientação do teste 4: quem procurar e qual referência informar.
+**Para Produto.** O caso só termina quando a pessoa abre o relatório de novo, e não quando alguém corrige o cadastro. Enquanto isso, a tela mostra quem procurar e qual referência informar.
 
-**Para a equipe técnica.** Há um login só para os três pedidos. O servidor confere o vínculo a cada um deles, em vez de guardar a resposta no login. Por isso, a mudança vale no pedido seguinte, sem esperar a pessoa sair da conta.
+**Para a equipe técnica.** Há um login só para os três pedidos. O servidor confere o vínculo em cada um, em vez de guardar a resposta no login. Por isso, a mudança vale sem esperar a pessoa sair da conta.
+
+</details>
 
 <a id="outro-operador"></a>
+<a id="7-tirar-o-acesso-de-um-operador-atrapalha-o-outro"></a>
 
-### 7. Tirar o acesso de um operador atrapalha o outro?
+<details>
+<summary><b>7. Tirar o acesso de um operador atrapalha o outro?</b> Não. O operador B continuou lendo.</summary>
 
-**Não. Com o operador A sem vínculo, o operador B continuou abrindo o relatório da Empresa B.** A mudança atingiu só quem devia.
+<br>
 
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="imagens/7-outro-operador-celular.svg">
-    <img src="imagens/7-outro-operador.svg" alt="Duas situações ao mesmo tempo. O operador A está com o vínculo retirado, e o relatório da Empresa A não abre para ele. O operador B continua com o vínculo ativo, e o relatório da Empresa B abre.">
+    <source media="(max-width: 600px)" srcset="imagens/7-outro-operador-celular.png">
+    <img src="imagens/7-outro-operador.png" width="760" alt="A mudança atingiu só quem devia. O operador A, sem o vínculo, não abre o relatório da Empresa A. O operador B, com o vínculo, continua abrindo o relatório da Empresa B.">
   </picture>
 </p>
 
@@ -244,48 +234,31 @@ Com muitos clientes, várias recusas podem ter o mesmo motivo no mesmo minuto. P
 
 **Para a equipe técnica.** Cada vínculo junta um operador e uma empresa. Mudar um deles não mexe nos outros.
 
+</details>
+
+*O operador A é da Empresa A, e o operador B, da Empresa B. O operador C tem conta, mas ainda não foi liberado. Testes de 30/12/2026, com Keycloak 26.8.4 e Flask no meu computador. As telas são desenhos, com a mensagem que apareceu no navegador. A ordem é a da história, e não a do relógio.*
+
+<a id="duas-melhorias"></a>
+<a id="o-que-os-primeiros-testes-mostraram"></a>
+<a id="primeira-melhoria-a-tela-diz-o-próximo-passo"></a>
+<a id="segunda-melhoria-cada-recusa-pode-ser-encontrada"></a>
+<a id="o-que-produto-pode-acompanhar-depois"></a>
 <a id="o-que-acompanhar"></a>
 
-## O que Produto pode acompanhar depois?
-
-**Por que as pessoas são recusadas e quanto tempo esperam até o relatório abrir.** Cada registro já guarda a conta, o relatório, a hora e o motivo, e isso basta para fazer as duas contas.
-
-| O que medir | Como contar | O que a resposta ajuda a decidir |
-|---|---|---|
-| **Recusas por motivo** | Quantas houve de cada motivo no período. | Se a maioria é de contas fora do cadastro, melhorar a liberação de quem chega antes de mexer no login. |
-| **Tempo até o relatório abrir** | Da primeira recusa até a leitura seguinte que abriu, para a mesma conta e o mesmo relatório. | Se a espera não diminui, só a mensagem não bastou, e o próximo passo é olhar quem libera o acesso. |
-
-**Um exemplo da espera.** Com o operador A sem o vínculo, pedi o relatório duas vezes, e ele foi recusado nas duas. Depois devolvi o vínculo à mão, e o relatório abriu.
-
-<p>
-  <picture>
-    <source media="(max-width: 600px)" srcset="imagens/tempo-ate-abrir-celular.svg">
-    <img src="imagens/tempo-ate-abrir.svg" alt="Linha do tempo do operador A. Às 21:22:50, o relatório não abre, e a contagem começa. Às 21:26:00, continua sem abrir, e a contagem não recomeça. Às 21:28:22, o relatório abre, e a contagem termina. Foram 5 minutos e 32 segundos de espera.">
-  </picture>
-</p>
-
-```md
-  21:22:50  referencia=7f17ebaa  conta=operador-a  operador=operador-a
-            relatorio=relatorio-a  resultado=403  motivo=sem vínculo ativo com a empresa
-
-  21:26:00  referencia=a8d27fab  conta=operador-a  operador=operador-a
-            relatorio=relatorio-a  resultado=403  motivo=sem vínculo ativo com a empresa
-
-  21:28:22  referencia=17278599  conta=operador-a  operador=operador-a
-            relatorio=relatorio-a  resultado=200  motivo=leitura permitida
-```
-
-Da primeira recusa até o relatório abrir, foram 5 minutos e 32 segundos. A segunda recusa não recomeça a conta, porque a pessoa já estava esperando. Esse é o tempo do meu teste, e não de um atendimento. **Com clientes, ainda não medi.**
-
-**Para a equipe técnica.** Com clientes reais, o registro guardaria o identificador fixo da conta, porque o nome pode mudar ou se repetir. E só quem investiga teria acesso a ele.
+**A recusa também mudou.** Antes, a tela dizia só `Leitura negada.` Agora, ela diz quem procurar e mostra uma referência. [Veja antes e agora](../../01-produto-e-experiencia/mensagem-de-recusa.md).
 
 <a id="onde-o-acesso-é-decidido"></a>
 
 ## Onde o acesso é decidido?
 
-**No servidor, em duas partes escritas em Python.** Elas fazem as perguntas das imagens, uma por vez, e param na primeira resposta negativa. O teste 1 nem chega aqui, porque a senha errada para no Keycloak. À direita de cada linha está o que ela faz. O programa completo do login não está neste repositório, só estas duas partes.
+**No servidor, depois do login, em duas partes.** A primeira descobre a qual operador a conta pertence. A segunda é a [regra de leitura](../regra-de-leitura.md), na mesma ordem.
 
-**Parte 1 · Quem é a pessoa?**
+<details>
+<summary><b>Para a equipe técnica: que código liga a conta ao operador?</b></summary>
+
+<br>
+
+O teste 1 nem chega aqui, porque a senha errada para no Keycloak.
 
 ```python
 # O que checa: alguém entrou na conta? Essa conta está no cadastro?
@@ -304,31 +277,10 @@ if operador is None:                                         # Não achou? É o 
         "identidade sem associação")                         # a mensagem desse motivo.
 ```
 
-**Parte 2 · Ela pode ler este relatório?** Além do vínculo, esta parte confere se o relatório existe e se o celular está autorizado.
+Depois, o servidor confere o relatório, o vínculo e o celular. O vínculo decide os testes 4 e 6. Quando tudo passa, são os testes 2, 3 e 7.
 
-```python
-# O que checa: o relatório existe? O operador tem vínculo com a empresa dele? O celular pode ler?
+Antes de responder, ele anota o pedido no registro e mostra a mensagem do motivo, com a referência. O celular é simulado e, neste login, é sempre o já conhecido. Por isso, ele nunca foi o motivo de uma recusa aqui. O programa completo do login não está neste repositório, só esta parte.
 
-relatorio = RELATORIOS.get(relatorio_id)                     # Procura o relatório pedido.
-if relatorio is None:                                        # Não existe?
-    return Response("Relatorio nao encontrado.",             # Avisa e para aqui.
-                    status=404, mimetype="text/plain")       # 404: não encontrei.
+</details>
 
-vinculo_ativo = cadastro_vinculos.get(                       # Procura o vínculo do operador
-    (operador, relatorio["empresa"]), False)                 # com a empresa do relatório.
-if operador not in LEITORES or not vinculo_ativo:            # Sem permissão ou sem vínculo?
-    return Response("Leitura negada.",                       # Recusa. São os testes 4 e 6.
-                    status=403, mimetype="text/plain")       # 403: sei quem é, mas não pode ler.
-
-chave_aparelho = (operador, relatorio["empresa"], aparelho)  # Junta operador, empresa e celular.
-if APARELHOS.get(chave_aparelho) != "autorizado":            # Esse celular não está autorizado?
-    return Response("Leitura negada.",                       # Recusa.
-                    status=403, mimetype="text/plain")       # 403 de novo, por outro motivo.
-
-return Response(relatorio["conteudo"],                       # Passou em tudo: entrega o relatório.
-                mimetype="text/plain")                       # São os testes 2, 3 e 7.
-```
-
-A parte 2 devolve só o texto curto. Antes de responder, o servidor anota o pedido no registro e troca esse texto pela mensagem do motivo, com a referência. O celular é simulado e, neste login, é sempre o já conhecido. Por isso, ele nunca foi o motivo de uma recusa aqui.
-
-**Continue:** [o login e a decisão em diagramas](../arquitetura-oidc.md) · [as mesmas regras em 12 testes automáticos](../testes-de-acesso/README.md) · [voltar ao portfólio](../../../README.md#keycloak)
+**Continue:** [como o login confirma quem é a pessoa](../arquitetura-oidc.md) · [voltar ao portfólio](../../../README.md#engenharia-ciam)

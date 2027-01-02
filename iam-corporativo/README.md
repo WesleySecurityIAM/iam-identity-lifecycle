@@ -85,4 +85,4 @@ A [fila dos 11 tickets](operacao-itsm/fila-de-tickets.md) guarda o pedido, a dec
 
 **O que é público e o que não é.** Os casos de convidado e emergência usam apelidos e recortes de texto. Capturas originais desses casos, credenciais, tokens e exportações integrais ficam privados.
 
-**Continue:** [as provas do caso dos clientes PJ](../00-CIAM-001/04-engenharia-iam-ciam/registros-dos-testes/README.md) · [voltar ao portfólio](../README.md#iam-corporativo)
+**Continue:** [as provas do caso dos clientes PJ](../00-CIAM-001/04-engenharia-iam-ciam/README.md) · [voltar ao portfólio](../README.md#iam-corporativo)
