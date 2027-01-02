@@ -100,7 +100,7 @@ Tenho interesse em **Produtos Digitais com foco em identidade e acesso (IAM/CIAM
   </picture>
 </p>
 
-**Contando só aprovações, seriam quatro de quatro, e pareceria que deu tudo certo.** Por isso, aqui o sucesso é o relatório aberto no celular novo.
+**Contando só aprovações, seriam quatro de quatro, e pareceria que deu tudo certo.** Por isso, aqui o sucesso é o relatório aberto no celular novo. Consultar é o uso mais comum: empresas clientes do Itaú fazem, em média, [27 acessos e três transações por mês](https://www.mobiletime.com.br/noticias/14/04/2025/itau-controle-app-pj/).
 
 - **[Como medir se o acesso voltou?](00-CIAM-001/02-dados-e-desempenho/README.md)** O cálculo dos quatro pedidos, um por um.
 - `Planejado` **Excel e SQL · O que mudou entre duas semanas?** A taxa por tipo de aparelho, com os mesmos pedidos conferidos nas duas ferramentas.
@@ -125,7 +125,7 @@ São quatro mudanças, uma para cada dúvida do cliente:
 
 **Veja de perto:** [a mensagem de recusa](00-CIAM-001/01-produto-e-experiencia/mensagem-de-recusa.md), que já funciona no login, e [a análise no banco](00-CIAM-001/01-produto-e-experiencia/prototipo/README.md#banco), a proposta mais nova.
 
-**O que se espera ganhar?** Menos clientes parados e menos contatos na central. No Itaú, o investimento em segurança para empresas [reduziu em 26% os contatos sobre o tema](https://www.mobiletime.com.br/noticias/14/04/2025/itau-controle-app-pj/).
+**O que se espera ganhar?** Menos clientes parados e menos contatos na central. No Itaú, o investimento em segurança para empresas reduziu em 26% os contatos sobre o tema, segundo a mesma reportagem.
 
 **O que eu levaria ao time:**
 
